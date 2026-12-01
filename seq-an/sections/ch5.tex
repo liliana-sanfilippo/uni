@@ -5,7 +5,33 @@
 
 \section{Universal Alignment Algorithm}
 
-In a $\overtext{(|x|+1) * (|y|+1) alignment matrix}{das ist }$
+In a $(|x|+1) \times (|y|+1)$ alignment matrix
+\txc{(Eine Matrix, die jeweils eine Spalte/Zeile mehr hat als die Sequenz lang ist)} S define dependencies between the cells by an acyclic predecessor function
+$pred(v)$ for any cell $v = (i, j), 0 \leq i \leq |x|$ and $0 \leq j \leq |y|$ \txc{(Für jede Zelle der Matrix)}].
+
+\paragraph{pred(v)}
+\begin{equation}
+    undefined
+\end{equation}
+\paragraph{S(v)}
+\begin{equation}
+    S(v) = max_{u \in pred(v)}
+\end{equation}
+
+\begin{mytable}
+    \begin{tabular}{c | cccccccccccccccc}
+        &C&G&T&A&T&G&A&T&T&A&C&A&T&C&A&G \\
+        G \\
+        G \\
+        A \\
+        T \\
+        T \\
+        A \\
+        C \\
+        A \\
+        A
+    \end{tabular}
+\end{mytable}
 
 \section{Needleman-Wunsch algorithm - Global alignment}
 
