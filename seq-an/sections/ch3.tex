@@ -3,13 +3,51 @@
 
 % Problem Motivation klar
 
-\section{Definition of a Metric}
+\section{Metrics}
 
-\section{Transformation Distances}
+\defin{metric}
 
-\section{Hamming distance}
+\defin{pseudometric}
 
-\section{Edit Distances}
+\defin{ultrametric}
+
+\section{Distances}
+
+\begin{table}[H]
+    \centering
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{2.3cm}
+            >{\raggedright\arraybackslash}p{4.6cm}
+            >{\raggedright\arraybackslash}p{2.4cm}
+            >{\raggedright\arraybackslash}p{2.7cm}}
+        \toprule
+        \textbf{Distanz} & \textbf{Definition} & \textbf{Metrik?} & \textbf{Berechnung} \\
+        \midrule
+        Hamming & Anzahl Positionen mit verschiedenen Zeichen; nur für gleich lange Wörter, nur Substitutionen & Metrik & $O(n)$ \\
+        LCS-Distanz & Nur Einfügen und Löschen; $d_{\mathrm{LCS}} = m + n - 2\cdot\mathrm{LCS}(x,y)$ & Metrik & $O(mn)$ \\
+        Edit-Distanz (Levenshtein) & Minimale Anzahl von Substitutionen, Einfügungen und Löschungen & Metrik & $O(mn)$ \\
+        Alignment\-distanz & $d(x,y)$ = minimale Kosten $\mathrm{cost}(A)$ über alle Alignments $A$; bei Einheitskosten gleich der Edit-Distanz & hängt von der Kostenfunktion ab & $O(mn)$ \\
+        $q$-Gramm-Distanz $d_q$ & Summe der Betragsdifferenzen der $q$-Gramm-Profile über alle $q$-Gramme & Pseudometrik (gleiche Profile bei verschiedenen Wörtern möglich) & $O(\sigma^q + m + n)$, mit Hashing $O(m+n)$; es gilt $d_q/(2q) \le d$ \\
+        Maximal-Matches-Distanz $\delta(x\|y)$ & Minimale Zahl trennender Einzelzeichen, wenn man $x$ in Teilwörter von $y$ zerlegt: $x = z_0 b_1 z_1 \ldots b_\ell z_\ell$ & keine Metrik, nicht symmetrisch; $\delta(x\|y) \le d(x,y)$ & greedy Links-rechts-Partition, $O(m+n)$ mit Suffixbaum \\
+        Symmetrisierte Variante $d_\|$ & $d_\|(x,y) = \log(\delta(x\|y)+1) + \log(\delta(y\|x)+1)$ & Metrik & aus beiden $\delta$-Werten \\
+        Distanzen im MSA & SP-Kosten bzw.\ Baumalignment-Kosten eines multiplen Alignments & Kostenmaß, keine Distanz zweier Sequenzen & siehe Scores und Kosten \\
+        \bottomrule
+    \end{tabular}
+    \caption{Distanzen zwischen Sequenzen}
+    \label{tab:distanzen}
+\end{table}
+
+Hamming, LCS und Edit sind dieselbe Alignmentdistanz, nur mit verschiedenen Kostenfunktionen
+
+\subsection{Transformation Distances}
+
+\subsection{Hamming distance}
+
+\subsection{Edit Distances}
+
+
 
 % TODO Theorem 6 (20)
 

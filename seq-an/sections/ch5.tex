@@ -3,6 +3,10 @@
 
 % TODO Algorithm 18 (Universal Alignment Algorithm) 31
 
+\section{Universal Alignment Algorithm}
+
+In a $\overtext{(|x|+1) * (|y|+1) alignment matrix}{das ist }$
+
 \section{Needleman-Wunsch algorithm - Global alignment}
 
 \defin{global alignment}
@@ -35,13 +39,14 @@
             >{\raggedright\arraybackslash}p{4.3cm}
             >{\raggedright\arraybackslash}p{2.3cm}}
         \toprule
-        \textbf{Alignment} & \textbf{Kosten oder Score} & \textbf{Typische Bewertung im Skript} & \textbf{Gapkosten} \\
+        \textbf{Alignment} & \textbf{Kosten oder Score} & & \textbf{Gapkosten} \\
         \midrule
         Global (Needleman-Wunsch) & beides & Einheitskosten (Edit-Distanz) oder Score mit Substitutionsmatrix & linear, allgemein, affin (Gotoh) \\
         Semiglobal, freie Endlücken & beides; im Skript Score & Match positiv, Mismatch und Indel negativ & linear, allgemein, affin \\
         Lokal (Smith-Waterman) & \textbf{nur Score} & Log-Odds-Matrizen (PAM, BLOSUM); bei Transmembranproteinen bipartit mit SLIM & linear oder affin \\
-        Waterman-Eggert & nur Score & wie Smith-Waterman & wie Smith-Waterman \\
-        BLAST & Score und Statistik & BLOSUM bzw.\ PAM für Seeds und Erweiterung; Signifikanz über p- und E-Wert & 1.4: keine Gaps (MSPs); 2.0: affin \\
+        Waterman-Eggert & nur Score & wie Smith-Waterman & \textbf{nur Score} & Log-Odds-Matrizen (PAM, BLOSUM); bei Transmembranproteinen bipartit mit SLIM & linear oder affin \\
+        BLAST & Score und Statistik & BLOSUM bzw.\ PAM für Seeds und Erweiterung; Signifikanz über p- und E-Wert &
+        keine Gaps (MSPs) oder affin \\
         Approximative Suche (Sellers, Ukkonen) & Kosten & Einheitskosten, Schwelle $k$ & linear \\
         Hirschberg & beides & wie global & linear; affin nur mit Myers-Miller; allgemein nicht in linearem Platz \\
         Sum-of-Pairs-MSA, Carrillo-Lipman & Kosten & beliebige paarweise Kosten, summiert über alle Paare & linear; affin als natürliche bzw.\ quasi-natürliche Gapkosten \\
@@ -50,7 +55,7 @@
         Baumalignment: Sankoff & Kosten & beliebige gewichtete Ersetzungskosten & -- \\
         Progressiv (Clustal) & Score bzw.\ Kosten pro Spalte & Spalte gegen Spalte: Summe aller Zeichenpaare; Leitbaum aus paarweisen Scores & Clustal: affin \\
         T-COFFEE & Gewichte statt Matrix & Gewicht eines Positionspaars = Anzahl Alignments der Bibliothek, die es stützen & -- \\
-        DCA & Kosten & Sum-of-Pairs-Kosten; Schnitte über Zusatzkostenmatrizen & wie Sum-of-Pairs \\
+        DCA & Kosten & Sum-of-Pairs-Kosten; Schnitte über Zusatzkostenmatrizen & linear; affin als natürliche bzw.\ quasi-natürliche Gapkosten\\
         DIALIGN & statistisches Gewicht & $w_D = -\ln P_D$ je Diagonale; kein Score pro Zeichenpaar nötig & \textbf{keine Gapkosten} \\
         Whole Genome Alignment & gemischt & Anker sind exakte Matches, Chaining gewichtet nach Ankerlänge, Lücken per normalem Alignment & in den Lücken wie global \\
         \bottomrule
@@ -59,11 +64,25 @@
     \label{tab:kosten-scores}
 \end{table}
 
+Gapkosten-Typ entscheidet die Laufzeit!
 
+linear: O(mn)
 
-\subsection{}
+affin: O(mn) mit drei Matrizen (Gotoh)
 
-% TODO
+allgemein: O(mn(m+n))
+
+im MSA: Natürliche affine Kosten brauchen exponentiell viele Hilfsmatrizen, deshalb die quasi-natürliche Näherung
+
+\defin{linear gap costs}
+
+\defin{general gap costs}
+
+\defin{affine gap costs}
+
+% TODO subadditive
+
+% TODO gap open cost  & gap extension cost
 
 
 
