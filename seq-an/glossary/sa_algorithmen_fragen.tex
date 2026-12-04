@@ -244,7 +244,7 @@
 
 \newglossaryentry{alg-p-db-search}{
     name={Welche Programme nutzt man, um eine Anfrage schnell gegen eine große Proteindatenbank zu suchen?},
-    description={Heuristiken wie BLAST oder, deutlich schneller, DIAMOND.},
+    description={Heuristiken wie BLAST (BLAST 1.4 bzw. BLAST 2.0 mit Two-Hit-Methode; Skript 2023 Kap. 6.3).},
     type=frage
 }
 
@@ -260,11 +260,6 @@
     type=frage
 }
 
-\newglossaryentry{alg-p-significance}{
-    name={Womit bewertet man, ob ein lokaler Alignmentscore zufällig ist?},
-    description={Mit p-Wert bzw. e-Wert im Nullmodell; lokale Scores folgen näherungsweise einer Gumbel-Verteilung.},
-    type=frage
-}
 
 % --- (L) ----------------------------------------------------
 
@@ -304,11 +299,6 @@
     type=frage
 }
 
-\newglossaryentry{alg-l-diamond}{
-    name={Wie viel schneller ist DIAMOND als BLAST, und warum?},
-    description={Bei vielen Anfragen mehrere tausend Mal: Doppelte Indizierung von Anfrage und Datenbank und speichereffizient (wenige Cache-Misses).},
-    type=frage
-}
 
 % --- (E) ----------------------------------------------------
 
@@ -327,12 +317,6 @@
 \newglossaryentry{alg-e-qgram-index-io}{
     name={Was braucht ein $q$-Gramm-Index als Eingabe und was liefert er?},
     description={Eingabe: Sequenz $y$, $q$ und eine Ranking-Funktion. Ausgabe: für jedes $q$-Gramm $z$ die sortierten Startpositionen $I(z)$ in $y$.},
-    type=frage
-}
-
-\newglossaryentry{alg-e-pvalue-input}{
-    name={Was braucht man, um einen p-Wert für einen Alignmentscore anzugeben?},
-    description={Ein Nullmodell (z.\,B. i.i.d. mit Zeichenhäufigkeiten $f_c$), die Sequenzlängen $m$, $n$ und für lokale Alignments die Konstanten $C$, $\lambda$ des Scoring-Schemas.},
     type=frage
 }
 
@@ -458,7 +442,7 @@
 
 \newglossaryentry{alg-p-asm}{
     name={Welche Algorithmen finden alle Teilwörter $y'$ eines Textes mit $d(x, y') \le k$?},
-    description={Sellers' Algorithmus und Ukkonens Cutoff-Algorithmus; mit Textindex: Search Schemes mit bidirektionalen Indizes.},
+    description={Sellers' Algorithmus und Ukkonens Cutoff-Algorithmus (Skript 2023 Kap. 5.2).},
     type=frage
 }
 
@@ -474,17 +458,6 @@
     type=frage
 }
 
-\newglossaryentry{alg-p-search-schemes}{
-    name={Wie macht man Approximate String Matching mit einem Textindex effizient?},
-    description={Mit Search Schemes (z.\,B. Pigeonhole oder MinU) und bidirektionalen Indizes, die Treffer nach links und rechts erweitern können.},
-    type=frage
-}
-
-\newglossaryentry{alg-p-pigeonhole}{
-    name={Welche Idee steckt hinter dem Pigeonhole-Search-Scheme?},
-    description={Das Muster wird in $k+1$ Teile zerlegt; bei höchstens $k$ Fehlern passt mindestens ein Teil exakt. Jede Suche startet exakt mit einem Teil und erweitert dann mit Backtracking.},
-    type=frage
-}
 
 % --- (L) ----------------------------------------------------
 
@@ -512,11 +485,6 @@
     type=frage
 }
 
-\newglossaryentry{alg-l-minu-vs-pigeonhole}{
-    name={Warum ist MinU effizienter als das Pigeonhole-Scheme?},
-    description={Die Fehlerschranken $(L[i], U[i])$ wachsen langsamer, also gibt es weniger Backtracking; MinU ist trotzdem verlustfrei.},
-    type=frage
-}
 
 % --- (E) ----------------------------------------------------
 
@@ -532,109 +500,9 @@
     type=frage
 }
 
-\newglossaryentry{alg-e-search-scheme}{
-    name={Woraus besteht ein Search Scheme formal?},
-    description={Aus Suchen $S = (\pi, L, U)$: Reihenfolge $\pi$ der Musterteile und untere/obere Fehlerschranken $L[i]$, $U[i]$ nach den ersten $i$ Teilen.},
-    type=frage
-}
-
 
 % ============================================================
-% 6. Scores (SA2 Kap. 4)
-% ============================================================
-
-\newglossaryentry{alg-p-score-matrix-choice}{
-    name={Welche Scorematrizen nutzt man typischerweise für Proteinalignments?},
-    description={Log-Odds-Matrizen wie PAM($t$) und BLOSUM($s$); BLOSUM ist am weitesten verbreitet.},
-    type=frage
-}
-
-\newglossaryentry{alg-p-transmembrane}{
-    name={Womit erhöht man die Sensitivität bei der Suche nach homologen Transmembranproteinen?},
-    description={Mit einem bipartiten, positionsspezifischen Scoring: nicht-symmetrische SLIM-Matrix in TM-Helices der Anfrage, BLOSUM sonst.},
-    type=frage
-}
-
-\newglossaryentry{alg-e-log-odds-input}{
-    name={Was braucht man, um eine Log-Odds-Scorematrix zu berechnen?},
-    description={Beobachtete Paarhäufigkeiten $M^t(a,b)$ homologer Positionen für eine Zeitspanne $t$ und Hintergrundhäufigkeiten $\pi_a$; dann $\mathrm{score}(a,b) = \log \frac{M^t(a,b)}{\pi_a \pi_b}$.},
-    type=frage
-}
-
-\newglossaryentry{alg-e-slim-input}{
-    name={Was braucht man zusätzlich für eine nicht-symmetrische Matrix wie SLIM?},
-    description={Zwei verschiedene Hintergrundverteilungen: $\tau$ für die Anfrage (z.\,B. Transmembran) und $\pi$ für die Datenbank: $\log \frac{M(a,b)}{\tau_a \pi_b}$.},
-    type=frage
-}
-
-\newglossaryentry{alg-l-position-specific}{
-    name={Ändert ein positionsspezifischer Score die Laufzeit des Alignments?},
-    description={Nein, der Algorithmus bleibt gleich; man ersetzt nur $\mathrm{score}(x[i], y[j])$ durch $\mathrm{score}(i, j)$.},
-    type=frage
-}
-
-
-% ============================================================
-% 7. RNA-Sekundärstruktur (SA2 Kap. 5)
-% ============================================================
-
-\newglossaryentry{alg-p-rna}{
-    name={Mit welchem Algorithmus sagt man eine einfache RNA-Sekundärstruktur mit maximalem Basenpaar-Score voraus?},
-    description={Mit dem Nussinov-Algorithmus (DP auf Teilintervallen $s[i \ldots j]$).},
-    type=frage
-}
-
-\newglossaryentry{alg-p-rna-why-cfg}{
-    name={Warum lässt sich das RNA-Problem mit einer kontextfreien Grammatik und DP lösen?},
-    description={Weil Basenpaare sich nicht kreuzen dürfen (keine Pseudoknoten); Strukturen zerfallen dann rekursiv in unabhängige Teilstrukturen.},
-    type=frage
-}
-
-\newglossaryentry{alg-p-nussinov-recurrence}{
-    name={Wie lautet die Rekurrenz des Nussinov-Algorithmus?},
-    description={$M(i,j) = \max\{M(i+1,j),\ M(i,j-1),\ M(i+1,j-1) + \mu(i,j),\ \max_{i+1<k<j}\{M(i,k-1) + M(k,j)\}\}$ für $j - i > \delta$, sonst 0.},
-    type=frage
-}
-
-\newglossaryentry{alg-l-nussinov-time}{
-    name={Welche Laufzeit hat Nussinov, und warum?},
-    description={$O(n^3)$: $O(n^2)$ Intervalle $[i,j]$, und für den Fall $S \to SS$ wird über $O(n)$ Teilungspunkte $k$ maximiert.},
-    type=frage
-}
-
-\newglossaryentry{alg-l-nussinov-space}{
-    name={Welchen Platz braucht Nussinov?},
-    description={$O(n^2)$ für die Matrizen $M$ und $T$.},
-    type=frage
-}
-
-\newglossaryentry{alg-l-nussinov-order}{
-    name={In welcher Reihenfolge füllt man die Nussinov-Matrix, und warum?},
-    description={Nach wachsender Intervalllänge $d = j - i$ (diagonalweise), weil $M(i,j)$ nur echte Teilintervalle braucht.},
-    type=frage
-}
-
-\newglossaryentry{alg-l-four-russians}{
-    name={Geht RNA-Faltung schneller als $O(n^3)$?},
-    description={Ja, mit dem Four-Russians-Speedup in $O(n^3 / \log n)$ (nicht im Detail behandelt).},
-    type=frage
-}
-
-\newglossaryentry{alg-e-nussinov-input}{
-    name={Was braucht der Nussinov-Algorithmus als Eingabe?},
-    description={Eine RNA-Sequenz $s \in \{A,C,G,U\}^n$, Scores für die erlaubten Basenpaare (AU, CG, GU) und die Mindestschleifengröße $\delta$.},
-    type=frage
-}
-
-\newglossaryentry{alg-e-nussinov-output}{
-    name={Was liefert der Nussinov-Algorithmus?},
-    description={Den maximalen Score $M(1,n)$, die Traceback-Matrix $T$ und daraus eine optimale Struktur in Dot-Bracket-Notation.},
-    type=frage
-}
-
-
-% ============================================================
-% 8. Forward-Backward, linearer Platz, suboptimale Alignments (SA2 Kap. 6, 7)
+% 8. Forward-Backward, linearer Platz, suboptimale Alignments (SA2 Kap. 6, 7)   [Skript 2023: Kap. 5.1, 5.3-5.4]
 % ============================================================
 
 % --- (P) ----------------------------------------------------
@@ -753,7 +621,7 @@
 
 
 % ============================================================
-% 9. Multiples Alignment: exakt und Approximation (SA1 Kap. 7, SA2 Kap. 8, 9)
+% 9. Multiples Alignment: exakt und Approximation (SA1 Kap. 7, SA2 Kap. 8, 9)   [Skript 2023: Kap. 10, 11.2-11.4]
 % ============================================================
 
 % --- (P) ----------------------------------------------------
@@ -766,7 +634,7 @@
 
 \newglossaryentry{alg-p-msa-hard}{
     name={Wie schwer ist SP-Alignment, und was folgt daraus?},
-    description={NP-schwer bezüglich $k$. Daher: exakt nur für wenige Sequenzen, Suchraum beschneiden (Carrillo-Lipman), Approximation (Center-Star) oder Heuristiken (progressiv, DCA, segmentbasiert).},
+    description={NP-schwer bezüglich $k$. Daher: exakt nur für wenige Sequenzen, Suchraum beschneiden (Carrillo-Lipman), Approximation (Center-Star) oder Heuristiken (DCA; progressive und segmentbasierte Verfahren nennt Kap. 11.1 nur).},
     type=frage
 }
 
@@ -884,7 +752,7 @@
 
 
 % ============================================================
-% 10. Baumalignment und progressives Alignment (SA1 Kap. 8)
+% 10. Baumalignment und progressives Alignment (SA1 Kap. 8)   [Skript 2023: Kap. 12]
 % ============================================================
 
 % --- (P) ----------------------------------------------------
@@ -901,41 +769,6 @@
     type=frage
 }
 
-\newglossaryentry{alg-p-generalized-tree}{
-    name={Wie kann man das verallgemeinerte Baumalignment-Problem angehen?},
-    description={Sankoff für alle (exponentiell vielen) Baumtopologien oder als Steinerbaum-Problem im Sequenzraum; beides praktisch kaum machbar.},
-    type=frage
-}
-
-\newglossaryentry{alg-p-progressive}{
-    name={Welches Verfahren wird in der Praxis am häufigsten für MSA verwendet?},
-    description={Progressives Alignment entlang eines Leitbaums (Clustal, T-COFFEE, MUSCLE).},
-    type=frage
-}
-
-\newglossaryentry{alg-p-align-alignments}{
-    name={Welches Teilproblem muss progressives Alignment lösen?},
-    description={Zwei Alignments (Profile) miteinander alignieren: paarweise DP über Spalten statt Zeichen, mit einem Spalten-gegen-Spalten-Score.},
-    type=frage
-}
-
-\newglossaryentry{alg-p-clustal}{
-    name={Welche Schritte führt Clustal aus?},
-    description={(1) Alle paarweisen Ähnlichkeiten, (2) Leitbaum mit Neighbor Joining, (3) progressives Alignment entlang des Baums.},
-    type=frage
-}
-
-\newglossaryentry{alg-p-tcoffee}{
-    name={Welche Schritte führt T-COFFEE aus?},
-    description={(1) Primäre Bibliothek lokaler/globaler Alignments, (2) positionsspezifische (erweiterte) Bibliothek mit Gewichten, (3) progressive Heuristik statt des schweren Maximum-Weight-Alignments.},
-    type=frage
-}
-
-\newglossaryentry{alg-p-muscle}{
-    name={Welche Stufen hat MUSCLE?},
-    description={(1) Draft progressive ($k$-mer-Distanz, UPGMA/NJ), (2) Improved progressive (Kimura-Distanz, neuer Baum), (3) Refinement (Bipartitionen, Profile neu alignieren, nach SP-Score annehmen).},
-    type=frage
-}
 
 % --- (L) ----------------------------------------------------
 
@@ -957,29 +790,6 @@
     type=frage
 }
 
-\newglossaryentry{alg-l-progressive}{
-    name={Welche Laufzeit haben die meisten progressiven Verfahren?},
-    description={$O(n^2 k^2)$, also quadratisch; viel schneller als exaktes Baumalignment.},
-    type=frage
-}
-
-\newglossaryentry{alg-l-align-alignments}{
-    name={Welche Laufzeit hat das Alignieren zweier Alignments, und warum?},
-    description={$O(n_A n_B k_A k_B)$: $n_A n_B$ Zellen, und jeder Spaltenscore summiert über alle $k_A k_B$ Zeichenpaare.},
-    type=frage
-}
-
-\newglossaryentry{alg-l-align-profiles}{
-    name={Wie bekommt man das Alignieren zweier Alignments auf $O(n_A n_B)$?},
-    description={Bei konstantem Alphabet jede Spalte als Häufigkeitsvektor speichern: $\mathrm{cost}(A_i, B_j) = \sum_{c,c'} a_c b_{c'} \mathrm{cost}(c,c')$ in konstanter Zeit.},
-    type=frage
-}
-
-\newglossaryentry{alg-l-align-alignments-affine}{
-    name={Wie schwer ist das exakte Alignieren zweier Alignments mit affinen Gapkosten?},
-    description={NP-schwer; deshalb nutzt man dort Heuristiken.},
-    type=frage
-}
 
 % --- (E) ----------------------------------------------------
 
@@ -1001,21 +811,9 @@
     type=frage
 }
 
-\newglossaryentry{alg-e-progressive-input}{
-    name={Was braucht progressives Alignment als Eingabe?},
-    description={Die Sequenzen, einen Leitbaum (meist aus paarweisen Distanzen) und einen Score für Spalte-gegen-Spalte.},
-    type=frage
-}
-
-\newglossaryentry{alg-e-progressive-weakness}{
-    name={Was ist die Schwäche progressiver Verfahren bezüglich der Ausgabe?},
-    description={\quotedblbase{}Once a gap, always a gap\textquotedblleft{}: frühe Fehler bleiben. Es gibt keine globale Zielfunktion, und das Ergebnis hängt stark vom Leitbaum ab.},
-    type=frage
-}
-
 
 % ============================================================
-% 11. Heuristiken für MSA (SA2 Kap. 10)
+% 11. Heuristiken für MSA (SA2 Kap. 10)   [Skript 2023: Kap. 11.5]
 % ============================================================
 
 \newglossaryentry{alg-p-dca}{
@@ -1030,11 +828,6 @@
     type=frage
 }
 
-\newglossaryentry{alg-p-segment-based}{
-    name={Welche Idee haben segmentbasierte MSA-Methoden wie DIALIGN?},
-    description={Ganze lokale Ähnlichkeiten (Segmente, z.\,B. gapfreie Diagonalen) bewerten, eine konsistente Teilmenge gierig auswählen und daraus ein Alignment bauen.},
-    type=frage
-}
 
 \newglossaryentry{alg-l-dca-cut}{
     name={Wie lange dauert bei DCA die Suche nach einem Schnitt?},
@@ -1048,11 +841,6 @@
     type=frage
 }
 
-\newglossaryentry{alg-l-dialign}{
-    name={Wie lange dauert es, alle Diagonalen für DIALIGN zu berechnen?},
-    description={$O(n^3)$; $O(n^2)$, wenn die Diagonallänge durch eine Konstante beschränkt ist.},
-    type=frage
-}
 
 \newglossaryentry{alg-e-dca-io}{
     name={Was braucht DCA als Eingabe?},
@@ -1060,48 +848,13 @@
     type=frage
 }
 
-\newglossaryentry{alg-e-dialign-weight}{
-    name={Wie gewichtet DIALIGN eine Diagonale $D$?},
-    description={$w_D = -\log P_D(l_D, s_D)$, wobei $P_D$ die Wahrscheinlichkeit ist, dass ein Zufallssegment der Länge $l_D$ mindestens $s_D$ Matches hat.},
-    type=frage
-}
-
-\newglossaryentry{alg-e-segment-advantage}{
-    name={Warum hängt ein segmentbasiertes Alignment weniger von Parametern ab?},
-    description={Es nutzt keine Gapkosten im üblichen Sinn; die Segmente stehen für sich, und Bereiche ohne Segment bleiben unaligniert.},
-    type=frage
-}
-
 
 % ============================================================
-% 12. Genomassemblierung und de-Bruijn-Graphen (SA1 Kap. 9, SA2 Kap. 2)
+% 12. Genomassemblierung und de-Bruijn-Graphen (SA1 Kap. 9, SA2 Kap. 2)   [Skript 2023: Kap. 3.7]
 % ============================================================
 
 % --- (P) ----------------------------------------------------
 
-\newglossaryentry{alg-p-scs}{
-    name={Warum löst man Genomassemblierung nicht als Shortest Common Superstring exakt?},
-    description={SCS ist NP-schwer, und Reads haben Fehler und Lücken; man nutzt Heuristiken (OLC, de Bruijn).},
-    type=frage
-}
-
-\newglossaryentry{alg-p-olc}{
-    name={Welche drei Schritte hat das OLC-Verfahren?},
-    description={Overlap (Free-End-Gap-Alignment aller Readpaare, beide Orientierungen), Layout (Overlap-Graph, disjunkte lange Pfade = Contigs), Consensus (MSA der Reads pro Contig).},
-    type=frage
-}
-
-\newglossaryentry{alg-p-dbg-assembly}{
-    name={Wie assembliert man mit de-Bruijn-Graphen?},
-    description={De-Bruijn-Subgraph aller $k$-mere der Reads (und Revers-Komplemente) bauen, schwach abgedeckte Bereiche und Bubbles entfernen, nicht-verzweigende Pfade als Contigs ausgeben.},
-    type=frage
-}
-
-\newglossaryentry{alg-p-hybrid}{
-    name={Welche Strategien gibt es für hybride Assemblierung?},
-    description={Gap Filling (Short-Read-Contigs mit Long Reads verbinden), Long Reads mit Short Reads korrigieren und dann OLC, oder Long Reads assemblieren und das Genom mit Short Reads korrigieren.},
-    type=frage
-}
 
 \newglossaryentry{alg-p-same-profile}{
     name={Wie bestimmt man, wie viele Sequenzen dasselbe $(k+1)$-mer-Profil wie $s$ haben?},
@@ -1109,31 +862,9 @@
     type=frage
 }
 
-\newglossaryentry{alg-p-bloom}{
-    name={Mit welcher Datenstruktur speichert man eine $k$-mer-Menge platzsparend für einen de-Bruijn-Graphen?},
-    description={Mit einem Bloom-Filter; Kanten werden nicht gespeichert, sondern durch $\sigma$ Anfragen nach den möglichen Nachfolger-$k$-meren getestet.},
-    type=frage
-}
 
 % --- (L) ----------------------------------------------------
 
-\newglossaryentry{alg-l-olc-overlap}{
-    name={Welche Laufzeit und welchen Platz hat die Overlap-Phase von OLC, und warum?},
-    description={$O(k^2 n^2)$ Zeit und $O(k^2 + n)$ Platz für $k$ Reads der Länge $\le n$: $O(k^2)$ Free-End-Gap-Alignments zu je $O(n^2)$ Zeit und $O(n)$ Platz.},
-    type=frage
-}
-
-\newglossaryentry{alg-l-olc-memory}{
-    name={Warum ist OLC für sehr große Datensätze problematisch?},
-    description={Der Overlap-Graph hat zwei Knoten pro Read und potenziell quadratisch viele Kanten und muss komplett im Speicher liegen.},
-    type=frage
-}
-
-\newglossaryentry{alg-l-dbg-memory}{
-    name={Warum skaliert de-Bruijn-Assemblierung besser als OLC?},
-    description={Der Speicher hängt von der Anzahl verschiedener $k$-mere ab (höchstens $\sigma^k$, etwa Genomgröße), nicht von der Anzahl der Reads.},
-    type=frage
-}
 
 \newglossaryentry{alg-l-dbg-size}{
     name={Wie groß ist der vollständige de-Bruijn-Graph der Dimension $k$?},
@@ -1141,35 +872,9 @@
     type=frage
 }
 
-\newglossaryentry{alg-l-bloom}{
-    name={Welche Fehler kann ein Bloom-Filter machen?},
-    description={Nur falsch Positive (probably-contains), keine falsch Negativen.},
-    type=frage
-}
-
-% --- (E) ----------------------------------------------------
-
-\newglossaryentry{alg-e-olc-io}{
-    name={Was braucht OLC als Eingabe und was liefert es?},
-    description={Eingabe: eine Menge von Reads (ggf. mit Mate-Pair-Information). Ausgabe: Contigs mit Konsensussequenzen.},
-    type=frage
-}
-
-\newglossaryentry{alg-e-dbg-io}{
-    name={Was braucht de-Bruijn-Assemblierung als Eingabe?},
-    description={Die Reads und die $k$-mer-Länge $k$; ausgegeben werden Contigs (nicht-verzweigende Pfade bzw. Unitigs).},
-    type=frage
-}
-
-\newglossaryentry{alg-e-bloom-io}{
-    name={Was braucht ein Bloom-Filter?},
-    description={Ein Bitarray $B$ der Länge $m$ und $h$ Hashfunktionen. Einfügen setzt alle $h$ Bits; Test liefert wahr, wenn alle $h$ Bits gesetzt sind.},
-    type=frage
-}
-
 
 % ============================================================
-% 13. Indexstrukturen: Suffixbaum (SA1 Kap. 10, 11)
+% 13. Indexstrukturen: Suffixbaum (SA1 Kap. 10, 11)   [Skript 2023: Kap. 7]
 % ============================================================
 
 % --- (P) ----------------------------------------------------
@@ -1182,7 +887,7 @@
 
 \newglossaryentry{alg-p-esm}{
     name={Mit welchen Datenstrukturen löst man exaktes String Matching schnell?},
-    description={Suffixbaum, Suffixarray (mit lcp) und BWT/FM-Index (Backward Search).},
+    description={Suffixbaum, Suffixarray (mit lcp) und BWT (Suche von hinten nach vorn, Kap. 9.3).},
     type=frage
 }
 
@@ -1318,7 +1023,7 @@
 
 
 % ============================================================
-% 14. Suffixarrays (SA1 Kap. 12)
+% 14. Suffixarrays (SA1 Kap. 12)   [Skript 2023: Kap. 8]
 % ============================================================
 
 % --- (P) ----------------------------------------------------
@@ -1419,7 +1124,7 @@
 
 
 % ============================================================
-% 15. Burrows-Wheeler-Transformation und Indizes (SA1 Kap. 13, 14)
+% 15. Burrows-Wheeler-Transformation und Indizes (SA1 Kap. 13, 14)   [Skript 2023: Kap. 9]
 % ============================================================
 
 % --- (P) ----------------------------------------------------
@@ -1448,11 +1153,6 @@
     type=frage
 }
 
-\newglossaryentry{alg-p-matching-statistics}{
-    name={Wie berechnet man Matching Statistics von $s$ bezüglich $p$ mit der BWT?},
-    description={BWT von $p\$$ bauen, mit $s$ Backward Search, solange das Intervall nicht leer ist; sonst zum Eltern-lcp-Intervall wechseln und weitermachen.},
-    type=frage
-}
 
 \newglossaryentry{alg-p-read-mapping-bwt}{
     name={Welche Read-Mapper arbeiten auf der BWT?},
@@ -1460,17 +1160,6 @@
     type=frage
 }
 
-\newglossaryentry{alg-p-fm-index}{
-    name={Welche Funktionen ergänzt der FM-Index zur BWT, und wozu?},
-    description={rank und select, damit $LF(i) = \mathrm{select}(L[i], \mathrm{rank}(i))$ schnell geht.},
-    type=frage
-}
-
-\newglossaryentry{alg-p-move}{
-    name={Was macht die MOVE-Datenstruktur?},
-    description={LF-artige Schritte direkt auf der lauflängenkodierten BWT: Für jeden Lauf werden Zeichen, Länge, Ziellauf und Offset gespeichert.},
-    type=frage
-}
 
 % --- (L) ----------------------------------------------------
 
@@ -1480,29 +1169,6 @@
     type=frage
 }
 
-\newglossaryentry{alg-l-select}{
-    name={Wie implementiert man select im FM-Index, und was kostet das?},
-    description={$\mathrm{select}(c, i) = C[c] + i$ mit kumulativen Zählern $C[c]$: $O(\sigma)$ Platz, $O(1)$ Zeit.},
-    type=frage
-}
-
-\newglossaryentry{alg-l-rank}{
-    name={Was kostet rank im FM-Index?},
-    description={Trivial $O(n)$ Platz und $O(1)$ Zeit; kompakter mit etwa $O(\log \log_w \sigma)$ Zeit.},
-    type=frage
-}
-
-\newglossaryentry{alg-l-fm-count}{
-    name={Wie lange dauert Count im FM-Index?},
-    description={$O(|p|)$ durch iterierte Backward Search.},
-    type=frage
-}
-
-\newglossaryentry{alg-l-fm-locate}{
-    name={Wie lange dauert Locate im FM-Index, und wie verbessert man das?},
-    description={Naiv $O(n)$ LF-Schritte bis zum $\$$; mit gespeicherten Stichproben (Checkmarks) wird die Kette kurz gehalten.},
-    type=frage
-}
 
 \newglossaryentry{alg-l-rle}{
     name={Wie viel Platz braucht die lauflängenkodierte BWT?},
@@ -1510,17 +1176,6 @@
     type=frage
 }
 
-\newglossaryentry{alg-l-r-index}{
-    name={Was leistet der r-Index?},
-    description={$O(r)$ Platz und LF-Mapping in nahezu konstanter Zeit (eine Variante: konstant bei fast $O(r)$ Platz).},
-    type=frage
-}
-
-\newglossaryentry{alg-l-move}{
-    name={Wie schnell ist ein MOVE-Schritt?},
-    description={Inkrementell mit Fast-Forward (asymptotisch nicht optimal); mit Laufaufteilung konstant viele Schritte (optimal, aber in der Praxis langsamer).},
-    type=frage
-}
 
 % --- (E) ----------------------------------------------------
 
@@ -1536,15 +1191,9 @@
     type=frage
 }
 
-\newglossaryentry{alg-e-move-fields}{
-    name={Welche vier Werte speichert MOVE pro Lauf?},
-    description={Zeichen $c$, Länge $\ell$, to-run (Lauf, in den der Laufkopf nach einem Schritt fällt) und den Offset dort.},
-    type=frage
-}
-
 
 % ============================================================
-% 16. Whole Genome Alignment (SA1 Kap. 15)
+% 16. Whole Genome Alignment (SA1 Kap. 15)   [Skript 2023: Kap. 13]
 % ============================================================
 
 \newglossaryentry{alg-p-wga}{
@@ -1626,13 +1275,13 @@
 
 \newglossaryentry{alg-x-linear}{
     name={Welche Verfahren laufen in Linearzeit (in der Eingabegröße)?},
-    description={$q$-Gramm-Distanz (bei passendem $q$), Maximal-Matches-Distanz, Suffixbaum-/Suffixarray-Konstruktion (Ukkonen, Skew), Kasai, minimale eindeutige Teilwörter, MUMs; maximale Repeats in $O(n + z)$.},
+    description={$q$-Gramm-Distanz (bei passendem $q$), Maximal-Matches-Distanz, Suffixbaum-Konstruktion (Weiner, McCreight, Ukkonen, Farach), Suffixarray-Konstruktion (Skew), Kasai, kürzestes eindeutiges Teilwort, MUMs; maximale Repeats in $O(n + z)$.},
     type=frage
 }
 
 \newglossaryentry{alg-x-cubic}{
     name={Welche Verfahren sind kubisch?},
-    description={Alignment mit allgemeinen Gapkosten ($O(|x||y|(|x|+|y|))$) und Nussinov ($O(n^3)$).},
+    description={Alignment mit allgemeinen Gapkosten ($O(|x||y|(|x|+|y|))$).},
     type=frage
 }
 
@@ -1644,13 +1293,13 @@
 
 \newglossaryentry{alg-x-np-hard}{
     name={Welche Probleme der Vorlesung sind NP-schwer?},
-    description={SP-MSA, Baumalignment, verallgemeinertes Baumalignment, Shortest Common Superstring und exaktes Alignment zweier Alignments mit affinen Gapkosten.},
+    description={SP-MSA (Kap. 10) und Baumalignment; als Beispiele für NP-Vollständigkeit außerdem C1P, TSP und SAT (Kap. 10.5).},
     type=frage
 }
 
 \newglossaryentry{alg-x-need-score-matrix}{
     name={Welche Verfahren brauchen eine Scorematrix (Ähnlichkeit) statt einer Kostenfunktion?},
-    description={Smith-Waterman und alles Lokale (Waterman-Eggert, BLAST, DIAMOND); auch Needleman-Wunsch und Gotoh werden meist mit Scores formuliert.},
+    description={Smith-Waterman und alles Lokale (Waterman-Eggert, BLAST); auch Needleman-Wunsch und Gotoh werden oft mit Scores formuliert.},
     type=frage
 }
 
@@ -1668,7 +1317,7 @@
 
 \newglossaryentry{alg-x-need-tree}{
     name={Welche Verfahren brauchen einen Baum als Eingabe?},
-    description={Fitch, Sankoff (Baumalignment) und progressives Alignment (Leitbaum); MAUVE berechnet sich einen Leitbaum selbst.},
+    description={Fitch und Sankoff (Baumalignment); MAUVE berechnet sich einen Leitbaum selbst.},
     type=frage
 }
 
@@ -1686,15 +1335,10 @@
 
 \newglossaryentry{alg-x-use-free-end-gap}{
     name={Wo wird Free-End-Gap-Alignment als Baustein benutzt?},
-    description={In der Overlap-Phase der OLC-Assemblierung.},
+    description={Wenn sich zwei Sequenzen nur überlappen, z.\,B. Fragmente beim Assembly; außerdem als Variante des exakten MSA (Kap. 11.2.2).},
     type=frage
 }
 
-\newglossaryentry{alg-x-use-progressive}{
-    name={Wo wird progressives Alignment als Baustein benutzt?},
-    description={In Clustal, T-COFFEE, MUSCLE und für die LCBs in MAUVE; auch als Startlösung für Carrillo-Lipman.},
-    type=frage
-}
 
 \newglossaryentry{alg-x-filter-vs-heuristic}{
     name={Was ist der Unterschied zwischen einem Filter und einer Heuristik wie BLAST?},
@@ -1704,13 +1348,13 @@
 
 \newglossaryentry{alg-x-runtime-vs-correctness}{
     name={Was ist der Unterschied zwischen Laufzeit- und Korrektheitsheuristik?},
-    description={Laufzeitheuristik: immer optimal, nur meist schnell (Carrillo-Lipman). Korrektheitsheuristik: schnell, aber ohne Optimalitätsgarantie (DCA, progressiv, segmentbasiert).},
+    description={Laufzeitheuristik: immer optimal, nur meist schnell (Carrillo-Lipman). Korrektheitsheuristik: schnell, aber ohne Optimalitätsgarantie (DCA).},
     type=frage
 }
 
 \newglossaryentry{alg-x-space-saving}{
     name={Welche Verfahren sparen Speicher gegenüber dem Standard?},
-    description={Hirschberg ($O(m+n)$ statt $O(mn)$), Sellers ($O(m)$), Suffixarray statt Suffixbaum, BWT/FM-Index, r-Index und MOVE ($O(r)$), Bloom-Filter für $k$-mer-Mengen.},
+    description={Hirschberg ($O(m+n)$ statt $O(mn)$), Sellers ($O(m)$), Suffixarray statt Suffixbaum, lauflängenkodierte BWT.},
     type=frage
 }
 
@@ -1722,7 +1366,7 @@
 % --- Paarweises Alignment (SA1 Kap. 4, 5) -------------------
 
 \newglossaryentry{alg-w-edit-dp}{
-    name={Was macht die DP aus Theorem 12 (Edit-Matrix)?},
+    name={Was macht die DP aus Satz 3.5 (Edit-Matrix)?},
     description={Sie berechnet die Alignmentdistanz $d(x,y)$, indem sie die Distanzen aller Präfixpaare $D(i,j)$ aus den drei Nachbarn oben, links und diagonal bestimmt.},
     type=frage
 }
@@ -1831,11 +1475,6 @@
     type=frage
 }
 
-\newglossaryentry{alg-w-diamond}{
-    name={Was macht DIAMOND?},
-    description={Es aligniert DNA- oder Proteinsequenzen sehr schnell gegen eine Proteindatenbank, per Seed-and-Extend mit doppelter Indizierung von Anfrage und Datenbank.},
-    type=frage
-}
 
 % --- Distanzen und Filter (SA2 Kap. 1) ----------------------
 
@@ -1871,23 +1510,6 @@
     type=frage
 }
 
-\newglossaryentry{alg-w-bloom}{
-    name={Was macht ein Bloom-Filter?},
-    description={Er speichert eine Menge (z.\,B. von $k$-meren) platzsparend in einem Bitarray mit $h$ Hashfunktionen und beantwortet \quotedblbase{}ist enthalten?\textquotedblleft{} mit möglichen falsch Positiven, aber ohne falsch Negative.},
-    type=frage
-}
-
-\newglossaryentry{alg-w-compacted-dbg}{
-    name={Was macht das Kompaktieren eines de-Bruijn-Graphen?},
-    description={Es fasst nicht-verzweigende Pfade zu einem Knoten (Unitig) zusammen und spart so Platz und Rechenzeit.},
-    type=frage
-}
-
-\newglossaryentry{alg-w-colored-dbg}{
-    name={Was macht ein gefärbter de-Bruijn-Graph?},
-    description={Er speichert zu jedem $k$-mer eine Farbmenge, also in welchen Gruppen (z.\,B. Genomen) es vorkommt; das ist für Pangenomik nützlich.},
-    type=frage
-}
 
 % --- Approximate String Matching (SA2 Kap. 3) ---------------
 
@@ -1903,55 +1525,6 @@
     type=frage
 }
 
-\newglossaryentry{alg-w-pigeonhole-scheme}{
-    name={Was macht das Pigeonhole-Search-Scheme?},
-    description={Es teilt das Muster in $k+1$ Teile, sucht in $k+1$ Suchen je einen Teil exakt und erweitert dann mit Backtracking nach links und rechts, bis höchstens $k$ Fehler erreicht sind.},
-    type=frage
-}
-
-\newglossaryentry{alg-w-minu}{
-    name={Was macht das MinU-Search-Scheme?},
-    description={Es ist ein verlustfreies Search Scheme mit langsamer wachsenden Fehlerschranken als Pigeonhole und spart dadurch Backtracking.},
-    type=frage
-}
-
-\newglossaryentry{alg-w-bidirectional-index}{
-    name={Was macht ein bidirektionaler Index?},
-    description={Er erlaubt, einen Teiltreffer im Text wahlweise nach links oder nach rechts zu verlängern (z.\,B. bidirektionale BWT, b-move); das brauchen Search Schemes.},
-    type=frage
-}
-
-\newglossaryentry{alg-w-columba}{
-    name={Was macht Columba?},
-    description={Approximate String Matching mit dem MinU-Search-Scheme (bis $k = 13$) auf dem b-move-Index; es filtert redundante Treffer.},
-    type=frage
-}
-
-% --- Scores und RNA (SA2 Kap. 4, 5) -------------------------
-
-\newglossaryentry{alg-w-log-odds}{
-    name={Was macht die Konstruktion einer Log-Odds-Matrix?},
-    description={Sie vergleicht, wie oft $a$ und $b$ in homologen Sequenzen gepaart sind, mit der Zufallserwartung $\pi_a \pi_b$, und nimmt den Logarithmus: positiv heißt ähnlich, negativ heißt unähnlich.},
-    type=frage
-}
-
-\newglossaryentry{alg-w-bipartite-scoring}{
-    name={Was macht das bipartite Scoring nach Müller et al.?},
-    description={Es nutzt in den Transmembranhelices der Anfrage die SLIM-Matrix und sonst BLOSUM, also einen positionsabhängigen Score in der Smith-Waterman-Matrix.},
-    type=frage
-}
-
-\newglossaryentry{alg-w-nussinov}{
-    name={Was macht der Nussinov-Algorithmus?},
-    description={Er findet eine nicht kreuzende RNA-Sekundärstruktur mit maximaler Summe der Basenpaar-Scores, per DP über alle Teilintervalle $s[i \ldots j]$ nach den Grammatikfällen ungepaart, gepaart und geteilt.},
-    type=frage
-}
-
-\newglossaryentry{alg-w-nussinov-traceback}{
-    name={Was macht der Traceback beim Nussinov-Algorithmus?},
-    description={Er baut aus der Matrix $T$ die Dot-Bracket-Notation; bei $S \to SS$ verzweigt er in zwei Teilstrukturen.},
-    type=frage
-}
 
 % --- Linearer Platz und suboptimale Alignments (SA2 Kap. 6, 7) ---
 
@@ -2023,17 +1596,6 @@
     type=frage
 }
 
-\newglossaryentry{alg-w-twoalign}{
-    name={Was macht TWOALIGN?},
-    description={Ein segmentbasiertes MSA, das (suboptimale) lokale Alignments (Smith-Waterman/Waterman-Eggert) als Segmente nutzt und gierig konsistent zusammensetzt.},
-    type=frage
-}
-
-\newglossaryentry{alg-w-dialign}{
-    name={Was macht DIALIGN?},
-    description={Es baut ein MSA aus gapfreien Diagonalen: statistisch gewichten (mit Overlap-Gewicht über mehrere Sequenzen), gierig konsistente auswählen, den Rest unaligniert lassen.},
-    type=frage
-}
 
 \newglossaryentry{alg-w-fitch}{
     name={Was macht der Fitch-Algorithmus?},
@@ -2047,61 +1609,6 @@
     type=frage
 }
 
-\newglossaryentry{alg-w-steiner}{
-    name={Was macht der Steinerbaum-Ansatz im Sequenzraum?},
-    description={Er formuliert verallgemeinertes Baumalignment als Suche nach einem Baum minimalen Gewichts (Edit-Distanzen), der alle gegebenen Sequenzen enthält und zusätzliche innere Sequenzen (Steinerknoten) haben darf.},
-    type=frage
-}
-
-\newglossaryentry{alg-w-progressive}{
-    name={Was macht progressives Alignment?},
-    description={Es baut ein MSA schrittweise, indem es entlang eines Leitbaums bottom-up jeweils zwei Sequenzen oder Alignments aligniert.},
-    type=frage
-}
-
-\newglossaryentry{alg-w-align-alignments}{
-    name={Was macht das Alignieren zweier Alignments?},
-    description={Es aligniert zwei feste Alignments per paarweiser DP über Spalten, wobei zwei Spalten mit der Summe aller Zeichenpaar-Kosten bewertet werden.},
-    type=frage
-}
-
-\newglossaryentry{alg-w-clustal}{
-    name={Was macht Clustal?},
-    description={Progressives MSA: paarweise Scores, Leitbaum mit Neighbor Joining, dann progressives Alignment, mit viel Expertenwissen (Matrizen, affine Gaps).},
-    type=frage
-}
-
-\newglossaryentry{alg-w-tcoffee}{
-    name={Was macht T-COFFEE?},
-    description={Es kombiniert viele, auch widersprüchliche Alignments zu einer gewichteten Bibliothek von Positionspaaren und baut daraus progressiv ein MSA, das möglichst viele unterstützte Paare enthält.},
-    type=frage
-}
-
-\newglossaryentry{alg-w-muscle}{
-    name={Was macht MUSCLE?},
-    description={Iteriertes progressives MSA: grober Entwurf mit $k$-mer-Distanzen, verbesserter Baum mit Kimura-Distanzen, dann Verfeinerung durch Neu-Alignieren von Bipartitionen, wenn der SP-Score steigt.},
-    type=frage
-}
-
-% --- Assemblierung (SA1 Kap. 9) -----------------------------
-
-\newglossaryentry{alg-w-olc}{
-    name={Was macht das OLC-Verfahren?},
-    description={Es assembliert ein Genom aus Reads: Overlaps aller Readpaare berechnen, im Overlap-Graphen lange Pfade als Contigs wählen, pro Contig einen Konsensus bilden.},
-    type=frage
-}
-
-\newglossaryentry{alg-w-dbg-assembly}{
-    name={Was macht de-Bruijn-Assemblierung?},
-    description={Sie assembliert ein Genom aus vielen kurzen Reads über den Graphen ihrer $k$-mere, bereinigt ihn (geringe Abdeckung, Bubbles) und gibt nicht-verzweigende Pfade als Contigs aus.},
-    type=frage
-}
-
-\newglossaryentry{alg-w-hybrid}{
-    name={Was macht ein hybrider Assembler?},
-    description={Er kombiniert viele genaue Short Reads mit wenigen langen, fehlerreicheren Long Reads, etwa zum Verbinden von Contigs oder zur Fehlerkorrektur.},
-    type=frage
-}
 
 % --- Suffixbaum (SA1 Kap. 10, 11) ---------------------------
 
@@ -2211,41 +1718,6 @@
     type=frage
 }
 
-\newglossaryentry{alg-w-matching-statistics}{
-    name={Was macht die Berechnung der Matching Statistics?},
-    description={Sie bestimmt für jede Position $i$ von $s$ die Länge $M[i]$ des längsten Präfixes von $s[i \ldots n]$, das Teilwort von $p$ ist.},
-    type=frage
-}
-
-\newglossaryentry{alg-w-fm-index}{
-    name={Was macht der FM-Index?},
-    description={Er ergänzt die BWT um rank und select, sodass LF-Mapping, Count und (mit Stichproben) Locate schnell gehen, ohne den Text zu speichern.},
-    type=frage
-}
-
-\newglossaryentry{alg-w-count}{
-    name={Was macht die Operation Count im FM-Index?},
-    description={Sie gibt die Anzahl der Vorkommen eines Musters zurück, nämlich die Größe des Intervalls nach der Backward Search.},
-    type=frage
-}
-
-\newglossaryentry{alg-w-locate}{
-    name={Was macht die Operation Locate im FM-Index?},
-    description={Sie bestimmt zu einer Zeile der BWT die Textposition, indem sie LF-Schritte bis zu einer gespeicherten Stichprobe (oder bis $\$$) zählt.},
-    type=frage
-}
-
-\newglossaryentry{alg-w-r-index}{
-    name={Was macht der r-Index?},
-    description={Er führt rank, select bzw. LF-Mapping direkt auf der lauflängenkodierten BWT aus und braucht nur $O(r)$ Platz.},
-    type=frage
-}
-
-\newglossaryentry{alg-w-move}{
-    name={Was macht die MOVE-Operation?},
-    description={Sie bildet eine Position $(\text{Lauf}, \text{Offset})$ in $L$ auf die Position des linken Textnachbarn ab: über to-run und Offset, dann Fast-Forward in den richtigen Lauf.},
-    type=frage
-}
 
 \newglossaryentry{alg-w-bwa}{
     name={Was machen BWA und Bowtie?},
