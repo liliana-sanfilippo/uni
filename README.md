@@ -60,19 +60,26 @@ them, thank you.
   - [Lernzettel](https://liliana-sanfilippo.github.io/uni/Phylogenetik.pdf)
   - [Code](https://github.com/liliana-sanfilippo/uni/tree/main/phylogenetik/abgaben)
   - [Karteikarten für Anki als txt](https://github.com/liliana-sanfilippo/uni/tree/main/phylogenetik/Phylogenetik.txt)
-- **Sequenzanalyse 2** (SS2026)
-    - [Sequenzanalyse 2 Aufarbeitung PDF](https://liliana-sanfilippo.github.io/uni/seq-an-2.pdf)
-    - [Nussinov Visualisierung](https://liliana-sanfilippo.github.io/uni/nussinov.html)
-    - [Hirschberg Visualisierung](https://liliana-sanfilippo.github.io/uni/hirschberg.html)
-    - [Sellers VS Ukkonen Visualisierung](https://liliana-sanfilippo.github.io/uni/sellers_ukkonen.html)
-    - [Ukkonen Visualisierung mit Pseudocode-Schritten](https://liliana-sanfilippo.github.io/uni/ukkonen_pseudocode.html) (dauert länger)
-    - [Center-Star Visualisierung](https://liliana-sanfilippo.github.io/uni/center_star.html)
-    - [DCA Visualisierung](https://liliana-sanfilippo.github.io/uni/dca_pseudocode.html)
-    - [Karteikarten in Latex-Form](https://github.com/liliana-sanfilippo/uni/tree/main/seq-an-2/karteikarten)
-    - [Maximal Matches Distanz Visualisierung](https://liliana-sanfilippo.github.io/uni/mmd.html)
-    - [q-gram ranking Visualisierung](https://liliana-sanfilippo.github.io/uni/qgram_ranking.html)
-    - [Code](https://github.com/liliana-sanfilippo/uni/tree/main/seq-an-2/aufgaben)
-    - [Übersicht was in der Aufarbeitung enthalten ist](https://github.com/liliana-sanfilippo/uni/wiki/Sequenzanalyse-2)
+- **Sequenzanlyse**
+  - **Sequenzanalyse 2** (SS2026)
+      - [Sequenzanalyse 2 Aufarbeitung PDF](https://liliana-sanfilippo.github.io/uni/seq-an-2.pdf)
+      - [Karteikarten in Latex-Form](https://github.com/liliana-sanfilippo/uni/tree/main/seq-an-2/karteikarten)
+      - [Code](https://github.com/liliana-sanfilippo/uni/tree/main/seq-an-2/aufgaben)
+      - [Übersicht was in der Aufarbeitung enthalten ist](https://github.com/liliana-sanfilippo/uni/wiki/Sequenzanalyse-2)
+  - **Algorithmen**
+    - _Pairwise Alignment_
+      - [Needleman-Wunsch VS Smith-Waterman VS Semi-global VS Free End Gap Visualisierung](https://liliana-sanfilippo.github.io/uni/pairwise_alignment_vergleich.html)
+      - [Ukkonen Visualisierung mit Pseudocode-Schritten](https://liliana-sanfilippo.github.io/uni/ukkonen_pseudocode.html) (dauert länger)
+      - [Sellers VS Ukkonen Visualisierung](https://liliana-sanfilippo.github.io/uni/sellers_ukkonen.html)
+      - [Hirschberg Visualisierung](https://liliana-sanfilippo.github.io/uni/hirschberg.html)
+    - _Multiple Sequence Alignment_
+      - [Center-Star Visualisierung](https://liliana-sanfilippo.github.io/uni/center_star.html)
+      - [DCA Visualisierung](https://liliana-sanfilippo.github.io/uni/dca_pseudocode.html)
+    - _RNA Secondary Structure Prediction_
+      - [Nussinov Visualisierung](https://liliana-sanfilippo.github.io/uni/nussinov.html)
+    - _Other_
+      - [Maximal Matches Distanz Visualisierung](https://liliana-sanfilippo.github.io/uni/mmd.html)
+      - [q-gram ranking Visualisierung](https://liliana-sanfilippo.github.io/uni/qgram_ranking.html)
 - **Statistik und Wahrscheinlichkeitstheorie** (SS2026, Teile aus SS2025)
     - [Statistik Aufarbeitung PDF](https://liliana-sanfilippo.github.io/uni/statistik.pdf) (inkl. Aufgaben und
       Lösungen, Karteikarten und so)
