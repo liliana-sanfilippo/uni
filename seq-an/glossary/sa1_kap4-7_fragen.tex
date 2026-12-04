@@ -1,0 +1,1014 @@
+% ============================================================
+% Kapitel 4: Pairwise Sequence Alignment
+% ============================================================
+
+% --- 4.1 Definition of Alignment ----------------------------
+
+\newglossaryentry{frage-alignment-vs-editseq}{
+    name={Warum benutzt man Alignments statt Edit-Sequenzen?},
+    description={Beide sind äquivalent, aber im Alignment sieht man direkt, welches Zeichen von $x$ zu welchem Zeichen von $y$ gehört.},
+    type=frage
+}
+
+\newglossaryentry{frage-alignment-example-aab}{
+    name={Wie sieht das Alignment zu $x = \mathtt{AAB}$ und $e = I_B\,C\,S_B\,D$ aus?},
+    description={$\binom{-\ \mathtt{A}\ \mathtt{A}\ \mathtt{B}}{\mathtt{B}\ \mathtt{A}\ \mathtt{B}\ -}$, also $y = \mathtt{BAB}$.},
+    type=frage
+}
+
+\newglossaryentry{frage-gap-gap-column}{
+    name={Welche Alignmentspalte ist verboten?},
+    description={Die Spalte aus zwei Gap-Zeichen $\binom{-}{-}$.},
+    type=frage
+}
+
+\newglossaryentry{frage-column-types}{
+    name={Welche drei Arten von Alignmentspalten gibt es?},
+    description={Match-Spalte $\binom{a}{a}$, Mismatch-Spalte $\binom{a}{b}$ mit $a \ne b$ und Indel-Spalte (ein Zeichen ist ein Gap).},
+    type=frage
+}
+
+\newglossaryentry{frage-copy-to-column}{
+    name={Welcher Alignmentspalte entspricht die Copy-Operation $C$?},
+    description={Einer Match-Spalte $\binom{a}{a}$.},
+    type=frage
+}
+
+\newglossaryentry{frage-subst-to-column}{
+    name={Welcher Alignmentspalte entspricht die Substitution $S_b$ auf Zeichen $a$?},
+    description={Einer Mismatch-Spalte $\binom{a}{b}$ mit $a \ne b$.},
+    type=frage
+}
+
+\newglossaryentry{frage-insert-to-column}{
+    name={Welcher Alignmentspalte entspricht die Insertion $I_a$?},
+    description={Der Spalte $\binom{-}{a}$ (Gap in der oberen Zeile).},
+    type=frage
+}
+
+\newglossaryentry{frage-delete-to-column}{
+    name={Welcher Alignmentspalte entspricht die Deletion $D$ von Zeichen $a$?},
+    description={Der Spalte $\binom{a}{-}$ (Gap in der unteren Zeile).},
+    type=frage
+}
+
+\newglossaryentry{frage-alignment-length-bounds}{
+    name={Welche Schranken gelten für die Länge eines Alignments von $x \in \Sigma^m$ und $y \in \Sigma^n$?},
+    description={$\max\{m, n\} \le |A| = |e| \le m + n$.},
+    type=frage
+}
+
+\newglossaryentry{frage-upper-bound-why}{
+    name={Warum ist ein Alignment höchstens $m + n$ lang?},
+    description={Jede Spalte verbraucht mindestens ein Zeichen aus $x$ oder $y$, weil die Gap-Gap-Spalte verboten ist.},
+    type=frage
+}
+
+\newglossaryentry{frage-upper-bound-reached}{
+    name={Wann hat ein Alignment die Länge $m + n$?},
+    description={Wenn nur Indel-Spalten benutzt werden.},
+    type=frage
+}
+
+\newglossaryentry{frage-lower-bound-why}{
+    name={Warum ist ein Alignment mindestens $\max\{m, n\}$ lang?},
+    description={Die erste Zeile enthält alle $m$ Zeichen von $x$, die zweite alle $n$ Zeichen von $y$.},
+    type=frage
+}
+
+\newglossaryentry{frage-lower-bound-reached}{
+    name={Wann hat ein Alignment die Länge $\max\{m, n\}$?},
+    description={Wenn möglichst viele Match/Mismatch-Spalten und nur die minimale Anzahl $\max\{m,n\} - \min\{m,n\}$ an Indels benutzt werden.},
+    type=frage
+}
+
+\newglossaryentry{frage-unit-cost-columns}{
+    name={Was kosten Match-, Mismatch- und Indel-Spalten bei Einheitskosten?},
+    description={Match 0, Mismatch 1, Indel 1.},
+    type=frage
+}
+
+\newglossaryentry{frage-cost-vs-distance}{
+    name={Was ist der Unterschied zwischen $\mathrm{cost}(A)$ und $d(x,y)$?},
+    description={$\mathrm{cost}(A)$ sind die Kosten eines bestimmten Alignments; $d(x,y)$ ist das Minimum über alle Alignments von $x$ und $y$.},
+    type=frage
+}
+
+\newglossaryentry{frage-alignment-problem-output}{
+    name={Was ist beim Alignment-Problem gesucht?},
+    description={Die Alignmentdistanz $d(x,y)$ und ein oder alle optimalen Alignments.},
+    type=frage
+}
+
+% --- 4.2 Algorithmus ----------------------------------------
+
+\newglossaryentry{frage-why-not-enumerate}{
+    name={Warum zählt man nicht einfach alle Alignments auf?},
+    description={Die Anzahl der Alignments wächst exponentiell; das ist in der Praxis nicht machbar.},
+    type=frage
+}
+
+\newglossaryentry{frage-edit-matrix-size}{
+    name={Welche Größe hat die Edit-Matrix $D$ für $x$ und $y$?},
+    description={$(|x| + 1) \times (|y| + 1)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-edit-matrix-entry}{
+    name={Was steht in $D(i, j)$?},
+    description={Die Distanz der Präfixe: $D(i, j) = d(x[1 \ldots i], y[1 \ldots j])$.},
+    type=frage
+}
+
+\newglossaryentry{frage-edit-matrix-init}{
+    name={Wie wird die Edit-Matrix bei Einheitskosten initialisiert?},
+    description={$D(0, j) = j$ und $D(i, 0) = i$.},
+    type=frage
+}
+
+\newglossaryentry{frage-edit-matrix-init-why}{
+    name={Warum gilt $D(0, j) = j$?},
+    description={$\varepsilon$ lässt sich nur durch $j$ Insertionen in $y[1 \ldots j]$ umwandeln, das kostet $j$.},
+    type=frage
+}
+
+\newglossaryentry{frage-recurrence-unit}{
+    name={Wie lautet die Rekursion für $D(i, j)$ bei Einheitskosten?},
+    description={$D(i, j) = \min\{D(i-1, j-1) + \mathbb{1}_{x[i] \ne y[j]},\ D(i-1, j) + 1,\ D(i, j-1) + 1\}$.},
+    type=frage
+}
+
+\newglossaryentry{frage-recurrence-three-cases}{
+    name={Welchen Alignmentspalten entsprechen die drei Fälle der Rekursion?},
+    description={Diagonal: Match/Mismatch $\binom{x[i]}{y[j]}$. Von oben: Deletion $\binom{x[i]}{-}$. Von links: Insertion $\binom{-}{y[j]}$.},
+    type=frage
+}
+
+\newglossaryentry{frage-proof-structure}{
+    name={Aus welchen zwei Teilen besteht der Beweis der Rekursion (Theorem 12)?},
+    description={(1) Durch Verlängern der optimalen Teilalignments ist $D(i,j)$ höchstens das Minimum der drei Werte. (2) Ein besseres Alignment würde schon für ein Teilproblem einen besseren Wert liefern, Widerspruch.},
+    type=frage
+}
+
+\newglossaryentry{frage-proof-induction}{
+    name={Worüber wird beim Beweis von Theorem 12 induziert?},
+    description={Über $i + j$; die Induktionsbasis ist die Initialisierung.},
+    type=frage
+}
+
+\newglossaryentry{frage-recursive-bad}{
+    name={Warum ist eine naive rekursive Implementierung schlecht?},
+    description={Zwischenergebnisse werden immer wieder neu berechnet, z.\,B. braucht man $D(5,5)$ für $D(6,6)$ und auch für $D(5,6)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-fill-order}{
+    name={In welcher Reihenfolge kann man die Edit-Matrix füllen?},
+    description={Zeilenweise, spaltenweise oder diagonalweise (mit $i + j$ konstant).},
+    type=frage
+}
+
+\newglossaryentry{frage-pull-type}{
+    name={Warum heißt der Algorithmus pull-type?},
+    description={Jede Zelle holt sich ihren Wert aus bereits berechneten Vorgängerzellen.},
+    type=frage
+}
+
+\newglossaryentry{frage-example13-distance}{
+    name={Wie groß ist die Edit-Distanz von $x = \mathtt{BCACD}$ und $y = \mathtt{DBADAD}$?},
+    description={$d(x, y) = D(5, 6) = 4$.},
+    type=frage
+}
+
+\newglossaryentry{frage-example13-alignment}{
+    name={Nenne ein optimales Alignment von $\mathtt{BCACD}$ und $\mathtt{DBADAD}$.},
+    description={$\binom{\mathtt{B\,C\,A\,C\,-\,D}}{\mathtt{D\,B\,A\,D\,A\,D}}$ mit Kosten 4.},
+    type=frage
+}
+
+\newglossaryentry{frage-example13-count}{
+    name={Wie viele optimale Alignments haben $\mathtt{BCACD}$ und $\mathtt{DBADAD}$?},
+    description={Sieben ($A_1$ bis $A_7$), alle mit Kosten 4.},
+    type=frage
+}
+
+\newglossaryentry{frage-dp-time}{
+    name={Welche Laufzeit hat die DP für die Alignmentdistanz?},
+    description={$O(mn)$: $(m+1)(n+1)$ Zellen in je konstanter Zeit.},
+    type=frage
+}
+
+\newglossaryentry{frage-dp-space-distance}{
+    name={Wie viel Platz braucht man, wenn nur die Distanz gesucht ist?},
+    description={$O(m + n)$, denn man braucht nur die vorige Zeile bzw. Spalte.},
+    type=frage
+}
+
+\newglossaryentry{frage-dp-space-alignment}{
+    name={Wie viel Platz braucht man, wenn auch ein optimales Alignment gesucht ist?},
+    description={$O(mn)$, weil man für jede Zelle die gewählte Operation speichern muss (Backtracing-Matrix).},
+    type=frage
+}
+
+\newglossaryentry{frage-backtrace-bits}{
+    name={Wie speichert man $E(i,j)$ kompakt?},
+    description={Als drei Bits für M (diagonal), D (vertikal) und I (horizontal); so lassen sich alle sieben nichtleeren Kombinationen darstellen.},
+    type=frage
+}
+
+\newglossaryentry{frage-backtrace-start}{
+    name={Wo beginnt und wo endet das Backtracing?},
+    description={Es beginnt bei $E(m, n)$ und endet bei $E(0, 0)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-backtrace-steps}{
+    name={Wohin geht man beim Backtracing nach M, D und I?},
+    description={M: nach $(i-1, j-1)$. D: nach $(i-1, j)$. I: nach $(i, j-1)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-backtrace-border}{
+    name={Wie bewegt man sich beim Backtracing in der ersten Zeile und ersten Spalte?},
+    description={In der ersten Zeile immer nach links, in der ersten Spalte immer nach oben.},
+    type=frage
+}
+
+\newglossaryentry{frage-backtracing-vs-backtracking}{
+    name={Was ist der Unterschied zwischen Backtracing und Backtracking?},
+    description={Backtracing rekonstruiert ein optimales Alignment entlang der gespeicherten Pfeile. Backtracking findet systematisch alle Lösungen, indem es an Verzweigungen zurückspringt.},
+    type=frage
+}
+
+\newglossaryentry{frage-backtracking-stack}{
+    name={Was wird beim Backtracking auf den Stack gelegt?},
+    description={Die Koordinaten jedes Verzweigungseintrags, welcher Zweig genommen wurde und die Länge der bisherigen Edit-Sequenz.},
+    type=frage
+}
+
+\newglossaryentry{frage-backtracking-end}{
+    name={Wann endet das Backtracking?},
+    description={Sobald der Stack leer ist.},
+    type=frage
+}
+
+\newglossaryentry{frage-all-optimal-time}{
+    name={In welcher Zeit lassen sich alle optimalen Alignments aufzählen?},
+    description={$O(mn + z)$, wobei $z$ die Gesamtlänge aller optimalen Edit-Sequenzen ist.},
+    type=frage
+}
+
+% --- 4.3 Score ----------------------------------------------
+
+\newglossaryentry{frage-why-score}{
+    name={Warum braucht man für lokale Vergleiche Scores statt Kosten?},
+    description={Eine Distanz kann nur Unterschiede bestrafen, nicht Ähnlichkeit belohnen. Da $d(\varepsilon, \varepsilon) = 0$, wäre das leere Teilwort immer unter den besten.},
+    type=frage
+}
+
+\newglossaryentry{frage-score-signs}{
+    name={Welche Vorzeichen haben die Scores von Match, Mismatch und Indel?},
+    description={Match positiv, Mismatch und Indel negativ.},
+    type=frage
+}
+
+\newglossaryentry{frage-optimal-cost-vs-score}{
+    name={Was bedeutet \quotedblbase{}optimal\textquotedblleft{} im Kosten- bzw. Score-Modell?},
+    description={Im Kostenmodell kostenminimierend ($\mathrm{cost}(A) = d(x,y)$), im Score-Modell scoremaximierend ($\mathrm{score}(A) = s(x,y)$).},
+    type=frage
+}
+
+
+% ============================================================
+% Kapitel 5: Variations of Pairwise Sequence Alignment
+% ============================================================
+
+\newglossaryentry{frage-path-alignment}{
+    name={Was entspricht einem Alignment in der Alignmentmatrix?},
+    description={Ein Pfad von der linken oberen zur rechten unteren Ecke.},
+    type=frage
+}
+
+\newglossaryentry{frage-universal-idea}{
+    name={Was ist die Idee des Universal Alignment Algorithm?},
+    description={Durch Ändern der Vorgängerfunktion lassen sich verschiedene Alignmentvarianten mit demselben DP-Schema lösen.},
+    type=frage
+}
+
+\newglossaryentry{frage-universal-formula}{
+    name={Wie lautet die Formel des Universal Alignment Algorithm?},
+    description={$S(v) = \max_{u \in \mathrm{pred}(v)} \{S(u) + \mathrm{score}(u \to v)\}$ mit $S(v_S) = 0$.},
+    type=frage
+}
+
+\newglossaryentry{frage-universal-acyclic}{
+    name={Warum muss die Vorgängerfunktion azyklisch sein?},
+    description={Damit $S$ wohldefiniert ist und man eine Reihenfolge findet, in der alle Vorgänger vor der Zelle berechnet sind.},
+    type=frage
+}
+
+\newglossaryentry{frage-universal-score-step}{
+    name={Was ist $\mathrm{score}(u \to v)$?},
+    description={Der Score der Alignmentspalte, die dem Schritt von Zelle $u$ zu Zelle $v$ entspricht.},
+    type=frage
+}
+
+% --- 5.1 Global ---------------------------------------------
+
+\newglossaryentry{frage-global-pred}{
+    name={Welche Vorgänger haben die Zellen beim globalen Alignment?},
+    description={$(0,0)$ keinen; Randzellen $(i,0)$ bzw. $(0,j)$ je einen; innere Zellen drei (diagonal, oben, links).},
+    type=frage
+}
+
+\newglossaryentry{frage-nw-init}{
+    name={Wie wird beim Needleman-Wunsch-Algorithmus initialisiert?},
+    description={$S(0,0) = 0$, $S(i, 0) = S(i-1, 0) - \gamma$ und $S(0, j) = S(0, j-1) - \gamma$.},
+    type=frage
+}
+
+\newglossaryentry{frage-nw-recurrence}{
+    name={Wie lautet die Rekursion von Needleman-Wunsch?},
+    description={$S(i,j) = \max\{S(i-1,j-1) + \mathrm{score}(x[i], y[j]),\ S(i-1,j) - \gamma,\ S(i,j-1) - \gamma\}$.},
+    type=frage
+}
+
+\newglossaryentry{frage-nw-result}{
+    name={Wo steht beim globalen Alignment das Ergebnis?},
+    description={In $S(|x|, |y|)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-nw-vs-theorem12}{
+    name={Wie hängt Needleman-Wunsch mit Theorem 12 zusammen?},
+    description={Es ist im Wesentlichen derselbe Algorithmus, nur mit Scores (Maximum) statt Einheitskosten (Minimum).},
+    type=frage
+}
+
+% --- 5.2 Semi-global ----------------------------------------
+
+\newglossaryentry{frage-semiglobal-when}{
+    name={Wann benutzt man semiglobales Alignment?},
+    description={Wenn $x$ kurz ist und man den besten Treffer von ganz $x$ irgendwo in $y$ sucht, z.\,B. beim Read Mapping.},
+    type=frage
+}
+
+\newglossaryentry{frage-semiglobal-pred}{
+    name={Wie ändert sich die Vorgängerfunktion beim semiglobalen Alignment?},
+    description={$v_S$ ist Vorgänger jeder Zelle der ersten Zeile, und jede Zelle der letzten Zeile ist Vorgänger von $v_E$, jeweils mit Score 0.},
+    type=frage
+}
+
+\newglossaryentry{frage-semiglobal-init}{
+    name={Wie wird beim semiglobalen Alignment initialisiert?},
+    description={$S(0,0) = 0$, $S(i,0) = S(i-1,0) - \gamma$ (Gaps in $y$ kosten) und $S(0, j) = 0$ (Präfix-Gaps in $x$ frei).},
+    type=frage
+}
+
+\newglossaryentry{frage-semiglobal-result}{
+    name={Wo steht beim semiglobalen Alignment das Ergebnis?},
+    description={Im Maximum der letzten Zeile: $\max\{S(|x|, j) \mid 0 \le j \le |y|\}$.},
+    type=frage
+}
+
+% --- 5.3 Free end gap ---------------------------------------
+
+\newglossaryentry{frage-freeend-when}{
+    name={Wann benutzt man Free-End-Gap-Alignment?},
+    description={Wenn zwei etwa gleich lange Sequenzen einen langen Overlap haben, z.\,B. bei der Genomassemblierung.},
+    type=frage
+}
+
+\newglossaryentry{frage-freeend-vs-semiglobal}{
+    name={Was unterscheidet Free-End-Gap- von semiglobalem Alignment?},
+    description={Beim Free-End-Gap-Alignment sind End-Gaps in beiden Sequenzen frei, beim semiglobalen nur in einer.},
+    type=frage
+}
+
+\newglossaryentry{frage-freeend-init}{
+    name={Wie wird beim Free-End-Gap-Alignment initialisiert?},
+    description={Erste Zeile und erste Spalte sind 0: $S(i, 0) = S(0, j) = 0$.},
+    type=frage
+}
+
+\newglossaryentry{frage-freeend-result}{
+    name={Wo steht beim Free-End-Gap-Alignment das Ergebnis?},
+    description={Im Maximum über die letzte Zeile und die letzte Spalte.},
+    type=frage
+}
+
+% --- 5.4 Local ----------------------------------------------
+
+\newglossaryentry{frage-local-when}{
+    name={Wann benutzt man lokales Alignment?},
+    description={Wenn die Sequenzen weder global ähnlich sind noch an den Enden überlappen, aber eine sehr ähnliche Region teilen, z.\,B. eine konservierte Proteindomäne.},
+    type=frage
+}
+
+\newglossaryentry{frage-local-pred}{
+    name={Wie ändert sich die Vorgängerfunktion beim lokalen Alignment?},
+    description={$v_S$ ist Vorgänger jeder Zelle, und jede Zelle ist Vorgänger von $v_E$, jeweils mit Score 0.},
+    type=frage
+}
+
+\newglossaryentry{frage-sw-recurrence}{
+    name={Wie lautet die Rekursion von Smith-Waterman?},
+    description={$S(i,j) = \max\{0,\ S(i-1,j-1) + \mathrm{score}(x[i], y[j]),\ S(i-1,j) - \gamma,\ S(i,j-1) - \gamma\}$, Ränder 0.},
+    type=frage
+}
+
+\newglossaryentry{frage-sw-result}{
+    name={Wo steht beim lokalen Alignment das Ergebnis?},
+    description={Im Maximum der gesamten Matrix.},
+    type=frage
+}
+
+\newglossaryentry{frage-sw-time}{
+    name={Welche Laufzeit hat Smith-Waterman, und wie wäre der naive Ansatz?},
+    description={$O(|x| \cdot |y|)$. Naiv alle $O(|x|^2|y|^2)$ Teilwortpaare global zu alignieren kostet $O(|x|^3|y|^3)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-sw-nonnegative}{
+    name={Warum ist der lokale Alignmentscore nie negativ?},
+    description={Die leeren Teilwörter sind auch Kandidaten und haben Score 0.},
+    type=frage
+}
+
+\newglossaryentry{frage-sw-random-negative}{
+    name={Warum soll der erwartete Score zufälliger Zeichen negativ sein?},
+    description={Sonst bekämen zufällige Sequenzen mit hoher Wahrscheinlichkeit große positive Scores, und man könnte Zufall nicht von echter Verwandtschaft unterscheiden.},
+    type=frage
+}
+
+\newglossaryentry{frage-sw-small-scores}{
+    name={Warum sind kleine positive lokale Scores bedeutungslos?},
+    description={Schon ein einzelnes gleiches Zeichen liefert einen positiven Score, auch bei zufälligen Sequenzen.},
+    type=frage
+}
+
+\newglossaryentry{frage-sw-bottleneck}{
+    name={Was ist der Engpass von Smith-Waterman in der Praxis?},
+    description={Die $O(|x||y|)$ Laufzeit bei großen Vergleichen (daher Filter/Heuristiken) und noch mehr der $O(|x||y|)$ Platz für die Backtracing-Matrix.},
+    type=frage
+}
+
+\newglossaryentry{frage-linear-space}{
+    name={Was kosten lineare Platzverfahren für Alignment?},
+    description={Etwa einen Faktor zwei an Laufzeit.},
+    type=frage
+}
+
+\newglossaryentry{frage-sw-flaw}{
+    name={Was ist die Schwäche des Smith-Waterman-Begriffs lokaler Ähnlichkeit?},
+    description={Schlecht konservierte Zwischenstücke werden nicht verworfen; es entsteht ein Mosaik guter Fragmente, verbunden durch schlecht konservierte Teile. Maximaler Score heißt nicht maximaler Ähnlichkeitsgrad.},
+    type=frage
+}
+
+\newglossaryentry{frage-local-cost}{
+    name={Warum ergibt lokales Alignment mit einer Kostenfunktion keinen Sinn?},
+    description={Das leere Alignment hätte immer die minimalen Kosten 0.},
+    type=frage
+}
+
+% --- 5.5 Gapkosten ------------------------------------------
+
+\newglossaryentry{frage-linear-gap-property}{
+    name={Was ist bei linearen Gapkosten egal?},
+    description={Ob man $\ell$ aufeinanderfolgende Indels als einen langen Gap oder als $\ell$ Gaps der Länge 1 auffasst.},
+    type=frage
+}
+
+\newglossaryentry{frage-why-general-gaps}{
+    name={Warum braucht man allgemeinere Gapkosten als lineare?},
+    description={Indels betreffen in biologischen Sequenzen oft mehrere Zeichen auf einmal.},
+    type=frage
+}
+
+\newglossaryentry{frage-subadditive-meaning}{
+    name={Was bedeutet Subadditivität anschaulich?},
+    description={Ein langer Gap ist nicht teurer als mehrere kurze Gaps derselben Gesamtlänge; lange Gaps werden relativ weniger bestraft.},
+    type=frage
+}
+
+\newglossaryentry{frage-codon-not-subadditive}{
+    name={Warum ist die Codon-Gapkostenfunktion nicht subadditiv?},
+    description={Gegenbeispiel: $g(1 + 3) = g(4) = 6$, aber $g(1) + g(3) = 3 + 1 = 4$, also $g(4) > g(1) + g(3)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-general-gap-preds}{
+    name={Welche Vorgänger hat eine Zelle bei allgemeinen Gapkosten?},
+    description={Die Diagonale sowie alle Zellen darüber in derselben Spalte und alle Zellen links davon in derselben Zeile.},
+    type=frage
+}
+
+\newglossaryentry{frage-general-gap-time}{
+    name={Welche Laufzeit hat Alignment mit allgemeinen Gapkosten?},
+    description={$O(|x||y|(|x| + |y|))$, also kubisch, weil jede Zelle $O(|x| + |y|)$ Vorgänger hat.},
+    type=frage
+}
+
+\newglossaryentry{frage-general-gap-recurrence}{
+    name={Wie lautet die Rekursion für globales Alignment mit allgemeinen Gapkosten $g$?},
+    description={$S(i,j) = \max\{S(i-1,j-1) + \mathrm{score}(x[i],y[j]),\ \max_{i' < i}\{S(i',j) - g(i-i')\},\ \max_{j' < j}\{S(i,j') - g(j-j')\}\}$.},
+    type=frage
+}
+
+\newglossaryentry{frage-efficient-special-cases}{
+    name={Welche Spezialfälle allgemeiner Gapkosten erlauben effizientere Algorithmen?},
+    description={Affine Gapkosten und konkave Gapkosten.},
+    type=frage
+}
+
+\newglossaryentry{frage-affine-formula}{
+    name={Wie lautet die affine Gapkostenfunktion?},
+    description={$g(\ell) = d + (\ell - 1) \cdot e$ mit $d > 0$ und $0 < e \le d$.},
+    type=frage
+}
+
+\newglossaryentry{frage-affine-recursive}{
+    name={Wie lassen sich affine Gapkosten rekursiv schreiben?},
+    description={$g(1) = d$ und $g(\ell) = g(\ell - 1) + e$ für $\ell > 1$.},
+    type=frage
+}
+
+\newglossaryentry{frage-gotoh-idea}{
+    name={Was ist die Hauptidee des Gotoh-Algorithmus?},
+    description={Zusätzlich zu $S$ wird der Zustand der letzten Spalte tabelliert: $V$ für Alignments, die mit einem Gap in $y$ enden, und $H$ für solche mit Gap in $x$.},
+    type=frage
+}
+
+\newglossaryentry{frage-gotoh-s}{
+    name={Wie berechnet Gotoh $S(i,j)$?},
+    description={$S(i,j) = \max\{S(i-1,j-1) + \mathrm{score}(x[i],y[j]),\ V(i,j),\ H(i,j)\}$.},
+    type=frage
+}
+
+\newglossaryentry{frage-gotoh-v}{
+    name={Wie berechnet Gotoh $V(i,j)$?},
+    description={$V(i,j) = \max\{S(i-1,j) - d,\ V(i-1,j) - e\}$: Gap neu öffnen oder vertikalen Gap verlängern.},
+    type=frage
+}
+
+\newglossaryentry{frage-gotoh-h}{
+    name={Wie berechnet Gotoh $H(i,j)$?},
+    description={$H(i,j) = \max\{S(i,j-1) - d,\ H(i,j-1) - e\}$: Gap neu öffnen oder horizontalen Gap verlängern.},
+    type=frage
+}
+
+\newglossaryentry{frage-gotoh-init}{
+    name={Wie werden $V$, $H$ und $S$ bei Gotoh initialisiert?},
+    description={$V(0,j) = -\infty$, $H(i,0) = -\infty$, $S(0,0) = 0$, $S(i,0) = V(i,0)$ und $S(0,j) = H(0,j)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-gotoh-minus-inf}{
+    name={Warum werden die Ränder von $V$ und $H$ mit $-\infty$ initialisiert?},
+    description={Damit sie nicht zum Maximum in der ersten Zeile bzw. Spalte beitragen.},
+    type=frage
+}
+
+\newglossaryentry{frage-gotoh-complexity}{
+    name={Welche Laufzeit und welchen Platzbedarf hat Gotoh?},
+    description={$O(|x||y|)$ Zeit und Platz, mit größerem konstanten Faktor als bei linearen Gapkosten.},
+    type=frage
+}
+
+\newglossaryentry{frage-gotoh-memory}{
+    name={Warum ist der Speicherbedarf von Gotoh in der Praxis kaum größer als bei linearen Gapkosten?},
+    description={Für den Score braucht man nur zwei benachbarte Spalten von $V$, $H$ und $S$, und für das Backtracing nur $E$.},
+    type=frage
+}
+
+\newglossaryentry{frage-example19-score}{
+    name={Welchen optimalen globalen Score haben $\mathtt{WW}$ und $\mathtt{WNDW}$ mit BLOSUM62, $d = 11$, $e = 1$?},
+    description={10: zwei W-W-Matches ($2 \cdot 11 = 22$) und ein Gap der Länge 2 ($-(11 + 1) = -12$).},
+    type=frage
+}
+
+\newglossaryentry{frage-example19-alignment}{
+    name={Wie sieht das optimale Alignment von $\mathtt{WW}$ und $\mathtt{WNDW}$ mit affinen Gapkosten aus?},
+    description={$\binom{\mathtt{W\,-\,-\,W}}{\mathtt{W\,N\,D\,W}}$: ein einziger Gap der Länge 2 statt zweier Gaps.},
+    type=frage
+}
+
+
+% ============================================================
+% Kapitel 6: Pairwise Alignment in Practice
+% ============================================================
+
+% --- 6.1 Dot Plots ------------------------------------------
+
+\newglossaryentry{frage-dotplot-diagonal}{
+    name={Was bedeutet eine diagonale Punktreihe im Dotplot?},
+    description={Ein gemeinsames Teilwort der beiden Sequenzen.},
+    type=frage
+}
+
+\newglossaryentry{frage-dotplot-disadvantage-quant}{
+    name={Welchen Nachteil haben Dotplots gegenüber Alignments?},
+    description={Sie liefern kein quantitatives Maß für die Ähnlichkeit.},
+    type=frage
+}
+
+\newglossaryentry{frage-dotplot-clutter}{
+    name={Warum ist ein ungefilterter Dotplot für DNA unübersichtlich?},
+    description={Schon bei Zufallssequenzen ist jede Position mit Wahrscheinlichkeit $1/|\Sigma| = 1/4$ markiert.},
+    type=frage
+}
+
+\newglossaryentry{frage-dotplot-why-still}{
+    name={Warum sind Dotplots trotzdem wichtig?},
+    description={Das menschliche Auge erkennt Muster, die abstrakte Zahlen nicht so leicht zeigen.},
+    type=frage
+}
+
+% --- 6.2 Datenbanksuche -------------------------------------
+
+\newglossaryentry{frage-two-purposes}{
+    name={Für welche zwei Zwecke wird paarweises Alignment benutzt?},
+    description={Echtes paarweises Alignment (ähnliche Regionen samt Alignments zeigen) und großangelegte Datenbanksuche (schnell ähnliche Datenbankeinträge mit Score finden).},
+    type=frage
+}
+
+\newglossaryentry{frage-db-search-local}{
+    name={Warum nutzen Datenbanksuchen meist lokales Alignment?},
+    description={Datenbankeinträge enthalten oft nur Teile eines Gens oder Proteins; lokale Overlaps werden trotzdem gefunden, und global ähnliche Sequenzen liefern auch lokal ein gutes Ergebnis.},
+    type=frage
+}
+
+\newglossaryentry{frage-filter-two-phases}{
+    name={Aus welchen zwei Phasen besteht eine Filtermethode?},
+    description={Filtration (schnell unähnliche Sequenzen aussortieren) und Verifikation (Kandidaten mit exaktem Algorithmus prüfen).},
+    type=frage
+}
+
+\newglossaryentry{frage-qgram-lemma-formula}{
+    name={Wie viele gemeinsame $q$-Gramme garantiert das $q$-Gramm-Lemma?},
+    description={Mindestens $\ell + 1 - q(e + 1)$ für ein Alignment der Länge $\ell$ mit höchstens $e$ Fehlern.},
+    type=frage
+}
+
+\newglossaryentry{frage-qgram-lemma-proof}{
+    name={Wie beweist man das $q$-Gramm-Lemma?},
+    description={Zwei gleiche Strings der Länge $\ell$ teilen $\ell - q + 1$ $q$-Gramme. Jeder Fehler zerstört höchstens $q$ davon, also bleiben mindestens $\ell - q + 1 - eq$.},
+    type=frage
+}
+
+\newglossaryentry{frage-qgram-lemma-use}{
+    name={Wofür benutzt man das $q$-Gramm-Lemma?},
+    description={Als Filter: Hat ein Kandidat zu wenige gemeinsame $q$-Gramme mit der Anfrage, kann er keine gute lokale Ähnlichkeit haben.},
+    type=frage
+}
+
+\newglossaryentry{frage-qgram-index-naive}{
+    name={Wie baut man einen $q$-Gramm-Index naiv, und wie lange dauert das?},
+    description={Mit einem Dictionary ($q$-Gramm $\to$ Positionsliste) und einem gleitenden Fenster; $O(|\Sigma|^q + qn)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-qgram-index-efficient}{
+    name={Wie baut man einen $q$-Gramm-Index effizient, und wie lange dauert das?},
+    description={Mit den Arrays first und pos und einer Ranking-Funktion in zwei Durchläufen über $y$; $O(|\Sigma|^q + n)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-qgram-index-two-pass}{
+    name={Was passiert in den beiden Durchläufen beim Aufbau von first und pos?},
+    description={1. Durchlauf: Vorkommen jedes $q$-Gramms zählen und first aufbauen. 2. Durchlauf: Startpositionen an die richtigen Stellen in pos schreiben.},
+    type=frage
+}
+
+\newglossaryentry{frage-rank-update}{
+    name={Warum ist die effiziente Variante des $q$-Gramm-Index schneller?},
+    description={Der Rang des nächsten $q$-Gramms wird in konstanter statt in $O(q)$ Zeit aktualisiert.},
+    type=frage
+}
+
+\newglossaryentry{frage-rank-dna}{
+    name={Wie wird der Rang eines DNA-$q$-Gramms berechnet?},
+    description={Als Zahl zur Basis 4 mit $\mathrm{rank}(\mathtt{A}) = 0$, $\mathrm{rank}(\mathtt{C}) = 1$, $\mathrm{rank}(\mathtt{G}) = 2$, $\mathrm{rank}(\mathtt{T}) = 3$.},
+    type=frage
+}
+
+% --- 6.3 Statistik ------------------------------------------
+
+\newglossaryentry{frage-why-statistics}{
+    name={Warum kann man rohe Alignmentscores nicht direkt vergleichen?},
+    description={Verschiedene Scoring-Schemata sind unterschiedlich skaliert; 67 und 670 sagen nichts darüber, welches Alignment besser ist.},
+    type=frage
+}
+
+\newglossaryentry{frage-central-question}{
+    name={Was ist die zentrale Frage der Signifikanzberechnung?},
+    description={Wie wahrscheinlich ist das beobachtete (oder ein extremeres) Ereignis im Nullmodell?},
+    type=frage
+}
+
+\newglossaryentry{frage-pvalue-vs-evalue}{
+    name={Was ist der Unterschied zwischen p-Wert und e-Wert?},
+    description={Der p-Wert ist eine Wahrscheinlichkeit (mindestens ein solches Ereignis), der e-Wert eine erwartete Anzahl solcher Ereignisse.},
+    type=frage
+}
+
+\newglossaryentry{frage-small-pvalue}{
+    name={Was bedeutet ein kleiner p- oder e-Wert?},
+    description={Die beobachtete Ähnlichkeit ist wahrscheinlich nicht zufällig; der Score ist signifikant.},
+    type=frage
+}
+
+\newglossaryentry{frage-good-pvalues}{
+    name={Welche p-Werte gelten im Skript als gut?},
+    description={Zum Beispiel $10^{-10}$ oder $10^{-20}$.},
+    type=frage
+}
+
+\newglossaryentry{frage-null-no-similarity}{
+    name={Warum zeigt ein hoher Score im Nullmodell keine Homologie an?},
+    description={Die Sequenzen werden unabhängig gezogen; jede gemessene Ähnlichkeit ist Zufall.},
+    type=frage
+}
+
+\newglossaryentry{frage-match-prob-derivation}{
+    name={Warum gilt $p = \sum_c f_c^2$ für die Wahrscheinlichkeit $X[i] = Y[j]$?},
+    description={Beide Zeichen sind mit Wahrscheinlichkeit $f_c \cdot f_c$ gleich $c$, summiert über alle $c \in \Sigma$.},
+    type=frage
+}
+
+\newglossaryentry{frage-hamming1-prob}{
+    name={Wie groß ist die Wahrscheinlichkeit, dass zwei $q$-Gramme genau einen Mismatch haben?},
+    description={$q \cdot (1 - p) \cdot p^{q-1}$: $q$ mögliche Positionen für den Mismatch.},
+    type=frage
+}
+
+\newglossaryentry{frage-mu-derivation}{
+    name={Warum gilt $\mu(q) = (m-q+1)(n-q+1) \cdot p^q$?},
+    description={So viele Positionspaare gibt es für ein $q$-Gramm, und jedes ist mit Wahrscheinlichkeit $p^q$ ein Treffer.},
+    type=frage
+}
+
+\newglossaryentry{frage-pstar-poisson}{
+    name={Wie kommt man auf $p^*(q) = 1 - e^{-\mu(q)}$?},
+    description={Annahme: Die Trefferzahl ist Poisson-verteilt mit Erwartung $\mu(q)$. Dann ist $P(N = 0) \approx e^{-\mu(q)}$ und $p^* = 1 - P(N = 0)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-pstar-problem}{
+    name={Warum ist die Poisson-Annahme für $q$-Gramm-Treffer nicht exakt?},
+    description={Viele mögliche $q$-Gramme überlappen sich und sind daher nicht unabhängig.},
+    type=frage
+}
+
+\newglossaryentry{frage-longest-match-takehome}{
+    name={Wie hängt die Wahrscheinlichkeit für einen exakten Match der Länge $\ell$ von $mn$ und $\ell$ ab?},
+    description={Sie wächst linear mit der Suchraumgröße $mn$ und fällt exponentiell mit der Matchlänge $\ell$.},
+    type=frage
+}
+
+\newglossaryentry{frage-gumbel-conditions}{
+    name={Unter welchen Bedingungen gilt die Gumbel-Formel auch für lokale Alignments mit Gaps?},
+    description={Die Gapkosten müssen ausreichend hoch sein, und der erwartete Score zweier zufälliger Zeichen muss negativ sein.},
+    type=frage
+}
+
+\newglossaryentry{frage-gumbel-constants}{
+    name={Wovon hängen die Konstanten $C$ und $\lambda$ der Gumbel-Verteilung ab?},
+    description={Vom Scoring-Schema (Scorematrix und Gapkosten).},
+    type=frage
+}
+
+% --- 6.4 BLAST / 6.5 DIAMOND --------------------------------
+
+\newglossaryentry{frage-blast-main-idea}{
+    name={Was ist die Hauptidee von (Protein-)BLAST?},
+    description={Zuerst hoch bewertete $q$-Gramm-Treffer (BLAST-Hits) finden, dann ohne Gaps erweitern.},
+    type=frage
+}
+
+\newglossaryentry{frage-blast-hit-vs-exact}{
+    name={Was unterscheidet einen BLAST-Hit von einem exakten $q$-Gramm-Treffer?},
+    description={Die $q$-Gramme müssen nicht gleich sein; es reicht ein Score von mindestens $k$.},
+    type=frage
+}
+
+\newglossaryentry{frage-k-neighborhood-storage}{
+    name={Wie wird die $k$-Nachbarschaft gespeichert?},
+    description={Wie ein $q$-Gramm-Index: Für jedes $z \in \Sigma^q$ stehen in pos alle Positionen $i$ mit $(z, i) \in N_k(x)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-k-neighborhood-size}{
+    name={Wie wächst die Größe der $k$-Nachbarschaft?},
+    description={Exponentiell mit $q$ und mit $1/k$; daher müssen $q$ und $k$ sorgfältig gewählt werden.},
+    type=frage
+}
+
+\newglossaryentry{frage-blast-parameters}{
+    name={Welche BLAST-Parameter wurden für PAM250 erfolgreich benutzt?},
+    description={$q = 4$ und $k = 17$.},
+    type=frage
+}
+
+\newglossaryentry{frage-blast14-steps}{
+    name={Welche vier Schritte führt BLAST 1.4 pro Datenbanksequenz aus?},
+    description={(1) BLAST-Hits finden. (2) Jeden Hit mit X-Drop ohne Gaps zu einem MSP erweitern und auf Signifikanz prüfen. (3) MSPs auf verschiedenen Diagonalen kombinieren. (4) Kombinierte Signifikanz berechnen.},
+    type=frage
+}
+
+\newglossaryentry{frage-blast-hit-time}{
+    name={Wie lange dauert es, die BLAST-Hits einer Datenbanksequenz $y$ zu finden?},
+    description={$O(|y| + h)$, wobei $h$ die Anzahl der Hits ist.},
+    type=frage
+}
+
+\newglossaryentry{frage-xdrop-stop}{
+    name={Wann stoppt die X-Drop-Erweiterung?},
+    description={Wenn der Score unter $M - X$ fällt ($M$ = bisher maximaler Score).},
+    type=frage
+}
+
+\newglossaryentry{frage-xdrop-direction}{
+    name={In welche Richtungen wird ein BLAST-Hit erweitert?},
+    description={Entlang der Diagonale nach links oben und getrennt nach rechts unten, jeweils ohne Gaps.},
+    type=frage
+}
+
+\newglossaryentry{frage-blast2-difference}{
+    name={Was ändert BLAST 2.0 gegenüber BLAST 1.4?},
+    description={Kleinere $k$ und $q$ (mehr Hits), aber erweitert wird nur ab dem Mittelpunkt zweier Hits auf derselben Diagonale in begrenztem Abstand (two-hit).},
+    type=frage
+}
+
+\newglossaryentry{frage-blast2-why-faster}{
+    name={Warum ist BLAST 2.0 schneller?},
+    description={Nur wenige Regionen werden erweitert, die Sensitivität bleibt aber ähnlich.},
+    type=frage
+}
+
+\newglossaryentry{frage-diamond-why}{
+    name={Warum ist DIAMOND so viel schneller als BLAST?},
+    description={Seed-and-Extend mit doppelter Indizierung von Anfrage und Datenbank und speichereffizient ohne Cache-Misses; bis zu mehrere tausend Mal schneller.},
+    type=frage
+}
+
+\newglossaryentry{frage-diamond-when}{
+    name={Wann lohnt sich DIAMOND besonders?},
+    description={Wenn viele Anfragen gesucht werden, z.\,B. in Metagenomstudien oder All-gegen-all-Proteinvergleichen.},
+    type=frage
+}
+
+
+% ============================================================
+% Kapitel 7: Multiple Sequence Alignment
+% ============================================================
+
+\newglossaryentry{frage-msa-history}{
+    name={Warum kamen die wichtigsten MSA-Ergebnisse erst in den 1980er/90er Jahren?},
+    description={Wegen der hohen Rechenkomplexität ging der Fortschritt langsamer als beim paarweisen Alignment.},
+    type=frage
+}
+
+\newglossaryentry{frage-msa-forbidden-column}{
+    name={Welche Spalte ist im multiplen Alignment verboten?},
+    description={Die Spalte, die nur aus Gaps besteht.},
+    type=frage
+}
+
+\newglossaryentry{frage-projection-pair}{
+    name={Was macht die Projektion $\pi_{\{p,q\}}(A)$?},
+    description={Sie behält die Zeilen $p$ und $q$ und entfernt die Spalten, die dort nur Gaps haben; das Ergebnis ist ein paarweises Alignment.},
+    type=frage
+}
+
+\newglossaryentry{frage-projection-why-remove}{
+    name={Warum entfernt die Projektion Spalten?},
+    description={Nach dem Auswählen der Zeilen können Spalten aus lauter Gaps entstehen, und die sind verboten.},
+    type=frage
+}
+
+\newglossaryentry{frage-why-msa-1}{
+    name={Warum ist MSA mehr als wiederholtes paarweises Alignment? (Muster)},
+    description={Eigenschaften, die nur in vielen Sequenzen auftauchen, werden erst sichtbar, wenn alle gleichzeitig verglichen werden.},
+    type=frage
+}
+
+\newglossaryentry{frage-why-msa-2}{
+    name={Warum ist MSA mehr als wiederholtes paarweises Alignment? (Mehrdeutigkeit)},
+    description={Zusätzliche Sequenzen können Mehrdeutigkeiten auflösen: Zu $\mathtt{VIEQLA}$ und $\mathtt{VINLA}$ zeigt $\mathtt{VINQLA}$, welches Alignment richtig ist.},
+    type=frage
+}
+
+\newglossaryentry{frage-why-msa-3}{
+    name={Warum ist MSA mehr als wiederholtes paarweises Alignment? (Unterschiede)},
+    description={Unähnliche Bereiche verwandter Sequenzen werden sichtbar, also Regionen evolutionärer Veränderung.},
+    type=frage
+}
+
+\newglossaryentry{frage-msa-uses-similar}{
+    name={Für welche Anwendungen nutzt man MSA, um Ähnlichkeiten hervorzuheben?},
+    description={Sequenzassemblierung, Molekülmodellierung und Struktur-Funktions-Schlüsse, Datenbanksuche, Primerdesign.},
+    type=frage
+}
+
+\newglossaryentry{frage-msa-uses-dissimilar}{
+    name={Für welche Anwendungen nutzt man MSA, um Unterschiede hervorzuheben?},
+    description={Rekonstruktion phylogenetischer Bäume und Analyse von SNPs.},
+    type=frage
+}
+
+\newglossaryentry{frage-msa-quality-measures}{
+    name={Welche zwei Qualitätsmaße für multiple Alignments behandelt das Skript?},
+    description={Sum-of-Pairs-Kosten (Kapitel 7) und Baumkosten (Kapitel 8).},
+    type=frage
+}
+
+\newglossaryentry{frage-cost2}{
+    name={Was bezeichnet $\mathrm{cost}_2$ bei SP-Kosten?},
+    description={Eine paarweise Alignment-Kostenfunktion (gewichtet oder ungewichtet, mit homogenen, affinen oder allgemeinen Gapkosten).},
+    type=frage
+}
+
+\newglossaryentry{frage-sp-pairs}{
+    name={Wie viele paarweise Projektionen gehen in $\mathrm{cost}_{SP}$ von $k$ Sequenzen ein?},
+    description={$\binom{k}{2} = k(k-1)/2$.},
+    type=frage
+}
+
+\newglossaryentry{frage-example32}{
+    name={Was ergibt $\mathrm{cost}_{SP}$ für das Alignment aus Beispiel 32 ($\mathtt{CGCTT}$, $\mathtt{ACGGT}$, $\mathtt{GCTGT}$) bei Einheitskosten?},
+    description={$4 + 2 + 2 = 8$.},
+    type=frage
+}
+
+\newglossaryentry{frage-sp-np-hard}{
+    name={Wie schwer ist das Sum-of-Pairs-Alignmentproblem?},
+    description={NP-schwer bezüglich der Anzahl $k$ der Sequenzen (Wang und Jiang, 1994).},
+    type=frage
+}
+
+\newglossaryentry{frage-sp-not-greedy}{
+    name={Warum kann man ein SP-optimales MSA nicht gierig aus optimalen paarweisen Alignments bauen?},
+    description={Die Kombination optimaler paarweiser Alignments ist nicht unbedingt SP-optimal; Beispiel 34 liefert Kosten 8 statt 7.},
+    type=frage
+}
+
+\newglossaryentry{frage-example34-sequences}{
+    name={Welche Sequenzen benutzt Beispiel 34, und was zeigt es?},
+    description={$s_1 = \mathtt{CGCG}$, $s_2 = \mathtt{ACGC}$, $s_3 = \mathtt{GCGA}$. Das gierig zusammengesetzte Alignment kostet 8, das SP-optimale nur 7.},
+    type=frage
+}
+
+\newglossaryentry{frage-exact-msa-generalization}{
+    name={Wie verallgemeinert man Needleman-Wunsch auf $k$ Sequenzen?},
+    description={Mit einer $k$-dimensionalen Alignmentmatrix; jeder Übergang $u \to v$ ist eine Spalte $c$ mit Kosten $\mathrm{cost}_{SP}(c)$; gesucht ist ein Pfad minimalen Gewichts von $(0, \dots, 0)$ nach $(|s_1|, \dots, |s_k|)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-exact-msa-preds}{
+    name={Wie viele Vorgänger hat eine innere Zelle der $k$-dimensionalen Matrix, und warum?},
+    description={$2^k - 1$: jede Sequenz trägt ein Zeichen bei oder nicht, außer der Spalte aus lauter Gaps.},
+    type=frage
+}
+
+\newglossaryentry{frage-exact-msa-formula}{
+    name={Wie lautet die Rekursion des exakten MSA-Algorithmus (Kostenversion)?},
+    description={$D(v) = \min_{u \in \mathrm{pred}(v)} \{D(u) + \mathrm{cost}(u \to v)\}$.},
+    type=frage
+}
+
+\newglossaryentry{frage-exact-msa-space}{
+    name={Welchen Platzbedarf hat der exakte MSA-Algorithmus?},
+    description={$O(n_1 n_2 \cdots n_k) \subseteq O(n^k)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-exact-msa-time}{
+    name={Welche Laufzeit hat der exakte MSA-Algorithmus?},
+    description={$O(n^k \cdot 2^k \cdot k^2)$ bei homogenen Gapkosten: $n^k$ Zellen, $2^k - 1$ Vorgänger, je $O(k^2)$ für die SP-Kosten einer Spalte.},
+    type=frage
+}
+
+\newglossaryentry{frage-exact-msa-limit}{
+    name={Für wie viele Sequenzen ist der exakte MSA-Algorithmus praktikabel?},
+    description={Für etwa sechs oder sieben typische Proteinsequenzen; vor allem der exponentielle Platz begrenzt.},
+    type=frage
+}
+
+\newglossaryentry{frage-msa-heuristics}{
+    name={Welche zwei Klassen von MSA-Heuristiken nennt das Skript?},
+    description={Progressive Alignmentmethoden und segmentbasierte Methoden.},
+    type=frage
+}
+
+\newglossaryentry{frage-sp-speedups}{
+    name={Welche drei Ansätze gibt es, die beim SP-Modell bleiben?},
+    description={Carrillo-Lipman (exakt, kleinerer Suchraum), Center-Star (2-Approximation) und Divide-and-Conquer (ohne Garantie, in der Praxis gut).},
+    type=frage
+}
+
+\newglossaryentry{frage-tree-vs-sp}{
+    name={Warum ist Baumalignment biologisch besser motiviert als Sum-of-Pairs?},
+    description={Die Sequenzen stammen aus einem Stammbaum; SP behandelt alle Paare gleich, statt die baumartige Verwandtschaft abzubilden. Baumalignment ist aber noch schwerer zu berechnen.},
+    type=frage
+}

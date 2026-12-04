@@ -1,0 +1,577 @@
+% ============================================================
+% Kapitel 1: Overview
+% ============================================================
+
+\newglossaryentry{frage-bio-grundidee}{
+    name={Welche Grundidee steckt hinter dem biologischen Sequenzvergleich?},
+    description={Evolutionäre Verwandtschaft impliziert strukturelle und funktionale Ähnlichkeit, und diese impliziert wiederum Sequenzähnlichkeit.},
+    type=frage
+}
+
+\newglossaryentry{frage-dna}{
+    name={Welches Alphabet und welche typische Länge haben DNA-Sequenzen?},
+    description={4 Nukleotide; Länge etwa $10^3$ bis $10^9$.},
+    type=frage
+}
+
+\newglossaryentry{frage-rna}{
+    name={Welches Alphabet und welche typische Länge haben RNA-Sequenzen?},
+    description={4 Nukleotide; Länge etwa $10^2$ bis $10^3$.},
+    type=frage
+}
+
+\newglossaryentry{frage-protein}{
+    name={Welches Alphabet und welche typische Länge haben Proteinsequenzen?},
+    description={20 Aminosäuren; Länge etwa $10^2$ bis $10^3$.},
+    type=frage
+}
+
+\newglossaryentry{frage-anwendungen}{
+    name={Nenne Anwendungsbereiche von Sequenzen außerhalb der Molekularbiologie.},
+    description={Phonetik, Audiodateien (Sprache, Vogelgesang), Grafik, Textverarbeitung, Informationsübertragung, Internet und Text-Datenbanken.},
+    type=frage
+}
+
+\newglossaryentry{frage-phonetik}{
+    name={Wie groß sind die Alphabete in der Phonetik für Englisch und Japanisch?},
+    description={Englisch: 40 Phoneme. Japanisch: 113 Moren (Silben).},
+    type=frage
+}
+
+\newglossaryentry{frage-bild}{
+    name={Wie lässt sich ein Bild als Sequenz auffassen?},
+    description={Als zweidimensionale Sequenz von $(r, g, b)$-Vektoren mit $r, g, b \in [0, 255]$, die die Farbintensitäten eines Pixels kodieren.},
+    type=frage
+}
+
+\newglossaryentry{frage-audio}{
+    name={Wie lassen sich Audiodateien als Sequenzen auffassen?},
+    description={Als diskrete mehrdimensionale Daten (z.\,B. Frequenz, Energie) über die Zeit.},
+    type=frage
+}
+
+\newglossaryentry{frage-exakt-vs-approx}{
+    name={Was unterscheidet exakte von approximativer Suche?},
+    description={Bei der approximativen Suche darf ein Vorkommen im Text einige Unterschiede zum Muster haben; bei der exakten Suche muss es genau übereinstimmen.},
+    type=frage
+}
+
+\newglossaryentry{frage-multiple-matching}{
+    name={Warum sucht man beim multiple string matching nicht jedes Muster einzeln?},
+    description={Es gibt oft elegantere und effizientere Methoden, die alle Muster gemeinsam suchen.},
+    type=frage
+}
+
+\newglossaryentry{frage-dictionary}{
+    name={Wofür ist approximate dictionary search nützlich?},
+    description={Für die Korrektur von Rechtschreibfehlern.},
+    type=frage
+}
+
+\newglossaryentry{frage-repeats}{
+    name={Wofür ist repeat discovery nützlich?},
+    description={Für Datenkompression und für die Genomanalyse.},
+    type=frage
+}
+
+\newglossaryentry{frage-git}{
+    name={Auf welchem Sequenzproblem beruhen Versionskontrollsysteme wie Git oder Subversion?},
+    description={Auf revision and change tracking: Versionen vergleichen, Änderungen hervorheben und Patches erzeugen.},
+    type=frage
+}
+
+\newglossaryentry{frage-codes}{
+    name={Welche Probleme stellen sich bei fehlerkorrigierenden Codes?},
+    description={Die Entwicklung neuer Codes sowie effiziente Kodier- und Dekodieralgorithmen.},
+    type=frage
+}
+
+\newglossaryentry{frage-voraussetzungen}{
+    name={Welche Vorkenntnisse setzt die Vorlesung voraus?},
+    description={Exakte Suchalgorithmen (naiv, Boyer-Moore, Boyer-Moore-Horspool, Knuth-Morris-Pratt), vergleichsbasiertes Sortieren und asymptotische Komplexitätsanalyse (O-Notation).},
+    type=frage
+}
+
+\newglossaryentry{frage-sa3}{
+    name={Welche Themen bleiben für Sequenzanalyse 3 übrig?},
+    description={Indexkonstruktion in Linearzeit, schnelle approximative Suche (z.\,B. Bit-Shifting), fortgeschrittene Filter (z.\,B. gapped $q$-grams), effiziente fortgeschrittene Scorefunktionen und Kombinatorik auf Sequenzen.},
+    type=frage
+}
+
+
+% ============================================================
+% Kapitel 2: Basic Definitions
+% ============================================================
+
+% --- 2.1 Mengen und Kombinatorik ----------------------------
+
+\newglossaryentry{frage-potenzmenge}{
+    name={Wie viele Elemente hat die Potenzmenge von $S$, und warum?},
+    description={$|\mathcal{P}(S)| = 2^{|S|}$, weil jedes Element entweder in die Teilmenge aufgenommen wird oder nicht: zwei Möglichkeiten pro Element.},
+    type=frage
+}
+
+\newglossaryentry{frage-k-teilmengen}{
+    name={Wie leitet man die Anzahl der $k$-elementigen Teilmengen einer $n$-elementigen Menge her?},
+    description={$n$ Wahlen für das erste, $n-1$ für das zweite Element usw., also $n \cdot (n-1) \cdot \ldots \cdot (n-k+1)$. Durch $k!$ teilen, weil die Reihenfolge egal ist. Ergebnis: $\binom{n}{k}$.},
+    type=frage
+}
+
+\newglossaryentry{frage-intervall-integer}{
+    name={Was kann $[a,b]$ außer einem reellen Intervall noch bedeuten?},
+    description={Für $a, b \in \mathbb{Z}$ die ganzzahlige Menge $\{a, a+1, \dots, b\}$, besonders bei Indizes.},
+    type=frage
+}
+
+% --- 2.2 Asymptotik -----------------------------------------
+
+\newglossaryentry{frage-o-gleichheit}{
+    name={Warum ist $f(n) = O(g(n))$ keine echte Gleichheit?},
+    description={$O(g(n))$ ist eine Klasse von Funktionen; gemeint ist $f(n) \in O(g(n))$.},
+    type=frage
+}
+
+\newglossaryentry{frage-o-hierarchie}{
+    name={Wie lautet die Hierarchie der wichtigsten O-Klassen?},
+    description={$O(1) \subset O(\log n) \subset O(\sqrt{n}) \subset O(n / \log n) \subset O(n) \subset O(n \log n) \subset O(n \sqrt{n}) \subset O(n^2) \subset O(n^3) \subset O(n^{\log n}) \subset O(2^n) \subset O(3^n) \subset O(n!) \subset O(n^n)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-polynomiell}{
+    name={Hat $n^{2.5} + \log \log n$ polynomielles Wachstum?},
+    description={Ja: Die Funktion liegt in $O(n^c)$ für eine Konstante $c$ (z.\,B. $c = 3$). Sie muss selbst kein Polynom sein.},
+    type=frage
+}
+
+% --- 2.3 Graphentheorie -------------------------------------
+
+\newglossaryentry{frage-kante-menge-tupel}{
+    name={Was ist der Unterschied zwischen einer Kante als Menge und einer Kante als Tupel?},
+    description={Eine Menge $\{u, v\}$ hat keine Reihenfolge (ungerichteter Graph); ein Tupel $(u, v)$ ist geordnet (gerichteter Graph, $u \to v$).},
+    type=frage
+}
+
+\newglossaryentry{frage-ungerichtet-verbietet}{
+    name={Was verbietet die Definition $E \subseteq \binom{V}{2}$ für ungerichtete Graphen?},
+    description={Parallele Kanten und Schleifen; der Graph ist dadurch einfach.},
+    type=frage
+}
+
+\newglossaryentry{frage-gerichtet-erlaubt}{
+    name={Was erlaubt und was verbietet $E \subseteq V \times V$ für gerichtete Graphen?},
+    description={Schleifen sind erlaubt, parallele Kanten (gleiches Paar in gleicher Reihenfolge) nicht. Bei Bedarf kann man Schleifen zusätzlich verbieten.},
+    type=frage
+}
+
+\newglossaryentry{frage-pfadlaenge}{
+    name={Welche Länge hat ein Pfad mit $n$ Knoten?},
+    description={$n - 1$, die Anzahl seiner Kanten.},
+    type=frage
+}
+
+\newglossaryentry{frage-schwach-stark}{
+    name={Was ist der Unterschied zwischen schwach und stark zusammenhängenden gerichteten Graphen?},
+    description={Schwach: Die ungerichtete Variante ist zusammenhängend. Stark: Für je zwei Knoten gibt es gerichtete Pfade in beide Richtungen.},
+    type=frage
+}
+
+\newglossaryentry{frage-euler-einfach}{
+    name={Ist ein Eulerpfad immer ein einfacher Pfad?},
+    description={Nein. Er benutzt jede Kante genau einmal, kann aber Knoten mehrfach besuchen.},
+    type=frage
+}
+
+\newglossaryentry{frage-euler-satz}{
+    name={Wann existiert in einem zusammenhängenden Graphen ein Eulerpfad?},
+    description={Genau dann, wenn der Graph balanciert ist (Bedingung C1 oder C2).},
+    type=frage
+}
+
+\newglossaryentry{frage-euler-ungerichtet}{
+    name={Wie lauten die Bedingungen C1 und C2 für einen ungerichteten Graphen?},
+    description={C1: Alle Knoten außer zwei haben geraden Grad; die beiden ungeraden sind Quelle und Senke. C2: Alle Knoten haben geraden Grad; Quelle = Senke, beliebig wählbar.},
+    type=frage
+}
+
+\newglossaryentry{frage-euler-gerichtet}{
+    name={Wie lauten die Bedingungen C1 und C2 für einen gerichteten Graphen?},
+    description={C1: Alle Knoten außer zwei sind balanciert; die Quelle hat eine ausgehende Kante mehr, die Senke eine eingehende mehr. C2: Alle Knoten sind balanciert; Quelle = Senke, beliebig wählbar.},
+    type=frage
+}
+
+\newglossaryentry{frage-euler-vs-hamilton}{
+    name={Was unterscheidet einen Eulerpfad von einem Hamiltonpfad?},
+    description={Ein Eulerpfad benutzt jede Kante genau einmal, ein Hamiltonpfad besucht jeden Knoten genau einmal.},
+    type=frage
+}
+
+\newglossaryentry{frage-hamilton-problem}{
+    name={Welches prominente Entscheidungsproblem gehört zu Hamiltonkreisen?},
+    description={Zu entscheiden, ob ein gegebener Graph einen Hamiltonkreis enthält. Dieses Problem ist NP-vollständig.},
+    type=frage
+}
+
+\newglossaryentry{frage-tsp}{
+    name={Was sucht das Traveling Salesperson Problem?},
+    description={In einem kantengewichteten Graphen einen kürzesten (leichtesten) Hamiltonkreis, falls einer existiert.},
+    type=frage
+}
+
+\newglossaryentry{frage-wurzel-grad}{
+    name={Wie verändert das Wurzeln eines Baums den Begriff Grad?},
+    description={Die Wurzel hat Eingangsgrad 0, alle anderen Knoten Eingangsgrad 1. Nur der Ausgangsgrad variiert, daher meint Grad im gewurzelten Baum den Ausgangsgrad.},
+    type=frage
+}
+
+\newglossaryentry{frage-wurzel-richtung}{
+    name={Wohin zeigen die Kanten eines gewurzelten Baums?},
+    description={Per Definition immer von der Wurzel weg.},
+    type=frage
+}
+
+\newglossaryentry{frage-binaer-ungewurzelt-gewurzelt}{
+    name={Wann ist ein ungewurzelter bzw. ein gewurzelter Baum binär?},
+    description={Ungewurzelt: Alle Knoten haben höchstens Grad 3. Gewurzelt: Alle Knoten haben höchstens Ausgangsgrad 2.},
+    type=frage
+}
+
+\newglossaryentry{frage-kante-entfernen}{
+    name={Was passiert, wenn man aus einem Baum eine Kante entfernt?},
+    description={Der Baum zerfällt in zwei Zusammenhangskomponenten.},
+    type=frage
+}
+
+\newglossaryentry{frage-darstellungen}{
+    name={Welche drei Darstellungen eines Graphen gibt es?},
+    description={Kantenliste, Adjazenzmatrix und Adjazenzlisten.},
+    type=frage
+}
+
+\newglossaryentry{frage-adjazenz-gewichtet}{
+    name={Was steht in der Adjazenzmatrix eines ungewichteten bzw. gewichteten Graphen?},
+    description={Ungewichtet: binäre Einträge (Kante ja/nein). Gewichtet: meist die Kantengewichte.},
+    type=frage
+}
+
+\newglossaryentry{frage-gewichte-bedeutung}{
+    name={Wofür können Knoten- und Kantengewichte stehen?},
+    description={Knoten: z.\,B. ein Mindestscore, um den Knoten zu erreichen. Kanten: z.\,B. Kosten oder Weglänge zwischen zwei Knoten.},
+    type=frage
+}
+
+\newglossaryentry{frage-labeled-beispiel}{
+    name={Welcher gelabelte Graph kommt in der Vorlesung vor?},
+    description={Der Suffixbaum (Kapitel 10).},
+    type=frage
+}
+
+% --- 2.4 Alphabete und Sequenzen ----------------------------
+
+\newglossaryentry{frage-sigma-0}{
+    name={Was ist $\Sigma^0$?},
+    description={$\{\varepsilon\}$: die Menge mit der leeren Sequenz als einzigem Element. Weder die leere Menge noch die leere Sequenz selbst.},
+    type=frage
+}
+
+\newglossaryentry{frage-teilwort-vs-teilfolge}{
+    name={Was unterscheidet ein Teilwort von einer Teilfolge?},
+    description={Ein Teilwort ist zusammenhängend, eine Teilfolge nicht unbedingt. Jedes Teilwort ist eine Teilfolge, aber nicht umgekehrt.},
+    type=frage
+}
+
+\newglossaryentry{frage-abbab}{
+    name={Ist BBB ein Teilwort oder eine Teilfolge von ABBAB? Und ABB?},
+    description={BBB ist eine Teilfolge, aber kein Teilwort. ABB ist beides, sogar ein Präfix.},
+    type=frage
+}
+
+\newglossaryentry{frage-overlap-0}{
+    name={Haben zwei beliebige Sequenzen immer einen Overlap?},
+    description={Ja, immer einen Overlap der Länge 0.},
+    type=frage
+}
+
+\newglossaryentry{frage-kmer-anzahl}{
+    name={An wie vielen Positionen von $s$ beginnt ein $k$-mer?},
+    description={An den $|s| - k + 1$ Positionen $1, \dots, |s| - k + 1$.},
+    type=frage
+}
+
+\newglossaryentry{frage-teilwoerter-anzahl}{
+    name={Wie viele nichtleere Teilwort-Vorkommen hat eine Sequenz der Länge $n$?},
+    description={$1 + 2 + \dots + n = \binom{n+1}{2} = \frac{(n+1) \cdot n}{2}$, weil ein Teilwort durch Start $i$ und Ende $j$ mit $1 \le i \le j \le n$ festgelegt ist.},
+    type=frage
+}
+
+\newglossaryentry{frage-teilwoerter-leer}{
+    name={Wie viele Möglichkeiten gibt es, ein Teilwort einschließlich des leeren auszuwählen?},
+    description={$\binom{n+2}{2}$, denn das leere Teilwort kommt $n+1$-mal vor (vor dem ersten und nach jedem Zeichen).},
+    type=frage
+}
+
+\newglossaryentry{frage-teilfolgen-anzahl}{
+    name={Wie viele Möglichkeiten gibt es, eine Teilfolge auszuwählen?},
+    description={$2^n$ insgesamt (jede Position ja oder nein), also exponentiell in $n$; für Länge $k$ genau $\binom{n}{k}$.},
+    type=frage
+}
+
+\newglossaryentry{frage-distinct}{
+    name={Liefern verschiedene Positionsauswahlen immer verschiedene Teilwörter?},
+    description={Nein. Für $s = $ AAA gilt z.\,B. $s[1 \ldots 2] = s[2 \ldots 3] = $ AA.},
+    type=frage
+}
+
+\newglossaryentry{frage-q1-profil}{
+    name={Welche Wörter haben dasselbe 1-Gramm-Profil wie $s$?},
+    description={Genau die Permutationen der Symbole von $s$.},
+    type=frage
+}
+
+\newglossaryentry{frage-debruijn-kante}{
+    name={Wie entsteht im de-Bruijn-Teilgraphen $B(s,q)$ die Kante zu einem $q$-Gramm $aub$?},
+    description={Als Kante vom $(q-1)$-Gramm $au$ zum $(q-1)$-Gramm $ub$. Kommt das $q$-Gramm $m$-mal vor, gibt es $m$ parallele Kanten.},
+    type=frage
+}
+
+\newglossaryentry{frage-debruijn-balanciert}{
+    name={Warum ist $B(s,q)$ immer zusammenhängend und balanciert?},
+    description={Weil die $q$-Gramme von $s$ in ihrer Reihenfolge einen Eulerpfad durch $B(s,q)$ bilden.},
+    type=frage
+}
+
+\newglossaryentry{frage-satz1}{
+    name={Was besagt Satz 1 über $q$-Gramm-Profile?},
+    description={Für $q \ge 2$ ist die Anzahl verschiedener Sequenzen mit demselben $q$-Gramm-Profil wie $s$ gleich der Anzahl verschiedener Eulerpfade in $B(s,q)$. Ist $B(s,q)$ azyklisch, gibt es nur einen Eulerpfad und kein anderes Wort.},
+    type=frage
+}
+
+\newglossaryentry{frage-zyklus-hinreichend}{
+    name={Reicht ein Zyklus in $B(s,q)$, damit ein anderes Wort mit gleichem $q$-Gramm-Profil existiert?},
+    description={Nein. Ein Zyklus ist notwendig, aber nicht hinreichend; z.\,B. hat $B(\mathrm{GATTATTACA}, 4)$ zwei Zyklen, aber nur einen Eulerpfad.},
+    type=frage
+}
+
+\newglossaryentry{frage-gattgat-q2}{
+    name={Welches andere Wort hat dasselbe 2-Gramm-Profil wie GATTGAT?},
+    description={GATGATT.},
+    type=frage
+}
+
+\newglossaryentry{frage-gattgat-q4}{
+    name={Welche Wörter haben dasselbe 4-Gramm-Profil wie GATTGAT, und warum?},
+    description={ATTGATT, TTGATTG und TGATTGA, denn $B(s, 4)$ ist ein Eulerkreis, der in jedem seiner vier Knoten beginnen kann.},
+    type=frage
+}
+
+\newglossaryentry{frage-gattaca}{
+    name={Gibt es ein anderes Wort mit demselben 4-Gramm-Profil wie GATTACA?},
+    description={Nein: $B(\mathrm{GATTACA}, 4)$ enthält keinen Zyklus und hat daher nur einen Eulerpfad.},
+    type=frage
+}
+
+\newglossaryentry{frage-gattaattattaca}{
+    name={Welches andere Wort hat dasselbe 4-Gramm-Profil wie GATTATTAATTACA?},
+    description={GATTAATTATTACA.},
+    type=frage
+}
+
+% --- 2.5 Maximalität und Minimalität ------------------------
+
+\newglossaryentry{frage-maximal-beispiel}{
+    name={Welche Teilmengen aufeinanderfolgender Werte (mindestens zwei) von $\{1, 4, 5, 6, 8, 9, 11, 13, 14, 15\}$ sind maximal und welche maximum?},
+    description={Maximal: $\{4,5,6\}$, $\{8,9\}$, $\{13,14,15\}$. Maximum: $\{4,5,6\}$ und $\{13,14,15\}$.},
+    type=frage
+}
+
+\newglossaryentry{frage-mus-abbabba}{
+    name={Was sind die minimalen und die minimum eindeutigen Teilwörter von ABABBA?},
+    description={Minimal: ABA, BAB, BB. Minimum: nur BB.},
+    type=frage
+}
+
+\newglossaryentry{frage-maximal-zweck}{
+    name={Warum sucht man zuerst maximale Kandidaten, wenn man ein Maximum sucht?},
+    description={Weil die Maximum-Lösungen genau die größten unter den maximalen Kandidaten sind; das schränkt die Suche ein.},
+    type=frage
+}
+
+% --- 2.6 Wahrscheinlichkeit ---------------------------------
+
+\newglossaryentry{frage-p-wort}{
+    name={Wie groß ist im i.i.d.-Modell die Wahrscheinlichkeit, dass ein zufälliges Wort $X$ der Länge $q$ gleich $x = x_1 \ldots x_q$ ist?},
+    description={$P(X = x) = \prod_{i=1}^{q} p_{k(x_i)}$, bei Gleichverteilung $1/\sigma^q$.},
+    type=frage
+}
+
+\newglossaryentry{frage-erwartung-vorkommen}{
+    name={Wie oft erwartet man ein Wort $x$ der Länge $q$ in einem Zufallstext der Länge $n + q - 1$?},
+    description={$n \cdot p_x$ mal, mit $p_x = P(X = x)$ und $n$ möglichen Startpositionen.},
+    type=frage
+}
+
+\newglossaryentry{frage-genau-k-schwer}{
+    name={Warum ist die Wahrscheinlichkeit für genau $k$ Vorkommen eines Wortes schwer zu berechnen?},
+    description={Vorkommen an benachbarten Positionen sind nicht unabhängig: Beginnt $x$ an Position 17, kann es meist nicht auch an Position 18 beginnen.},
+    type=frage
+}
+
+\newglossaryentry{frage-binomial-wann}{
+    name={Wann sind die Vorkommen unabhängig, sodass die Binomialverteilung gilt?},
+    description={Für $q = 1$, also einzelne Buchstaben, weil sich die Vorkommen dann nicht überlappen.},
+    type=frage
+}
+
+\newglossaryentry{frage-poisson-wann}{
+    name={Wann approximiert man die Binomial- durch die Poisson-Verteilung?},
+    description={Wenn $n$ sehr groß und $p$ sehr klein ist, ihr Produkt $np = \lambda > 0$ aber fest; gut für seltene Ereignisse.},
+    type=frage
+}
+
+\newglossaryentry{frage-poisson-lambda}{
+    name={Was ist der Parameter $\lambda$ der Poisson-Verteilung?},
+    description={Sowohl der Erwartungswert als auch die Varianz.},
+    type=frage
+}
+
+\newglossaryentry{frage-beispiel2}{
+    name={Wie wahrscheinlich enthalten zwei zufällige Wörter $s, t \in \Sigma^n$ ein Zeichen $a$ gleich oft?},
+    description={$\sum_{k=0}^{n} \left( \binom{n}{k} \left(\frac{1}{\sigma}\right)^k \left(1 - \frac{1}{\sigma}\right)^{n-k} \right)^2$: die Wahrscheinlichkeit für genau $k$ Vorkommen in einem Wort, quadriert und über alle $k$ summiert.},
+    type=frage
+}
+
+
+% ============================================================
+% Kapitel 3: Distances Between Sequences
+% ============================================================
+
+\newglossaryentry{frage-warum-distanz}{
+    name={Warum reicht es nicht, Sequenzen nur auf Gleichheit zu prüfen?},
+    description={Viele Aufgaben brauchen ein Maß für Unterschiede, z.\,B. Namen mit unsicherer Schreibweise, Tippfehler, fehlerbehaftete Messungen, Redundanz im genetischen Code oder die Suche nach ähnlichen Proteinen mit bekannter Funktion.},
+    type=frage
+}
+
+\newglossaryentry{frage-genetischer-code}{
+    name={Gib ein Beispiel für Redundanz im genetischen Code.},
+    description={64 Codons kodieren 20 Aminosäuren; z.\,B. kodieren GCA, GCC, GCG und GCU (kurz GCN) alle für Alanin.},
+    type=frage
+}
+
+\newglossaryentry{frage-distanz-wunsch}{
+    name={Welche Eigenschaft soll eine Distanz zwischen Sequenzen grundsätzlich haben?},
+    description={Sie soll genau dann 0 sein, wenn die Sequenzen gleich sind, und sonst die Unterschiede quantifizieren.},
+    type=frage
+}
+
+\newglossaryentry{frage-nichtnegativ}{
+    name={Welche Eigenschaft folgt aus den drei Metrik-Axiomen, ohne selbst Axiom zu sein?},
+    description={Die Nichtnegativität $d(x, y) \ge 0$.},
+    type=frage
+}
+
+\newglossaryentry{frage-pseudo-zu-metrik}{
+    name={Wie macht man aus einer Pseudometrik eine echte Metrik?},
+    description={Auf einer anderen Menge $\mathcal{X}'$, in der jede Gruppe von Elementen mit Abstand 0 zueinander zu einem einzigen Element zusammengezogen wird.},
+    type=frage
+}
+
+\newglossaryentry{frage-pseudo-vs-ultra}{
+    name={Wie verhalten sich Pseudometrik und Ultrametrik zur Metrik?},
+    description={Eine Pseudometrik ist schwächer (allgemeiner) als eine Metrik, eine Ultrametrik ist spezieller (stärker).},
+    type=frage
+}
+
+\newglossaryentry{frage-ultra-wofuer}{
+    name={Wo sind Ultrametriken besonders wichtig?},
+    description={In der Phylogenetik.},
+    type=frage
+}
+
+\newglossaryentry{frage-transformation-dreieck}{
+    name={Warum erfüllt jede Transformationsdistanz automatisch die Dreiecksungleichung?},
+    description={Weil sie als Minimum definiert ist: Man kann $x$ über $z$ nach $y$ umformen; die direkte minimale Umformung ist höchstens so teuer wie dieser Umweg.},
+    type=frage
+}
+
+\newglossaryentry{frage-transformation-symmetrie}{
+    name={Auf welche Metrik-Eigenschaft muss man bei Transformationsdistanzen besonders achten?},
+    description={Auf die Symmetrie: Die erlaubten Operationen müssen sie gewährleisten. Die Identität ist meist leicht zu prüfen, die Dreiecksungleichung gilt automatisch.},
+    type=frage
+}
+
+\newglossaryentry{frage-hamming-beispiel}{
+    name={Wie groß ist die Hamming-Distanz von GATTTACAGTAGGTCC und GATTCACACTAGGTCA?},
+    description={3; die Sequenzen unterscheiden sich an den Positionen 5, 9 und 16.},
+    type=frage
+}
+
+\newglossaryentry{frage-hamming-laenge}{
+    name={Für welche Sequenzen ist die Hamming-Distanz definiert?},
+    description={Nur für gleich lange Sequenzen. Als Edit-Distanz kann man sie für verschiedene Längen als $\infty$ definieren, was praktisch keinen Unterschied macht.},
+    type=frage
+}
+
+\newglossaryentry{frage-sequenzgraph-kanten}{
+    name={Wie viele Kanten hat der Sequenzgraph der Dimension $n$ über einem Alphabet der Größe $\sigma$?},
+    description={$\sigma^n \cdot n \cdot (\sigma - 1) / 2$: $\sigma^n$ Knoten mit je $n(\sigma - 1)$ Nachbarn, und jede Kante wird doppelt gezählt.},
+    type=frage
+}
+
+\newglossaryentry{frage-kostentabelle}{
+    name={Welche Kosten haben C, $S_c$, $I_c$ und D bei Hamming-, LCS- und Edit-Distanz?},
+    description={Hamming: 0, 1, $\infty$, $\infty$. LCS: 0, $\infty$, 1, 1. Edit: 0, 1, 1, 1.},
+    type=frage
+}
+
+\newglossaryentry{frage-copy-null}{
+    name={Warum muss Kopieren (C) immer Kosten 0 haben?},
+    description={Damit $d(x, x) = 0$ für alle $x$ gilt.},
+    type=frage
+}
+
+\newglossaryentry{frage-lcs-substitution}{
+    name={Warum ändert sich die LCS-Distanz nicht, wenn Substitution Kosten $\ge 2$ statt $\infty$ hat?},
+    description={Jede Substitution lässt sich durch eine Löschung und eine Einfügung (Kosten 2) ersetzen; eine Substitution mit Kosten $\ge 2$ bringt also nie einen Vorteil.},
+    type=frage
+}
+
+\newglossaryentry{frage-lcs-formel}{
+    name={Wie hängen LCS-Distanz und längste gemeinsame Teilfolge zusammen?},
+    description={$d_{LCS}(x, y) = |x| + |y| - 2 \cdot LCS(x, y)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-beispiel5}{
+    name={Was ergibt die Edit-Sequenz CCDCC$S_{\mathrm{A}}$$I_{\mathrm{C}}$C angewendet auf GATTTTA?},
+    description={GATTACA.},
+    type=frage
+}
+
+\newglossaryentry{frage-satz6}{
+    name={Welche Edit-Distanzen sind laut Satz 6 Metriken?},
+    description={Alle drei: Hamming-Distanz, LCS-Distanz und Edit-Distanz.},
+    type=frage
+}
+
+\newglossaryentry{frage-beweis-symmetrie}{
+    name={Wie beweist man die Symmetrie der Edit-Distanz?},
+    description={Aus einer optimalen Edit-Sequenz $e$ mit $E(x, e) = y$ baut man $f$: jedes D wird zu einem passenden $I_c$ und umgekehrt, Substitutionen setzen das Zeichen aus $x$ ein, C bleibt. Dann ist $\mathrm{cost}(f) = \mathrm{cost}(e)$ und $E(y, f) = x$, also $d(y,x) \le d(x,y)$. Zweimal angewendet folgt Gleichheit.},
+    type=frage
+}
+
+\newglossaryentry{frage-satz7}{
+    name={Unter welchen Operationen ist die Edit-Distanz invariant (Satz 7)?},
+    description={Unter bijektiven Umbenennungen des Alphabets ($d(x,y) = d(\pi(x), \pi(y))$) und unter Umkehrung beider Sequenzen ($d(x,y) = d(\overleftarrow{x}, \overleftarrow{y})$).},
+    type=frage
+}
+
+\newglossaryentry{frage-reverse-complement}{
+    name={Welche Folgerung ergibt sich aus Satz 7 für DNA?},
+    description={Zwei DNA-Sequenzen haben dieselbe Edit-Distanz wie ihre reversen Komplemente.},
+    type=frage
+}
+
+\newglossaryentry{frage-edit-passt}{
+    name={Wann passt eine Edit-Sequenz $e$ nicht zu einer Sequenz $x$?},
+    description={Wenn $x$ nach Anwendung aller Operationen von $e$ nicht vollständig aufgebraucht ist.},
+    type=frage
+}
