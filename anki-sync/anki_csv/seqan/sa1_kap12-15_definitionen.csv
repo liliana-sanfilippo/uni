@@ -1,0 +1,49 @@
+suffix array (informal),"Das Array der Startpositionen aller Suffixe in aufsteigender lexikographischer Reihenfolge; entspricht den Blattbeschriftungen eines Suffixbaums mit sortierten Kindern, von links nach rechts gelesen."
+enhanced (extended) suffix array,"Ein Suffixarray mit Zusatzinformation (z.\,B. lcp-Array), das zum Suffixbaum äquivalent ist und ihn vollständig ersetzen kann."
+suffix array pos,"Für \(s \in \Sigma^n\) eine Permutation von \(\{0, \dots, n\}\), sodass \(\mathrm{pos}[r]\) die Startposition des lexikographisch \(r\)-kleinsten Suffixes von $s\$$ ist."
+inverse suffix array rank,"Eine Permutation von \(\{0, \dots, n\}\), sodass \(\mathrm{rank}[p]\) der lexikographische Rang des Suffixes ab Position \(p\) ist; \(\mathrm{rank}[\mathrm{pos}[r]] = r\) und \(\mathrm{pos}[\mathrm{rank}[p]] = p\)."
+sentinel convention in suffix arrays,$\$\( ist kleiner als jedes Zeichen aus \)\Sigma\( und kommt nur an Position \)n\( vor; daher \)\mathrm{rank}[n] = 0\( und \)\mathrm{pos}[0] = n$.
+longest common prefix array lcp,"\(\mathrm{lcp}[r]\) ist die Länge des längsten gemeinsamen Präfixes der Suffixe ab \(\mathrm{pos}[r-1]\) und \(\mathrm{pos}[r]\), für \(1 \le r \le n\); per Konvention \(\mathrm{lcp}[0] = \mathrm{lcp}[n+1] = -1\)."
+\(d\)-interval (lcp interval),"Ein Intervall \([i,j]\), \(i < j\), im Suffixarray mit \(\mathrm{lcp}[i] < d\), \(\mathrm{lcp}[r] \ge d\) für \(i < r \le j\) (mindestens einmal \(= d\)) und \(\mathrm{lcp}[j+1] < d\). Entspricht genau einem inneren Knoten der Stringtiefe \(d\) im Suffixbaum."
+suffix array construction from a suffix tree,Tiefensuche mit alphabetisch sortierten Kindern; jedes erreichte Blatt hängt seine Startposition an pos an. Linearzeit.
+suffix array construction by comparison sorting,"Die Suffix-Startpositionen mit Mergesort oder Quicksort sortieren, wobei jeder Vergleich zweier Suffixe bis zu \(O(n)\) Zeichen braucht."
+Manber-Myers algorithm,"Suffixarray-Konstruktion in \(O(n \log n)\) durch Präfixverdopplung (nach Karp, Miller und Rosenberg): Nach Phase \(k\) sind alle Suffixe nach ihren ersten \(2^k\) Zeichen sortiert."
+doubling technique,Die Reihenfolge nach \(2^k\) Zeichen ergibt sich aus der Reihenfolge nach \(2^{k-1}\) Zeichen: Gruppen mit gleichen ersten \(2^{k-1}\) Zeichen werden nach dem Rang ihrer Fortsetzung ab Offset \(2^{k-1}\) aus der Vorphase verfeinert.
+bucket (Manber-Myers),"Eine Gruppe von Suffixen, die in den bisher berücksichtigten ersten \(2^k\) Zeichen übereinstimmen."
+Skew algorithm,"Suffixarray-Konstruktion direkt in \(O(n)\) Zeit (Kärkkäinen und Sanders, 2003); im Skript ohne Details."
+\(\mathrm{left}[p]\),"\(\mathrm{left}[p] := \mathrm{pos}[\mathrm{rank}[p] - 1]\): die Startposition des Suffixes, das im Suffixarray direkt vor dem Suffix ab \(p\) steht."
+Kasai's algorithm,"Berechnet das lcp-Array aus $s\$\(, pos und rank in \)O(n)\(, indem es Suffixe in Textreihenfolge \)p = 0, 1, \dots$ bearbeitet und bereits bekannte gleiche Zeichen überspringt."
+Lemma 8.5 (lcp of consecutive text positions),"Ist \(L := \mathrm{lcp}[\mathrm{rank}[p]]\), dann gilt \(\mathrm{lcp}[\mathrm{rank}[p+1]] \ge L - 1\)."
+"LongestCommonPrefixExtension\((p_1, p_2, L)\)","Vergleicht die Suffixe ab \(p_1\) und \(p_2\) erst ab Offset \(L\), da die ersten \(L\) Zeichen bekanntermaßen gleich sind, und liefert die lcp-Länge."
+amortized analysis,"Laufzeitanalyse über den gesamten Ablauf statt pro Schritt; bei Kasai: \(L\) sinkt höchstens \(n\)-mal und ist höchstens \(n\), steigt also insgesamt höchstens \(2n\)-mal."
+Burrows-Wheeler transformation \(\mathrm{bwt}(t)\),"Für $t = s\$\( die letzte Spalte \)L\( der \)(n+1) \times (n+1)\(-Matrix \)M\(, die alle zyklischen Rotationen von \)t\( lexikographisch sortiert enthält: \)\mathrm{bwt}(t)[i] := M(i, n)$."
+matrix \(M\) of sorted cyclic rotations,"Die Matrix, deren Zeilen die lexikographisch sortierten zyklischen Rotationen von $t = s\$$ sind."
+first column \(F\),Die erste Spalte von \(M\): alle Zeichen von \(t\) alphabetisch sortiert; entsteht durch Sortieren von \(L\).
+last column \(L\),"Die letzte Spalte von \(M\), also \(\mathrm{bwt}(t)\); jedes Zeichen in \(L\) ist das Vorgängerzeichen des Zeichens in \(F\) derselben Zeile."
+BWT via suffix array,\(\mathrm{bwt}(t)[i] = t[\mathrm{left}[i]]\) mit \(\mathrm{left}[i] = (\mathrm{pos}[i] - 1) \bmod (n+1)\): das Zeichen vor jedem Suffix in Suffixarray-Reihenfolge.
+left context,"Das Phänomen, dass in der BWT gleiche Zeichen oft gruppiert sind, weil gleiche Kontexte (z.\,B. \(\mathtt{he}\)) meist dieselben Vorgänger (z.\,B. \(\mathtt{t}\)) haben."
+retransformation,"Die Rekonstruktion des Originaltexts aus der BWT (Dekompression); möglich, weil die BWT bijektiv ist."
+central property of the BWT (Beobachtung 9.4),Das \(i\)-te Vorkommen eines Zeichens \(x\) in \(L\) entspricht demselben Textzeichen wie das \(i\)-te Vorkommen von \(x\) in \(F\).
+Last-to-Front mapping (LF mapping),Abbildung von einem Zeichen in \(L\) auf dieselbe Textstelle in \(F\) (über die zentrale Eigenschaft); damit läuft man im Text eine Position nach links.
+backward search,Exakte Mustersuche direkt auf der BWT: das Muster von hinten nach vorn lesen und ein Intervall in \(F\) per LF-Mapping von erstem und letztem passendem Vorgänger schrittweise einschränken.
+run-length encoding (RLE),"Ersetzt Läufe gleicher Zeichen ab einer Mindestlänge (Standard 3) durch Anzahl und Zeichen, z.\,B. \(\mathtt{EEEEE} \to \mathtt{5E}\)."
+run-length compressed BWT (RLBWT),"Die lauflängenkodierte BWT; Platz \(O(r)\), wobei \(r\) die Anzahl der Läufe gleicher Zeichen in \(\mathrm{bwt}(t)\) ist."
+move-to-front,"Weitere Kompressionstechnik, die von der Gruppierung gleicher Zeichen in der BWT profitiert."
+BWA / Bowtie,"Read-Mapper auf Basis der BWT: semiglobales Alignment für kurze Anfragen, Smith-Waterman-artige Heuristik für längere mit mehr Fehlern."
+whole genome alignment,Alignment ganzer Genome; sinnvoll nur bei globaler Ähnlichkeit (gemeinsamer Aufbau). Praktisch per Seeds und Chaining statt per quadratischer DP.
+genome rearrangement studies,"Methoden für Genome ohne gemeinsamen Aufbau, bei denen ein Whole Genome Alignment nicht sinnvoll ist."
+seed (whole genome alignment),"Ein identischer oder sehr ähnlicher Teilbereich der Genome, der als Anker für das Alignment dient (meist MUM oder MEM)."
+MUM / multiMUM (several sequences),"Ein Teilwort \(w\), das in jeder Sequenz \(s_1, \dots, s_k\) genau einmal vorkommt und sich nicht in allen Sequenzen gleichzeitig nach links oder rechts verlängern lässt."
+maximal exact match (MEM) / multiMEM,"Ein Teilwort \(w\), das in allen Sequenzen vorkommt (auch mehrfach) und sich nicht in allen gleichzeitig nach links oder rechts verlängern lässt."
+MEM (formal),"Ein Tupel \((i_1, \dots, i_k; L)\) mit \(w = s_1[i_1 \ldots i_1+L-1] = \dots = s_k[i_k \ldots i_k+L-1]\), mindestens zwei verschiedenen Zeichen links und mindestens zwei verschiedenen Zeichen rechts der Vorkommen."
+chaining,"Das Verbinden gefundener Seeds zu einem Genomalignment, modelliert als schwerster Pfad in einem Graphen der Seeds."
+partial order \(\prec\) on seeds,"\(r_i \prec r_j\) genau dann, wenn das Ende von \(r_i\) in \(s_1\) und in \(s_2\) vor dem Anfang von \(r_j\) liegt."
+chaining graph,"Gerichteter, knotengewichteter Graph mit Knoten \(R \cup \{\mathrm{start}, \mathrm{stop}\}\), Kanten \(r_i \to r_j\) für \(r_i \prec r_j\) sowie von start und nach stop; Gewicht = Seedlänge, start und stop haben Gewicht 0."
+chaining problem,"Finde eine Kette \((\mathrm{start}, r_{i_1}, \dots, r_{i_\ell}, \mathrm{stop})\) entlang von Kanten mit maximalem Gewicht \(w(c) = \sum_{j=1}^{\ell} w(r_{i_j})\)."
+heaviest increasing subsequence,"Verfahren, mit dem Chaining schneller wird, weil sich die Seeds linear ordnen lassen (Abouelhoda und Ohlebusch)."
+MUMmer,"Programm für das Alignment ganzer Genome: MUMs per generalisiertem Suffixbaum, schwerste Kette kompatibler MUMs, kurze Lücken (bis 5000 bp) per Alignment füllen; Version 3 nutzt multiMEMs."
+compatible MUMs,"Eine Menge von MUMs, die sich linear (in allen Genomen gleich) anordnen lassen."
+MAUVE,"Programm für multiples Genomalignment mit Rearrangements: multiMUMs als Anker, mehrere lokal kollineare Blöcke statt einer Kette, rekursives Ankern, progressives Alignment der Blöcke."
+rearrangement,"Umordnung großer Genomabschnitte (Verschiebung, Umkehrung), sodass die Genome nicht mehr kollinear sind."
+locally collinear block (LCB),"Eine Gruppe von Ankern, die in allen Genomen in derselben Reihenfolge liegen; MAUVE wählt gierig die zuverlässigsten Blöcke."
+recursive anchoring,MAUVE sucht in den noch nicht alignierten Bereichen innerhalb und außerhalb der LCBs mit weniger strengen Parametern weitere Anker.

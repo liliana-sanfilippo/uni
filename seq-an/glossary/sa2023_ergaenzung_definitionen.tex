@@ -1,0 +1,431 @@
+% ============================================================
+% Sequenzanalyse, Skript SS 2023 (Pruefungsstoff Kap. 1-13): ERGAENZUNG DEFINITIONEN
+% Begriffe, die im Skript 2023 vorkommen, aber in den SA1-Kartendateien fehlten
+% (vor allem Stoff, der vorher nur in SA2 stand, und neue Abschnitte von 2023).
+% Einbinden mit \input{sa2023_ergaenzung_definitionen}
+% Benoetigt: glossaries, amsmath, amssymb und eine Glossar-Art "defi"
+% Alle Schluessel beginnen mit "sa23-", damit nichts mit den SA1-Dateien kollidiert.
+% ============================================================
+
+
+% ============================================================
+% Kapitel 3: Distanzen
+% ============================================================
+
+% --- 3.4 Metriken auf gleich langen Sequenzen ---------------
+
+\newglossaryentry{sa23-manhattan}{
+    name={Manhattan distance $d_1$},
+    description={Metrik auf $\mathbb{R}^n$: $d_1(x,y) = \sum_{i=1}^{n} |x_i - y_i|$ (Summe der Koordinatendifferenzen).},
+    type=defi
+}
+
+\newglossaryentry{sa23-euclid}{
+    name={Euclidean distance $d_2$},
+    description={Metrik auf $\mathbb{R}^n$: $d_2(x,y) = \sqrt{\sum_{i=1}^{n} |x_i - y_i|^2}$.},
+    type=defi
+}
+
+\newglossaryentry{sa23-maximum-metric}{
+    name={maximum metric $d_\infty$},
+    description={Metrik auf $\mathbb{R}^n$: $d_\infty(x,y) = \max_i |x_i - y_i|$.},
+    type=defi
+}
+
+\newglossaryentry{sa23-minkowski}{
+    name={Minkowski distance ($p$-metric) $d_p$},
+    description={Für reelles $p \ge 1$: $d_p(x,y) = \bigl(\sum_{i=1}^{n} |x_i - y_i|^p\bigr)^{1/p}$. Spezialfälle laut Skript 2023 (Kap. 3.4): $p = 1$ Manhattan, $p = 2$ Euklid, $p \to \infty$ Maximum-Metrik, $p = 0$ Hamming. Für biologische Sequenzen ist davon nur die Hamming-Distanz sinnvoll.},
+    type=defi
+}
+
+% --- 3.5-3.6 Edit-Distanzen ---------------------------------
+
+\newglossaryentry{sa23-flip}{
+    name={edit operation F (flip)},
+    description={Vertauscht die nächsten zwei Zeichen von $x$ beim Kopieren: $E(abx, F\,e) = ba\,E(x, e)$.},
+    type=defi
+}
+
+\newglossaryentry{sa23-edit-flip-distance}{
+    name={Edit+Flip distance (Damerau-Levenshtein distance)},
+    description={Edit-Distanz mit den Operationen C, $S_c$, $I_c$, D und zusätzlich F (Flip benachbarter Zeichen). Laut Satz 3.3 ist sie wie Hamming-, LCS- und Edit-Distanz eine Metrik. In der Praxis wenig wichtig.},
+    type=defi
+}
+
+\newglossaryentry{sa23-edit-sequence-problem}{
+    name={edit sequence problem (Problem 3.7)},
+    description={Zähle alle optimalen Edit-Sequenzen (bezüglich Einheitskosten) von $x \in \Sigma^m$ und $y \in \Sigma^n$ auf. Lösbar in $O(mn + z)$, $z$ = Gesamtlänge aller optimalen Edit-Sequenzen (Satz 3.8).},
+    type=defi
+}
+
+% --- 3.7 q-Gramm-Distanz -------------------------------------
+
+\newglossaryentry{sa23-qgram-distance}{
+    name={$q$-gram distance $d_q$},
+    description={$d_q(x,y) = \sum_{z \in \Sigma^q} |N_z(x) - N_z(y)|$, wobei $N_z(x)$ zählt, wie oft das $q$-Gramm $z$ in $x$ vorkommt (Def. 3.10). Pseudometrik (Satz 3.12) und untere Schranke: $d_q(x,y)/(2q) \le d(x,y)$ (Satz 3.13).},
+    type=defi
+}
+
+\newglossaryentry{sa23-ranking-function}{
+    name={ranking function / unranking function},
+    description={Ranking: Bijektion von $\Sigma^q$ auf $\{0, \ldots, \sigma^q - 1\}$ (Def. 3.14), damit man $q$-Gramme als Arrayindex benutzen kann. Unranking: die Umkehrfunktion.},
+    type=defi
+}
+
+\newglossaryentry{sa23-falling-ranking}{
+    name={falling ranking},
+    description={$r(z) = \sum_{i=1}^{q} r_\Sigma(z[i]) \cdot \sigma^{q-i}$: das erste Zeichen hat das größte Gewicht, wie bei Zahlensystemen. Bsp. 3.15: $r(\mathtt{ATACG}) = 198$. Unranking mit wechselndem Divisor $\sigma^{q-i}$, Zeichen aus dem ganzzahligen Quotienten.},
+    type=defi
+}
+
+\newglossaryentry{sa23-rising-ranking}{
+    name={rising ranking},
+    description={$r(z) = \sum_{i=1}^{q} r_\Sigma(z[i]) \cdot \sigma^{i-1}$: das erste Zeichen hat das kleinste Gewicht. Bsp. 3.15: $r(\mathtt{ATACG}) = 588$. Unranking mit festem Divisor $\sigma$, Zeichen aus dem Rest.},
+    type=defi
+}
+
+% --- 3.8 Maximal-Matches-Distanz -----------------------------
+
+\newglossaryentry{sa23-partition}{
+    name={partition of $x$ with respect to $y$},
+    description={Zerlegung $x = z_0 b_1 z_1 \ldots b_\ell z_\ell$ mit Teilwörtern $z_i$ von $y$ (evtl. leer) und einzelnen trennenden Zeichen $b_i$. Größe $|P| = \ell$. Bsp. 3.18: $x = \mathtt{cbaabdcb}$, $y = \mathtt{abcba}$.},
+    type=defi
+}
+
+\newglossaryentry{sa23-maximal-matches-distance}{
+    name={maximal matches distance $\delta(x \| y)$},
+    description={$\delta(x \| y) = \min\{|P| : P \text{ Partition von } x \text{ bzgl. } y\}$ (Def. 3.19). Nicht symmetrisch, keine Metrik; $\delta(x \| y) = 0$ genau dann, wenn $x$ Teilwort von $y$ ist. Untere Schranke: $\max\{\delta(x\|y), \delta(y\|x)\} \le d(x,y)$ (Satz 3.20).},
+    type=defi
+}
+
+\newglossaryentry{sa23-left-to-right-partition}{
+    name={left-to-right partition $P_{lr}(x,y)$},
+    description={Gierige Partition: $z_{i-1} b_i$ ist für kein $i$ Teilwort von $y$, d.\,h. jedes $z_i$ wird so lang wie möglich gewählt. Sie ist minimal (Satz 3.21), ebenso die Rechts-links-Partition. Mit Suffixbaum von $y$ in $O(|x| + |y|)$ (Satz 3.22).},
+    type=defi
+}
+
+\newglossaryentry{sa23-d-parallel}{
+    name={symmetrized maximal matches metric $d_{\|}$},
+    description={$d_{\|}(x,y) = \log(\delta(x\|y) + 1) + \log(\delta(y\|x) + 1)$ ist eine Metrik (Satz 3.23). Dreiecksungleichung über $\delta(x\|y) + 1 \le (\delta(x\|u) + 1)(\delta(u\|y) + 1)$ und Logarithmieren.},
+    type=defi
+}
+
+% --- 3.9 Filter ---------------------------------------------
+
+\newglossaryentry{sa23-filter}{
+    name={filter (Kap. 3.9)},
+    description={Schnelles Vorab-Kriterium, das nie einen echten Treffer verwirft. Für die Frage $d(x,y) \le t$: Ist $d_q(x,y)/(2q) > t$ oder $\delta(x\|y) > t$ oder $\delta(y\|x) > t$, dann gilt sicher $d(x,y) > t$. Nur wenn kein Wert $t$ übersteigt, rechnet man die Edit-Distanz. Gegensatz: Heuristik (meist richtig, aber mit Fehlern).},
+    type=defi
+}
+
+
+% ============================================================
+% Kapitel 4: Alignmentgraph
+% ============================================================
+
+\newglossaryentry{sa23-alignment-graph}{
+    name={alignment graph $G(x,y)$ (Def. 4.10)},
+    description={Gerichteter azyklischer, kantenbeschrifteter und -gewichteter Graph mit Knoten $(i,j)$, $0 \le i \le m$, $0 \le j \le n$, plus Startknoten $v_S$ und Endknoten $v_E$. Horizontale, vertikale und diagonale Kanten tragen je eine Alignmentspalte; dazu $v_S \to (0,0)$ und $(m,n) \to v_E$ mit Beschriftung $\varepsilon$ und Gewicht 0.},
+    type=defi
+}
+
+\newglossaryentry{sa23-alignment-path}{
+    name={alignment as a path (Beobachtung 4.12)},
+    description={Jedes globale Alignment entspricht genau einem Pfad von $v_S$ nach $v_E$; das Alignment ist die Verkettung der Kantenbeschriftungen, und $\mathrm{score}(A) = w(p(A))$. Ein schwerster Pfad ist ein optimales Alignment.},
+    type=defi
+}
+
+\newglossaryentry{sa23-vertex-value}{
+    name={vertex value $S(v)$ (Alg. 4.13, Satz 4.14)},
+    description={$S(v_S) = 0$, $S(v) = \max_{(u \to v) \in E}\{S(u) + w(u \to v)\}$: das maximale Gewicht eines Pfads von $v_S$ nach $v$. Es gilt $s(x,y) = S(|x|,|y|) = S(v_E)$.},
+    type=defi
+}
+
+\newglossaryentry{sa23-maximizing-edge}{
+    name={maximizing edge / maximizing path (Def. 4.15)},
+    description={Kante $e = (u \to v)$ mit $S(v) = S(u) + w(e)$; ein maximierender Pfad besteht nur aus solchen Kanten. Backtracing folgt maximierenden Kanten von $v_E$ zurück nach $v_S$.},
+    type=defi
+}
+
+\newglossaryentry{sa23-variant-edges}{
+    name={alignment variants as extra edges (Kap. 4.5)},
+    description={Semiglobal: zusätzliche Kanten $v_S \to (0,j)$ und $(m,j) \to v_E$ mit Gewicht 0. Freie Endlücken: Kanten von $v_S$ in die erste Zeile und Spalte, aus der letzten Zeile und Spalte nach $v_E$. Lokal: Kanten $v_S \to (i,j)$ und $(i,j) \to v_E$ für alle Knoten.},
+    type=defi
+}
+
+
+% ============================================================
+% Kapitel 5: Fortgeschrittene Themen des paarweisen Alignments
+% ============================================================
+
+% --- 5.1 Suboptimale lokale Alignments -----------------------
+
+\newglossaryentry{sa23-redundancy}{
+    name={redundancy (suboptimal alignments)},
+    description={Die nächstbesten lokalen Scores gehören meist zu fast gleichen Alignments, die sich nur durch einzelne Gaps, Mismatches oder Enden unterscheiden (Abb. 5.1).},
+    type=defi
+}
+
+\newglossaryentry{sa23-shadowing}{
+    name={shadowing effect},
+    description={Ein gutes Alignment bleibt unsichtbar, weil ein noch besseres in der Nähe liegt, z.\,B. beide sich im Graphen kreuzen und stets das bessere Präfix gewählt wird (Abb. 5.2).},
+    type=defi
+}
+
+\newglossaryentry{sa23-nonoverlapping-suboptimal}{
+    name={nonoverlapping suboptimal local alignment (Def. 5.1)},
+    description={Lokales Alignment, das kein Match und keinen Mismatch, also kein aligniertes Positionspaar $(i,j)$, mit einem besser bewerteten (sub)optimalen lokalen Alignment gemeinsam hat.},
+    type=defi
+}
+
+\newglossaryentry{sa23-waterman-eggert}{
+    name={Waterman-Eggert algorithm},
+    description={Smith-Waterman rechnen, bestes lokales Alignment ausgeben, dessen Diagonalkanten (Match/Mismatch) verbieten und die Matrix ab dem Startpunkt des Alignments neu rechnen, bis Zeilen bzw. Spalten sich nicht mehr ändern; wiederholen. Erwartet $O(mn + \sum_k L_k^2)$, schlechtestens $O(mnK)$. Huang und Miller: auch affin und in linearem Platz.},
+    type=defi
+}
+
+% --- 5.2 Approximative Suche --------------------------------
+
+\newglossaryentry{sa23-approximate-string-matching}{
+    name={approximate string matching problem (Def. 5.2)},
+    description={Gegeben Muster $x \in \Sigma^m$, Text $y \in \Sigma^n$, Kostenfunktion mit Indelkosten $\gamma > 0$ und Schwelle $k \ge 0$: finde alle Teilwörter $y'$ von $y$ mit $d(x,y') \le k$. Es genügen die Endpositionen $j$; Start und Alignment liefert Backtracing.},
+    type=defi
+}
+
+\newglossaryentry{sa23-sellers}{
+    name={Sellers' algorithm (Alg. 5.1)},
+    description={Spaltenweise DP: Spalte 0 mit $C_0(i) = i\gamma$, in jeder Spalte $C_j(0) = 0$ (Start überall im Text kostenlos), Rekurrenz wie bei der Edit-Distanz; berichte $j$, falls $C_j(m) \le k$. $O(mn)$ Zeit, $O(m)$ Platz (nur zwei Spalten).},
+    type=defi
+}
+
+\newglossaryentry{sa23-nextcolumn}{
+    name={NextColumn function (Def. 5.3)},
+    description={$(C, a) \mapsto C^+$ mit $C^+_0 = 0$ und $C^+_i = \min\{C_{i-1} + \mathrm{cost}(x[i], a),\; C_i + \gamma,\; C^+_{i-1} + \gamma\}$. Sellers ist $C_j = \mathrm{NextColumn}(C_{j-1}, y[j])$.},
+    type=defi
+}
+
+\newglossaryentry{sa23-last-essential-index}{
+    name={last essential index $i^*$ (Def. 5.4)},
+    description={$i^*(C) = \max\{i : C(i) \le k\}$. Zwei Spalten sind $k$-äquivalent, wenn sie dasselbe $i^*$ haben und bis $i^*$ übereinstimmen. Unterhalb von $i^*$ darf man mit $k+1$ statt dem echten Wert weiterrechnen.},
+    type=defi
+}
+
+\newglossaryentry{sa23-k-equivalence-lemma}{
+    name={Lemma 5.5 ($k$-equivalence)},
+    description={$k$-Äquivalenz bleibt unter NextColumn erhalten: Aus $C \equiv_k C'$ folgt $\mathrm{NextColumn}(C,a) \equiv_k \mathrm{NextColumn}(C',a)$. Deshalb verliert der Cutoff keinen Treffer, obwohl Spalten nicht monoton sind.},
+    type=defi
+}
+
+\newglossaryentry{sa23-ukkonen-cutoff}{
+    name={Ukkonen's cutoff algorithm (Alg. 5.2)},
+    description={Sellers mit Cutoff: Spalte $j$ nur bis $i^*_{j-1} + 1$ normal rechnen, darunter nur noch vertikal ($+\gamma$), solange $\le k$; daraus $i^*_j$. Start: $i^*_0 = \min\{m, \lfloor k/\gamma \rfloor\}$. Treffer, wenn $i^*_j = m$. Bsp. 5.6: $\mathtt{AABB}$ in $\mathtt{BABAABABB}$, $k = 1$.},
+    type=defi
+}
+
+\newglossaryentry{sa23-runs-local-minima}{
+    name={runs of local minima},
+    description={Nachbearbeitung bei Sellers: Statt aller benachbarten Endpositionen mit Kosten $\le k$ berichtet man nur das Intervall um ein lokales Minimum mit dessen Kosten, z.\,B. Kosten $(3,2,1,1,2)$ an $j-2, \ldots, j+2$ als $([j-2, j+2], 1)$.},
+    type=defi
+}
+
+% --- 5.3-5.4 Forward-Backward, Hirschberg --------------------
+
+\newglossaryentry{sa23-advanced-alignment-problem}{
+    name={advanced alignment problem (Problem 5.7)},
+    description={Finde das optimale globale Alignment von $x$ und $y$ unter der Bedingung, dass sein Pfad durch einen gegebenen Knoten $(i_0, j_0)$ läuft.},
+    type=defi
+}
+
+\newglossaryentry{sa23-forward-backward}{
+    name={forward-backward technique},
+    description={Neben $D$ (Präfixalignments) die Matrix $D^{rev}$ des umgedrehten Graphen berechnen (Suffixalignments). $T(i,j) = D(i,j) + D^{rev}(i,j)$ ist die minimale Gesamtkosten aller Pfade durch $(i,j)$; alles in $O(mn)$. Verwendet bei Hirschberg, Carrillo-Lipman und DCA.},
+    type=defi
+}
+
+\newglossaryentry{sa23-total-cost-matrix}{
+    name={total cost matrix $T$},
+    description={$T(i,j) = D(i,j) + D^{rev}(i,j)$: Kosten des besten globalen Alignments durch $(i,j)$. Es gilt $T(0,0) = T(m,n) = d(x,y)$ und $T(i,j) \ge d(x,y)$.},
+    type=defi
+}
+
+\newglossaryentry{sa23-additional-cost-matrix}{
+    name={additional cost matrix $C$ (Def. 5.8)},
+    description={$C(i,j) = T(i,j) - d(x,y)$ bei additiven Kosten: Mehrkosten, wenn das Alignment durch $(i,j)$ laufen muss. 0 genau auf optimalen Pfaden (Bsp. 5.9: $x = \mathtt{CT}$, $y = \mathtt{AGT}$). Affin: zusätzlich $V + V^{rev} - \mathit{gapinit}$ und $H + H^{rev} - \mathit{gapinit}$ betrachten.},
+    type=defi
+}
+
+\newglossaryentry{sa23-hirschberg}{
+    name={Hirschberg algorithm},
+    description={Optimales Alignment in $O(m+n)$ Platz: in der mittleren Zeile per Forward-Backward eine Spalte mit $C = 0$ finden, dort teilen und beide Hälften rekursiv alignieren. Zeit etwa $2mn$ Zellen, also $O(mn)$. Bsp. 5.10: $\mathtt{CACG}$ und $\mathtt{GAG}$.},
+    type=defi
+}
+
+
+% ============================================================
+% Kapitel 7: Suffixbäume (neu bzw. anders in 2023)
+% ============================================================
+
+\newglossaryentry{sa23-online-construction}{
+    name={online construction (Ukkonen)},
+    description={Ukkonens Algorithmus baut nacheinander die Suffixbäume aller Präfixe $s[1], s[1..2], \ldots, s, s\$$, ohne den Rest der Eingabe zu kennen; liest also Zeichen für Zeichen von links. Zwischendurch enden manche Suffixe mitten auf Kanten.},
+    type=defi
+}
+
+\newglossaryentry{sa23-linear-st-algorithms}{
+    name={linear-time suffix tree algorithms (Kap. 7.6)},
+    description={Weiner (1973, sehr technisch), McCreight (1976, verständlicher), Ukkonen (1995, online); alle linear bei konstantem Alphabet. Farach (1997): linear auch für Integer-Alphabete, aber wenig praktisch.},
+    type=defi
+}
+
+\newglossaryentry{sa23-shortest-unique-substring}{
+    name={shortest unique substring problem (Problem 7.8)},
+    description={Finde alle kürzesten Wörter $u$, die genau einmal in $s$ vorkommen. Bsp. 7.9: $s = \mathtt{abab}$ liefert $\mathtt{ba}$. Lösung: für jeden Verzweigungsknoten $\mathrm{node}(w)$ und jede Blattkante mit erstem Zeichen $a \ne \$$ ist $wa$ eindeutig; davon die kürzesten. Linearzeit. (SA1 behandelte stattdessen minimale eindeutige Teilwörter.)},
+    type=defi
+}
+
+
+% ============================================================
+% Kapitel 10: Multiples Alignment und NP-Vollstaendigkeit
+% ============================================================
+
+\newglossaryentry{sa23-weighted-sp}{
+    name={weighted sum-of-pairs cost $D_{WSP}$ (Def. 10.4)},
+    description={$D_{WSP}(A) = \sum_{p<q} w_{p,q} \cdot D_2(\pi_{\{p,q\}}(A))$ mit Gewichten $w_{p,q} \ge 0$, z.\,B. um überrepräsentierte, sehr ähnliche Sequenzen abzuwerten. Mit allen $w = 1$ die normalen SP-Kosten. Bsp. 10.5: $4w_{12} + 2w_{13} + 2w_{23}$.},
+    type=defi
+}
+
+\newglossaryentry{sa23-optimization-problem}{
+    name={optimization problem / decision problem},
+    description={Optimierungsproblem: minimiere Kosten bzw. maximiere einen Score. Entscheidungsproblem: Ja/Nein-Frage, z.\,B. \quotedblbase{}Gibt es ein Alignment mit Kosten $< k$?\textquotedblleft{} Jedes Optimierungsproblem lässt sich als Folge von Entscheidungsproblemen stellen.},
+    type=defi
+}
+
+\newglossaryentry{sa23-class-p-np}{
+    name={complexity classes P and NP},
+    description={P: Entscheidungsprobleme, die deterministisch in Polynomzeit lösbar sind. NP: Probleme, bei denen man ein Zertifikat in Polynomzeit prüfen kann. Kurz: P = effizient lösbar, NP = effizient prüfbar; $P \subseteq NP$, ob $P = NP$ ist offen.},
+    type=defi
+}
+
+\newglossaryentry{sa23-reduction}{
+    name={polynomial-time reduction $Q \le_p Q'$},
+    description={Jede Instanz von $Q$ wird in Polynomzeit in eine Instanz von $Q'$ übersetzt, und die Lösung lässt sich zurückübersetzen. Dann ist $Q$ nicht schwerer als $Q'$: $Q' \in P \Rightarrow Q \in P$.},
+    type=defi
+}
+
+\newglossaryentry{sa23-np-hard-complete}{
+    name={NP-hard / NP-complete},
+    description={$Q'$ ist NP-schwer, wenn $Q \le_p Q'$ für alle $Q \in NP$. NP-vollständig = NP-schwer und in NP. Ist ein NP-vollständiges Problem in Polynomzeit lösbar, dann gilt $P = NP$.},
+    type=defi
+}
+
+\newglossaryentry{sa23-c1p}{
+    name={Consecutive Ones Problem (C1P), Bsp. 10.9},
+    description={Lassen sich die Spalten einer binären $n \times m$-Matrix so permutieren, dass jede Zeile höchstens einen Block von Einsen hat? Reduktion auf TSP: vollständiger Graph $G(M)$ mit einem Knoten je Spalte (inkl. Nullspalte), Kantengewicht = Hamming-Distanz der Spalten; C1P gilt genau dann, wenn es eine TSP-Tour der Länge $2n$ gibt.},
+    type=defi
+}
+
+\newglossaryentry{sa23-sat}{
+    name={satisfiability problem (SAT)},
+    description={Ist eine boolesche Formel erfüllbar? Das erste bekannte NP-vollständige Problem. Bsp. 10.10: $(a \lor b) \land (\lnot a \lor b) \land (\lnot b \lor c)$ ist erfüllbar.},
+    type=defi
+}
+
+\newglossaryentry{sa23-np-proof-recipe}{
+    name={proving NP-completeness},
+    description={1. Zeige $Q \in NP$. 2. Wähle ein bekanntes NP-vollständiges $Q'$ (z.\,B. SAT). 3. Gib eine Polynomzeit-Funktion $f$ an, die Instanzen von $Q'$ auf Instanzen von $Q$ abbildet. 4. Zeige: $x \in Q' \Leftrightarrow f(x) \in Q$.},
+    type=defi
+}
+
+\newglossaryentry{sa23-np-ways-out}{
+    name={ways out of NP-completeness (Kap. 10.5)},
+    description={1. Kleine Instanzen trotzdem exakt lösen. 2. Suchraum geschickt beschneiden (Laufzeitheuristik, z.\,B. Carrillo-Lipman). 3. Leichte Teilklassen nutzen, z.\,B. FPT. 4. Approximationsalgorithmus mit Gütegarantie (z.\,B. Center-Star). 5. Schnelle Heuristik ohne Garantie (Korrektheitsheuristik, z.\,B. DCA).},
+    type=defi
+}
+
+\newglossaryentry{sa23-fpt}{
+    name={fixed-parameter tractability (FPT)},
+    description={Ein NP-schweres Problem ist für eine Teilklasse effizient lösbar, wenn ein Parameter klein ist: Die Laufzeit ist polynomiell in der Eingabegröße und nur in diesem Parameter exponentiell.},
+    type=defi
+}
+
+
+% ============================================================
+% Kapitel 11: Algorithmen fuer Sum-of-Pairs-MSA
+% ============================================================
+
+\newglossaryentry{sa23-msa-space-reduction}{
+    name={memory reduction for exact MSA (Kap. 11.2.2)},
+    description={Die Hirschberg-Idee spart beim MSA nur eine Dimension: Platz $O(n^{k-1})$ statt $O(n^k)$. Für $k = 12$ also immer noch $O(n^{11})$.},
+    type=defi
+}
+
+\newglossaryentry{sa23-msa-free-end-gaps}{
+    name={free end gaps in MSA (Kap. 11.2.2)},
+    description={Gaps am Anfang und Ende werden weniger oder gar nicht bestraft, damit kurze Sequenzen nicht über lange \quotedblbase{}verteilt\textquotedblleft{} werden. Umsetzung wie paarweise: nur andere Initialisierung der Randfälle des $k$-dimensionalen Graphen.},
+    type=defi
+}
+
+\newglossaryentry{sa23-natural-gap-costs}{
+    name={natural gap costs},
+    description={Affine Gapkosten im MSA: Summe der paarweisen Projektionskosten, jede Projektion mit affinen Kosten. Exakt möglich, aber die Zahl der Hilfsmatrizen (wie $V$, $H$) wächst exponentiell mit $k$.},
+    type=defi
+}
+
+\newglossaryentry{sa23-quasi-natural-gap-costs}{
+    name={quasi-natural gap costs (Altschul)},
+    description={Näherung: ob ein Gap neu geöffnet wird, entscheidet man nur anhand der vorigen Spalte. Ein Fall (vorher Gap in beiden Zeilen) ist so nicht entscheidbar. Zeit $O(n^k 2^{2k} k^2)$, Platz $O(n^k)$.},
+    type=defi
+}
+
+\newglossaryentry{sa23-cl-bound}{
+    name={Carrillo-Lipman bound $U_{(x,y)}$},
+    description={Mit einem heuristischen MSA der Kosten $\delta \ge D_{SP}(A_{opt})$: $D_2(\pi_{\{x,y\}}(A_{opt})) \le \delta - \sum_{(p,q) \ne (x,y)} d(s_p, s_q) =: U_{(x,y)}$. Man behält nur Knoten mit $T_{(x,y)}(i_x, i_y) \le U_{(x,y)}$ für alle Paare.},
+    type=defi
+}
+
+\newglossaryentry{sa23-c-approximation}{
+    name={$c$-approximation (Def. 11.1)},
+    description={Für $c \ge 1$: Bei Minimierung hat die Ausgabe höchstens $c$-mal die optimalen Kosten; bei Maximierung mindestens $1/c$ des optimalen Scores.},
+    type=defi
+}
+
+\newglossaryentry{sa23-center-sequence}{
+    name={center sequence $s_c$},
+    description={Sequenz mit minimaler Distanzsumme $d_c = \sum_q d(s_c, s_q)$. Center-Star kombiniert alle optimalen paarweisen Alignments mit $s_c$ zu einem MSA $A_c$ mit $D_{SP}(A_c) \le 2 \cdot D_{SP}(A_{opt})$, falls die Kosten die Dreiecksungleichung erfüllen. $O(k^2 n^2)$ Zeit, $O(k^2 n)$ Platz.},
+    type=defi
+}
+
+\newglossaryentry{sa23-center-star-generalized}{
+    name={$2 - \kappa/k$ approximation},
+    description={Verallgemeinerung von Center-Star: Statt paarweiser Alignments berechnet man optimale multiple Alignments von je $\kappa$ Sequenzen und erhält eine $(2 - \kappa/k)$-Approximation (Bafna et al., Jiang et al., Wang et al.).},
+    type=defi
+}
+
+\newglossaryentry{sa23-optimal-cut}{
+    name={optimal cut (Def. 11.2)},
+    description={Schnittpositionen $(c_1, \ldots, c_k)$, sodass ein Alignment der Präfixe und eines der Suffixe zusammen ein optimales MSA ergeben. Lemma 11.3: Für jedes $\hat c_1$ gibt es passende $c_2, \ldots, c_k$, die einen optimalen Schnitt bilden (DCA wählt $\lceil n_1/2 \rceil$).},
+    type=defi
+}
+
+\newglossaryentry{sa23-multiple-additional-cost}{
+    name={multiple additional cost / C-optimal cut (Def. 11.4)},
+    description={$C(c_1, \ldots, c_k) = \sum_{p<q} C_{(p,q)}(c_p, c_q)$ mit den paarweisen Zusatzkostenmatrizen. Ein Schnitt mit minimalem Wert heißt C-optimal. Weder ist ein C-optimaler Schnitt immer optimal noch hat ein optimaler Schnitt immer Zusatzkosten 0 (Bsp. 11.5: $\mathtt{CT}$, $\mathtt{AGT}$, $\mathtt{G}$).},
+    type=defi
+}
+
+\newglossaryentry{sa23-dca}{
+    name={divide-and-conquer alignment (DCA, Alg. 11.1)},
+    description={Korrektheitsheuristik: alle Sequenzen an einem C-optimalen Schnitt teilen, rekursiv weiter, unter Länge $L$ exakt alignieren, Teilalignments verketten. Ein Schnitt kostet $O(k^2 n^2 + n^{k-1})$; gesamt $O(k^2 n^2 + n^{k-1} + 2^k n L^{k-1} k^2)$ Zeit und $O(k^2 n^2 + L^k)$ Platz.},
+    type=defi
+}
+
+
+% ============================================================
+% Kapitel 13: Whole Genome Alignment
+% ============================================================
+
+\newglossaryentry{sa23-wga-filter}{
+    name={filter algorithm (Kap. 13.1)},
+    description={Zweistufig: In der Filtrationsphase kleine, sehr ähnliche Regionen (Seeds) suchen, in der Verifikationsphase die Regionen mit Seeds nachbearbeiten. Seeds können exakte oder approximative, maximale oder eindeutige Matches sein; beim Genomvergleich ist die Verifikation das Chaining.},
+    type=defi
+}

@@ -1,0 +1,60 @@
+Was macht die DP aus Satz 3.5 (Edit-Matrix)?,"Sie berechnet die Alignmentdistanz \(d(x,y)\), indem sie die Distanzen aller Präfixpaare \(D(i,j)\) aus den drei Nachbarn oben, links und diagonal bestimmt."
+Was macht Backtracing?,"Es rekonstruiert ein optimales Alignment, indem es von \((m,n)\) aus den gespeicherten Entscheidungen der Backtracing-Matrix \(E\) rückwärts bis \((0,0)\) folgt."
+Was macht Backtracking beim Alignment?,"Es zählt alle optimalen Alignments auf, indem es an jeder Verzweigung von \(E\) einen Stack-Eintrag anlegt und nach jeder fertigen Lösung den nächsten offenen Zweig nimmt."
+Was macht der Universal Alignment Algorithm?,"Er berechnet für eine frei gewählte azyklische Vorgängerfunktion \(S(v) = \max_{u \in \mathrm{pred}(v)}\{S(u) + \mathrm{score}(u \to v)\}\). So beschreibt er globales, semiglobales, Free-End-Gap- und lokales Alignment mit einem Schema."
+Was macht der Needleman-Wunsch-Algorithmus?,"Er berechnet ein optimales globales Alignment zweier Sequenzen (beide vollständig, von Anfang bis Ende) mit Scorefunktion und linearen Gapkosten."
+Was macht semiglobales Alignment?,Es aligniert die kurze Sequenz \(x\) vollständig gegen das am besten passende Teilwort der langen Sequenz \(y\); Gaps am Anfang und Ende von \(x\) sind kostenlos.
+Was macht Free-End-Gap-Alignment?,Es findet die beste Überlappung zweier Sequenzen; Gaps am Anfang und Ende sind in beiden Sequenzen kostenlos.
+Was macht der Smith-Waterman-Algorithmus?,"Er findet das Teilwortpaar von \(x\) und \(y\) mit dem höchsten globalen Alignmentscore, also ein optimales lokales Alignment; negative Präfixe werden durch die Option 0 abgeschnitten."
+Was macht die DP mit allgemeinen Gapkosten?,"Sie berechnet ein optimales Alignment, bei dem ein Gap der Länge \(\ell\) beliebige Kosten \(g(\ell)\) hat, indem sie für jede Zelle alle möglichen Gaplängen nach oben und links betrachtet."
+Was macht der Gotoh-Algorithmus?,"Er berechnet ein optimales Alignment mit affinen Gapkosten in quadratischer Zeit, indem \(V\) und \(H\) den besten Score von Alignments speichern, die mit einem vertikalen bzw. horizontalen Gap enden."
+Was macht ein Dotplot?,"Er markiert jedes Positionspaar \((i,j)\) mit \(x[i] = y[j]\); diagonale Punktreihen zeigen gemeinsame Teilwörter."
+Was macht ein Filter im Dotplot?,"Er entfernt zufällige Einzeltreffer und behält nur Punkte, die Teil eines gemeinsamen Teilworts der Länge \(\ge q\) sind."
+Was macht ein Filter auf Basis des \(q\)-Gramm-Lemmas?,"Er sortiert Datenbankregionen aus, die mit der Anfrage weniger als \(\ell + 1 - q(e+1)\) \(q\)-Gramme teilen, weil sie kein lokales Alignment der Länge \(\ell\) mit \(\le e\) Fehlern enthalten können."
+Was macht ein \(q\)-Gramm-Index?,Er liefert für jedes \(q\)-Gramm \(z\) schnell die Liste aller Startpositionen von \(z\) in einer Sequenz (umgesetzt mit Arrays first und pos).
+Was macht BLAST?,"Es sucht in einer Datenbank Sequenzen, die mit der Anfrage eine signifikante lokale Ähnlichkeit teilen: hoch bewertete \(q\)-Gramm-Hits finden, ohne Gaps erweitern, Signifikanz bewerten."
+Was macht die \(k\)-Nachbarschaft in BLAST?,"Sie listet vorab alle \(q\)-Gramme auf, die gegen ein \(q\)-Gramm der Anfrage einen Score \(\ge k\) erreichen, damit Hits beim Scannen der Datenbank sofort nachgeschlagen werden können."
+Was macht der X-Drop-Algorithmus?,"Er erweitert einen Hit ohne Gaps entlang der Diagonale in beide Richtungen, bis der Score um mehr als \(X\) unter das bisherige Maximum fällt, und behält den besten Teil (MSP)."
+Was macht der Two-Hit-Ansatz von BLAST 2.0?,"Er erweitert nur dort, wo zwei Hits auf derselben Diagonale nah beieinander liegen, ab ihrem Mittelpunkt; das spart viele unnötige Erweiterungen."
+Was macht der Algorithmus zur \(q\)-Gramm-Distanz?,"Er zählt die \(q\)-Gramme von \(x\) (+1) und \(y\) (\(-1\)) in einem Array nach Rang und summiert die Beträge: \(d_q(x,y) = \sum_z |p_q(x)_z - p_q(y)_z|\)."
+Was macht eine Ranking-Funktion für \(q\)-Gramme?,"Sie bildet jedes \(q\)-Gramm bijektiv auf eine Zahl in \([0, \sigma^q - 1]\) ab (als Zahl zur Basis \(\sigma\)); Unranking macht das rückgängig."
+Was macht der Algorithmus zur Maximal-Matches-Distanz?,Er deckt \(x\) gierig von links mit möglichst langen Teilwörtern von \(y\) ab (Suche im Suffixbaum von \(y\)) und zählt die nötigen Trennzeichen; das ist \(\delta(x \| y)\).
+Was machen \(q\)-Gramm- und Maximal-Matches-Filter bei der Datenbanksuche?,"Sie berechnen in Linearzeit untere Schranken für die Edit-Distanz und verwerfen Sequenzen, deren Schranke schon über \(t\) liegt; nur der Rest wird mit DP geprüft."
+"Was macht das Aufzählen der Euler-Pfade in \(DBG(s,k)\)?",Es findet alle Sequenzen mit demselben \((k+1)\)-mer-Profil wie \(s\); jede Sequenz entspricht genau einem Euler-Pfad.
+Was macht Sellers' Algorithmus?,"Er findet alle Endpositionen \(j\) im Text, an denen ein Teilwort mit Edit-Distanz \(\le k\) zum Muster endet, indem er die semiglobale Kostenmatrix spaltenweise berechnet und die letzte Zeile prüft."
+Was macht Ukkonens Cutoff-Algorithmus?,"Dasselbe wie Sellers, aber pro Spalte nur bis kurz nach dem last essential index; Zellen, die sicher \(> k\) sind, werden nicht berechnet."
+Was macht die Forward-Backward-Technik?,"Sie berechnet für jede Zelle \((i,j)\) die Kosten des besten Alignments durch diese Zelle (Gesamtkostenmatrix \(T = D + D^{rev}\)) und den Mehrpreis gegenüber dem Optimum (\(C = T - d\))."
+Was macht Hirschbergs Algorithmus?,"Er berechnet ein optimales globales Alignment in linearem Platz: mittlere Zeile per Forward-Backward, Schnittspalte mit \(C = 0\) wählen, oberen und unteren Teil rekursiv lösen."
+Was macht die Umkehrtechnik beim lokalen Alignment in linearem Platz?,Sie findet den Startpunkt des besten lokalen Alignments als Endpunkt des lokalen Alignments der umgedrehten Sequenzen; danach reicht globales Hirschberg-Alignment.
+Was macht der Waterman-Eggert-Algorithmus?,Er findet nacheinander die besten nicht-überlappenden suboptimalen lokalen Alignments: nach jedem gefundenen Alignment dessen Diagonalschritte verbieten und den betroffenen Teil der Matrix neu berechnen.
+Was haben Huang und Miller zu Waterman-Eggert beigetragen?,Eine Umsetzung mit affinen Gapkosten in linearem Platz.
+Was macht der exakte MSA-Algorithmus?,"Er berechnet ein SP-optimales Alignment von \(k\) Sequenzen als kürzesten Pfad durch eine \(k\)-dimensionale Matrix, bei dem jeder Schritt einer Spalte mit SP-Kosten entspricht."
+Was machen quasi-natürliche Gapkosten?,"Sie nähern affine (natürliche) Gapkosten im MSA, indem sie nur die vorige Spalte betrachten, um zu entscheiden, ob ein Gap neu geöffnet wird."
+Was macht der Carrillo-Lipman-Algorithmus?,"Er berechnet weiterhin ein exakt SP-optimales MSA, betrachtet aber nur Zellen, deren paarweise Projektionen höchstens \(U_{(x,y)}\) kosten können; der Rest des Suchraums wird ausgeschlossen."
+Was machen die Programme MSA und QALIGN?,Sie implementieren die Carrillo-Lipman-Suchraumreduktion.
+Was macht die Center-Star-Methode?,Sie wählt die Sequenz mit minimaler Distanzsumme zu allen anderen als Zentrum und setzt deren optimale paarweise Alignments zu einem MSA zusammen; das kostet höchstens doppelt so viel wie das Optimum.
+Was macht Divide-and-Conquer-Alignment (DCA)?,"Es zerschneidet alle Sequenzen rekursiv an Stellen mit minimalen multiplen Zusatzkosten, aligniert kurze Stücke exakt und fügt die Teilalignments zusammen."
+Was macht der Fitch-Algorithmus?,"Er beschriftet die inneren Knoten eines Baums so mit Zeichen, dass die Anzahl der Änderungen entlang der Kanten minimal ist: bottom-up Kandidatenmengen (Schnitt, sonst Vereinigung), top-down Auswahl."
+Was macht Sankoffs Algorithmus?,"Er löst das Baumalignment exakt: DP auf der \(k\)-dimensionalen Matrix, wobei jede Spalte mit Baumkosten bewertet und die Zeichen der inneren Knoten dabei optimal gewählt werden."
+Was macht der WOTD-Algorithmus?,"Er baut einen Suffixbaum top-down: Die verbleibenden Suffixe eines Knotens werden nach dem ersten Zeichen gruppiert, jede Gruppe bekommt eine Kante mit ihrem lcp, dann rekursiv weiter."
+Was macht die Mustersuche im Suffixbaum?,"Sie liest \(p\) von der Wurzel entlang der Kanten; gelingt das, kommt \(p\) vor, und die Blätter darunter sind die Startpositionen."
+Was macht die Suche nach dem längsten passenden Präfix im Suffixbaum?,"Sie findet das längste Präfix \(p'\) von \(p\), das Teilwort von \(s\) ist, indem sie so weit wie möglich im Baum liest; Baustein für Maximal-Matches-Distanz und Matching Statistics."
+Was macht der Algorithmus für minimale eindeutige Teilwörter?,"Er findet alle kürzesten Teilwörter, die nur einmal in \(s\) vorkommen: Kandidaten sind Knotenstring plus erstes Zeichen einer Blattkante."
+Was macht der Algorithmus für maximale Repeat-Paare?,"Er findet alle Paare gleicher Teilwörter, die sich weder nach links noch nach rechts gemeinsam verlängern lassen, durch bottom-up-Kombination der Linkszeichen-Annotationen im Suffixbaum."
+Was macht der MUM-Algorithmus?,"Er findet alle maximalen Teilwörter, die in \(s\) und \(t\) jeweils genau einmal vorkommen, über Knoten des generalisierten Suffixbaums mit genau zwei Blattkindern."
+Was macht die Tiefensuche über den Suffixbaum bei der Suffixarray-Konstruktion?,Sie liest die Blattbeschriftungen in lexikographischer Reihenfolge ab; das ergibt pos.
+Was macht die Suffixarray-Konstruktion durch Sortieren?,"Sie sortiert die Suffix-Startpositionen mit einem Vergleichssortierverfahren, wobei zwei Suffixe zeichenweise verglichen werden."
+Was macht der Manber-Myers-Algorithmus?,Er baut das Suffixarray durch Präfixverdopplung: Nach Phase \(k\) sind alle Suffixe nach ihren ersten \(2^k\) Zeichen sortiert; die Verfeinerung nutzt die Reihenfolge aus der vorigen Phase.
+Was macht der Skew-Algorithmus?,Er konstruiert das Suffixarray direkt in Linearzeit (ohne Details im Skript).
+Was macht die Schleife \(\mathrm{rank}[\mathrm{pos}[r]] = r\)?,Sie berechnet das inverse Suffixarray rank: für jede Textposition den Rang ihres Suffixes.
+Was macht Kasais Algorithmus?,"Er berechnet das lcp-Array in Linearzeit, indem er Suffixe in Textreihenfolge bearbeitet und die bereits bekannten \(L - 1\) gleichen Zeichen überspringt."
+Was macht die Suche im Suffixarray?,"Eine binäre Suche nach dem Intervall von pos, dessen Suffixe mit \(p\) beginnen; mit lcp-Werten werden unnötige Zeichenvergleiche gespart."
+Was macht die Burrows-Wheeler-Transformation?,"Sie permutiert den Text in die letzte Spalte der sortierten zyklischen Rotationen. Gleiche Zeichen stehen dann oft zusammen (gut komprimierbar), und die Transformation ist umkehrbar."
+Was macht das LF-Mapping?,"Es bildet eine Zeile mit Zeichen \(c\) in \(L\) auf die Zeile ab, in der dasselbe Textzeichen in \(F\) steht; so läuft man im Text um eine Position nach links (Rücktransformation)."
+Was macht Backward Search?,"Sie findet das Intervall aller Vorkommen eines Musters in der BWT, indem sie das Muster von hinten nach vorn liest und das Intervall per LF-Mapping von erstem und letztem passendem Zeichen einschränkt."
+Was macht Run-Length-Encoding?,"Es ersetzt Läufe gleicher Zeichen ab einer Mindestlänge durch Anzahl und Zeichen (z.\,B. \(\mathtt{EEEEE} \to \mathtt{5E}\))."
+Was machen BWA und Bowtie?,Sie mappen Sequenzier-Reads auf ein Referenzgenom mit einem BWT-basierten Index.
+Was macht die multiMEM-Suche im generalisierten Suffixbaum?,"Sie findet Knoten, unter denen jede Sequenz mindestens ein Blatt hat (rechtsmaximal), und prüft die Zeichen links der Vorkommen (linksmaximal)."
+Was macht Chaining?,"Es wählt aus allen Seeds eine Kette, die in allen Genomen gleich geordnet ist (kollinear), mit maximaler Gesamtlänge, als schwersten Pfad im Seed-DAG."
+Was macht MUMmer?,"Es aligniert ganze Genome: MUMs (bzw. multiMEMs in Version 3) als Anker, schwerste kollineare Kette, Lücken mit normalem Alignment füllen."
+Was macht MAUVE?,"Es aligniert mehrere Genome mit Rearrangements: multiMUMs als Anker, lokal kollineare Blöcke bilden, rekursiv verfeinern und jeden Block progressiv alignieren."

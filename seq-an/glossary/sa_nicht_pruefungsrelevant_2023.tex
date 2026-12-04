@@ -1,0 +1,1613 @@
+% ============================================================
+% NICHT PRUEFUNGSRELEVANT laut Skript SS 2023 (Pruefung Kap. 1-13)
+% Aus den bisherigen Kartendateien herausgenommen, damit nichts verloren geht.
+% Themen: Alignment-Statistik, DIAMOND, verallgemeinertes Baumalignment,
+% progressives Alignment (Clustal, T-COFFEE, MUSCLE), Genomassemblierung,
+% Matching Statistics, FM-Index, r-Index, MOVE, Suchschemata, Scorematrizen
+% (Log-Odds, PAM, BLOSUM, SLIM), RNA/Nussinov, DIALIGN, Bloom-Filter.
+% Nur einbinden, wenn man diese Karten trotzdem lernen will.
+% ============================================================
+
+
+% ============================================================
+% aus sa1_kap12-15_definitionen.tex (16 Eintraege)
+% ============================================================
+
+\newglossaryentry{matching-statistics}{
+    name={matching statistics},
+    description={Für eine lange Sequenz $s$ der Länge $n$ und ein Muster $p$ das Array $M$ mit $M[i]$ = Länge des längsten Präfixes von $s[i \ldots n]$, das Teilwort von $p$ ist.},
+    type=defi
+}
+
+\newglossaryentry{fm-index}{
+    name={FM-index},
+    description={Die BWT ergänzt um die Zugriffsfunktionen rank und select (Ferragina und Manzini, 2005), womit LF-Mapping schnell geht.},
+    type=defi
+}
+
+\newglossaryentry{fm-rank}{
+    name={$\mathrm{rank}(i)$ (FM-index)},
+    description={Die Anzahl der Vorkommen des Zeichens $L[i]$ in $L$ vor Index $i$.},
+    type=defi
+}
+
+\newglossaryentry{fm-select}{
+    name={$\mathrm{select}(c, i)$ (FM-index)},
+    description={Die Position des $i$-ten Vorkommens des Zeichens $c$ in $F$.},
+    type=defi
+}
+
+\newglossaryentry{lf-formula}{
+    name={$LF(i)$ via rank and select},
+    description={$LF(i) = \mathrm{select}(L[i], \mathrm{rank}(i))$.},
+    type=defi
+}
+
+\newglossaryentry{accumulative-count}{
+    name={accumulative count $C[c]$},
+    description={$C[c] = |\{i \mid F[i] < c\}|$: der Index direkt vor dem ersten Vorkommen von $c$ in $F$; damit $\mathrm{select}(c, i) = C[c] + i$.},
+    type=defi
+}
+
+\newglossaryentry{fm-count}{
+    name={Count},
+    description={Gibt die Anzahl der Vorkommen eines Musters $p$ in $t$ zurück, durch iterierte Backward Search in $O(|p|)$.},
+    type=defi
+}
+
+\newglossaryentry{fm-locate}{
+    name={Locate},
+    description={Gibt zu einem Index in $L$ die Textposition zurück, indem LF-Schritte bis zum $\$$ (oder zu einem gespeicherten Checkmark) gezählt werden.},
+    type=defi
+}
+
+\newglossaryentry{checkmarks}{
+    name={checkmarks (sampling)},
+    description={Für eine Teilmenge der Indizes in $L$ gespeicherte Textpositionen, damit Locate nur kurze LF-Ketten braucht; Kompromiss zwischen Zeit und Platz.},
+    type=defi
+}
+
+\newglossaryentry{r-index}{
+    name={r-index},
+    description={Datenstruktur (Gagie, Navarro und Prezza, 2018), die rank und select direkt auf der lauflängenkodierten BWT unterstützt: $O(r)$ Platz und LF-Mapping in fast konstanter Zeit.},
+    type=defi
+}
+
+\newglossaryentry{move-datastructure}{
+    name={MOVE datastructure},
+    description={Konzeptionell einfache Datenstruktur auf der lauflängenkodierten BWT, die pro Lauf vier Werte speichert und LF-artige Schritte ohne Dekompression erlaubt; noch besser als der r-Index.},
+    type=defi
+}
+
+\newglossaryentry{move-run-observation}{
+    name={runs in $L$ and $F$},
+    description={Wegen der zentralen BWT-Eigenschaft ist jeder Lauf in $L$ auch ein Lauf in $F$ (dort meist Teil eines längeren Laufs), in permutierter Reihenfolge.},
+    type=defi
+}
+
+\newglossaryentry{move-run-fields}{
+    name={MOVE run fields $c$, $\ell$, to-run, $o_L$},
+    description={Pro Lauf: $c$ = Zeichen, $\ell$ = Länge, to-run = Lauf, in dem der Kopf des Laufs nach einem LF-Schritt in $L$ landet, $o_L$ = Offset des Kopfs in diesem Lauf.},
+    type=defi
+}
+
+\newglossaryentry{move-position}{
+    name={position in MOVE},
+    description={Ein Paar $(i, o)$ aus Laufindex $i$ in $L$ und Offset $o$ mit $0 \le o < \ell_i$.},
+    type=defi
+}
+
+\newglossaryentry{move-operation}{
+    name={MOVE operation},
+    description={Bildet eine Position in $L$, die das Textzeichen $t[j]$ darstellt, auf die Position des linken Nachbarn $t[j-1]$ ab: $\mathrm{MOVE}(i, o) = \mathrm{ff}(i.\text{to-run},\ o + i.o_L)$. (Im Skript steht $o - i.o_L$, die Beispielrechnung dort nutzt aber $+$, z.\,B. $\mathrm{MOVE}(1,0) = \mathrm{ff}(1,1)$.)},
+    type=defi
+}
+
+\newglossaryentry{fast-forward}{
+    name={fast forward ff},
+    description={$\mathrm{ff}(i^*, o^*) = (i^*, o^*)$, falls $o^* < \ell_{i^*}$, sonst $\mathrm{ff}(i^*+1, o^* - \ell_{i^*})$: schiebt eine Position so lange in die folgenden Läufe, bis der Offset im Lauf liegt.},
+    type=defi
+}
+
+
+% ============================================================
+% aus sa1_kap12-15_fragen.tex (25 Eintraege)
+% ============================================================
+
+\newglossaryentry{frage-ms-bwt-of-which}{
+    name={Von welchem String baut man für Matching Statistics die BWT?},
+    description={Vom (kurzen) Muster $p\$$; mit $s$ wird dann Backward Search gemacht.},
+    type=frage
+}
+
+\newglossaryentry{frage-ms-how}{
+    name={Wie berechnet man Matching Statistics mit der BWT?},
+    description={Backward Search mit $s$, solange das Intervall nicht leer ist; sonst zum Eltern-lcp-Intervall des letzten nichtleeren Intervalls wechseln und weitersuchen, bis der Anfang von $s$ erreicht ist.},
+    type=frage
+}
+
+\newglossaryentry{frage-ms-parent-interval}{
+    name={Was bedeutet der Wechsel zum Eltern-lcp-Intervall bei Matching Statistics?},
+    description={Man entfernt das hintere, nicht verzweigende Stück des vorigen Treffers, um weiter nach links verlängern zu können.},
+    type=frage
+}
+
+\newglossaryentry{frage-ch14-goal}{
+    name={Was ist das Ziel von Kapitel 14?},
+    description={LF-Mapping und Backward Search mit noch weniger Platz umzusetzen, nämlich auf der lauflängenkodierten BWT.},
+    type=frage
+}
+
+\newglossaryentry{frage-fm-what}{
+    name={Was ist der FM-Index?},
+    description={Die BWT mit den beiden Zugriffsfunktionen rank und select, mit denen LF-Mapping schnell geht.},
+    type=frage
+}
+
+\newglossaryentry{frage-fm-lf}{
+    name={Wie berechnet man $LF(i)$ mit rank und select?},
+    description={$LF(i) = \mathrm{select}(L[i], \mathrm{rank}(i))$.},
+    type=frage
+}
+
+\newglossaryentry{frage-fm-select-impl}{
+    name={Wie implementiert man select effizient?},
+    description={$\mathrm{select}(c, i) = C[c] + i$ mit $C[c] = |\{i \mid F[i] < c\}|$: $O(\sigma)$ Platz und konstante Zeit.},
+    type=frage
+}
+
+\newglossaryentry{frage-fm-rank-impl}{
+    name={Wie implementiert man rank?},
+    description={Trivial: für jeden Index den Rang speichern, $O(n)$ Platz und $O(1)$ Zeit. Kompakter mit fast konstanter Zeit $O(\log \log_w \sigma)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-fm-count}{
+    name={Wie lange dauert Count im FM-Index?},
+    description={$O(|p|)$ durch iterierte Backward Search.},
+    type=frage
+}
+
+\newglossaryentry{frage-fm-locate}{
+    name={Wie lange dauert Locate naiv, und warum ist das schlecht?},
+    description={$O(n)$, da man LF-Schritte bis zum $\$$ zählt; für lange Texte zu langsam.},
+    type=frage
+}
+
+\newglossaryentry{frage-fm-locate-tradeoff}{
+    name={Welcher Kompromiss löst das Locate-Problem?},
+    description={Nicht für alle Indizes (zu viel Platz) und nicht für keinen (zu langsam), sondern für einige Checkmarks die Position speichern, sodass LF-Ketten kurz bleiben.},
+    type=frage
+}
+
+\newglossaryentry{frage-r-index-what}{
+    name={Was leistet der r-Index?},
+    description={rank und select direkt auf der lauflängenkodierten BWT: $O(r)$ Platz und LF-Mapping in fast konstanter Zeit.},
+    type=frage
+}
+
+\newglossaryentry{frage-r-index-complex}{
+    name={Woraus besteht der r-Index?},
+    description={Aus einem komplizierten Verbund von Bitvektoren, dünn besetzten Bitvektoren, Wavelet-Bäumen und weiteren Hilfsstrukturen.},
+    type=frage
+}
+
+\newglossaryentry{frage-move-advantage}{
+    name={Was ist der Vorteil von MOVE gegenüber dem r-Index?},
+    description={Noch bessere Ergebnisse bei deutlich einfacherem Konzept.},
+    type=frage
+}
+
+\newglossaryentry{frage-move-observation}{
+    name={Welche Beobachtung liegt MOVE zugrunde?},
+    description={Wegen der zentralen BWT-Eigenschaft ist jeder Lauf in $L$ auch ein Lauf in $F$ (dort oft Teil eines längeren Laufs), nur in anderer Reihenfolge.},
+    type=frage
+}
+
+\newglossaryentry{frage-move-fields}{
+    name={Welche vier Werte speichert MOVE pro Lauf?},
+    description={$c$ (Zeichen), $\ell$ (Länge), to-run (Lauf in $L$, in dem der Laufkopf nach einem LF-Schritt landet) und $o_L$ (Offset dort).},
+    type=frage
+}
+
+\newglossaryentry{frage-move-position}{
+    name={Wie wird eine Position in $L$ bei MOVE dargestellt?},
+    description={Als Paar (Laufindex $i$, Offset $o$) mit $0 \le o < \ell_i$.},
+    type=frage
+}
+
+\newglossaryentry{frage-move-vs-lf}{
+    name={Wie unterscheidet sich MOVE vom LF-Mapping?},
+    description={LF startet in $F$, geht horizontal nach $L$ und zurück nach $F$. MOVE startet in $L$, geht zum Lauf in $F$ und horizontal zurück nach $L$; beides führt zum linken Textnachbarn.},
+    type=frage
+}
+
+\newglossaryentry{frage-move-formula}{
+    name={Wie berechnet man $\mathrm{MOVE}(i, o)$?},
+    description={$\mathrm{ff}(i.\text{to-run},\ o + i.o_L)$ und dann Fast-Forward, bis der Offset im Lauf liegt. (Im Skript ist $o - i.o_L$ gedruckt, die Beispielrechnung nutzt aber $+$.)},
+    type=frage
+}
+
+\newglossaryentry{frage-move-ff-why}{
+    name={Wozu braucht MOVE die Fast-Forward-Funktion ff?},
+    description={Nach dem Sprung kann der Offset größer als die Lauflänge sein; ff schiebt die Position in die folgenden Läufe, bis sie in einem Lauf liegt.},
+    type=frage
+}
+
+\newglossaryentry{frage-move-optimal}{
+    name={Ist der einfache MOVE mit Fast-Forward asymptotisch optimal?},
+    description={Nein. Eine Variante mit Laufaufteilung garantiert konstant viele Schritte pro MOVE, ist aber in der Praxis langsamer.},
+    type=frage
+}
+
+\newglossaryentry{frage-example75-bwt}{
+    name={Wie lautet die BWT von $\mathtt{aacaabaaabaa\$}$, und wie viele Läufe hat sie?},
+    description={$\mathtt{aabbac\$aaaaaa}$ mit $r = 6$ Läufen.},
+    type=frage
+}
+
+\newglossaryentry{frage-example75-move}{
+    name={Wie verläuft $\mathrm{MOVE}(6, 5)$ in Beispiel 75?},
+    description={Zuerst $\mathrm{ff}(3, 5)$, dann $\mathrm{ff}(4, 4)$, $\mathrm{ff}(5, 3)$ und schließlich $\mathrm{ff}(6, 2) = (6, 2)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-move-search}{
+    name={Wie zählt man mit MOVE die Vorkommen eines Musters?},
+    description={Backward Search mit oberer und unterer Position: beide per MOVE abbilden, dann laufweise nach unten bzw. oben gehen, bis das nächste Musterzeichen erreicht ist.},
+    type=frage
+}
+
+\newglossaryentry{frage-example75-count}{
+    name={Wie oft kommt $\mathtt{aaba}$ in $\mathtt{aacaabaaabaa\$}$ vor (Beispiel 75)?},
+    description={Zweimal.},
+    type=frage
+}
+
+
+% ============================================================
+% aus sa1_kap4-7_definitionen.tex (16 Eintraege)
+% ============================================================
+
+\newglossaryentry{null-model}{
+    name={null model},
+    description={Ein Zufallsmodell für die betrachteten Objekte ohne Signal; es legt eine Wahrscheinlichkeitsverteilung auf der Objektmenge fest.},
+    type=defi
+}
+
+\newglossaryentry{null-model-alignment}{
+    name={null model for pairwise alignment},
+    description={Gibt für feste Längen $m$ und $n$ jedem Sequenzpaar $(x, y) \in \Sigma^m \times \Sigma^n$ eine Wahrscheinlichkeit.},
+    type=defi
+}
+
+\newglossaryentry{iid-model}{
+    name={i.i.d. model},
+    description={Jede Sequenz entsteht durch unabhängiges Ziehen jedes Zeichens mit gegebenen Häufigkeiten $f_c$; $P(X = x) = \prod_i f_{x[i]}$ und $P((X,Y) = (x,y)) = P(X = x) \cdot P(Y = y)$.},
+    type=defi
+}
+
+\newglossaryentry{p-value}{
+    name={p-value},
+    description={Die Wahrscheinlichkeit, im Nullmodell das beobachtete oder ein noch extremeres Ereignis zu sehen.},
+    type=defi
+}
+
+\newglossaryentry{e-value}{
+    name={e-value},
+    description={Die erwartete Anzahl von Ereignissen im Nullmodell, die gleich oder extremer sind als das beobachtete.},
+    type=defi
+}
+
+\newglossaryentry{bit-score}{
+    name={bit score},
+    description={$B := -\log_2(p)$ für einen p-Wert $p$; ein Bitscore $B \ge b$ hat im Nullmodell Wahrscheinlichkeit $2^{-b}$.},
+    type=defi
+}
+
+\newglossaryentry{char-match-probability}{
+    name={character match probability $p$},
+    description={$p = P(X[i] = Y[j]) = \sum_{c \in \Sigma} f_c^2$; bei Gleichverteilung $1/|\Sigma|$.},
+    type=defi
+}
+
+\newglossaryentry{p0q}{
+    name={$p_0(q)$},
+    description={Wahrscheinlichkeit eines exakten $q$-Gramm-Matches an fester Position: $p_0(q) = p^q$.},
+    type=defi
+}
+
+\newglossaryentry{p1q}{
+    name={$p_1(q)$},
+    description={Wahrscheinlichkeit eines $q$-Gramm-Matches mit höchstens einem Mismatch: $p_1(q) = [p + q(1-p)] \cdot p^{q-1}$.},
+    type=defi
+}
+
+\newglossaryentry{multiple-testing}{
+    name={multiple testing problem},
+    description={An jeder einzelnen Position ist ein zufälliger Treffer unwahrscheinlich, über sehr viele Positionen kann die Wahrscheinlichkeit für mindestens einen Treffer aber groß werden.},
+    type=defi
+}
+
+\newglossaryentry{mu-q}{
+    name={$\mu(q)$},
+    description={Erwartete Anzahl exakter $q$-Gramm-Treffer: $\mu(q) = (m - q + 1)(n - q + 1) \cdot p^q$.},
+    type=defi
+}
+
+\newglossaryentry{pstar-q}{
+    name={$p^*(q)$},
+    description={Wahrscheinlichkeit für mindestens einen $q$-Gramm-Treffer; unter Poisson-Annahme $p^*(q) = 1 - e^{-\mu(q)}$.},
+    type=defi
+}
+
+\newglossaryentry{longest-match}{
+    name={longest exact match $L(x,y)$},
+    description={Die Länge des längsten exakten gemeinsamen Teilworts; $P(L \ge \ell) \approx 1 - e^{-mnp^\ell} \approx mnp^\ell$ für $mnp^\ell \ll 1$.},
+    type=defi
+}
+
+\newglossaryentry{gumbel-distribution}{
+    name={extreme value (Gumbel) distribution},
+    description={Verteilung des lokalen Alignmentscores zufälliger Sequenzen: $P(S \ge t) \approx 1 - e^{-Cmne^{-\lambda t}} \approx Cmne^{-\lambda t}$ mit Konstanten $C, \lambda > 0$, die vom Scoring abhängen.},
+    type=defi
+}
+
+\newglossaryentry{diamond}{
+    name={DIAMOND},
+    description={Modernes Programm zum Alignieren von DNA- oder Proteinsequenzen gegen eine Proteindatenbank: Seed-and-Extend mit doppelter Indizierung von Anfrage und Datenbank, speichereffizient.},
+    type=defi
+}
+
+\newglossaryentry{double-indexing}{
+    name={double indexing},
+    description={Sowohl die Anfrage als auch die Datenbank werden indiziert (Strategie von DIAMOND).},
+    type=defi
+}
+
+
+% ============================================================
+% aus sa1_kap4-7_fragen.tex (16 Eintraege)
+% ============================================================
+
+\newglossaryentry{frage-why-statistics}{
+    name={Warum kann man rohe Alignmentscores nicht direkt vergleichen?},
+    description={Verschiedene Scoring-Schemata sind unterschiedlich skaliert; 67 und 670 sagen nichts darüber, welches Alignment besser ist.},
+    type=frage
+}
+
+\newglossaryentry{frage-central-question}{
+    name={Was ist die zentrale Frage der Signifikanzberechnung?},
+    description={Wie wahrscheinlich ist das beobachtete (oder ein extremeres) Ereignis im Nullmodell?},
+    type=frage
+}
+
+\newglossaryentry{frage-pvalue-vs-evalue}{
+    name={Was ist der Unterschied zwischen p-Wert und e-Wert?},
+    description={Der p-Wert ist eine Wahrscheinlichkeit (mindestens ein solches Ereignis), der e-Wert eine erwartete Anzahl solcher Ereignisse.},
+    type=frage
+}
+
+\newglossaryentry{frage-small-pvalue}{
+    name={Was bedeutet ein kleiner p- oder e-Wert?},
+    description={Die beobachtete Ähnlichkeit ist wahrscheinlich nicht zufällig; der Score ist signifikant.},
+    type=frage
+}
+
+\newglossaryentry{frage-good-pvalues}{
+    name={Welche p-Werte gelten im Skript als gut?},
+    description={Zum Beispiel $10^{-10}$ oder $10^{-20}$.},
+    type=frage
+}
+
+\newglossaryentry{frage-null-no-similarity}{
+    name={Warum zeigt ein hoher Score im Nullmodell keine Homologie an?},
+    description={Die Sequenzen werden unabhängig gezogen; jede gemessene Ähnlichkeit ist Zufall.},
+    type=frage
+}
+
+\newglossaryentry{frage-match-prob-derivation}{
+    name={Warum gilt $p = \sum_c f_c^2$ für die Wahrscheinlichkeit $X[i] = Y[j]$?},
+    description={Beide Zeichen sind mit Wahrscheinlichkeit $f_c \cdot f_c$ gleich $c$, summiert über alle $c \in \Sigma$.},
+    type=frage
+}
+
+\newglossaryentry{frage-hamming1-prob}{
+    name={Wie groß ist die Wahrscheinlichkeit, dass zwei $q$-Gramme genau einen Mismatch haben?},
+    description={$q \cdot (1 - p) \cdot p^{q-1}$: $q$ mögliche Positionen für den Mismatch.},
+    type=frage
+}
+
+\newglossaryentry{frage-mu-derivation}{
+    name={Warum gilt $\mu(q) = (m-q+1)(n-q+1) \cdot p^q$?},
+    description={So viele Positionspaare gibt es für ein $q$-Gramm, und jedes ist mit Wahrscheinlichkeit $p^q$ ein Treffer.},
+    type=frage
+}
+
+\newglossaryentry{frage-pstar-poisson}{
+    name={Wie kommt man auf $p^*(q) = 1 - e^{-\mu(q)}$?},
+    description={Annahme: Die Trefferzahl ist Poisson-verteilt mit Erwartung $\mu(q)$. Dann ist $P(N = 0) \approx e^{-\mu(q)}$ und $p^* = 1 - P(N = 0)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-pstar-problem}{
+    name={Warum ist die Poisson-Annahme für $q$-Gramm-Treffer nicht exakt?},
+    description={Viele mögliche $q$-Gramme überlappen sich und sind daher nicht unabhängig.},
+    type=frage
+}
+
+\newglossaryentry{frage-longest-match-takehome}{
+    name={Wie hängt die Wahrscheinlichkeit für einen exakten Match der Länge $\ell$ von $mn$ und $\ell$ ab?},
+    description={Sie wächst linear mit der Suchraumgröße $mn$ und fällt exponentiell mit der Matchlänge $\ell$.},
+    type=frage
+}
+
+\newglossaryentry{frage-gumbel-conditions}{
+    name={Unter welchen Bedingungen gilt die Gumbel-Formel auch für lokale Alignments mit Gaps?},
+    description={Die Gapkosten müssen ausreichend hoch sein, und der erwartete Score zweier zufälliger Zeichen muss negativ sein.},
+    type=frage
+}
+
+\newglossaryentry{frage-gumbel-constants}{
+    name={Wovon hängen die Konstanten $C$ und $\lambda$ der Gumbel-Verteilung ab?},
+    description={Vom Scoring-Schema (Scorematrix und Gapkosten).},
+    type=frage
+}
+
+\newglossaryentry{frage-diamond-why}{
+    name={Warum ist DIAMOND so viel schneller als BLAST?},
+    description={Seed-and-Extend mit doppelter Indizierung von Anfrage und Datenbank und speichereffizient ohne Cache-Misses; bis zu mehrere tausend Mal schneller.},
+    type=frage
+}
+
+\newglossaryentry{frage-diamond-when}{
+    name={Wann lohnt sich DIAMOND besonders?},
+    description={Wenn viele Anfragen gesucht werden, z.\,B. in Metagenomstudien oder All-gegen-all-Proteinvergleichen.},
+    type=frage
+}
+
+
+% ============================================================
+% aus sa1_kap8-11_definitionen.tex (42 Eintraege)
+% ============================================================
+
+\newglossaryentry{generalized-tree-alignment-problem}{
+    name={generalized tree alignment problem},
+    description={Gegeben nur die Sequenzen $s_1, \dots, s_k$: Finde einen Baum $T$, Sequenzen für seine inneren Knoten und ein multiples Alignment mit minimalen Baumkosten.},
+    type=defi
+}
+
+\newglossaryentry{sequence-space}{
+    name={sequence space},
+    description={Der vollständige gewichtete Graph, dessen Knoten alle Sequenzen aus $\Sigma^*$ sind und dessen Kantengewichte die Edit-Distanzen sind.},
+    type=defi
+}
+
+\newglossaryentry{steiner-tree}{
+    name={Steiner tree},
+    description={Für eine endliche Knotenmenge $V'$ ein Baum mit Knotenmenge $V'' \supseteq V'$ und minimalem Gesamtkantengewicht.},
+    type=defi
+}
+
+\newglossaryentry{steiner-node}{
+    name={Steiner node},
+    description={Ein zusätzlicher Knoten eines Steinerbaums, der nicht zu den gegebenen Knoten gehört (im Sequenzraum: eine erschlossene Sequenz).},
+    type=defi
+}
+
+\newglossaryentry{progressive-alignment}{
+    name={progressive alignment},
+    description={Schnelle Heuristik für MSA: Sequenzen bzw. Alignments werden nacheinander zu einem wachsenden Alignment hinzugefügt, z.\,B. die ähnlichsten zuerst.},
+    type=defi
+}
+
+\newglossaryentry{guide-tree}{
+    name={alignment guide tree},
+    description={Ein gewurzelter Baum, entlang dessen Ästen beim progressiven Alignment bottom-up und gierig Alignments für die inneren Knoten gebildet werden; keine globale Zielfunktion.},
+    type=defi
+}
+
+\newglossaryentry{once-a-gap}{
+    name={once a gap, always a gap},
+    description={Begriff von Feng und Doolittle: Bei progressivem Alignment können frühe Fehler (Gaps) später nicht mehr korrigiert werden.},
+    type=defi
+}
+
+\newglossaryentry{aligning-two-alignments}{
+    name={aligning two alignments},
+    description={Paarweises Alignment zweier fester Alignments, bei dem nicht Zeichen, sondern Alignmentspalten aligniert werden.},
+    type=defi
+}
+
+\newglossaryentry{column-column-cost}{
+    name={column-column cost $\mathrm{cost}(A_i, B_j)$},
+    description={Die Summe der Kosten aller Zeichenpaare zwischen Spalte $A_i$ ($k_A$ Zeilen) und Spalte $B_j$ ($k_B$ Zeilen): $\sum_{p,q} \mathrm{cost}(A_i[p], B_j[q])$.},
+    type=defi
+}
+
+\newglossaryentry{column-count-vector}{
+    name={alignment column as count vector},
+    description={Darstellung einer Spalte als $(a_{c_1}, \dots, a_{c_\sigma}, a_-)$ mit den Anzahlen jedes Zeichens; dann $\mathrm{cost}(A_i, B_j) = \sum_{c,c'} a_c b_{c'} \mathrm{cost}(c, c')$.},
+    type=defi
+}
+
+\newglossaryentry{clustal}{
+    name={Clustal},
+    description={Programmfamilie (Clustal V, W, X, $\Omega$) für progressives MSA entlang eines Leitbaums: paarweise Scores, Neighbor Joining, progressives Alignment.},
+    type=defi
+}
+
+\newglossaryentry{neighbor-joining}{
+    name={Neighbor Joining},
+    description={Verfahren (Saitou und Nei), das aus paarweisen Distanzen einen Baum berechnet; Clustal nutzt es für den Leitbaum.},
+    type=defi
+}
+
+\newglossaryentry{upgma}{
+    name={UPGMA},
+    description={Clusterverfahren zur Baumkonstruktion aus einer Distanzmatrix; MUSCLE nutzt es (alternativ Neighbor Joining).},
+    type=defi
+}
+
+\newglossaryentry{t-coffee}{
+    name={T-COFFEE},
+    description={MSA-Programm in drei Schritten: primäre Bibliothek, positionsspezifische (erweiterte) Bibliothek, progressive Heuristik.},
+    type=defi
+}
+
+\newglossaryentry{primary-library}{
+    name={primary library (T-COFFEE)},
+    description={Eine Sammlung beliebiger (auch widersprüchlicher) lokaler und globaler Alignments der Sequenzen, standardmäßig von Clustal W erzeugt.},
+    type=defi
+}
+
+\newglossaryentry{position-specific-library}{
+    name={position-specific (extended) library (T-COFFEE)},
+    description={Gibt für jedes Paar alignierter Positionen ein Gewicht an, nämlich wie viele Alignments der primären Bibliothek dieses Paar stützen; ohne Substitutionsmatrix.},
+    type=defi
+}
+
+\newglossaryentry{maximum-weight-alignment}{
+    name={maximum weight alignment},
+    description={Ein Alignment, das das Gesamtgewicht der enthaltenen Positionspaare maximiert; rechnerisch schwer, daher nutzt T-COFFEE eine Heuristik.},
+    type=defi
+}
+
+\newglossaryentry{muscle}{
+    name={MUSCLE},
+    description={Multiple Sequence Comparison by Log-Expectation (Edgar): iteriertes progressives MSA in drei Stufen (Draft progressive, Improved progressive, Refinement).},
+    type=defi
+}
+
+\newglossaryentry{fractional-identity}{
+    name={fractional identity},
+    description={Ähnlichkeitsmaß zweier Sequenzen: der Anteil identischer Positionen in ihrem Alignment.},
+    type=defi
+}
+
+\newglossaryentry{kmer-distance}{
+    name={$k$-mer distance (MUSCLE)},
+    description={Schnelles, ungefähres Distanzmaß aus $k$-mer-Zählungen, das MUSCLE in Stufe 1 ohne Alignment nutzt.},
+    type=defi
+}
+
+\newglossaryentry{kimura-distance}{
+    name={Kimura distance},
+    description={Genaueres Distanzmaß, das ein Alignment voraussetzt; MUSCLE berechnet damit in Stufe 2 einen besseren Baum.},
+    type=defi
+}
+
+\newglossaryentry{restricted-partitioning}{
+    name={tree-dependent restricted partitioning},
+    description={Verfeinerung in MUSCLE Stufe 3: Eine Baumkante löschen (Bipartition), beide Teilalignments extrahieren, neu gegeneinander alignieren und bei besserem SP-Score übernehmen.},
+    type=defi
+}
+
+\newglossaryentry{bipartition}{
+    name={bipartition},
+    description={Zerlegung der Sequenzen in zwei disjunkte Teilmengen durch Löschen einer Baumkante.},
+    type=defi
+}
+
+\newglossaryentry{genome-assembly-informal}{
+    name={genome assembly (informal)},
+    description={Gegeben eine (meist große) Menge von DNA-Sequenzier-Reads: Finde eine Genomsequenz (bzw. mehrere Chromosomen), die alle Reads enthält.},
+    type=defi
+}
+
+\newglossaryentry{shortest-common-superstring}{
+    name={shortest common superstring (scs)},
+    description={Für eine Menge $S$ von Strings eine kürzeste Sequenz $g$, die jedes $s \in S$ als Teilwort enthält; NP-schwer.},
+    type=defi
+}
+
+\newglossaryentry{sequencing-read}{
+    name={sequencing read},
+    description={Ein vom Sequenziergerät gelesenes Stück DNA; es ist nicht bekannt, von welchem Strang es stammt, und es kann Fehler enthalten.},
+    type=defi
+}
+
+\newglossaryentry{olc}{
+    name={Overlap, Layout, Consensus (OLC)},
+    description={Klassisches Assembly-Schema: Overlaps aller Readpaare berechnen, im Overlap-Graphen Contigs auswählen, für jedes Contig einen Konsensus bilden.},
+    type=defi
+}
+
+\newglossaryentry{overlap-phase}{
+    name={overlap phase},
+    description={Berechnet für alle Paare $(s_i, s_j)$ und $(s_i, \overleftarrow{s_j})$ (Revers-Komplement) mit Free-End-Gap-Alignment die Overlaps und behält nur gut bewertete in der Menge $O$.},
+    type=defi
+}
+
+\newglossaryentry{overlap-graph}{
+    name={overlap graph $G(S, O)$},
+    description={Gewichteter Graph mit zwei Knoten $s^t$ (tail) und $s^h$ (head) pro Read, einer gerichteten Read-Kante dazwischen und ungerichteten Overlap-Kanten zwischen überlappenden Read-Enden.},
+    type=defi
+}
+
+\newglossaryentry{read-edge}{
+    name={read edge},
+    description={Gerichtete Kante von $s^t$ nach $s^h$ mit Gewicht $l(s)$, der Länge des Reads.},
+    type=defi
+}
+
+\newglossaryentry{overlap-edge}{
+    name={overlap edge},
+    description={Ungerichtete Kante zwischen zwei überlappenden Read-Enden mit Gewicht $-\mathrm{ovl}(o)$ (negative Overlaplänge).},
+    type=defi
+}
+
+\newglossaryentry{layout-phase}{
+    name={layout phase},
+    description={Baut den Overlap-Graphen und extrahiert disjunkte lange Pfade (z.\,B. mit einer Spannbaum-Heuristik), die zusammenhängenden Chromosomenregionen entsprechen.},
+    type=defi
+}
+
+\newglossaryentry{contig}{
+    name={contig},
+    description={Eine zusammenhängende, assemblierte Region eines Chromosoms (ein langer Pfad im Overlap- bzw. de-Bruijn-Graphen).},
+    type=defi
+}
+
+\newglossaryentry{consensus-phase}{
+    name={consensus phase},
+    description={Berechnet für jedes Contig eine Konsensussequenz, meist durch multiples Alignment der Reads entlang seines Pfads.},
+    type=defi
+}
+
+\newglossaryentry{mate-pairs}{
+    name={mate pairs / paired-end reads},
+    description={Read-Paare mit bekanntem ungefähren Abstand und bekannter relativer Orientierung auf dem Chromosom; nützlich als zusätzliche Kanten oder zur Fehlerkorrektur.},
+    type=defi
+}
+
+\newglossaryentry{dbg-assembly}{
+    name={assembly using de Bruijn graphs},
+    description={Assembly-Ansatz für viele kurze Reads: de-Bruijn-Subgraph aller $k$-mere (inkl. Revers-Komplemente), Bereinigung, nicht-verzweigende Pfade als Contigs.},
+    type=defi
+}
+
+\newglossaryentry{coverage}{
+    name={coverage},
+    description={Wie oft eine Region (bzw. ein $k$-mer) von Reads abgedeckt wird; Bereiche mit geringer Abdeckung werden aus dem de-Bruijn-Graphen entfernt.},
+    type=defi
+}
+
+\newglossaryentry{bubble}{
+    name={bubble (in a de Bruijn graph)},
+    description={Kleine Verzweigung, die sich gleich wieder schließt und oft von Sequenzierfehlern stammt; wird beim Bereinigen \quotedblbase{}flachgedrückt\textquotedblleft{}.},
+    type=defi
+}
+
+\newglossaryentry{hybrid-assembly}{
+    name={hybrid assembly},
+    description={Assembly, die viele kurze, sehr genaue Reads mit weniger langen Reads (PacBio, Oxford Nanopore) kombiniert.},
+    type=defi
+}
+
+\newglossaryentry{gap-filling}{
+    name={gap filling and assembly upgrade},
+    description={Hybride Strategie: Short Reads mit de-Bruijn-Graphen assemblieren, dann die Contigs mit Long Reads verbinden.},
+    type=defi
+}
+
+\newglossaryentry{long-read-read-correction}{
+    name={long read only with read error correction},
+    description={Hybride Strategie: Short Reads auf Long Reads mappen, um deren Fehler zu korrigieren, dann die korrigierten Long Reads per OLC assemblieren.},
+    type=defi
+}
+
+\newglossaryentry{long-read-genome-correction}{
+    name={long read only with genome correction},
+    description={Hybride Strategie: Long Reads per OLC assemblieren, dann Short Reads auf das Genom mappen, um Fehler zu korrigieren.},
+    type=defi
+}
+
+
+% ============================================================
+% aus sa1_kap8-11_fragen.tex (57 Eintraege)
+% ============================================================
+
+\newglossaryentry{frage-generalized-difference}{
+    name={Was unterscheidet das verallgemeinerte Baumalignment vom normalen?},
+    description={Der Baum ist nicht gegeben, sondern wird mit optimiert.},
+    type=frage
+}
+
+\newglossaryentry{frage-generalized-naive}{
+    name={Wie könnte man das verallgemeinerte Baumalignment naiv lösen, und warum geht das nicht?},
+    description={Sankoff für alle Baumtopologien ausführen; es gibt aber exponentiell viele Topologien in $k$.},
+    type=frage
+}
+
+\newglossaryentry{frage-generalized-steiner}{
+    name={Als welches Graphproblem lässt sich das verallgemeinerte Baumalignment formulieren?},
+    description={Als Steinerbaum-Problem im Sequenzraum (Knoten = alle Sequenzen, Gewichte = Edit-Distanzen).},
+    type=frage
+}
+
+\newglossaryentry{frage-figure83}{
+    name={Welchen Steinerbaum zeigt Abbildung 8.3 für $\mathtt{AA}$, $\mathtt{CA}$, $\mathtt{AT}$, $\mathtt{GC}$?},
+    description={Einen Baum mit dem zusätzlichen Steinerknoten $\mathtt{AC}$ und Gesamtkosten 4.},
+    type=frage
+}
+
+\newglossaryentry{frage-generalized-practice}{
+    name={Wie erfolgreich sind Verfahren für das verallgemeinerte Baumalignment in der Praxis?},
+    description={Nur sehr begrenzt; der Ansatz ist elegant, aber praktisch nicht machbar.},
+    type=frage
+}
+
+\newglossaryentry{frage-progressive-simplest}{
+    name={Wie funktioniert progressives Alignment in der einfachsten Version?},
+    description={$s_1$ und $s_2$ alignieren, dann $s_3$ hinzufügen, dann $s_4$ usw.},
+    type=frage
+}
+
+\newglossaryentry{frage-progressive-order}{
+    name={In welcher Reihenfolge fügt man beim progressiven Alignment meist Sequenzen hinzu?},
+    description={Die ähnlichsten zuerst, damit man mit einem gut gestützten, fehlerfreien Alignment beginnt.},
+    type=frage
+}
+
+\newglossaryentry{frage-progressive-vs-tree}{
+    name={Was unterscheidet progressives Alignment entlang eines Leitbaums vom Baumalignment?},
+    description={Es optimiert keine globale Zielfunktion, sondern weist den inneren Knoten gierig bottom-up multiple Alignments zu.},
+    type=frage
+}
+
+\newglossaryentry{frage-progressive-advantages}{
+    name={Welche Vorteile hat progressives Alignment?},
+    description={Effizient ($O(n^2 k^2)$); frühe Schritte alignieren ähnliche Sequenzen mit wenigen Fehlern; familienspezifische Motive werden früh erkannt.},
+    type=frage
+}
+
+\newglossaryentry{frage-progressive-time}{
+    name={Welche Laufzeit haben die meisten progressiven Verfahren?},
+    description={Quadratisch: $O(n^2 k^2)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-progressive-disadv-errors}{
+    name={Was ist der erste Nachteil progressiven Alignments?},
+    description={Frühe Fehler können nicht mehr korrigiert werden, auch wenn spätere Sequenzen es nahelegen (\quotedblbase{}once a gap, always a gap\textquotedblleft{}).},
+    type=frage
+}
+
+\newglossaryentry{frage-progressive-disadv-objective}{
+    name={Was ist der zweite Nachteil progressiven Alignments?},
+    description={Es gibt keine globale Zielfunktion; die Qualität des Ergebnisses ist daher schwer zu bewerten.},
+    type=frage
+}
+
+\newglossaryentry{frage-progressive-disadv-tree}{
+    name={Was ist der dritte Nachteil progressiven Alignments?},
+    description={Es braucht vorab einen Leitbaum, und Fehler darin wirken sich stark aus; Henne-Ei-Problem, da MSAs oft zur Baumberechnung dienen.},
+    type=frage
+}
+
+\newglossaryentry{frage-figure85}{
+    name={Was zeigt Abbildung 8.5 (\texttt{A-CG}/\texttt{ACG-} gegen \texttt{ATTG})?},
+    description={Bottom-up lässt sich lokal nicht entscheiden, welche Variante richtig ist; erst der Rest des Baums zeigt, dass die zweite wahrscheinlich stimmt.},
+    type=frage
+}
+
+\newglossaryentry{frage-align-alignments-why}{
+    name={Warum muss man beim progressiven Alignment zwei Alignments alignieren können?},
+    description={Weil an inneren Knoten des Leitbaums zwei Teilalignments (oder Sequenz und Alignment) zusammengeführt werden.},
+    type=frage
+}
+
+\newglossaryentry{frage-align-alignments-how}{
+    name={Wie aligniert man zwei Alignments?},
+    description={Wie zwei Sequenzen per DP, nur sind die Einheiten Alignmentspalten, bewertet mit einem Spalten-gegen-Spalten-Score.},
+    type=frage
+}
+
+\newglossaryentry{frage-column-cost-example}{
+    name={Was kostet das Alignieren der Spalten $(\mathtt{A}, \mathtt{G}, \mathtt{T}, -)$ und $(\mathtt{A}, \mathtt{G})$ bei Einheitskosten?},
+    description={$0 + 1 + 1 + 0 + 1 + 1 + 1 + 1 = 6$ (Summe über alle 8 Zeichenpaare).},
+    type=frage
+}
+
+\newglossaryentry{frage-align-alignments-time}{
+    name={Welche Laufzeit hat das Alignieren zweier Alignments, und warum?},
+    description={$O(n_A n_B k_A k_B)$: $n_A n_B$ Zellen, und jede Spaltenbewertung summiert über $k_A k_B$ Paare.},
+    type=frage
+}
+
+\newglossaryentry{frage-align-alignments-faster}{
+    name={Wie beschleunigt man das Alignieren zweier Alignments auf $O(n_A n_B)$?},
+    description={Bei konstantem Alphabet Spalten als Zählvektoren speichern; dann ist der Spaltenscore $\sum_{c,c'} a_c b_{c'} \mathrm{cost}(c,c')$ in konstanter Zeit.},
+    type=frage
+}
+
+\newglossaryentry{frage-align-alignments-affine}{
+    name={Was ist das Problem mit affinen Gapkosten beim Alignieren zweier Alignments?},
+    description={Die exakte Behandlung ist NP-schwer (Kececioglu und Starrett); man nutzt Heuristiken.},
+    type=frage
+}
+
+\newglossaryentry{frage-clustal-versions}{
+    name={Welche Versionen von Clustal gibt es?},
+    description={Clustal V, Clustal W, Clustal X (mit X-Windows-Oberfläche) und Clustal $\Omega$.},
+    type=frage
+}
+
+\newglossaryentry{frage-clustal-steps}{
+    name={Welche drei Schritte führt Clustal aus?},
+    description={(1) Alle paarweisen optimalen Alignmentscores $s(s_i, s_j)$, (2) Leitbaum per Neighbor Joining, (3) progressives Alignment entlang des Baums.},
+    type=frage
+}
+
+\newglossaryentry{frage-clustal-success}{
+    name={Warum ist Clustal $\Omega$ so erfolgreich?},
+    description={Viel Expertenwissen (passende Scorematrizen, affine Gaps), daher schnell und oft besser als rein theoretisch optimierte Alignments, plus einfache Bedienung.},
+    type=frage
+}
+
+\newglossaryentry{frage-tcoffee-steps}{
+    name={Welche drei Phasen hat T-COFFEE?},
+    description={(1) Primäre Bibliothek von Alignments, (2) positionsspezifische Bibliothek mit Gewichten für Positionspaare, (3) progressive Heuristik statt Maximum-Weight-Alignment.},
+    type=frage
+}
+
+\newglossaryentry{frage-tcoffee-primary-content}{
+    name={Was kann die primäre Bibliothek von T-COFFEE enthalten?},
+    description={Beliebige, auch widersprüchliche Alignments: optimale globale/lokale, suboptimale lokale, heuristische MSAs, mit verschiedenen Scorings; standardmäßig von Clustal W.},
+    type=frage
+}
+
+\newglossaryentry{frage-tcoffee-weight}{
+    name={Was bedeutet das Gewicht eines Positionspaars in der erweiterten Bibliothek von T-COFFEE?},
+    description={Wie viele Alignments der primären Bibliothek diese Paarung stützen.},
+    type=frage
+}
+
+\newglossaryentry{frage-tcoffee-no-matrix}{
+    name={Welchen Vorteil hat es, dass T-COFFEE in Phase 2 keine Substitutionsmatrix nutzt?},
+    description={Die verschiedenen Scoring-Schemata der primären Bibliothek behalten ihren Einfluss auf das Ergebnis.},
+    type=frage
+}
+
+\newglossaryentry{frage-tcoffee-heuristic}{
+    name={Warum berechnet T-COFFEE nicht direkt ein Maximum-Weight-Alignment?},
+    description={Das ist rechnerisch schwer; daher eine progressive Heuristik.},
+    type=frage
+}
+
+\newglossaryentry{frage-muscle-name}{
+    name={Wofür steht MUSCLE?},
+    description={Multiple Sequence Comparison by Log-Expectation.},
+    type=frage
+}
+
+\newglossaryentry{frage-muscle-stages}{
+    name={Welche drei Stufen hat MUSCLE?},
+    description={Draft progressive, Improved progressive, Refinement; nach jeder Stufe liegt ein MSA vor.},
+    type=frage
+}
+
+\newglossaryentry{frage-muscle-stage1}{
+    name={Was passiert in MUSCLE Stufe 1?},
+    description={Ähnlichkeiten per $k$-mer-Zählung oder Fractional Identity, Distanzmatrix $D_1$, Baum $T_1$ per UPGMA oder NJ, progressives Alignment $MSA_1$.},
+    type=frage
+}
+
+\newglossaryentry{frage-muscle-stage2}{
+    name={Was passiert in MUSCLE Stufe 2?},
+    description={Kimura-Distanzen aus $MSA_1$, neuer Baum $T_2$ per UPGMA, Vergleich mit $T_1$; nur geänderte Teilbäume werden neu aligniert ($MSA_2$). Kann iteriert werden.},
+    type=frage
+}
+
+\newglossaryentry{frage-muscle-stage2-why}{
+    name={Warum berechnet MUSCLE in Stufe 2 einen neuen Baum?},
+    description={Die $k$-mer-Distanz aus Stufe 1 ist ungenau und liefert einen suboptimalen Baum; die Kimura-Distanz ist genauer, braucht aber ein Alignment.},
+    type=frage
+}
+
+\newglossaryentry{frage-muscle-stage2-stop}{
+    name={Wann stoppt die Iteration in MUSCLE Stufe 2?},
+    description={Wenn die Anzahl geänderter Knoten zwischen den Bäumen nicht mehr sinkt (Konvergenz).},
+    type=frage
+}
+
+\newglossaryentry{frage-muscle-stage3}{
+    name={Was passiert in MUSCLE Stufe 3?},
+    description={Eine Kante von $T_2$ löschen (Bipartition), beide Teilalignments extrahieren (reine Gap-Spalten weg), gegeneinander neu alignieren, übernehmen, wenn der SP-Score steigt; bis zur Konvergenz.},
+    type=frage
+}
+
+\newglossaryentry{frage-muscle-stage3-order}{
+    name={In welcher Reihenfolge besucht MUSCLE in Stufe 3 die Kanten, und welchen Effekt hat das?},
+    description={Nach abnehmendem Abstand von der Wurzel: zuerst einzelne Sequenzen, dann eng verwandte Gruppen neu alignieren.},
+    type=frage
+}
+
+\newglossaryentry{frage-assembly-why-important}{
+    name={Warum bleibt Genomassemblierung wichtig?},
+    description={Solange man Chromosomen nicht in einem Stück von Telomer zu Telomer sequenzieren kann, muss man sie aus Reads zusammensetzen.},
+    type=frage
+}
+
+\newglossaryentry{frage-assembly-informal-problem}{
+    name={Was ist das Problem an der informellen Definition der Genomassemblierung?},
+    description={Sie ist unterbestimmt: Es ist nicht gesagt, wie genau das Genom mit den Reads zusammenhängt und welche Eigenschaften es haben soll.},
+    type=frage
+}
+
+\newglossaryentry{frage-scs-unrealistic}{
+    name={Warum ist die Shortest-Common-Superstring-Version unrealistisch?},
+    description={Reads sind nicht fehlerfrei, und manche Genomregionen sind gar nicht abgedeckt, sodass Lücken entstehen.},
+    type=frage
+}
+
+\newglossaryentry{frage-scs-complexity}{
+    name={Wie schwer ist das Shortest-Common-Superstring-Problem?},
+    description={NP-schwer (Maier und Storer, 1977); robustere Varianten sind noch schwerer. Daher Heuristiken.},
+    type=frage
+}
+
+\newglossaryentry{frage-assembly-two-approaches}{
+    name={Welche zwei wichtigsten heuristischen Assembly-Ansätze behandelt das Skript?},
+    description={Overlap-Layout-Consensus (OLC) und Assembly mit de-Bruijn-Graphen.},
+    type=frage
+}
+
+\newglossaryentry{frage-olc-reverse}{
+    name={Warum vergleicht man in der Overlap-Phase auch $s_i$ mit $\overleftarrow{s_j}$?},
+    description={Man sieht einem Read nicht an, von welchem DNA-Strang er stammt; beide Orientierungen müssen getestet werden.},
+    type=frage
+}
+
+\newglossaryentry{frage-olc-overlap-method}{
+    name={Mit welchem Alignment berechnet man in OLC die Overlaps?},
+    description={Mit Free-End-Gap-Alignment, meist mit einem Filter, sodass nur substantielle Overlaps mit hohem Score bleiben.},
+    type=frage
+}
+
+\newglossaryentry{frage-overlap-graph-vertices}{
+    name={Welche Knoten und Kanten hat der Overlap-Graph?},
+    description={Pro Read zwei Knoten ($s^t$, $s^h$) mit gerichteter Read-Kante (Gewicht $l(s)$); pro Overlap eine ungerichtete Kante zwischen den Read-Enden (Gewicht $-\mathrm{ovl}(o)$).},
+    type=frage
+}
+
+\newglossaryentry{frage-layout-contigs}{
+    name={Wie erhält man in der Layout-Phase die Contigs?},
+    description={Durch Extraktion disjunkter langer Pfade aus dem Overlap-Graphen, oft mit einer Spannbaum-Heuristik.},
+    type=frage
+}
+
+\newglossaryentry{frage-consensus-how}{
+    name={Wie berechnet man in der Consensus-Phase die Contig-Sequenz?},
+    description={Meist durch ein multiples Alignment der Reads entlang des Contig-Pfads.},
+    type=frage
+}
+
+\newglossaryentry{frage-mate-pairs-use}{
+    name={Wie nutzt man Mate Pairs bzw. Paired-End-Reads beim Assembly?},
+    description={Als zusätzliche Kanten im Overlap-Graphen oder als Heuristik zur Fehlerkorrektur in der Nachbearbeitung.},
+    type=frage
+}
+
+\newglossaryentry{frage-olc-time}{
+    name={Welche Laufzeit und welchen Platz hat die Overlap-Phase für $k$ Reads der Länge $\le n$?},
+    description={$O(k^2 n^2)$ Zeit und $O(k^2 + n)$ Platz: $O(k^2)$ Free-End-Gap-Alignments mit je $O(n^2)$ Zeit und $O(n)$ Platz.},
+    type=frage
+}
+
+\newglossaryentry{frage-olc-memory-problem}{
+    name={Warum ist OLC für große (z.\,B. eukaryotische) Datensätze schwierig?},
+    description={Der Overlap-Graph muss komplett im Speicher liegen: zwei Knoten pro Read und potenziell quadratisch viele Kanten.},
+    type=frage
+}
+
+\newglossaryentry{frage-dbg-motivation}{
+    name={Warum wurde Assembly mit de-Bruijn-Graphen entwickelt?},
+    description={Next-Generation-Sequencing lieferte Hunderte Millionen bis Milliarden kurze Reads, für die der Overlap-Graph zu viel Speicher brauchte.},
+    type=frage
+}
+
+\newglossaryentry{frage-dbg-memory}{
+    name={Welchen Vorteil hat de-Bruijn-Assembly beim Speicher?},
+    description={Der Speicherbedarf hängt nicht von der Datengröße (Anzahl Reads) ab, sondern von der Anzahl verschiedener $k$-mere.},
+    type=frage
+}
+
+\newglossaryentry{frage-dbg-reverse}{
+    name={Warum nimmt man bei de-Bruijn-Assembly auch die $k$-mere der Revers-Komplemente auf?},
+    description={Weil unbekannt ist, von welchem DNA-Strang ein Read stammt.},
+    type=frage
+}
+
+\newglossaryentry{frage-dbg-cleaning}{
+    name={Wie wird der de-Bruijn-Graph vor der Contig-Ausgabe bereinigt?},
+    description={Schlecht abgedeckte Bereiche werden entfernt und kleine Bubbles (oft Sequenzierfehler) flachgedrückt.},
+    type=frage
+}
+
+\newglossaryentry{frage-dbg-contigs}{
+    name={Was wird bei de-Bruijn-Assembly als Contig ausgegeben?},
+    description={Lange nicht-verzweigende Pfade.},
+    type=frage
+}
+
+\newglossaryentry{frage-hybrid-motivation}{
+    name={Warum entstand hybride Assembly?},
+    description={Mit Long-Read-Sequenzierung (PacBio, ONT) gibt es oft zwei Datensätze: viele genaue Short Reads und weniger Long Reads, die beim Layout helfen.},
+    type=frage
+}
+
+\newglossaryentry{frage-hybrid-strategies}{
+    name={Welche drei hybriden Strategien gibt es?},
+    description={Gap Filling (Short-Read-Contigs mit Long Reads verbinden), Long Reads mit Short Reads korrigieren und per OLC assemblieren, Long Reads assemblieren und das Genom mit Short Reads korrigieren.},
+    type=frage
+}
+
+\newglossaryentry{frage-long-reads-haplotypes}{
+    name={Wofür werden sehr lange Reads zunehmend genutzt?},
+    description={Um die beiden Haplotypen eines diploiden Genoms getrennt zu assemblieren, z.\,B. für Populationsgenomik und Krankheitsassoziationen.},
+    type=frage
+}
+
+
+% ============================================================
+% aus sa_algorithmen_fragen.tex (89 Eintraege)
+% ============================================================
+
+\newglossaryentry{alg-p-significance}{
+    name={Womit bewertet man, ob ein lokaler Alignmentscore zufällig ist?},
+    description={Mit p-Wert bzw. e-Wert im Nullmodell; lokale Scores folgen näherungsweise einer Gumbel-Verteilung.},
+    type=frage
+}
+
+\newglossaryentry{alg-l-diamond}{
+    name={Wie viel schneller ist DIAMOND als BLAST, und warum?},
+    description={Bei vielen Anfragen mehrere tausend Mal: Doppelte Indizierung von Anfrage und Datenbank und speichereffizient (wenige Cache-Misses).},
+    type=frage
+}
+
+\newglossaryentry{alg-e-pvalue-input}{
+    name={Was braucht man, um einen p-Wert für einen Alignmentscore anzugeben?},
+    description={Ein Nullmodell (z.\,B. i.i.d. mit Zeichenhäufigkeiten $f_c$), die Sequenzlängen $m$, $n$ und für lokale Alignments die Konstanten $C$, $\lambda$ des Scoring-Schemas.},
+    type=frage
+}
+
+\newglossaryentry{alg-p-search-schemes}{
+    name={Wie macht man Approximate String Matching mit einem Textindex effizient?},
+    description={Mit Search Schemes (z.\,B. Pigeonhole oder MinU) und bidirektionalen Indizes, die Treffer nach links und rechts erweitern können.},
+    type=frage
+}
+
+\newglossaryentry{alg-p-pigeonhole}{
+    name={Welche Idee steckt hinter dem Pigeonhole-Search-Scheme?},
+    description={Das Muster wird in $k+1$ Teile zerlegt; bei höchstens $k$ Fehlern passt mindestens ein Teil exakt. Jede Suche startet exakt mit einem Teil und erweitert dann mit Backtracking.},
+    type=frage
+}
+
+\newglossaryentry{alg-l-minu-vs-pigeonhole}{
+    name={Warum ist MinU effizienter als das Pigeonhole-Scheme?},
+    description={Die Fehlerschranken $(L[i], U[i])$ wachsen langsamer, also gibt es weniger Backtracking; MinU ist trotzdem verlustfrei.},
+    type=frage
+}
+
+\newglossaryentry{alg-e-search-scheme}{
+    name={Woraus besteht ein Search Scheme formal?},
+    description={Aus Suchen $S = (\pi, L, U)$: Reihenfolge $\pi$ der Musterteile und untere/obere Fehlerschranken $L[i]$, $U[i]$ nach den ersten $i$ Teilen.},
+    type=frage
+}
+
+\newglossaryentry{alg-p-score-matrix-choice}{
+    name={Welche Scorematrizen nutzt man typischerweise für Proteinalignments?},
+    description={Log-Odds-Matrizen wie PAM($t$) und BLOSUM($s$); BLOSUM ist am weitesten verbreitet.},
+    type=frage
+}
+
+\newglossaryentry{alg-p-transmembrane}{
+    name={Womit erhöht man die Sensitivität bei der Suche nach homologen Transmembranproteinen?},
+    description={Mit einem bipartiten, positionsspezifischen Scoring: nicht-symmetrische SLIM-Matrix in TM-Helices der Anfrage, BLOSUM sonst.},
+    type=frage
+}
+
+\newglossaryentry{alg-e-log-odds-input}{
+    name={Was braucht man, um eine Log-Odds-Scorematrix zu berechnen?},
+    description={Beobachtete Paarhäufigkeiten $M^t(a,b)$ homologer Positionen für eine Zeitspanne $t$ und Hintergrundhäufigkeiten $\pi_a$; dann $\mathrm{score}(a,b) = \log \frac{M^t(a,b)}{\pi_a \pi_b}$.},
+    type=frage
+}
+
+\newglossaryentry{alg-e-slim-input}{
+    name={Was braucht man zusätzlich für eine nicht-symmetrische Matrix wie SLIM?},
+    description={Zwei verschiedene Hintergrundverteilungen: $\tau$ für die Anfrage (z.\,B. Transmembran) und $\pi$ für die Datenbank: $\log \frac{M(a,b)}{\tau_a \pi_b}$.},
+    type=frage
+}
+
+\newglossaryentry{alg-l-position-specific}{
+    name={Ändert ein positionsspezifischer Score die Laufzeit des Alignments?},
+    description={Nein, der Algorithmus bleibt gleich; man ersetzt nur $\mathrm{score}(x[i], y[j])$ durch $\mathrm{score}(i, j)$.},
+    type=frage
+}
+
+\newglossaryentry{alg-p-rna}{
+    name={Mit welchem Algorithmus sagt man eine einfache RNA-Sekundärstruktur mit maximalem Basenpaar-Score voraus?},
+    description={Mit dem Nussinov-Algorithmus (DP auf Teilintervallen $s[i \ldots j]$).},
+    type=frage
+}
+
+\newglossaryentry{alg-p-rna-why-cfg}{
+    name={Warum lässt sich das RNA-Problem mit einer kontextfreien Grammatik und DP lösen?},
+    description={Weil Basenpaare sich nicht kreuzen dürfen (keine Pseudoknoten); Strukturen zerfallen dann rekursiv in unabhängige Teilstrukturen.},
+    type=frage
+}
+
+\newglossaryentry{alg-p-nussinov-recurrence}{
+    name={Wie lautet die Rekurrenz des Nussinov-Algorithmus?},
+    description={$M(i,j) = \max\{M(i+1,j),\ M(i,j-1),\ M(i+1,j-1) + \mu(i,j),\ \max_{i+1<k<j}\{M(i,k-1) + M(k,j)\}\}$ für $j - i > \delta$, sonst 0.},
+    type=frage
+}
+
+\newglossaryentry{alg-l-nussinov-time}{
+    name={Welche Laufzeit hat Nussinov, und warum?},
+    description={$O(n^3)$: $O(n^2)$ Intervalle $[i,j]$, und für den Fall $S \to SS$ wird über $O(n)$ Teilungspunkte $k$ maximiert.},
+    type=frage
+}
+
+\newglossaryentry{alg-l-nussinov-space}{
+    name={Welchen Platz braucht Nussinov?},
+    description={$O(n^2)$ für die Matrizen $M$ und $T$.},
+    type=frage
+}
+
+\newglossaryentry{alg-l-nussinov-order}{
+    name={In welcher Reihenfolge füllt man die Nussinov-Matrix, und warum?},
+    description={Nach wachsender Intervalllänge $d = j - i$ (diagonalweise), weil $M(i,j)$ nur echte Teilintervalle braucht.},
+    type=frage
+}
+
+\newglossaryentry{alg-l-four-russians}{
+    name={Geht RNA-Faltung schneller als $O(n^3)$?},
+    description={Ja, mit dem Four-Russians-Speedup in $O(n^3 / \log n)$ (nicht im Detail behandelt).},
+    type=frage
+}
+
+\newglossaryentry{alg-e-nussinov-input}{
+    name={Was braucht der Nussinov-Algorithmus als Eingabe?},
+    description={Eine RNA-Sequenz $s \in \{A,C,G,U\}^n$, Scores für die erlaubten Basenpaare (AU, CG, GU) und die Mindestschleifengröße $\delta$.},
+    type=frage
+}
+
+\newglossaryentry{alg-e-nussinov-output}{
+    name={Was liefert der Nussinov-Algorithmus?},
+    description={Den maximalen Score $M(1,n)$, die Traceback-Matrix $T$ und daraus eine optimale Struktur in Dot-Bracket-Notation.},
+    type=frage
+}
+
+\newglossaryentry{alg-p-generalized-tree}{
+    name={Wie kann man das verallgemeinerte Baumalignment-Problem angehen?},
+    description={Sankoff für alle (exponentiell vielen) Baumtopologien oder als Steinerbaum-Problem im Sequenzraum; beides praktisch kaum machbar.},
+    type=frage
+}
+
+\newglossaryentry{alg-p-progressive}{
+    name={Welches Verfahren wird in der Praxis am häufigsten für MSA verwendet?},
+    description={Progressives Alignment entlang eines Leitbaums (Clustal, T-COFFEE, MUSCLE).},
+    type=frage
+}
+
+\newglossaryentry{alg-p-align-alignments}{
+    name={Welches Teilproblem muss progressives Alignment lösen?},
+    description={Zwei Alignments (Profile) miteinander alignieren: paarweise DP über Spalten statt Zeichen, mit einem Spalten-gegen-Spalten-Score.},
+    type=frage
+}
+
+\newglossaryentry{alg-p-clustal}{
+    name={Welche Schritte führt Clustal aus?},
+    description={(1) Alle paarweisen Ähnlichkeiten, (2) Leitbaum mit Neighbor Joining, (3) progressives Alignment entlang des Baums.},
+    type=frage
+}
+
+\newglossaryentry{alg-p-tcoffee}{
+    name={Welche Schritte führt T-COFFEE aus?},
+    description={(1) Primäre Bibliothek lokaler/globaler Alignments, (2) positionsspezifische (erweiterte) Bibliothek mit Gewichten, (3) progressive Heuristik statt des schweren Maximum-Weight-Alignments.},
+    type=frage
+}
+
+\newglossaryentry{alg-p-muscle}{
+    name={Welche Stufen hat MUSCLE?},
+    description={(1) Draft progressive ($k$-mer-Distanz, UPGMA/NJ), (2) Improved progressive (Kimura-Distanz, neuer Baum), (3) Refinement (Bipartitionen, Profile neu alignieren, nach SP-Score annehmen).},
+    type=frage
+}
+
+\newglossaryentry{alg-l-progressive}{
+    name={Welche Laufzeit haben die meisten progressiven Verfahren?},
+    description={$O(n^2 k^2)$, also quadratisch; viel schneller als exaktes Baumalignment.},
+    type=frage
+}
+
+\newglossaryentry{alg-l-align-alignments}{
+    name={Welche Laufzeit hat das Alignieren zweier Alignments, und warum?},
+    description={$O(n_A n_B k_A k_B)$: $n_A n_B$ Zellen, und jeder Spaltenscore summiert über alle $k_A k_B$ Zeichenpaare.},
+    type=frage
+}
+
+\newglossaryentry{alg-l-align-profiles}{
+    name={Wie bekommt man das Alignieren zweier Alignments auf $O(n_A n_B)$?},
+    description={Bei konstantem Alphabet jede Spalte als Häufigkeitsvektor speichern: $\mathrm{cost}(A_i, B_j) = \sum_{c,c'} a_c b_{c'} \mathrm{cost}(c,c')$ in konstanter Zeit.},
+    type=frage
+}
+
+\newglossaryentry{alg-l-align-alignments-affine}{
+    name={Wie schwer ist das exakte Alignieren zweier Alignments mit affinen Gapkosten?},
+    description={NP-schwer; deshalb nutzt man dort Heuristiken.},
+    type=frage
+}
+
+\newglossaryentry{alg-e-progressive-input}{
+    name={Was braucht progressives Alignment als Eingabe?},
+    description={Die Sequenzen, einen Leitbaum (meist aus paarweisen Distanzen) und einen Score für Spalte-gegen-Spalte.},
+    type=frage
+}
+
+\newglossaryentry{alg-e-progressive-weakness}{
+    name={Was ist die Schwäche progressiver Verfahren bezüglich der Ausgabe?},
+    description={\quotedblbase{}Once a gap, always a gap\textquotedblleft{}: frühe Fehler bleiben. Es gibt keine globale Zielfunktion, und das Ergebnis hängt stark vom Leitbaum ab.},
+    type=frage
+}
+
+\newglossaryentry{alg-p-segment-based}{
+    name={Welche Idee haben segmentbasierte MSA-Methoden wie DIALIGN?},
+    description={Ganze lokale Ähnlichkeiten (Segmente, z.\,B. gapfreie Diagonalen) bewerten, eine konsistente Teilmenge gierig auswählen und daraus ein Alignment bauen.},
+    type=frage
+}
+
+\newglossaryentry{alg-l-dialign}{
+    name={Wie lange dauert es, alle Diagonalen für DIALIGN zu berechnen?},
+    description={$O(n^3)$; $O(n^2)$, wenn die Diagonallänge durch eine Konstante beschränkt ist.},
+    type=frage
+}
+
+\newglossaryentry{alg-e-dialign-weight}{
+    name={Wie gewichtet DIALIGN eine Diagonale $D$?},
+    description={$w_D = -\log P_D(l_D, s_D)$, wobei $P_D$ die Wahrscheinlichkeit ist, dass ein Zufallssegment der Länge $l_D$ mindestens $s_D$ Matches hat.},
+    type=frage
+}
+
+\newglossaryentry{alg-e-segment-advantage}{
+    name={Warum hängt ein segmentbasiertes Alignment weniger von Parametern ab?},
+    description={Es nutzt keine Gapkosten im üblichen Sinn; die Segmente stehen für sich, und Bereiche ohne Segment bleiben unaligniert.},
+    type=frage
+}
+
+\newglossaryentry{alg-p-scs}{
+    name={Warum löst man Genomassemblierung nicht als Shortest Common Superstring exakt?},
+    description={SCS ist NP-schwer, und Reads haben Fehler und Lücken; man nutzt Heuristiken (OLC, de Bruijn).},
+    type=frage
+}
+
+\newglossaryentry{alg-p-olc}{
+    name={Welche drei Schritte hat das OLC-Verfahren?},
+    description={Overlap (Free-End-Gap-Alignment aller Readpaare, beide Orientierungen), Layout (Overlap-Graph, disjunkte lange Pfade = Contigs), Consensus (MSA der Reads pro Contig).},
+    type=frage
+}
+
+\newglossaryentry{alg-p-dbg-assembly}{
+    name={Wie assembliert man mit de-Bruijn-Graphen?},
+    description={De-Bruijn-Subgraph aller $k$-mere der Reads (und Revers-Komplemente) bauen, schwach abgedeckte Bereiche und Bubbles entfernen, nicht-verzweigende Pfade als Contigs ausgeben.},
+    type=frage
+}
+
+\newglossaryentry{alg-p-hybrid}{
+    name={Welche Strategien gibt es für hybride Assemblierung?},
+    description={Gap Filling (Short-Read-Contigs mit Long Reads verbinden), Long Reads mit Short Reads korrigieren und dann OLC, oder Long Reads assemblieren und das Genom mit Short Reads korrigieren.},
+    type=frage
+}
+
+\newglossaryentry{alg-p-bloom}{
+    name={Mit welcher Datenstruktur speichert man eine $k$-mer-Menge platzsparend für einen de-Bruijn-Graphen?},
+    description={Mit einem Bloom-Filter; Kanten werden nicht gespeichert, sondern durch $\sigma$ Anfragen nach den möglichen Nachfolger-$k$-meren getestet.},
+    type=frage
+}
+
+\newglossaryentry{alg-l-olc-overlap}{
+    name={Welche Laufzeit und welchen Platz hat die Overlap-Phase von OLC, und warum?},
+    description={$O(k^2 n^2)$ Zeit und $O(k^2 + n)$ Platz für $k$ Reads der Länge $\le n$: $O(k^2)$ Free-End-Gap-Alignments zu je $O(n^2)$ Zeit und $O(n)$ Platz.},
+    type=frage
+}
+
+\newglossaryentry{alg-l-olc-memory}{
+    name={Warum ist OLC für sehr große Datensätze problematisch?},
+    description={Der Overlap-Graph hat zwei Knoten pro Read und potenziell quadratisch viele Kanten und muss komplett im Speicher liegen.},
+    type=frage
+}
+
+\newglossaryentry{alg-l-dbg-memory}{
+    name={Warum skaliert de-Bruijn-Assemblierung besser als OLC?},
+    description={Der Speicher hängt von der Anzahl verschiedener $k$-mere ab (höchstens $\sigma^k$, etwa Genomgröße), nicht von der Anzahl der Reads.},
+    type=frage
+}
+
+\newglossaryentry{alg-l-bloom}{
+    name={Welche Fehler kann ein Bloom-Filter machen?},
+    description={Nur falsch Positive (probably-contains), keine falsch Negativen.},
+    type=frage
+}
+
+\newglossaryentry{alg-e-olc-io}{
+    name={Was braucht OLC als Eingabe und was liefert es?},
+    description={Eingabe: eine Menge von Reads (ggf. mit Mate-Pair-Information). Ausgabe: Contigs mit Konsensussequenzen.},
+    type=frage
+}
+
+\newglossaryentry{alg-e-dbg-io}{
+    name={Was braucht de-Bruijn-Assemblierung als Eingabe?},
+    description={Die Reads und die $k$-mer-Länge $k$; ausgegeben werden Contigs (nicht-verzweigende Pfade bzw. Unitigs).},
+    type=frage
+}
+
+\newglossaryentry{alg-e-bloom-io}{
+    name={Was braucht ein Bloom-Filter?},
+    description={Ein Bitarray $B$ der Länge $m$ und $h$ Hashfunktionen. Einfügen setzt alle $h$ Bits; Test liefert wahr, wenn alle $h$ Bits gesetzt sind.},
+    type=frage
+}
+
+\newglossaryentry{alg-p-matching-statistics}{
+    name={Wie berechnet man Matching Statistics von $s$ bezüglich $p$ mit der BWT?},
+    description={BWT von $p\$$ bauen, mit $s$ Backward Search, solange das Intervall nicht leer ist; sonst zum Eltern-lcp-Intervall wechseln und weitermachen.},
+    type=frage
+}
+
+\newglossaryentry{alg-p-fm-index}{
+    name={Welche Funktionen ergänzt der FM-Index zur BWT, und wozu?},
+    description={rank und select, damit $LF(i) = \mathrm{select}(L[i], \mathrm{rank}(i))$ schnell geht.},
+    type=frage
+}
+
+\newglossaryentry{alg-p-move}{
+    name={Was macht die MOVE-Datenstruktur?},
+    description={LF-artige Schritte direkt auf der lauflängenkodierten BWT: Für jeden Lauf werden Zeichen, Länge, Ziellauf und Offset gespeichert.},
+    type=frage
+}
+
+\newglossaryentry{alg-l-select}{
+    name={Wie implementiert man select im FM-Index, und was kostet das?},
+    description={$\mathrm{select}(c, i) = C[c] + i$ mit kumulativen Zählern $C[c]$: $O(\sigma)$ Platz, $O(1)$ Zeit.},
+    type=frage
+}
+
+\newglossaryentry{alg-l-rank}{
+    name={Was kostet rank im FM-Index?},
+    description={Trivial $O(n)$ Platz und $O(1)$ Zeit; kompakter mit etwa $O(\log \log_w \sigma)$ Zeit.},
+    type=frage
+}
+
+\newglossaryentry{alg-l-fm-count}{
+    name={Wie lange dauert Count im FM-Index?},
+    description={$O(|p|)$ durch iterierte Backward Search.},
+    type=frage
+}
+
+\newglossaryentry{alg-l-fm-locate}{
+    name={Wie lange dauert Locate im FM-Index, und wie verbessert man das?},
+    description={Naiv $O(n)$ LF-Schritte bis zum $\$$; mit gespeicherten Stichproben (Checkmarks) wird die Kette kurz gehalten.},
+    type=frage
+}
+
+\newglossaryentry{alg-l-r-index}{
+    name={Was leistet der r-Index?},
+    description={$O(r)$ Platz und LF-Mapping in nahezu konstanter Zeit (eine Variante: konstant bei fast $O(r)$ Platz).},
+    type=frage
+}
+
+\newglossaryentry{alg-l-move}{
+    name={Wie schnell ist ein MOVE-Schritt?},
+    description={Inkrementell mit Fast-Forward (asymptotisch nicht optimal); mit Laufaufteilung konstant viele Schritte (optimal, aber in der Praxis langsamer).},
+    type=frage
+}
+
+\newglossaryentry{alg-e-move-fields}{
+    name={Welche vier Werte speichert MOVE pro Lauf?},
+    description={Zeichen $c$, Länge $\ell$, to-run (Lauf, in den der Laufkopf nach einem Schritt fällt) und den Offset dort.},
+    type=frage
+}
+
+\newglossaryentry{alg-x-use-progressive}{
+    name={Wo wird progressives Alignment als Baustein benutzt?},
+    description={In Clustal, T-COFFEE, MUSCLE und für die LCBs in MAUVE; auch als Startlösung für Carrillo-Lipman.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-diamond}{
+    name={Was macht DIAMOND?},
+    description={Es aligniert DNA- oder Proteinsequenzen sehr schnell gegen eine Proteindatenbank, per Seed-and-Extend mit doppelter Indizierung von Anfrage und Datenbank.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-bloom}{
+    name={Was macht ein Bloom-Filter?},
+    description={Er speichert eine Menge (z.\,B. von $k$-meren) platzsparend in einem Bitarray mit $h$ Hashfunktionen und beantwortet \quotedblbase{}ist enthalten?\textquotedblleft{} mit möglichen falsch Positiven, aber ohne falsch Negative.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-compacted-dbg}{
+    name={Was macht das Kompaktieren eines de-Bruijn-Graphen?},
+    description={Es fasst nicht-verzweigende Pfade zu einem Knoten (Unitig) zusammen und spart so Platz und Rechenzeit.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-colored-dbg}{
+    name={Was macht ein gefärbter de-Bruijn-Graph?},
+    description={Er speichert zu jedem $k$-mer eine Farbmenge, also in welchen Gruppen (z.\,B. Genomen) es vorkommt; das ist für Pangenomik nützlich.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-pigeonhole-scheme}{
+    name={Was macht das Pigeonhole-Search-Scheme?},
+    description={Es teilt das Muster in $k+1$ Teile, sucht in $k+1$ Suchen je einen Teil exakt und erweitert dann mit Backtracking nach links und rechts, bis höchstens $k$ Fehler erreicht sind.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-minu}{
+    name={Was macht das MinU-Search-Scheme?},
+    description={Es ist ein verlustfreies Search Scheme mit langsamer wachsenden Fehlerschranken als Pigeonhole und spart dadurch Backtracking.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-bidirectional-index}{
+    name={Was macht ein bidirektionaler Index?},
+    description={Er erlaubt, einen Teiltreffer im Text wahlweise nach links oder nach rechts zu verlängern (z.\,B. bidirektionale BWT, b-move); das brauchen Search Schemes.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-columba}{
+    name={Was macht Columba?},
+    description={Approximate String Matching mit dem MinU-Search-Scheme (bis $k = 13$) auf dem b-move-Index; es filtert redundante Treffer.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-log-odds}{
+    name={Was macht die Konstruktion einer Log-Odds-Matrix?},
+    description={Sie vergleicht, wie oft $a$ und $b$ in homologen Sequenzen gepaart sind, mit der Zufallserwartung $\pi_a \pi_b$, und nimmt den Logarithmus: positiv heißt ähnlich, negativ heißt unähnlich.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-bipartite-scoring}{
+    name={Was macht das bipartite Scoring nach Müller et al.?},
+    description={Es nutzt in den Transmembranhelices der Anfrage die SLIM-Matrix und sonst BLOSUM, also einen positionsabhängigen Score in der Smith-Waterman-Matrix.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-nussinov}{
+    name={Was macht der Nussinov-Algorithmus?},
+    description={Er findet eine nicht kreuzende RNA-Sekundärstruktur mit maximaler Summe der Basenpaar-Scores, per DP über alle Teilintervalle $s[i \ldots j]$ nach den Grammatikfällen ungepaart, gepaart und geteilt.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-nussinov-traceback}{
+    name={Was macht der Traceback beim Nussinov-Algorithmus?},
+    description={Er baut aus der Matrix $T$ die Dot-Bracket-Notation; bei $S \to SS$ verzweigt er in zwei Teilstrukturen.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-twoalign}{
+    name={Was macht TWOALIGN?},
+    description={Ein segmentbasiertes MSA, das (suboptimale) lokale Alignments (Smith-Waterman/Waterman-Eggert) als Segmente nutzt und gierig konsistent zusammensetzt.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-dialign}{
+    name={Was macht DIALIGN?},
+    description={Es baut ein MSA aus gapfreien Diagonalen: statistisch gewichten (mit Overlap-Gewicht über mehrere Sequenzen), gierig konsistente auswählen, den Rest unaligniert lassen.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-steiner}{
+    name={Was macht der Steinerbaum-Ansatz im Sequenzraum?},
+    description={Er formuliert verallgemeinertes Baumalignment als Suche nach einem Baum minimalen Gewichts (Edit-Distanzen), der alle gegebenen Sequenzen enthält und zusätzliche innere Sequenzen (Steinerknoten) haben darf.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-progressive}{
+    name={Was macht progressives Alignment?},
+    description={Es baut ein MSA schrittweise, indem es entlang eines Leitbaums bottom-up jeweils zwei Sequenzen oder Alignments aligniert.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-align-alignments}{
+    name={Was macht das Alignieren zweier Alignments?},
+    description={Es aligniert zwei feste Alignments per paarweiser DP über Spalten, wobei zwei Spalten mit der Summe aller Zeichenpaar-Kosten bewertet werden.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-clustal}{
+    name={Was macht Clustal?},
+    description={Progressives MSA: paarweise Scores, Leitbaum mit Neighbor Joining, dann progressives Alignment, mit viel Expertenwissen (Matrizen, affine Gaps).},
+    type=frage
+}
+
+\newglossaryentry{alg-w-tcoffee}{
+    name={Was macht T-COFFEE?},
+    description={Es kombiniert viele, auch widersprüchliche Alignments zu einer gewichteten Bibliothek von Positionspaaren und baut daraus progressiv ein MSA, das möglichst viele unterstützte Paare enthält.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-muscle}{
+    name={Was macht MUSCLE?},
+    description={Iteriertes progressives MSA: grober Entwurf mit $k$-mer-Distanzen, verbesserter Baum mit Kimura-Distanzen, dann Verfeinerung durch Neu-Alignieren von Bipartitionen, wenn der SP-Score steigt.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-olc}{
+    name={Was macht das OLC-Verfahren?},
+    description={Es assembliert ein Genom aus Reads: Overlaps aller Readpaare berechnen, im Overlap-Graphen lange Pfade als Contigs wählen, pro Contig einen Konsensus bilden.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-dbg-assembly}{
+    name={Was macht de-Bruijn-Assemblierung?},
+    description={Sie assembliert ein Genom aus vielen kurzen Reads über den Graphen ihrer $k$-mere, bereinigt ihn (geringe Abdeckung, Bubbles) und gibt nicht-verzweigende Pfade als Contigs aus.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-hybrid}{
+    name={Was macht ein hybrider Assembler?},
+    description={Er kombiniert viele genaue Short Reads mit wenigen langen, fehlerreicheren Long Reads, etwa zum Verbinden von Contigs oder zur Fehlerkorrektur.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-matching-statistics}{
+    name={Was macht die Berechnung der Matching Statistics?},
+    description={Sie bestimmt für jede Position $i$ von $s$ die Länge $M[i]$ des längsten Präfixes von $s[i \ldots n]$, das Teilwort von $p$ ist.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-fm-index}{
+    name={Was macht der FM-Index?},
+    description={Er ergänzt die BWT um rank und select, sodass LF-Mapping, Count und (mit Stichproben) Locate schnell gehen, ohne den Text zu speichern.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-count}{
+    name={Was macht die Operation Count im FM-Index?},
+    description={Sie gibt die Anzahl der Vorkommen eines Musters zurück, nämlich die Größe des Intervalls nach der Backward Search.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-locate}{
+    name={Was macht die Operation Locate im FM-Index?},
+    description={Sie bestimmt zu einer Zeile der BWT die Textposition, indem sie LF-Schritte bis zu einer gespeicherten Stichprobe (oder bis $\$$) zählt.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-r-index}{
+    name={Was macht der r-Index?},
+    description={Er führt rank, select bzw. LF-Mapping direkt auf der lauflängenkodierten BWT aus und braucht nur $O(r)$ Platz.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-move}{
+    name={Was macht die MOVE-Operation?},
+    description={Sie bildet eine Position $(\text{Lauf}, \text{Offset})$ in $L$ auf die Position des linken Textnachbarn ab: über to-run und Offset, dann Fast-Forward in den richtigen Lauf.},
+    type=frage
+}
+
+% (Die gleichnamigen Karten aus was_macht.tex sind identisch mit Abschnitt 18 oben und
+%  werden deshalb nicht doppelt aufgefuehrt.)

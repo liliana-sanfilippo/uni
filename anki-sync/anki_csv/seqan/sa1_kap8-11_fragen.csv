@@ -1,0 +1,106 @@
+Warum sind Sum-of-Pairs-Kosten biologisch schlecht motiviert?,"Sie behandeln alle Sequenzpaare gleich, obwohl die Sequenzen über einen phylogenetischen Baum verwandt sind."
+Was ist die Idee des Baumalignments?,"Nur Paare bewerten, die im Baum durch eine Kante verbunden sind; dafür werden Sequenzen für die inneren Knoten erschlossen."
+Was steht beim Baumalignment an Blättern und inneren Knoten?,"An den \(k\) Blättern die gegebenen Sequenzen, an den \(K - k\) inneren Knoten erschlossene (zunächst unbekannte) Sequenzen."
+Wie lauten die Baumkosten eines erweiterten Alignments \(A\)?,"\(\mathrm{cost}^{(T)}_{Tree}(A) = \sum_{(p,q) \in E(T)} \mathrm{cost}_2(\pi_{\{p,q\}}(A))\)."
+Worin unterscheiden sich SP-Kosten und Baumkosten formal?,"SP summiert über alle Paare \(1 \le p < q \le k\), Baumkosten nur über die Kanten des Baums (inkl. innerer Sequenzen)."
+Was ist beim Baumalignment-Problem gesucht?,Sequenzen für die inneren Knoten und ein Alignment aller \(K\) Sequenzen mit minimalen Baumkosten; das Alignment der Blätter wird daraus extrahiert.
+Warum minimiert man beim Baumalignment die Mutationen entlang der Kanten?,Parsimonie-Prinzip: Das Alignment mit den wenigsten Mutationen spiegelt vermutlich die wahre Evolution am besten wider.
+Ist die sparsamste Zuordnung garantiert biologisch richtig?,Nein; in manchen Spezialfällen ist sie sogar wahrscheinlich falsch.
+"Welche Baumkosten hat das Alignment aus Beispiel 12.3 (\(\mathtt{LCD}\), \(\mathtt{LVCR}\), \(\mathtt{VC}\), \(\mathtt{LC}\), innen \(\mathtt{LVCD}\) und \(\mathtt{LVC}\)) bei Einheitskosten?","\(1 + 1 + 1 + 1 + 1 = 5\), je 1 für die fünf Baumkanten."
+Was macht das Finden der inneren Sequenzen schwierig?,"Die Gaps: Für einzelne Zeichen ist es leicht (Fitch), für ganze Sequenzen mit Indels nicht."
+Wie schwer ist das Baumalignment-Problem?,"NP-schwer (Elias, 2006)."
+Welcher Spezialfall des Baumalignments ist einfach?,"Ein einzelnes Zeichen pro Blatt: das Minimum-Mutation-Problem, lösbar mit Fitch."
+Für welche Kosten und welche Bäume ist Fitch im Original formuliert?,Für Einheitskosten und gewurzelte binäre Bäume.
+Was tut man bei Fitch mit einem ungewurzelten Baum?,Eine beliebige Wurzel wählen; das Ergebnis ist immer dasselbe.
+Aus welchen zwei Phasen besteht der Fitch-Algorithmus?,Bottom-up: Kandidatenmengen \(R_i\) berechnen. Top-down: für jeden inneren Knoten ein Zeichen wählen.
+Wie berechnet Fitch die Menge \(R_i\) eines inneren Knotens mit Kindern \(j\) und \(k\)?,"\(R_i = R_j \cap R_k\), wenn der Schnitt nicht leer ist, sonst \(R_i = R_j \cup R_k\)."
+"Was bedeutet es bei Fitch, wenn eine Vereinigung statt eines Schnitts gebildet wird?",An dieser Stelle ist eine Mutation nötig; die Anzahl der Vereinigungen ist die minimale Mutationsanzahl.
+Wie wählt Fitch top-down das Zeichen \(x_j\) eines Knotens mit Elter \(i\)?,"\(x_j = x_i\), wenn \(x_i \in R_j\); sonst ein beliebiges Zeichen aus \(R_j\)."
+Wie wählt Fitch das Zeichen der Wurzel?,Beliebig aus \(R_{root}\).
+"Welche Laufzeit hat Fitch, und warum?",\(O(k|\Sigma|)\) Zeit und Platz: höchstens \(k - 1\) innere Knoten und \(O(|\Sigma|)\) pro Mengenoperation.
+Wie implementiert man die beiden Fitch-Phasen als Baumdurchläufe?,"Bottom-up als Post-Order-Durchlauf, top-down als Pre-Order- (Tiefen-)Durchlauf."
+Wie viele Zeichenwechsel hat das Fitch-Beispiel aus Abbildung 12.2?,5.
+Wie kann Fitch Gaps behandeln?,"Indem man das Gap-Zeichen \(-\) als zusätzliches Zeichen des Alphabets auffasst (wie in Abbildung 12.2 mit \(\Sigma = \{A,C,G,T,-\}\))."
+Wie funktioniert Sankoffs Algorithmus im Prinzip?,"Wie das exakte SP-MSA auf einer \(k\)-dimensionalen Matrix, aber jede Spalte wird mit Baumkosten bewertet; die Zeichen der inneren Knoten werden dabei mit Fitch optimal gewählt."
+Welche Laufzeit hat Sankoffs Algorithmus?,\(O(n^k 2^k k |\Sigma|)\); höher als bei SP wegen der inneren Optimierung.
+Lässt sich Sankoffs Algorithmus auf affine Gapkosten erweitern?,"Ja (Knudsen, 2003)."
+Warum lohnt sich Indizierung bei biologischen Sequenzdatenbanken?,"Die Datenbanken wachsen schnell, aber vorhandene Daten ändern sich kaum; ein Index kann einmal gebaut und oft genutzt werden."
+Was kostet eine Anfrage beim Pattern-Index-Ansatz mindestens?,"\(\Theta(m + N)\), auch ohne Treffer, weil die ganze Datenbank durchsucht wird; immer noch viel schneller als \(O(mN)\)."
+Was kostet eine Anfrage beim Text-Index-Ansatz ohne Treffer?,"Nur \(\Theta(m)\), nach einer Vorverarbeitung in \(O(N)\)."
+Was kosten \(k\) Anfragen beim Pattern- bzw. Text-Index?,Pattern-Index: \(O(k(m + N))\). Text-Index: \(O(N + km)\).
+Wann lohnt sich ein Text-Index?,"Sobald die Anzahl \(k\) der Anfragen auf derselben Datenbank groß genug ist; Indizierung ist zwar linear, hat aber einen hohen konstanten Faktor."
+Ist BLAST ein Pattern- oder ein Text-Index-Verfahren?,Ein Pattern-Index-Verfahren.
+Kann der Suffixbaum als Pattern- oder als Text-Index dienen?,Als beides.
+Warum speichert man nicht einfach alle Teilwörter von \(s\)?,Es gibt \(O(n^2)\) verschiedene Teilwörter; das braucht zu viel Speicher.
+Welche Beobachtung macht einen Suffixindex möglich?,"Jedes Teilwort von \(s\) ist Präfix eines Suffixes, und es gibt nur \(n\) Suffixe."
+Wie groß ist die Liste aller Suffixe insgesamt?,"\(n + 1\) Elemente, aber Gesamtlänge \(\Theta(n^2)\), da \(n/2\) Suffixe Länge \(\ge n/2\) haben."
+Was ist die zentrale Idee des Suffixbaums?,"Gemeinsame Präfixe von Suffixen zusammenfassen, indem man die Suffixe lexikographisch sortiert; das ergibt eine Baumstruktur."
+Warum hängt man einen Sentinel $\$$ an?,Damit kein Suffix Präfix eines anderen ist; dann endet jedes Suffix in einem eigenen Blatt (Bijektion Suffixe zu Blättern).
+Wo enden Suffixe im Suffixbaum ohne Sentinel?,Geschachtelte Suffixe enden mitten auf einer Kante oder in einem inneren Knoten statt in einem Blatt.
+Welche Suffixe hat $\mathtt{cabca\$}$?,"$\$\(, \)\mathtt{a\$}\(, \)\mathtt{ca\$}\(, \)\mathtt{bca\$}\(, \)\mathtt{abca\$}\(, \)\mathtt{cabca\$}$."
+Welche Eigenschaften hat der Suffixbaum von $s\$$?,Bijektion zwischen Suffixen und Blättern; jeder innere Knoten hat \(\ge 2\) Kinder; ausgehende Kanten beginnen mit verschiedenen Zeichen; Kanten tragen Teilwörter von $s\$$.
+Wie findet man ein Teilwort \(s'\) im Suffixbaum?,Von der Wurzel \(|s'|\) Zeichen entlang eines Pfads lesen; der Pfad kann mitten auf einer Kante enden.
+Was unterscheidet einen \(\Sigma\)-Baum (Trie) von einem \(\Sigma^+\)-Baum?,"Im Trie trägt jede Kante genau ein Zeichen, im \(\Sigma^+\)-Baum einen nichtleeren String."
+"Was heißt, ein \(\Sigma^+\)-Baum ist kompakt?",Kein Knoten außer evtl. der Wurzel hat genau ein Kind.
+Was ist der Unterschied zwischen Tiefe und Stringtiefe eines Knotens?,"Die Tiefe zählt Kanten, die Stringtiefe Zeichen; im Trie sind sie gleich, sonst gilt \(\mathrm{stringdepth}(v) \ge \mathrm{depth}(v)\)."
+Wie ist der Suffixbaum formal definiert?,Als der kompakte \(\Sigma^+\)-Baum \(T\) mit \(\mathrm{words}(T)\) = Menge aller Teilwörter von \(s\).
+Warum nimmt man einen großen generalisierten Suffixbaum statt \(k\) einzelner Suffixbäume?,Der große Baum enthält die Teilwörter aller Strings gemeinsam und erlaubt Vergleiche; die Sammlung einzelner Bäume ist dafür meist nutzlos.
+"Warum braucht man im generalisierten Suffixbaum eindeutige Trennzeichen $\$_1, \ldots, \$_k$?",Sonst entstehen künstliche Teilwörter über die Grenzen: \(\mathtt{ab}\) und \(\mathtt{ba}\) ergäben \(\mathtt{abba}\) mit \(\mathtt{bb}\).
+Welchen String indiziert der generalisierte Suffixbaum zweier Strings \(s\) und \(t\)?,$s\#t\$$.
+Wie viele Knoten hat ein Suffix-Trie?,Im Allgemeinen \(O(n^2)\).
+"Wie beweist man, dass ein Suffixbaum höchstens \(n - 1\) innere Knoten hat?","\(E = L + I - 1\) (jeder Knoten außer der Wurzel hat eine Eingangskante) und \(E \ge 2I\) (innere Knoten verzweigen), also \(I \le L - 1 \le n - 1\)."
+Wie viele Kanten hat ein Suffixbaum höchstens?,"\(2n - 2\), denn \(E = L + I - 1\)."
+Warum kann man die Kantenbeschriftungen nicht explizit speichern?,Ihre Gesamtlänge kann \(O(n^2)\) sein.
+Warum braucht ein Suffixbaum trotzdem nur \(O(n)\) Platz?,"Linear viele Knoten und Kanten, und jede Kante speichert nur zwei Zahlen (Start- und Endposition in \(s\))."
+"Wie viel Platz braucht der generalisierte Suffixbaum von \(s_1, \ldots, s_k\)?",\(O(\sum_{i=1}^{k} |s_i|)\).
+Welche Linearzeit-Konstruktionen für Suffixbäume gibt es?,"Weiner (1973), McCreight (1976), Ukkonen (1995), Farach (1997)."
+Warum behandelt das Skript WOTD statt eines Linearzeitverfahrens?,"WOTD ist einfach zu erklären und in der Praxis schnell, obwohl der Worst Case quadratisch ist."
+Womit startet WOTD?,Mit der Wurzel und der Menge aller nichtleeren Suffixe von $s\$$ als verbleibende Suffixe.
+Was macht WOTD als Erstes an einem Knoten \(\mathrm{node}(u)\)?,Die verbleibenden Suffixe nach ihrem ersten Zeichen in \(c\)-Gruppen einteilen.
+Was macht WOTD mit einer \(c\)-Gruppe aus genau einem String \(w\)?,Eine Blattkante mit Beschriftung \(cw\).
+Was macht WOTD mit einer \(c\)-Gruppe aus mindestens zwei Strings?,"Eine Kante \(cv\) zu einem Verzweigungsknoten \(\mathrm{node}(ucv)\), wobei \(v\) das lcp der Gruppe ist (evtl. \(\varepsilon\)); dessen verbleibende Suffixe sind \(\{w \mid vw \in \text{Gruppe}\}\)."
+Welche Gruppen bildet WOTD an der Wurzel für $\mathtt{abbabbab\$}$?,"Die $\$\(-Gruppe (Blatt), die \)\mathtt{a}\(-Gruppe (lcp \)\mathtt{b}\(, Kante \)\mathtt{ab}\() und die \)\mathtt{b}\(-Gruppe (lcp \)\varepsilon\(, Kante \)\mathtt{b}$, fünf verbleibende Suffixe)."
+"Welche Worst-Case-Laufzeit hat WOTD, und für welches Beispiel?","\(O(n^2)\) für \(s = a^n\): Auf Tiefe \(i\) werden \(n - i\) Suffixe betrachtet, \(\sum_{j=1}^{n} j = n(n+1)/2\)."
+"Welche erwartete Laufzeit hat WOTD, und warum?","\(O(n \log_\sigma n)\): Die tiefsten Verzweigungsknoten liegen im Mittel auf Tiefe \(O(\log_\sigma n)\), und Blattkanten-Suffixe werden nicht mehr gelesen."
+Warum lässt sich WOTD gut parallelisieren?,Die Teilbäume werden unabhängig voneinander gebaut.
+Warum hat WOTD gute Cache-Lokalität?,"Ein Teilbaum hängt nur von seiner kleinen Menge verbleibender Suffixe ab (write-only), die oft in den Cache passt."
+Warum eignet sich WOTD für lazy Konstruktion?,"Pfade werden top-down in der Reihenfolge gebaut, in der man sie durchsucht; ein Teilbaum entsteht erst beim ersten Besuch."
+Welche drei Varianten des exakten String Matchings unterscheidet das Skript?,"Entscheiden, ob \(p\) in \(s\) vorkommt; Vorkommen zählen; alle Startpositionen auflisten."
+"Wie entscheidet man mit dem Suffixbaum, ob \(p\) in \(s\) vorkommt, und wie lange dauert das?","\(p\) von der Wurzel aus lesen; gelingt das, ist \(p\) Teilwort. \(O(|p|)\) bei konstantem Alphabet, unabhängig von \(|s|\)."
+Warum zählt man Vorkommen nicht einfach durch Zählen der Blätter unter \(p\)?,"Das dauert proportional zur Anzahl der Blätter, nicht \(O(|p|)\)."
+Wie zählt man Vorkommen von \(p\) in \(O(|p|)\)?,Vorab bottom-up jeden Knoten mit der Anzahl seiner Blätter annotieren; dann am Knoten direkt unter (oder an) der Position von \(p\) ablesen.
+"Wie listet man alle \(z\) Vorkommen von \(p\), und wie lange dauert das?","Position von \(p\) in \(O(|p|)\) finden, dann die \(z\) Blätter darunter mit ihren Startpositionen ausgeben: \(O(|p| + z)\), optimal."
+Kommt \(p = \mathtt{aba}\) in \(s = \mathtt{abbab}\) vor (Beispiel 7.7)?,"Nein: Nach \(\mathtt{ab}\) erreicht man \(\mathrm{node}(\mathtt{ab})\), aber es gibt keine \(\mathtt{a}\)-Kante."
+Wo kommt \(p = \mathtt{b}\) in \(s = \mathtt{abbab}\) vor (Beispiel 7.7)?,"An den Positionen 2, 3 und 5 (Blätter unter \(\mathrm{node}(\mathtt{b})\))."
+"Welche Datenstrukturen gibt es für die ausgehenden Kanten, wenn das Alphabet nicht konstant ist?","Liste: Platz wie Grad, \(O(\sigma)\) Zeit. Binärer Suchbaum: gleicher Platz, \(O(\log \sigma)\) Zeit. Array: \(O(1)\) Zeit, aber \(\Theta(\sigma)\) Platz."
+Wofür braucht man die Suche nach dem längsten passenden Präfix?,Für weitergehende Vergleichsmodelle wie die Maximal-Matches-Distanz oder Matching Statistics.
+Wofür sind minimale eindeutige Teilwörter nützlich?,Zum Beispiel für das Design von DNA-Primern.
+"Wo endet im Suffixbaum ein Teilwort, das mindestens zweimal vorkommt?","Auf einem Pfad, der in einer Kante zu einem Verzweigungsknoten endet (oder in diesem Knoten)."
+"Wo endet im Suffixbaum ein Teilwort, das genau einmal vorkommt?",Innerhalb einer Blattkante.
+Welche Kandidaten betrachtet der Algorithmus für minimale eindeutige Teilwörter?,"Für jede Blattkante unter \(\mathrm{node}(w)\) mit erstem Zeichen \(a\) den String \(wa\): \(w\) kommt mehrfach vor, \(wa\) nur einmal."
+Warum schließt man $\$$ bei minimalen eindeutigen Teilwörtern aus?,$\$$ ist trivialerweise ein minimales eindeutiges Teilwort.
+Welche minimalen eindeutigen Teilwörter hat \(\mathtt{ABABB}\)?,"\(\mathtt{BA}\) und \(\mathtt{BB}\) (Kandidaten waren \(\mathtt{ABA}\), \(\mathtt{ABB}\), \(\mathtt{BA}\), \(\mathtt{BB}\))."
+"Welche Laufzeit hat der Algorithmus für minimale eindeutige Teilwörter, und warum?","Linear: Suffixbaum in Linearzeit, jeder Knoten und jede Kante wird einmal besucht, und der Längenfilter ist linear."
+Dürfen sich die beiden Instanzen eines Repeat-Paars überlappen?,Ja.
+Warum betrachtet man maximale Repeat-Paare?,"Kürzere Repeat-Paare sind oft in längeren enthalten; maximale entfernen diese Redundanz, und alle anderen lassen sich daraus ableiten."
+Welche Repeat-Paare in \(\mathtt{agagctcgagc}\) (Beispiel 7.11) sind maximal?,"\(((2,5),(8,11))\) = \(\mathtt{gagc}\), \(((1,2),(3,4))\) = \(\mathtt{ag}\) und \(((1,2),(10,11))\) = \(\mathtt{ag}\)."
+Aus welchen zwei Phasen besteht der Algorithmus für maximale Repeat-Paare?,(1) Blätter annotieren (Startposition und Linkszeichen). (2) Bottom-up Repeat-Paare berichten und gleichzeitig die inneren Knoten annotieren.
+Warum ignoriert der Algorithmus Blattkanten direkt an der Wurzel?,"Die Wurzel entspricht Repeats der Länge 0, die nicht interessieren."
+Welche Paare berichtet der Algorithmus an einem Knoten \(v\) beim Verarbeiten des Kindes \(w\)?,"\(((i, i+q-1), (j, j+q-1))\) mit \(q = \mathrm{stringdepth}(v)\), \(i \in A(v, \sigma)\), \(j \in A(w, \sigma')\) und \(\sigma \ne \sigma'\)."
+Wie garantiert der Algorithmus Linksmaximalität?,Es werden nur Positionen mit verschiedenen Linkszeichen kombiniert (\(\sigma \ne \sigma'\)).
+Wie garantiert der Algorithmus Rechtsmaximalität?,"Kombiniert werden nur Positionen aus verschiedenen Kindern von \(v\); deren Kanten beginnen mit verschiedenen Zeichen, also unterscheiden sich die Zeichen rechts von \(\mathrm{string}(v)\)."
+Was passiert nach dem Berichten mit den Annotationen von \(v\) und \(w\)?,"Sie werden vereinigt: \(A(v,c) \cup A(w,c)\) für jedes Zeichen \(c\)."
+Welches Repeat-Paar wird in Beispiel 7.14 (\(\mathtt{ggcgctgcgcc}\)) am Knoten \(\mathtt{gcgc}\) berichtet?,"\(((2,5),(7,10))\) aus den Blattlisten \((t;7)\) und \((g;2)\) mit verschiedenen Linkszeichen."
+"Welche Laufzeit hat der Algorithmus für maximale Repeat-Paare, und warum?","\(O(n + z)\): Suffixbaum in \(O(n)\), jeder Knoten einmal besucht, Listen werden verkettet, und die Ausgabe ist linear in der Anzahl \(z\) der Paare."
+Wie viele maximale Repeat-Paare kann ein String der Länge \(n\) haben?,Im schlimmsten Fall \(O(n^2)\).
+Warum braucht der Algorithmus für maximale Repeat-Paare nur \(O(n)\) Platz?,"Die Annotation eines Knotens wird nicht mehr gebraucht, sobald sein Elternknoten verarbeitet ist."
+Warum ist der Algorithmus für maximale Repeat-Paare optimal?,Zeit und Platz sind linear in Eingabegröße plus Ausgabegröße.
+Warum braucht man MUMs für Genomvergleiche?,"DP in \(O(mn)\) ist für Millionen bis Milliarden Basen zu langsam; ähnliche Genome teilen lange identische, eindeutige Teilwörter, die als Anker dienen."
+Welche drei Bedingungen muss ein MUM erfüllen?,Länge \(\ge \ell\); kommt in \(s\) und in \(t\) je genau einmal vor; ist links- und rechtsmaximal.
+Wie zeigt sich ein MUM im generalisierten Suffixbaum von $s\#t\$$?,"Als Verzweigungsknoten mit genau zwei Kindern, beides Blätter, eines aus \(s\) und eines aus \(t\)."
+Welche vier Prüfungen macht der MUM-Algorithmus an jedem Verzweigungsknoten?,"(1) Stringtiefe \(\ge \ell\), (2) genau zwei Kinder, beide Blätter, (3) ein Blatt aus \(s\), eines aus \(t\), (4) verschiedene Zeichen links (\(x[i-1] \ne x[j-1]\)) oder Anfang."
+Warum muss ein MUM genau in einem Verzweigungsknoten enden?,"Wegen der Rechtsmaximalität: Endete er mitten auf einer Kante, ließe er sich in beiden Sequenzen gleich nach rechts verlängern."
+"Welche Laufzeit hat der MUM-Algorithmus, und warum?",\(O(|x|)\) für $x = s\#t\$$: linear viele Verzweigungsknoten und vier Prüfungen in konstanter Zeit.
+Welche MUMs haben \(s = \mathtt{ccttcgt}\) und \(t = \mathtt{ctgtcgt}\) für \(\ell = 2\)?,"\((2, 1, 2)\) = \(\mathtt{ct}\) und \((4, 4, 4)\) = \(\mathtt{tcgt}\)."
+Warum ist \(\mathtt{cgt}\) in Beispiel 7.17 kein MUM?,Es ist nicht linksmaximal: Beide Vorkommen haben links das Zeichen \(\mathtt{t}\).
+Wie hängen MUMs mit einem optimalen Alignment zusammen (Beispiel 7.17)?,Beide MUMs \(\mathtt{ct}\) und \(\mathtt{tcgt}\) sind Teil des optimalen Alignments \(\binom{\mathtt{cct-tcgt}}{\mathtt{-ctgtcgt}}\).

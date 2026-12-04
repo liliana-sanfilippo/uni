@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Search Schemes: Pigeonhole vs. MinU</title>
+    <style>
+        :root {
+            --kap: #950E4F;
+            --kom: #14060D;
+            --sec: #BF1266;
+            --defi: #EF58A0;
+            --bsp: #F49EC4;
+            --kmt: #8A7B84;
+            --bd: #E3CBD6;
+            --hl: #F8CFE1;
+            --ring: #FCE1EE;
+            --grn: #1E9E6A;
+            --red: #C0392B;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #fff;
+            color: var(--kom);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            padding: 18px;
+        }
+
+        h1 {
+            color: var(--kap);
+            font-size: 21px;
+            font-weight: 600;
+            margin: 0 0 4px;
+        }
+
+        .sub {
+            color: var(--kmt);
+            font-size: 13px;
+            margin: 0 0 14px;
+            max-width: 860px;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .col {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        label {
+            font-size: 12px;
+            color: var(--sec);
+            font-weight: 600;
+        }
+
+        textarea {
+            width: 210px;
+            height: 80px;
+            padding: 6px 8px;
+            border: 1px solid var(--bd);
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 13px;
+            resize: vertical;
+        }
+
+        input#k {
+            width: 46px;
+            padding: 6px 8px;
+            border: 1px solid var(--bd);
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        button {
+            padding: 6px 11px;
+            border: 1px solid var(--kap);
+            background: #fff;
+            color: var(--kap);
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: var(--ring);
+        }
+
+        button.primary {
+            background: var(--kap);
+            color: #fff;
+        }
+
+        .hint {
+            font-size: 11px;
+            color: var(--kmt);
+        }
+
+        #cfgs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin: 6px 0 10px;
+        }
+
+        #cfgs button {
+            font-family: monospace;
+            font-size: 12px;
+            padding: 3px 7px;
+        }
+
+        #cfgs button.sel {
+            background: var(--kap);
+            color: #fff;
+        }
+
+        .svgwrap {
+            overflow-x: auto;
+            border: 1px solid var(--bd);
+            border-radius: 10px;
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+<h1>Search Schemes im Vergleich: Pigeonhole vs. MinU</h1>
+<p class="sub">Muster in P Teile zerlegt. Eine Suche (π, U, L) sucht die Teile in Reihenfolge π; nach dem j-ten Teil
+    muss die kumulierte Fehlerzahl im Intervall [Lⱼ, Uⱼ] liegen. Ein Schema ist <b>verlustfrei</b>, wenn jede
+    Fehlerverteilung (≤ k Fehler) von mindestens einer Suche abgedeckt wird. Pigeonhole: jede Suche hält einen Teil
+    exakt (U₀=0) und erlaubt sonst bis k Fehler. MinU: engere U-Schranken → weniger Suchaufwand.</p>
+
+<div class="controls">
+    <div class="col"><label>k (Fehler)</label><input id="k" type="text" value="2">
+        <button id="gen">Pigeonhole erzeugen</button>
+    </div>
+    <div class="col"><label>Schema A — Pigeonhole</label>
+        <textarea id="A">123 022 000
+231 022 000
+321 022 000</textarea></div>
+    <div class="col"><label>Schema B — MinU (Beispiel, editierbar)</label>
+        <textarea id="B">123 022 000
+321 022 000
+213 012 000</textarea></div>
+    <div class="col"><label>&nbsp;</label>
+        <button class="primary" id="draw">Zeichnen</button>
+        <button id="dl">Als SVG ⬇</button>
+        <span class="hint">Format je Zeile:<br>π U L (Ziffern)</span></div>
+</div>
+
+<div class="hint" style="margin-bottom:4px;">Fehlerverteilung wählen (hebt abdeckende Suchen hervor):</div>
+<div id="cfgs"></div>
+<div class="svgwrap">
+    <div id="stage"></div>
+</div>
+
+<script>
+    const COL = {
+        kap: '#950E4F', kom: '#14060D', sec: '#BF1266', defi: '#EF58A0', bsp: '#F49EC4',
+        kmt: '#8A7B84', bd: '#E3CBD6', hl: '#F8CFE1', ring: '#FCE1EE', grn: '#1E9E6A', red: '#C0392B'
+    };
+    let K, P, SA, SB, CFGS, sel;
+
+    function parseScheme(txt) {
+        return txt.split(/\n+/).map(l => l.trim()).filter(l => l).map(l => {
+            const t = l.split(/\s+/);
+            return {
+                pi: [...t[0]].map(Number),
+                U: [...(t[1] || '')].map(Number),
+                L: [...(t[2] || '')].map(Number),
+                raw: l
+            };
+        });
+    }
+
+    function genPigeon(k) {
+        const P = k + 1, out = [];
+        for (let i = 1; i <= P; i++) {
+            const pi = [i];
+            for (let r = i + 1; r <= P; r++) pi.push(r);
+            for (let l = i - 1; l >= 1; l--) pi.push(l);
+            const U = '0' + String(k).repeat(P - 1), L = '0'.repeat(P);
+            out.push(pi.join('') + ' ' + U + ' ' + L);
+        }
+        return out.join('\n');
+    }
+
+    function enumConfigs(P, k) {
+        const res = [];
+        (function rec(idx, rem, acc) {
+            if (idx === P) {
+                res.push(acc.slice());
+                return;
+            }
+            for (let v = 0; v <= rem; v++) {
+                acc.push(v);
+                rec(idx + 1, rem - v, acc);
+                acc.pop();
+            }
+        })(0, k, []);
+        return res;
+    }
+
+    function covers(s, cfg) {
+        let cum = 0;
+        for (let j = 0; j < s.pi.length; j++) {
+            cum += cfg[s.pi[j] - 1];
+            if (cum < s.L[j] || cum > s.U[j]) return false;
+        }
+        return true;
+    }
+
+    function valid(s, P, k) {
+        if (s.pi.length !== P || s.U.length !== P || s.L.length !== P) return 'Länge≠P';
+        const seen = new Set(s.pi);
+        if (seen.size !== P) return 'π keine Permutation';
+        for (let j = 0; j < P; j++) {
+            if (s.U[j] < s.L[j]) return 'U<L';
+            if (j > 0 && (s.U[j] < s.U[j - 1] || s.L[j] < s.L[j - 1])) return 'nicht monoton';
+        }
+        // Konnektivität
+        let lo = s.pi[0], hi = s.pi[0];
+        for (let j = 1; j < P; j++) {
+            if (s.pi[j] === lo - 1) lo--; else if (s.pi[j] === hi + 1) hi++; else return 'nicht verbunden';
+        }
+        return null;
+    }
+
+    function critical(sch) {
+        let m = '';
+        sch.forEach(s => {
+            const u = s.U.join('');
+            if (u > m) m = u;
+        });
+        return m;
+    }
+
+    function sumU(sch) {
+        return sch.reduce((a, s) => a + s.U.reduce((x, y) => x + y, 0), 0);
+    }
+
+    /* ---------- SVG ---------- */
+    function dirArrows(pi) {
+        const a = ['●'];
+        let lo = pi[0], hi = pi[0];
+        for (let j = 1; j < pi.length; j++) {
+            if (pi[j] === lo - 1) {
+                a.push('←');
+                lo--;
+            } else if (pi[j] === hi + 1) {
+                a.push('→');
+                hi++;
+            } else a.push('?');
+        }
+        return a;
+    }
+
+    function searchG(s, idx, covered) {
+        const colW = 34, lvl = 16, kH = (K + 1) * lvl, w = Math.max(P * colW + 8, 150), h = kH + 62;
+        const arr = dirArrows(s.pi), bad = valid(s, P, K);
+        let g = '';
+        const bg = covered ? COL.hl : '#fff';
+        let wi = w + 100;
+        g +=
+            `<rect class="searchG"  x="-4" y="-16" width="${wi}" height="${h}" rx="6" fill="${bg}" stroke="${covered ?
+                COL.kap :
+            COL.bd}" stroke-width="${covered ? 1.6 : 0.8}"/>`;
+        g +=
+            `<text x="${(wi-10)/2}" y="3"  text-anchor="middle" font-size="12" font-weight="600" fill="${bad ?
+                COL.red :
+            COL.kap}">Suche ${idx + 1}: π=${s.pi.join('')}  U=${s.U.join('')}  L=${s.L.join('')}${bad ? ' ⚠ ' + bad : ''}</text>`;
+        // Korridor
+        for (let j = 0; j < P; j++) {
+            const x = j * colW + 6;
+            g +=
+                `<text x="${x + (wi/4)}" y="${16}" text-anchor="middle" font-size="12" font-family="monospace" fill="${COL.kom}">${s.pi[j]}</text>`;
+            g += `<text x="${x+ (wi/4)}" y="${29}" text-anchor="middle" font-size="12" fill="${COL.sec}">${arr[j]}</text>`;
+            for (let e = 0; e <= K; e++) {
+                const y = 34 + (K - e) * lvl, inside = e >= s.L[j] && e <= s.U[j];
+                g +=
+                    `<rect class="Korridor" x="${x+ (wi/4) - 12}" y="${y}" width="24" height="${lvl - 2}" fill="${inside ?
+                        COL.bsp : '#F3EEF1'}" stroke="${COL.bd}" stroke-width="0.5"/>`;
+                if (j === 0) g +=
+                    `<text x="${x+ (wi/4) - 20}" y="${y + lvl - 4}" text-anchor="end" font-size="9" fill="${COL.kmt}">${e}</text>`;
+            }
+        }
+        return {w, h, g};
+    }
+
+    function schemeG(sch, name, cfg) {
+        const configsLossy = enumConfigs(P, K).filter(c => !sch.some(s => covers(s, c)));
+        let s = '';
+        const sU = sumU(sch), cr = critical(sch);
+        s += `<text x="0" y="16" font-size="15" font-weight="700" fill="${COL.kap}">${name}</text>`;
+        s += `<text x="0" y="34" font-size="12" fill="${COL.kom}">${sch.length} Suchen · ΣU = <tspan font-weight="700">${sU}</tspan> · kritischer U-String = ${cr}</text>`;
+        s += `<text x="0" y="51" font-size="12"> ${configsLossy.length === 0 ?
+            `<tspan fill="${COL.grn}" font-weight="700">verlustfrei ✓</tspan>` : `<tspan fill="${COL.red}" font-weight="700">verliert ${configsLossy.length} Verteilung(en) ✗</tspan>`} </text>`
+        let y = 50, maxw = 0;
+        sch.forEach((se, i) => {
+            const cov = cfg ? covers(se, cfg) : false;
+            const gg = searchG(se, i, cov);
+            s += `<g transform="translate(0,${y + 26})">${gg.g}</g>`;
+            y += gg.h + 8;
+            maxw = Math.max(maxw, gg.w);
+        });
+        return {w: Math.max(maxw, 260), h: y, s};
+    }
+
+    function coverGrid(ox) {
+        const rowH = 17, x0 = 0, colA = 140, colB = 300;
+        let s = `<text x="0" y="12" font-size="13" font-weight="700" fill="${COL.sec}">Abdeckung aller Fehlerverteilungen (≤ k)</text>`;
+        s += `<text x="${colA}" y="30" font-size="11" font-weight="600" fill="${COL.kap}">Pigeonhole</text>`;
+        s += `<text x="${colB}" y="30" font-size="11" font-weight="600" fill="${COL.kap}">MinU</text>`;
+        CFGS.forEach((c, i) => {
+            const y = 48 + i * rowH, isSel = sel && c.join('') === sel.join('');
+            if (isSel) s += `<rect x="-4" y="${y - 12}" width="${colB + 70}" height="${rowH}" fill="${COL.ring}"/>`;
+            s += `<text x="0" y="${y}" font-size="12" font-family="monospace" fill="${COL.kom}">(${c.join(',')})</text>`;
+            const na = SA.filter(se => covers(se, c)).length, nb = SB.filter(se => covers(se, c)).length;
+            [[colA, na], [colB, nb]].forEach(([cx, n]) => {
+                s += `<rect x="${cx}" y="${y - 11}" width="16" height="13" rx="3" fill="${n > 0 ? '#DFF3E8' : '#FBE0DD'}" stroke="${n > 0 ? COL.grn : COL.red}" stroke-width="0.8"/>`;
+                s += `<text x="${cx + 8}" y="${y - 1}" text-anchor="middle" font-size="10" fill="${n > 0 ? COL.grn : COL.red}">${n}</text>`;
+                s += `<text x="${cx + 24}" y="${y}" font-size="10" fill="${COL.kmt}">${n > 0 ? 'von ' + (cx === colA ? SA.length : SB.length) + ' Suchen' : 'nicht abgedeckt'}</text>`;
+            });
+        });
+        return {w: colB + 120, h: 38 + CFGS.length * rowH + 6, s};
+    }
+
+    function partsBar(cfg) {
+        const cw = 30;
+        let x = 13;
+        let
+            s =
+                `<text x="0" y="12" font-size="12" fill="${COL.sec}" font-weight="600">gewählte Fehlerverteilung:</text>`;
+        for (let p = 0; p < P; p++) {
+            let e = cfg ? cfg[p] : 0;
+            s +=
+                `<rect x="${x}" y="40" width="${cw - 4}" height="24" rx="4" fill="${e > 0 ? COL.hl : '#fff'}" stroke="${e > 0 ? COL.kap : COL.bd}"/>`;
+            s +=
+                `<text x="${x + cw / 2 - 2}" y="84" text-anchor="middle" font-size="11" fill="${COL.kom}">P${p + 1}</text>`;
+            s += `<text x="${x + cw / 2 - 2}" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="${e > 0 ? COL.kap : COL.kmt}">${e} Fehler</text>`;
+            x += 2*cw;
+        }
+        return {w: P * cw, h: 52, s};
+    }
+
+    function buildSVG() {
+        const a = schemeG(SA, 'Schema A · Pigeonhole', sel), b = schemeG(SB, 'Schema B · MinU', sel);
+        const gap = 40;
+        const topH = sel ? 120 : 20;
+        const cov = coverGrid();
+        const colH = Math.max(a.h, b.h);
+        const W = Math.max(a.w + gap + b.w, cov.w) + 24, H = topH + colH + cov.h + 40;
+        let inner = '';
+        if (sel) {
+            const pb = partsBar(sel);
+            inner += `<g transform="translate(12,12)">${pb.s}</g>`;
+        }
+        inner += `<g class="a-s" transform="translate(12,${topH})">${a.s}</g>`;
+        inner += `<g class="b-s" transform="translate(${12 + a.w + gap},${topH})">${b.s}</g>`;
+        inner += `<g class="cov" transform="translate(12,${topH + colH + 24})">${cov.s}</g>`;
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>${inner}</svg>`;
+    }
+
+    /* ---------- driver ---------- */
+    function refreshCfgButtons() {
+        const box = document.getElementById('cfgs');
+        box.innerHTML = '';
+        CFGS.forEach(c => {
+            const b = document.createElement('button');
+            b.textContent = '(' + c.join(',') + ')';
+            if (sel && sel.join() === c.join()) b.className = 'sel';
+            b.onclick = () => {
+                sel = (sel && sel.join() === c.join()) ? null : c;
+                refreshCfgButtons();
+                render();
+            };
+            box.appendChild(b);
+        });
+        const clr = document.createElement('button');
+        clr.textContent = 'keine';
+        if (!sel) clr.className = 'sel';
+        clr.onclick = () => {
+            sel = null;
+            refreshCfgButtons();
+            render();
+        };
+        box.appendChild(clr);
+    }
+
+    function render() {
+        window.curSVG = buildSVG();
+        document.getElementById('stage').innerHTML = window.curSVG;
+    }
+
+    function compute() {
+        K = Math.max(1, Math.min(3, parseInt(document.getElementById('k').value) || 2));
+        document.getElementById('k').value = K;
+        SA = parseScheme(document.getElementById('A').value);
+        SB = parseScheme(document.getElementById('B').value);
+        P = Math.max(...SA.concat(SB).map(s => s.pi.length), K + 1);
+        CFGS = enumConfigs(P, K);
+        sel = null;
+        refreshCfgButtons();
+        render();
+    }
+
+    function download(name, svg) {
+        const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + svg], {type: 'image/svg+xml;charset=utf-8'});
+        const u = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = u;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(u), 1500);
+    }
+
+    document.getElementById('draw').onclick = compute;
+    document.getElementById('gen').onclick = () => {
+        const k = Math.max(1, Math.min(3, parseInt(document.getElementById('k').value) || 2));
+        document.getElementById('A').value = genPigeon(k);
+        compute();
+    };
+    document.getElementById('dl').onclick = () => download('search_schemes.svg', window.curSVG || buildSVG());
+    compute();
+</script>
+</body>
+</html>

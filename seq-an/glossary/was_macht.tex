@@ -1,0 +1,393 @@
+
+
+% ============================================================
+% 18. UMGEKEHRT: Was macht der Algorithmus?  (W)
+% ============================================================
+
+% --- Paarweises Alignment (SA1 Kap. 4, 5) -------------------
+
+\newglossaryentry{alg-w-edit-dp}{
+    name={Was macht die DP aus Satz 3.5 (Edit-Matrix)?},
+    description={Sie berechnet die Alignmentdistanz $d(x,y)$, indem sie die Distanzen aller Präfixpaare $D(i,j)$ aus den drei Nachbarn oben, links und diagonal bestimmt.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-backtracing}{
+    name={Was macht Backtracing?},
+    description={Es rekonstruiert ein optimales Alignment, indem es von $(m,n)$ aus den gespeicherten Entscheidungen der Backtracing-Matrix $E$ rückwärts bis $(0,0)$ folgt.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-backtracking}{
+    name={Was macht Backtracking beim Alignment?},
+    description={Es zählt alle optimalen Alignments auf, indem es an jeder Verzweigung von $E$ einen Stack-Eintrag anlegt und nach jeder fertigen Lösung den nächsten offenen Zweig nimmt.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-universal}{
+    name={Was macht der Universal Alignment Algorithm?},
+    description={Er berechnet für eine frei gewählte azyklische Vorgängerfunktion $S(v) = \max_{u \in \mathrm{pred}(v)}\{S(u) + \mathrm{score}(u \to v)\}$. So beschreibt er globales, semiglobales, Free-End-Gap- und lokales Alignment mit einem Schema.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-nw}{
+    name={Was macht der Needleman-Wunsch-Algorithmus?},
+    description={Er berechnet ein optimales globales Alignment zweier Sequenzen (beide vollständig, von Anfang bis Ende) mit Scorefunktion und linearen Gapkosten.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-semiglobal}{
+    name={Was macht semiglobales Alignment?},
+    description={Es aligniert die kurze Sequenz $x$ vollständig gegen das am besten passende Teilwort der langen Sequenz $y$; Gaps am Anfang und Ende von $x$ sind kostenlos.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-free-end-gap}{
+    name={Was macht Free-End-Gap-Alignment?},
+    description={Es findet die beste Überlappung zweier Sequenzen; Gaps am Anfang und Ende sind in beiden Sequenzen kostenlos.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-sw}{
+    name={Was macht der Smith-Waterman-Algorithmus?},
+    description={Er findet das Teilwortpaar von $x$ und $y$ mit dem höchsten globalen Alignmentscore, also ein optimales lokales Alignment; negative Präfixe werden durch die Option 0 abgeschnitten.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-general-gaps}{
+    name={Was macht die DP mit allgemeinen Gapkosten?},
+    description={Sie berechnet ein optimales Alignment, bei dem ein Gap der Länge $\ell$ beliebige Kosten $g(\ell)$ hat, indem sie für jede Zelle alle möglichen Gaplängen nach oben und links betrachtet.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-gotoh}{
+    name={Was macht der Gotoh-Algorithmus?},
+    description={Er berechnet ein optimales Alignment mit affinen Gapkosten in quadratischer Zeit, indem $V$ und $H$ den besten Score von Alignments speichern, die mit einem vertikalen bzw. horizontalen Gap enden.},
+    type=frage
+}
+
+% --- Praxis und Datenbanksuche (SA1 Kap. 6) -----------------
+
+\newglossaryentry{alg-w-dotplot}{
+    name={Was macht ein Dotplot?},
+    description={Er markiert jedes Positionspaar $(i,j)$ mit $x[i] = y[j]$; diagonale Punktreihen zeigen gemeinsame Teilwörter.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-dotplot-filter}{
+    name={Was macht ein Filter im Dotplot?},
+    description={Er entfernt zufällige Einzeltreffer und behält nur Punkte, die Teil eines gemeinsamen Teilworts der Länge $\ge q$ sind.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-qgram-lemma-filter}{
+    name={Was macht ein Filter auf Basis des $q$-Gramm-Lemmas?},
+    description={Er sortiert Datenbankregionen aus, die mit der Anfrage weniger als $\ell + 1 - q(e+1)$ $q$-Gramme teilen, weil sie kein lokales Alignment der Länge $\ell$ mit $\le e$ Fehlern enthalten können.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-qgram-index}{
+    name={Was macht ein $q$-Gramm-Index?},
+    description={Er liefert für jedes $q$-Gramm $z$ schnell die Liste aller Startpositionen von $z$ in einer Sequenz (umgesetzt mit Arrays first und pos).},
+    type=frage
+}
+
+\newglossaryentry{alg-w-blast}{
+    name={Was macht BLAST?},
+    description={Es sucht in einer Datenbank Sequenzen, die mit der Anfrage eine signifikante lokale Ähnlichkeit teilen: hoch bewertete $q$-Gramm-Hits finden, ohne Gaps erweitern, Signifikanz bewerten.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-k-neighborhood}{
+    name={Was macht die $k$-Nachbarschaft in BLAST?},
+    description={Sie listet vorab alle $q$-Gramme auf, die gegen ein $q$-Gramm der Anfrage einen Score $\ge k$ erreichen, damit Hits beim Scannen der Datenbank sofort nachgeschlagen werden können.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-xdrop}{
+    name={Was macht der X-Drop-Algorithmus?},
+    description={Er erweitert einen Hit ohne Gaps entlang der Diagonale in beide Richtungen, bis der Score um mehr als $X$ unter das bisherige Maximum fällt, und behält den besten Teil (MSP).},
+    type=frage
+}
+
+\newglossaryentry{alg-w-two-hit}{
+    name={Was macht der Two-Hit-Ansatz von BLAST 2.0?},
+    description={Er erweitert nur dort, wo zwei Hits auf derselben Diagonale nah beieinander liegen, ab ihrem Mittelpunkt; das spart viele unnötige Erweiterungen.},
+    type=frage
+}
+
+
+% --- Distanzen und Filter (SA2 Kap. 1) ----------------------
+
+\newglossaryentry{alg-w-qgram-distance}{
+    name={Was macht der Algorithmus zur $q$-Gramm-Distanz?},
+    description={Er zählt die $q$-Gramme von $x$ (+1) und $y$ ($-1$) in einem Array nach Rang und summiert die Beträge: $d_q(x,y) = \sum_z |p_q(x)_z - p_q(y)_z|$.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-ranking}{
+    name={Was macht eine Ranking-Funktion für $q$-Gramme?},
+    description={Sie bildet jedes $q$-Gramm bijektiv auf eine Zahl in $[0, \sigma^q - 1]$ ab (als Zahl zur Basis $\sigma$); Unranking macht das rückgängig.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-maximal-matches}{
+    name={Was macht der Algorithmus zur Maximal-Matches-Distanz?},
+    description={Er deckt $x$ gierig von links mit möglichst langen Teilwörtern von $y$ ab (Suche im Suffixbaum von $y$) und zählt die nötigen Trennzeichen; das ist $\delta(x \| y)$.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-edit-filter}{
+    name={Was machen $q$-Gramm- und Maximal-Matches-Filter bei der Datenbanksuche?},
+    description={Sie berechnen in Linearzeit untere Schranken für die Edit-Distanz und verwerfen Sequenzen, deren Schranke schon über $t$ liegt; nur der Rest wird mit DP geprüft.},
+    type=frage
+}
+
+% --- de-Bruijn-Graphen (SA2 Kap. 2) -------------------------
+
+\newglossaryentry{alg-w-euler-enum}{
+    name={Was macht das Aufzählen der Euler-Pfade in $DBG(s,k)$?},
+    description={Es findet alle Sequenzen mit demselben $(k+1)$-mer-Profil wie $s$; jede Sequenz entspricht genau einem Euler-Pfad.},
+    type=frage
+}
+
+
+% --- Approximate String Matching (SA2 Kap. 3) ---------------
+
+\newglossaryentry{alg-w-sellers}{
+    name={Was macht Sellers' Algorithmus?},
+    description={Er findet alle Endpositionen $j$ im Text, an denen ein Teilwort mit Edit-Distanz $\le k$ zum Muster endet, indem er die semiglobale Kostenmatrix spaltenweise berechnet und die letzte Zeile prüft.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-ukkonen}{
+    name={Was macht Ukkonens Cutoff-Algorithmus?},
+    description={Dasselbe wie Sellers, aber pro Spalte nur bis kurz nach dem last essential index; Zellen, die sicher $> k$ sind, werden nicht berechnet.},
+    type=frage
+}
+
+
+% --- Linearer Platz und suboptimale Alignments (SA2 Kap. 6, 7) ---
+
+\newglossaryentry{alg-w-forward-backward}{
+    name={Was macht die Forward-Backward-Technik?},
+    description={Sie berechnet für jede Zelle $(i,j)$ die Kosten des besten Alignments durch diese Zelle (Gesamtkostenmatrix $T = D + D^{rev}$) und den Mehrpreis gegenüber dem Optimum ($C = T - d$).},
+    type=frage
+}
+
+\newglossaryentry{alg-w-hirschberg}{
+    name={Was macht Hirschbergs Algorithmus?},
+    description={Er berechnet ein optimales globales Alignment in linearem Platz: mittlere Zeile per Forward-Backward, Schnittspalte mit $C = 0$ wählen, oberen und unteren Teil rekursiv lösen.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-reversal}{
+    name={Was macht die Umkehrtechnik beim lokalen Alignment in linearem Platz?},
+    description={Sie findet den Startpunkt des besten lokalen Alignments als Endpunkt des lokalen Alignments der umgedrehten Sequenzen; danach reicht globales Hirschberg-Alignment.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-waterman-eggert}{
+    name={Was macht der Waterman-Eggert-Algorithmus?},
+    description={Er findet nacheinander die besten nicht-überlappenden suboptimalen lokalen Alignments: nach jedem gefundenen Alignment dessen Diagonalschritte verbieten und den betroffenen Teil der Matrix neu berechnen.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-huang-miller}{
+    name={Was haben Huang und Miller zu Waterman-Eggert beigetragen?},
+    description={Eine Umsetzung mit affinen Gapkosten in linearem Platz.},
+    type=frage
+}
+
+% --- Multiples Alignment (SA1 Kap. 7, 8; SA2 Kap. 8 bis 10) -----
+
+\newglossaryentry{alg-w-msa-exact}{
+    name={Was macht der exakte MSA-Algorithmus?},
+    description={Er berechnet ein SP-optimales Alignment von $k$ Sequenzen als kürzesten Pfad durch eine $k$-dimensionale Matrix, bei dem jeder Schritt einer Spalte mit SP-Kosten entspricht.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-quasi-natural}{
+    name={Was machen quasi-natürliche Gapkosten?},
+    description={Sie nähern affine (natürliche) Gapkosten im MSA, indem sie nur die vorige Spalte betrachten, um zu entscheiden, ob ein Gap neu geöffnet wird.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-carrillo-lipman}{
+    name={Was macht der Carrillo-Lipman-Algorithmus?},
+    description={Er berechnet weiterhin ein exakt SP-optimales MSA, betrachtet aber nur Zellen, deren paarweise Projektionen höchstens $U_{(x,y)}$ kosten können; der Rest des Suchraums wird ausgeschlossen.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-msa-qalign}{
+    name={Was machen die Programme MSA und QALIGN?},
+    description={Sie implementieren die Carrillo-Lipman-Suchraumreduktion.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-center-star}{
+    name={Was macht die Center-Star-Methode?},
+    description={Sie wählt die Sequenz mit minimaler Distanzsumme zu allen anderen als Zentrum und setzt deren optimale paarweise Alignments zu einem MSA zusammen; das kostet höchstens doppelt so viel wie das Optimum.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-dca}{
+    name={Was macht Divide-and-Conquer-Alignment (DCA)?},
+    description={Es zerschneidet alle Sequenzen rekursiv an Stellen mit minimalen multiplen Zusatzkosten, aligniert kurze Stücke exakt und fügt die Teilalignments zusammen.},
+    type=frage
+}
+
+
+\newglossaryentry{alg-w-fitch}{
+    name={Was macht der Fitch-Algorithmus?},
+    description={Er beschriftet die inneren Knoten eines Baums so mit Zeichen, dass die Anzahl der Änderungen entlang der Kanten minimal ist: bottom-up Kandidatenmengen (Schnitt, sonst Vereinigung), top-down Auswahl.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-sankoff}{
+    name={Was macht Sankoffs Algorithmus?},
+    description={Er löst das Baumalignment exakt: DP auf der $k$-dimensionalen Matrix, wobei jede Spalte mit Baumkosten bewertet und die Zeichen der inneren Knoten dabei optimal gewählt werden.},
+    type=frage
+}
+
+
+% --- Suffixbaum (SA1 Kap. 10, 11) ---------------------------
+
+\newglossaryentry{alg-w-wotd}{
+    name={Was macht der WOTD-Algorithmus?},
+    description={Er baut einen Suffixbaum top-down: Die verbleibenden Suffixe eines Knotens werden nach dem ersten Zeichen gruppiert, jede Gruppe bekommt eine Kante mit ihrem lcp, dann rekursiv weiter.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-st-search}{
+    name={Was macht die Mustersuche im Suffixbaum?},
+    description={Sie liest $p$ von der Wurzel entlang der Kanten; gelingt das, kommt $p$ vor, und die Blätter darunter sind die Startpositionen.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-longest-prefix}{
+    name={Was macht die Suche nach dem längsten passenden Präfix im Suffixbaum?},
+    description={Sie findet das längste Präfix $p'$ von $p$, das Teilwort von $s$ ist, indem sie so weit wie möglich im Baum liest; Baustein für Maximal-Matches-Distanz und Matching Statistics.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-mus}{
+    name={Was macht der Algorithmus für minimale eindeutige Teilwörter?},
+    description={Er findet alle kürzesten Teilwörter, die nur einmal in $s$ vorkommen: Kandidaten sind Knotenstring plus erstes Zeichen einer Blattkante.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-max-repeats}{
+    name={Was macht der Algorithmus für maximale Repeat-Paare?},
+    description={Er findet alle Paare gleicher Teilwörter, die sich weder nach links noch nach rechts gemeinsam verlängern lassen, durch bottom-up-Kombination der Linkszeichen-Annotationen im Suffixbaum.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-mums}{
+    name={Was macht der MUM-Algorithmus?},
+    description={Er findet alle maximalen Teilwörter, die in $s$ und $t$ jeweils genau einmal vorkommen, über Knoten des generalisierten Suffixbaums mit genau zwei Blattkindern.},
+    type=frage
+}
+
+% --- Suffixarray (SA1 Kap. 12) ------------------------------
+
+\newglossaryentry{alg-w-sa-dfs}{
+    name={Was macht die Tiefensuche über den Suffixbaum bei der Suffixarray-Konstruktion?},
+    description={Sie liest die Blattbeschriftungen in lexikographischer Reihenfolge ab; das ergibt pos.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-sa-sort}{
+    name={Was macht die Suffixarray-Konstruktion durch Sortieren?},
+    description={Sie sortiert die Suffix-Startpositionen mit einem Vergleichssortierverfahren, wobei zwei Suffixe zeichenweise verglichen werden.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-manber-myers}{
+    name={Was macht der Manber-Myers-Algorithmus?},
+    description={Er baut das Suffixarray durch Präfixverdopplung: Nach Phase $k$ sind alle Suffixe nach ihren ersten $2^k$ Zeichen sortiert; die Verfeinerung nutzt die Reihenfolge aus der vorigen Phase.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-skew}{
+    name={Was macht der Skew-Algorithmus?},
+    description={Er konstruiert das Suffixarray direkt in Linearzeit (ohne Details im Skript).},
+    type=frage
+}
+
+\newglossaryentry{alg-w-rank-from-pos}{
+    name={Was macht die Schleife $\mathrm{rank}[\mathrm{pos}[r]] = r$?},
+    description={Sie berechnet das inverse Suffixarray rank: für jede Textposition den Rang ihres Suffixes.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-kasai}{
+    name={Was macht Kasais Algorithmus?},
+    description={Er berechnet das lcp-Array in Linearzeit, indem er Suffixe in Textreihenfolge bearbeitet und die bereits bekannten $L - 1$ gleichen Zeichen überspringt.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-sa-search}{
+    name={Was macht die Suche im Suffixarray?},
+    description={Eine binäre Suche nach dem Intervall von pos, dessen Suffixe mit $p$ beginnen; mit lcp-Werten werden unnötige Zeichenvergleiche gespart.},
+    type=frage
+}
+
+% --- BWT und Indizes (SA1 Kap. 13, 14) ----------------------
+
+\newglossaryentry{alg-w-bwt}{
+    name={Was macht die Burrows-Wheeler-Transformation?},
+    description={Sie permutiert den Text in die letzte Spalte der sortierten zyklischen Rotationen. Gleiche Zeichen stehen dann oft zusammen (gut komprimierbar), und die Transformation ist umkehrbar.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-lf-mapping}{
+    name={Was macht das LF-Mapping?},
+    description={Es bildet eine Zeile mit Zeichen $c$ in $L$ auf die Zeile ab, in der dasselbe Textzeichen in $F$ steht; so läuft man im Text um eine Position nach links (Rücktransformation).},
+    type=frage
+}
+
+\newglossaryentry{alg-w-backward-search}{
+    name={Was macht Backward Search?},
+    description={Sie findet das Intervall aller Vorkommen eines Musters in der BWT, indem sie das Muster von hinten nach vorn liest und das Intervall per LF-Mapping von erstem und letztem passendem Zeichen einschränkt.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-rle}{
+    name={Was macht Run-Length-Encoding?},
+    description={Es ersetzt Läufe gleicher Zeichen ab einer Mindestlänge durch Anzahl und Zeichen (z.\,B. $\mathtt{EEEEE} \to \mathtt{5E}$).},
+    type=frage
+}
+
+
+\newglossaryentry{alg-w-bwa}{
+    name={Was machen BWA und Bowtie?},
+    description={Sie mappen Sequenzier-Reads auf ein Referenzgenom mit einem BWT-basierten Index.},
+    type=frage
+}
+
+% --- Whole Genome Alignment (SA1 Kap. 15) -------------------
+
+\newglossaryentry{alg-w-multimem}{
+    name={Was macht die multiMEM-Suche im generalisierten Suffixbaum?},
+    description={Sie findet Knoten, unter denen jede Sequenz mindestens ein Blatt hat (rechtsmaximal), und prüft die Zeichen links der Vorkommen (linksmaximal).},
+    type=frage
+}
+
+\newglossaryentry{alg-w-chaining}{
+    name={Was macht Chaining?},
+    description={Es wählt aus allen Seeds eine Kette, die in allen Genomen gleich geordnet ist (kollinear), mit maximaler Gesamtlänge, als schwersten Pfad im Seed-DAG.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-mummer}{
+    name={Was macht MUMmer?},
+    description={Es aligniert ganze Genome: MUMs (bzw. multiMEMs in Version 3) als Anker, schwerste kollineare Kette, Lücken mit normalem Alignment füllen.},
+    type=frage
+}
+
+\newglossaryentry{alg-w-mauve}{
+    name={Was macht MAUVE?},
+    description={Es aligniert mehrere Genome mit Rearrangements: multiMUMs als Anker, lokal kollineare Blöcke bilden, rekursiv verfeinern und jeden Block progressiv alignieren.},
+    type=frage
+}

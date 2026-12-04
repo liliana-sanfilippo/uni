@@ -1,0 +1,439 @@
+% ============================================================
+% Sequenzanalyse, Skript SS 2023 (Pruefungsstoff Kap. 1-13): ERGAENZUNG FRAGEN
+% Fragen zu Stoff, der im Skript 2023 vorkommt, aber in den SA1-Kartendateien fehlte.
+% Einbinden mit \input{sa2023_ergaenzung_fragen}
+% Benoetigt: glossaries, amsmath, amssymb und eine Glossar-Art "frage"
+% name = Frage, description = Antwort
+% Alle Schluessel beginnen mit "frage-sa23-".
+% ============================================================
+
+
+% ============================================================
+% Kapitel 3: Distanzen
+% ============================================================
+
+\newglossaryentry{frage-sa23-minkowski-special}{
+    name={Welche Distanzen sind Spezialfälle der Minkowski-Distanz $d_p$?},
+    description={$p = 1$ Manhattan, $p = 2$ Euklid, $p \to \infty$ Maximum-Metrik; das Skript nennt außerdem $p = 0$ für die Hamming-Distanz.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-minkowski-bio}{
+    name={Welche der Metriken aus Kap. 3.4 ist für biologische Sequenzen sinnvoll, und warum?},
+    description={Nur die Hamming-Distanz: Für Nukleotide oder Aminosäuren gibt es keine sinnvolle Differenz oder kein Maximum, also kein $|x_i - y_i|$.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-example31}{
+    name={Wie groß sind $d_1$, $d_2$, $d_\infty$ und $d_H$ für $A = (1,1)$ und $B = (5,3)$ (Bsp. 3.1)?},
+    description={$d_1 = 4 + 2 = 6$, $d_2 = \sqrt{16 + 4} = \sqrt{20}$, $d_\infty = 4$, $d_H = 2$ (beide Koordinaten verschieden).},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-flip}{
+    name={Was macht die Edit-Operation F, und welche Distanz entsteht mit ihr?},
+    description={F vertauscht die nächsten zwei Zeichen von $x$ beim Kopieren: $E(abx, F\,e) = ba\,E(x,e)$. Mit C, S, I, D und F entsteht die Edit+Flip-Distanz (Damerau-Levenshtein).},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-flip-example}{
+    name={Gib ein Beispiel, in dem die Edit+Flip-Distanz kleiner ist als die Edit-Distanz.},
+    description={$x = \mathtt{AB}$, $y = \mathtt{BA}$: Edit-Distanz 2 (z.\,B. zwei Substitutionen), Edit+Flip-Distanz 1 (ein Flip).},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-satz33}{
+    name={Welche Distanzen sind laut Satz 3.3 (Skript 2023) Metriken?},
+    description={Alle vier Varianten der Tabelle: Hamming-, LCS-, Edit- und Edit+Flip-Distanz. Kern des Beweises ist die Symmetrie, weil jede Operation eine Umkehroperation gleicher Kosten hat.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-edit-sequence-problem}{
+    name={Wie schnell zählt man alle optimalen Edit-Sequenzen auf (Problem 3.7)?},
+    description={In $O(mn + z)$ (Satz 3.8), $z$ = Gesamtlänge aller optimalen Edit-Sequenzen: Matrix in $O(mn)$, dann Backtracking. Bsp. 3.9: $\mathtt{BCACD}$ und $\mathtt{DBADAD}$ haben 7 optimale Edit-Sequenzen mit Kosten 4.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-qgram-def}{
+    name={Wie ist die $q$-Gramm-Distanz definiert?},
+    description={$d_q(x,y) = \sum_{z \in \Sigma^q} |N_z(x) - N_z(y)|$, also die Summe der Betragsdifferenzen der $q$-Gramm-Profile (Def. 3.10).},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-qgram-pseudo}{
+    name={Warum ist die $q$-Gramm-Distanz nur eine Pseudometrik? Gib ein Beispiel.},
+    description={Verschiedene Wörter können dasselbe Profil haben, dann ist $d_q = 0$ trotz $x \ne y$. Beispiel mit $q = 2$: $\mathtt{abaa}$ und $\mathtt{aaba}$ haben beide die 2-Gramme $\mathtt{ab}, \mathtt{ba}, \mathtt{aa}$ (Bsp. 3.11).},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-qgram-bound-proof}{
+    name={Warum gilt $d_q(x,y)/(2q) \le d(x,y)$ (Satz 3.13)?},
+    description={Eine einzelne Edit-Operation zerstört höchstens $q$ $q$-Gramme und erzeugt höchstens $q$ neue; sie ändert $d_q$ also um höchstens $2q$. Für $d(x,y)$ Operationen folgt $d_q(x,y) \le 2q \cdot d(x,y)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-ranking-example}{
+    name={Welchen Rang hat $\mathtt{ATACG}$ mit falling bzw. rising Ranking (A=0, C=1, G=2, T=3)?},
+    description={Falling: $0\cdot 4^4 + 3\cdot 4^3 + 0\cdot 4^2 + 1\cdot 4 + 2 = 198$. Rising: $0 + 3\cdot 4 + 0 + 1\cdot 4^3 + 2\cdot 4^4 = 588$ (Bsp. 3.15).},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-unranking}{
+    name={Wie unrankt man bei falling bzw. rising Ranking?},
+    description={Falling: in Iteration $i$ durch $\sigma^{q-i}$ teilen, der Quotient gibt das Zeichen, mit dem Rest weiter. Rising: immer durch $\sigma$ teilen, der Rest gibt das Zeichen, mit dem Quotienten weiter. Beide brauchen $q$ Schritte (Bsp. 3.16).},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-rank-update}{
+    name={Wie aktualisiert man den Rang beim Verschieben des $q$-Fensters (falling Ranking)?},
+    description={$r(\text{neu}) = (r(\text{alt}) - r_\Sigma(\text{erstes Zeichen}) \cdot \sigma^{q-1}) \cdot \sigma + r_\Sigma(\text{neues Zeichen})$, also $O(1)$ pro Schritt.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-satz317}{
+    name={Was besagt Satz 3.17?},
+    description={Die Zahl der verschiedenen Sequenzen mit demselben $q$-Gramm-Profil wie $x$ ist gleich der Zahl der verschiedenen Eulerpfade in $B(x,q)$. Ist $B(x,q)$ azyklisch, gibt es genau einen Eulerpfad und kein anderes Wort mit diesem Profil.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-gattgat-q4}{
+    name={Welche Wörter haben dasselbe 4-Gramm-Profil wie $\mathtt{GATTGAT}$ (Abb. 3.5)?},
+    description={$B(\mathtt{GATTGAT}, 4)$ ist ein Kreis $\mathtt{GAT} \to \mathtt{ATT} \to \mathtt{TTG} \to \mathtt{TGA} \to \mathtt{GAT}$; man kann an jedem der vier Knoten starten: $\mathtt{ATTGATT}$, $\mathtt{TTGATTG}$, $\mathtt{TGATTGA}$.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-partition-example}{
+    name={Gib Partitionen von $x = \mathtt{cbaabdcb}$ bezüglich $y = \mathtt{abcba}$ an (Bsp. 3.18).},
+    description={$(\mathtt{cba}, \langle a \rangle, \mathtt{b}, \langle d \rangle, \mathtt{cb})$ mit Größe 2, $(\mathtt{cb}, \langle a \rangle, \mathtt{ab}, \langle d \rangle, \mathtt{cb})$ mit Größe 2, oder eine längere mit Größe 3. Also $\delta(x\|y) = 2$.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-delta-le-d}{
+    name={Warum gilt $\delta(x\|y) \le d(x,y)$ (Satz 3.20)?},
+    description={In einer optimalen Edit-Sequenz ist jeder Lauf von Copy-Operationen ein Teilwort von $x$, das in $y$ vorkommt. Daraus entsteht eine Partition, deren Größe höchstens die Zahl der Nicht-Copy-Operationen ist, also $d(x,y)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-greedy-optimal}{
+    name={Warum ist die Links-rechts-Partition optimal (Satz 3.21)?},
+    description={Ist ein Suffix $x'$ von $x$ optimal mit $\ell$ Trennzeichen zerlegbar, braucht jedes längere Suffix mindestens $\ell$. Die gierige Wahl macht $z_0$ maximal lang und lässt so das kürzeste Restsuffix übrig; das ist nie schlechter.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-dpar-metric}{
+    name={Wie macht man aus $\delta$ eine Metrik (Satz 3.23)?},
+    description={$d_{\|}(x,y) = \log(\delta(x\|y) + 1) + \log(\delta(y\|x) + 1)$. Symmetrisch per Konstruktion; Dreiecksungleichung, weil man $x$ mit höchstens $(\delta(x\|u)+1)(\delta(u\|y)+1)$ Teilwörtern von $y$ abdecken kann und der Logarithmus das Produkt zur Summe macht.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-filter-rule}{
+    name={Wie nutzt man $d_q$ und $\delta$ als Filter für die Frage $d(x,y) \le t$?},
+    description={Ist für irgendein $q$ der Wert $d_q(x,y)/(2q) > t$, oder $\delta(x\|y) > t$, oder $\delta(y\|x) > t$, dann gilt sicher $d(x,y) > t$. Nur sonst rechnet man die teure Edit-Distanz. Ein Filter macht keine Fehler.},
+    type=frage
+}
+
+
+% ============================================================
+% Kapitel 4: Alignmentgraph
+% ============================================================
+
+\newglossaryentry{frage-sa23-alignment-graph}{
+    name={Wie ist der Alignmentgraph $G(x,y)$ aufgebaut (Def. 4.10)?},
+    description={Knoten $(i,j)$ für $0 \le i \le m$, $0 \le j \le n$ plus $v_S$ und $v_E$. Horizontale Kante = Spalte $(-, y[j+1])$, vertikale = $(x[i+1], -)$, diagonale = $(x[i+1], y[j+1])$; dazu $v_S \to (0,0)$ und $(m,n) \to v_E$ mit Beschriftung $\varepsilon$. Gewicht = Score bzw. Kosten der Spalte, 0 für $\varepsilon$.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-why-vs-ve}{
+    name={Wozu braucht der Alignmentgraph die Extraknoten $v_S$ und $v_E$?},
+    description={Damit sich alle Alignmentvarianten einheitlich als Pfade von $v_S$ nach $v_E$ beschreiben lassen: Man fügt nur zusätzliche Kanten mit Gewicht 0 von $v_S$ bzw. nach $v_E$ hinzu (semiglobal, freie Endlücken, lokal).},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-ag-acg}{
+    name={Welche Gewichte hat der Alignmentgraph für $\mathtt{AG}$ und $\mathtt{ACG}$ in Bsp. 4.11?},
+    description={Einheitsscore: horizontale und vertikale Kanten $-1$, diagonale Kanten 1 bei gleichen Zeichen, sonst 0; Kanten von $v_S$ und nach $v_E$ haben Gewicht 0.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-maximizing-edge}{
+    name={Was ist eine maximierende Kante, und wofür braucht man sie?},
+    description={Eine Kante $u \to v$ mit $S(v) = S(u) + w(u \to v)$ (Def. 4.15). Pfade nur aus solchen Kanten sind optimale Alignments; beim Backtracing folgt man ihnen, bei mehreren merkt man sich die Verzweigung für das Backtracking.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-local-edges}{
+    name={Welche Kanten hat der Alignmentgraph für lokales Alignment zusätzlich?},
+    description={Kanten $v_S \to (i,j)$ und $(i,j) \to v_E$ mit Gewicht 0 für alle Knoten. Die erste Sorte liefert die 0 in der Smith-Waterman-Rekurrenz, die zweite das Maximum über die ganze Matrix.},
+    type=frage
+}
+
+
+% ============================================================
+% Kapitel 5: Fortgeschrittene Themen des paarweisen Alignments
+% ============================================================
+
+\newglossaryentry{frage-sa23-redundancy-shadowing}{
+    name={Welche zwei Probleme hat es, einfach die nächstbesten lokalen Scores auszugeben?},
+    description={Redundanz: Die Alignments sind fast gleich. Shadowing: Ein gutes Alignment wird von einem noch besseren in der Nähe überdeckt und taucht nie auf.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-we-recompute}{
+    name={Welchen Teil der Matrix rechnet Waterman-Eggert nach dem ersten Alignment neu?},
+    description={Nur ab dem Startpunkt des gefundenen Alignments nach rechts unten, und in jeder Zeile bzw. Spalte nur so lange, bis die neuen Werte mit den alten übereinstimmen. Abwechselnd eine Zeile und eine Spalte.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-asm-endpositions}{
+    name={Warum berichtet man bei der approximativen Suche nur Endpositionen?},
+    description={Start und Alignment lassen sich per Backtracing rekonstruieren. Ohne Backtracing braucht man keine Zeiger und nur zwei Spalten, also $O(m)$ Platz.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-sellers-init}{
+    name={Wie unterscheidet sich die Initialisierung von Sellers von globalem Alignment?},
+    description={Spalte 0 ist wie global $i \cdot \gamma$, aber in jeder Spalte gilt $C_j(0) = 0$: Das Muster darf an jeder Textposition kostenlos beginnen.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-lei-init}{
+    name={Wie lautet der Last Essential Index der 0-ten Spalte?},
+    description={$i^*_0 = \min\{m, \lfloor k/\gamma \rfloor\}$, weil Spalte 0 monoton $0, \gamma, 2\gamma, \ldots$ ansteigt.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-cutoff-why}{
+    name={Warum darf Ukkonens Cutoff unterhalb von $i^*$ aufhören, obwohl Spalten nicht monoton sind?},
+    description={Werte $> k$ der Vorspalte können in der neuen Spalte nur Werte $> k$ erzeugen (Kosten sind nichtnegativ). Unterhalb von $i^*_{j-1} + 1$ kann ein Wert $\le k$ nur noch vertikal entstehen, also über $+\gamma$. Lemma 5.5 garantiert, dass $k$-äquivalente Spalten wieder $k$-äquivalente Spalten liefern.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-cutoff-step}{
+    name={Wie berechnet Alg. 5.2 den neuen Last Essential Index $i^*_j$?},
+    description={Zeilen $1 \ldots i^*_{j-1}$ normal rechnen, Zeile $i^*_{j-1}+1$ nur aus Diagonale und oben, dann $i^*_j = \min\{m, i^*_{j-1} + \lfloor (k - C_j(i^*_{j-1}+1))/\gamma \rfloor\}$ und bis dorthin $+\gamma$ auffüllen. Ist $i^*_{j-1} = m$, sucht man das größte $i$ mit $C_j(i) \le k$.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-problem57}{
+    name={Wie löst man Problem 5.7 (bestes Alignment durch $(i_0, j_0)$)?},
+    description={Präfixe $x[1..i_0]$, $y[1..j_0]$ und Suffixe getrennt global alignieren und verketten. Für alle Zellen gleichzeitig: Forward-Backward, $T(i,j) = D(i,j) + D^{rev}(i,j)$ in $O(mn)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-c-zero}{
+    name={Was bedeuten die Nullen in der Zusatzkostenmatrix $C$?},
+    description={$C(i,j) = 0$ genau dann, wenn $(i,j)$ auf einem optimalen Alignmentpfad liegt. In Bsp. 5.9 ($\mathtt{CT}$, $\mathtt{AGT}$) markieren die Nullen die Pfade der beiden optimalen Alignments.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-c-affine}{
+    name={Warum ist $C = T - d$ bei affinen Gapkosten nicht ganz richtig?},
+    description={Beim Verketten können zwei Gaps zu einem verschmelzen; die Gapöffnung würde dann doppelt gezählt. Man nimmt zusätzlich $V + V^{rev} - \mathit{gapinit}$ und $H + H^{rev} - \mathit{gapinit}$ ins Minimum.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-fb-uses}{
+    name={Wofür nutzt das Skript 2023 die Forward-Backward-Technik?},
+    description={Hirschberg (linearer Platz), Bereiche fast optimaler Alignments, Carrillo-Lipman (Suchraum im MSA) und DCA (Schnittpunkte).},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-hirschberg-time}{
+    name={Warum kostet Hirschberg nur etwa doppelte Zeit?},
+    description={Auf Rekursionsstufe $d$ sind die Teilprobleme zusammen nur noch etwa $mn/2^d$ Zellen groß. Die Summe $mn(1 + 1/2 + 1/4 + \ldots)$ ist höchstens $2mn$.},
+    type=frage
+}
+
+
+% ============================================================
+% Kapitel 7: Suffixbaeume
+% ============================================================
+
+\newglossaryentry{frage-sa23-linear-st}{
+    name={Welche Linearzeit-Konstruktionen für Suffixbäume nennt Kap. 7.6, und was unterscheidet sie?},
+    description={Weiner (1973, erste, sehr technisch), McCreight (1976, leichter), Ukkonen (1995, online, Zeichen für Zeichen von links), Farach (1997, linear auch für Integer-Alphabete, unpraktisch). Die ersten drei sind nur bei konstantem Alphabet linear.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-online}{
+    name={Was heißt \quotedblbase{}online\textquotedblleft{} bei Ukkonens Konstruktion, und was ist dabei anders?},
+    description={Der Baum wird für jedes Präfix aufgebaut, ohne den Rest der Eingabe zu kennen. Weil Zwischenstände kein $\$$ haben, enden manche Suffixe in der Kantenmitte oder an inneren Knoten; erst mit $\$$ sind alle Suffixe Blätter.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-sus-problem}{
+    name={Was ist das Shortest-Unique-Substring-Problem (Problem 7.8)?},
+    description={Finde alle kürzesten Wörter, die genau einmal in $s$ vorkommen. Anwendung z.\,B. beim Primer-Design. Bsp. 7.9: $\mathtt{abab}$ hat das kürzeste eindeutige Teilwort $\mathtt{ba}$.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-sus-algorithm}{
+    name={Wie findet man das kürzeste eindeutige Teilwort mit dem Suffixbaum?},
+    description={Für jeden Verzweigungsknoten $\mathrm{node}(w)$ und jede ausgehende Blattkante mit erstem Zeichen $a \ne \$$ ist $wa$ eindeutig ($w$ kommt mindestens zweimal vor). Unter allen $wa$ die kürzesten wählen. Linear in der Baumgröße, also $O(n)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-sus-abab}{
+    name={Warum ist $\mathtt{ba}$ das kürzeste eindeutige Teilwort von $\mathtt{abab}$?},
+    description={$\mathtt{a}$ und $\mathtt{b}$ kommen je zweimal vor, $\mathtt{ab}$ auch; $\mathtt{ba}$ kommt genau einmal vor (Position 2). Im Suffixbaum hängt $\mathtt{a}$ an der Blattkante unter $\mathrm{node}(\mathtt{b})$.},
+    type=frage
+}
+
+
+% ============================================================
+% Kapitel 10: Multiples Alignment und NP-Vollstaendigkeit
+% ============================================================
+
+\newglossaryentry{frage-sa23-wsp-why}{
+    name={Wozu dienen gewichtete Sum-of-Pairs-Kosten?},
+    description={Man kann einzelne Paare stärker oder schwächer gewichten, z.\,B. viele sehr ähnliche Sequenzen abwerten, damit sie das MSA nicht dominieren. Alles in Kap. 11 gilt auch für gewichtete SP-Kosten.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-wsp-example}{
+    name={Was ergibt $D_{WSP}$ in Bsp. 10.5?},
+    description={Die Projektionen haben Kosten 4 (Paar 1,2), 2 (Paar 1,3) und 2 (Paar 2,3), also $D_{WSP} = 4w_{12} + 2w_{13} + 2w_{23}$; mit allen Gewichten 1 ergibt das die SP-Kosten 8.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-example107}{
+    name={Was zeigt Bsp. 10.7 ($\mathtt{CGCG}$, $\mathtt{ACGC}$, $\mathtt{GCGA}$)?},
+    description={Kombiniert man die optimalen paarweisen Alignments gierig, entstehen SP-Kosten 8, optimal sind aber 7. Die Projektionen eines optimalen MSA sind also nicht unbedingt optimale paarweise Alignments.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-p-np}{
+    name={Was ist der Unterschied zwischen P und NP?},
+    description={P: deterministisch in Polynomzeit lösbar. NP: ein gegebenes Zertifikat ist in Polynomzeit prüfbar. Kurz: effizient lösbar vs. effizient prüfbar; $P \subseteq NP$, $P = NP$ ist offen.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-reduction-direction}{
+    name={Was folgt aus $Q \le_p Q'$, und in welche Richtung schließt man?},
+    description={$Q$ ist höchstens so schwer wie $Q'$: Ist $Q'$ in Polynomzeit lösbar, dann auch $Q$. Um zu zeigen, dass $Q$ schwer ist, reduziert man ein bekanntes schweres Problem auf $Q$, nicht umgekehrt.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-c1p-tsp}{
+    name={Wie reduziert man C1P auf TSP (Bsp. 10.9)?},
+    description={Nullspalte ergänzen, je Spalte ein Knoten, Kantengewicht = Hamming-Distanz der Spalten im vollständigen Graphen $G(M)$. $M$ hat die Consecutive-Ones-Eigenschaft genau dann, wenn es eine TSP-Tour der Länge $2n$ gibt ($n$ Zeilen): Jede Zeile wechselt dann genau zweimal zwischen 0 und 1.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-np-hard-vs-complete}{
+    name={Was ist der Unterschied zwischen NP-schwer und NP-vollständig?},
+    description={NP-schwer: Jedes Problem aus NP lässt sich polynomiell darauf reduzieren. NP-vollständig: NP-schwer und selbst in NP. Ein Optimierungsproblem wie SP-MSA nennt man NP-schwer, weil es kein Entscheidungsproblem ist.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-sat-npc}{
+    name={Warum ist SAT NP-vollständig?},
+    description={SAT ist in NP, weil man eine Belegung schnell auswertet. Jedes $Q \in NP$ lässt sich auf SAT reduzieren: Den Verifikationsalgorithmus für eine feste Instanz kann man in Polynomzeit als boolesche Schaltung bzw. Formel $C_x(y)$ schreiben, die genau dann erfüllbar ist, wenn es ein gültiges Zertifikat gibt.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-np-recipe}{
+    name={Wie zeigt man, dass ein Problem $Q$ NP-vollständig ist?},
+    description={$Q \in NP$ zeigen, ein bekanntes NP-vollständiges $Q'$ wählen, eine Polynomzeit-Abbildung $f$ von Instanzen von $Q'$ auf Instanzen von $Q$ angeben und $x \in Q' \Leftrightarrow f(x) \in Q$ beweisen.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-ways-out}{
+    name={Welche fünf Auswege nennt das Skript, wenn ein Problem NP-vollständig ist?},
+    description={Kleine Instanzen exakt lösen; Suchraum beschneiden (Laufzeitheuristik); leichte Teilklassen ausnutzen (z.\,B. FPT); Approximation mit Gütegarantie; schnelle Heuristik ohne Garantie (Korrektheitsheuristik).},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-ways-out-msa}{
+    name={Ordne die MSA-Verfahren den Auswegen aus der NP-Vollständigkeit zu.},
+    description={Exakte DP: kleine Instanzen. Carrillo-Lipman: Suchraum beschneiden (Laufzeitheuristik). Center-Star: Approximation. DCA: Korrektheitsheuristik.},
+    type=frage
+}
+
+
+% ============================================================
+% Kapitel 11: Algorithmen fuer Sum-of-Pairs-MSA
+% ============================================================
+
+\newglossaryentry{frage-sa23-msa-free-end}{
+    name={Wie baut man freie Endlücken in den exakten MSA-Algorithmus ein, und warum will man das?},
+    description={Nur die Randfälle des $k$-dimensionalen Graphen anders initialisieren, wie paarweise. Sonst werden kurze Sequenzen über lange verteilt, weil die Gaps wegen der Längendifferenz ohnehin bezahlt werden müssen.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-msa-space}{
+    name={Was bringt die Hirschberg-Idee beim exakten MSA?},
+    description={Nur eine Dimension: Platz $O(n^{k-1})$ statt $O(n^k)$; für $k = 12$ immer noch $O(n^{11})$.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-quasi-natural}{
+    name={Was sind quasi-natürliche Gapkosten, und was kosten sie?},
+    description={Altschuls Näherung natürlicher Gapkosten: Ob ein Gap neu geöffnet wird, entscheidet man nur anhand der vorigen Spalte. Ein Fall bleibt dabei unentscheidbar. Zeit $O(n^k 2^{2k} k^2)$, Platz $O(n^k)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-cl-derivation}{
+    name={Wie leitet man die Carrillo-Lipman-Schranke her?},
+    description={$\delta \ge D_{SP}(A_{opt}) = D_2(\pi_{\{x,y\}}(A_{opt})) + \sum_{(p,q) \ne (x,y)} D_2(\pi_{\{p,q\}}(A_{opt})) \ge D_2(\pi_{\{x,y\}}(A_{opt})) + \sum_{(p,q) \ne (x,y)} d(s_p, s_q)$. Umstellen ergibt $U_{(x,y)}$.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-cl-optimal}{
+    name={Warum bleibt Carrillo-Lipman trotz Beschneidung optimal?},
+    description={Jede paarweise Projektion des optimalen MSA hat Kosten $\le U_{(x,y)}$; ihr Pfad läuft also nur durch Zellen mit $T_{(x,y)} \le U_{(x,y)}$. Der optimale Pfad liegt damit im Schnitt aller $B_{(x,y)}$ und wird nicht weggeschnitten.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-c-approx}{
+    name={Was ist ein $c$-Approximationsalgorithmus (Def. 11.1)?},
+    description={Bei Minimierung kostet seine Lösung höchstens das $c$-Fache des Optimums ($c \ge 1$); bei Maximierung erreicht sie mindestens $1/c$ des optimalen Scores.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-cs-proof-chain}{
+    name={Wie lautet die Ungleichungskette im Center-Star-Beweis?},
+    description={$D_{SP}(A_c) \le \tfrac{1}{2}\sum_{p,q} [D_2(\pi_{p,c}) + D_2(\pi_{c,q})]$ (Dreiecksungleichung) $= \tfrac{1}{2}\sum_{p,q} [d(s_p,s_c) + d(s_c,s_q)]$ (Alignments mit $c$ optimal) $= k \sum_q d(s_c,s_q)$ $\le \sum_{p,q} d(s_p,s_q)$ (Wahl von $c$) $\le \sum_{p,q} D_2(\pi_{p,q}(A_{opt})) = 2 D_{SP}(A_{opt})$.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-cs-generalized}{
+    name={Wie lässt sich die Center-Star-Schranke verallgemeinern?},
+    description={Statt paarweiser Alignments optimale MSAs von je $\kappa$ Sequenzen nutzen: Das ergibt eine $(2 - \kappa/k)$-Approximation.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-lemma113}{
+    name={Was besagt Lemma 11.3, und warum ist es für DCA wichtig?},
+    description={Zu jeder Schnittposition $\hat c_1$ der ersten Sequenz gibt es Positionen der übrigen Sequenzen, die einen optimalen Schnitt bilden (senkrechter Schnitt durch $A_{opt}$). DCA darf $s_1$ daher in der Mitte schneiden und muss nur die anderen Positionen suchen.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-dca-cut-time}{
+    name={Wie lange dauert bei DCA die Suche nach einem C-optimalen Schnitt?},
+    description={$O(k^2 n^2)$ für die $\binom{k}{2}$ Zusatzkostenmatrizen plus $O(n^{k-1})$ für die erschöpfende Suche über die Positionen von $s_2, \ldots, s_k$; Platz $O(k^2 n^2)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-dca-heuristic}{
+    name={Warum ist DCA eine Korrektheitsheuristik?},
+    description={Ein C-optimaler Schnitt (sogar mit Zusatzkosten 0) muss nicht optimal sein, und ein optimaler Schnitt hat nicht immer Zusatzkosten 0 (Bsp. 11.5). DCA garantiert daher kein optimales MSA, ist in der Praxis aber oft optimal oder nah dran.},
+    type=frage
+}
+
+
+% ============================================================
+% Kapitel 13: Whole Genome Alignment
+% ============================================================
+
+\newglossaryentry{frage-sa23-wga-seeds}{
+    name={Welche Arten von Seeds nennt Kap. 13.1?},
+    description={Exakte oder approximative Matches, maximale (nicht verlängerbare) Matches und eindeutige Matches, z.\,B. MUMs und MEMs.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa23-filter-everywhere}{
+    name={Wo taucht das Prinzip Filtration plus Verifikation im Skript 2023 auf?},
+    description={Kap. 3.9 ($q$-Gramm- und Maximal-Matches-Filter vor der Edit-Distanz), Kap. 6 ($q$-Gramm-Lemma und BLAST bei der Datenbanksuche) und Kap. 13 (Seeds und Chaining beim Genomvergleich).},
+    type=frage
+}

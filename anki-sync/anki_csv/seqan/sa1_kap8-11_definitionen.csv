@@ -1,0 +1,58 @@
+tree alignment,"Multiples Alignment, dessen Bewertung die baumartige (phylogenetische) Verwandtschaft der Sequenzen widerspiegelt statt alle Paare gleich zu behandeln."
+tree \(T\) for tree alignment,"Ein gegebener Baum mit \(K\) Knoten; die \(k\) Blätter tragen die gegebenen Sequenzen, die \(K - k\) inneren Knoten tragen erschlossene Sequenzen."
+extended alignment,"Ein Alignment, das neben den gegebenen Sequenzen \(s_1, \dots, s_k\) auch die (zunächst unbekannten) inneren Sequenzen \(s_{k+1}, \dots, s_K\) enthält."
+tree alignment cost \(\mathrm{cost}^{(T)}_{Tree}(A)\),"Die Summe der paarweisen Kosten aller Sequenzpaare, die im Baum durch eine Kante verbunden sind: \(\sum_{(p,q) \in E(T)} \mathrm{cost}_2(\pi_{\{p,q\}}(A))\)."
+tree alignment score,Analog zu den Baumkosten die Summe der paarweisen Scores entlang der Baumkanten.
+tree alignment problem,"Gegeben ein Baum \(T\) mit \(k\) Sequenzen an den Blättern und \(\mathrm{cost}_2\): Finde Sequenzen \(s_{k+1}, \dots, s_K\) für die inneren Knoten und ein Alignment \(A\) aller \(K\) Sequenzen mit minimalen Baumkosten."
+parsimony principle,"Das Alignment, das die Anzahl der Mutationen entlang der Baumkanten minimiert, gibt vermutlich die wahre Evolutionsgeschichte am besten wieder."
+most parsimonious assignment,"Die Sequenzen an den inneren Knoten, die die Baumkosten minimieren."
+minimum mutation problem,"Gegeben ein phylogenetischer Baum mit einem Zeichen an jedem Blatt: Beschrifte die inneren Knoten so mit Zeichen, dass die Anzahl der Zeichenwechsel entlang der Kanten minimal ist."
+Fitch algorithm,"Löst das Minimum-Mutation-Problem für Einheitskosten auf einem gewurzelten binären Baum in zwei Phasen: bottom-up Kandidatenmengen, top-down Auswahl."
+Fitch: bottom-up phase,"Blatt \(i\): \(R_i = \{x_i\}\). Innerer Knoten \(i\) mit Kindern \(j\), \(k\): \(R_i = R_j \cap R_k\), falls nicht leer, sonst \(R_i = R_j \cup R_k\)."
+Fitch: top-down phase,"Wurzel: beliebiges \(x \in R_{root}\). Knoten \(j\) mit Elter \(i\): \(x_j = x_i\), falls \(x_i \in R_j\), sonst ein beliebiges \(x \in R_j\)."
+post-order traversal (bottom-up),"Baumdurchlauf, der an jedem Knoten erst rekursiv die Teilbäume und danach den Knoten selbst besucht."
+pre-order (depth-first) traversal (top-down),"Baumdurchlauf ab der Wurzel, der an jedem Knoten erst den Knoten selbst und danach rekursiv die Teilbäume besucht."
+Sankoff's algorithm,"Exponentieller exakter Algorithmus für das Baumalignment auf der \(k\)-dimensionalen Alignmentmatrix: Jede Spalte wird mit Baumkosten bewertet, die inneren Zeichen werden dabei (Fitch-artig) optimiert."
+indexing,"Vorverarbeitung von Sequenzen, um relevante Information in einer Datenstruktur (Index) für schnelle Anfragen abzulegen."
+pattern-index approach,"Die Anfrage wird vorverarbeitet und die ganze Datenbank bei jeder Anfrage durchsucht: mindestens \(\Theta(m + N)\) pro Anfrage, Datenbank darf sich ändern (z.\,B. BLAST)."
+text-index approach,Die Datenbank wird vorab indiziert; jede Anfrage kostet dann ohne Treffer nur \(\Theta(m)\). Lohnt sich bei vielen Anfragen auf einer selten geänderten Datenbank.
+suffix tree (informal),"Ein Baum, der alle Suffixe eines Strings speichert und gemeinsame Präfixe von Suffixen zusammenfasst; damit ein Index aller Teilwörter."
+sentinel \$,"Ein Sonderzeichen $\$ \notin \Sigma$ am Ende des Strings (meist lexikographisch kleinstes Zeichen), damit kein Suffix Präfix eines anderen ist."
+nested suffix,"Ein Suffix, das Präfix eines anderen Suffixes ist; ohne Sentinel endet es mitten auf einer Kante oder in einem inneren Knoten."
+\(\Sigma\)-tree (trie),"Gewurzelter Baum, dessen Kanten mit je einem Zeichen aus $\Sigma \cup \{\$\}$ beschriftet sind, wobei kein Knoten zwei ausgehende Kanten mit demselben Zeichen hat."
+\(\Sigma^+\)-tree,"Gewurzelter Baum mit nichtleeren Strings als Kantenbeschriftungen, wobei keine zwei ausgehenden Kanten eines Knotens mit demselben Zeichen beginnen."
+compact \(\Sigma^+\)-tree,"Ein \(\Sigma^+\)-Baum, in dem kein Knoten außer evtl. der Wurzel genau ein Kind hat; alle inneren Knoten verzweigen."
+\(\mathrm{string}(v)\),Die Konkatenation der Kantenbeschriftungen auf dem Pfad von der Wurzel zu \(v\).
+string depth,\(\mathrm{stringdepth}(v) := |\mathrm{string}(v)|\); in einem \(\Sigma^+\)-Baum gilt \(\mathrm{stringdepth}(v) \ge \mathrm{depth}(v)\).
+\(\mathrm{node}(x)\),"Der Knoten \(v\) mit \(\mathrm{string}(v) = x\), falls er existiert; \(\mathrm{node}(\varepsilon)\) ist die Wurzel."
+\(T\) displays \(x\),\(x\) lässt sich von der Wurzel aus entlang eines Pfads lesen: Es gibt einen Knoten \(v\) und einen String \(y\) mit \(xy = \mathrm{string}(v)\).
+\(\mathrm{words}(T)\),"Die Menge aller Strings, die \(T\) darstellt (displays)."
+suffix tree,"Der kompakte \(\Sigma^+\)-Baum \(T\) mit \(\mathrm{words}(T) = \{s' \mid s' \text{ ist Teilwort von } s\}\); meist für $s\$$, sodass jedes Suffix in einem Blatt endet."
+suffix trie,Der nicht kompakte Baum aller Suffixe mit einem Zeichen pro Kante; hat im Allgemeinen \(O(n^2)\) Knoten.
+internal edge,"Eine Kante, die zu einem inneren Knoten führt."
+leaf edge,"Eine Kante, die zu einem Blatt führt."
+generalized suffix tree,Der Suffixbaum von $s_1\$_1 s_2\$_2 \ldots s_k\$_k\( mit verschiedenen Sentinels \)\$_1 < \dots < \$_k \notin \Sigma\(; für zwei Strings meist von \)s\#t\$$.
+Lemma 45 (internal nodes of a suffix tree),Der Suffixbaum eines Strings der Länge \(n\) hat höchstens \(n - 1\) innere Knoten (und höchstens \(2n - 2\) Kanten).
+edge label representation,"Kantenbeschriftungen werden nicht als String gespeichert, sondern als Start- und Endposition des entsprechenden Teilworts in $s\$$."
+WOTD algorithm (Write Only Top Down),"Einfache Suffixbaum-Konstruktion: Knoten werden rekursiv top-down aus der Menge ihrer verbleibenden Suffixe aufgebaut; worst case \(O(n^2)\), erwartet \(O(n \log_\sigma n)\)."
+remaining suffixes \(R(\mathrm{node}(u))\),"$\{v \mid uv \text{ ist Suffix von } s\$\}\(: die Reste aller Suffixe, die mit \)u$ beginnen; gespeichert als Startpositionen."
+\(c\)-group,"\(\mathrm{group}(\mathrm{node}(u), c) := \{w \mid cw \in R(\mathrm{node}(u))\}\): die verbleibenden Suffixe, die mit \(c\) beginnen (ohne \(c\))."
+longest common prefix (lcp),Das längste gemeinsame Präfix einer Menge von Strings; bei WOTD die Beschriftung einer Kante zu einem Verzweigungsknoten.
+lazy construction,"Ein Teilbaum wird erst gebaut, wenn er zum ersten Mal durchlaufen wird; bei WOTD einfach möglich."
+linear-time suffix tree construction,"Suffixbäume lassen sich in Linearzeit bauen (Weiner 1973, McCreight 1976, Ukkonen 1995, Farach 1997)."
+exact string matching problem (three variants),"Gegeben Text \(s\) und Muster \(p\): (1) entscheiden, ob \(p\) in \(s\) vorkommt, (2) die Vorkommen zählen, (3) alle Startpositionen auflisten."
+longest matching prefix,"Das längste Präfix \(p'\) von \(p\), das Teilwort von \(s\) ist; mit dem Suffixbaum in \(O(|p'|)\) findbar."
+pattern discovery (vs. pattern matching),"Analyse nur eines Strings, um interessante Bereiche zu entdecken, statt ein gegebenes Muster zu suchen."
+minimum unique substrings problem,"Gegeben \(s\): Finde alle eindeutigen Teilwörter von \(s\) minimaler Länge; Anwendung z.\,B. Primerdesign."
+repeat (informal),"Ein Teilwort, das mindestens zweimal vorkommt."
+repeat-pair,"Ein Paar von Teilwörtern \((i,j)\) und \((i',j')\) mit \(i < i'\) und \(s[i \ldots j] = s[i' \ldots j']\); Länge \(\ell = j - i + 1\). Die Instanzen dürfen überlappen."
+left and right instance,"Beim Repeat-Paar ist \((i,j)\) die linke und \((i',j')\) die rechte Instanz."
+left-maximal repeat-pair,\(i = 1\) oder \(s[i-1] \ne s[i'-1]\): Das Repeat lässt sich nicht gemeinsam nach links verlängern.
+right-maximal repeat-pair,\(j' = |s|\) oder \(s[j+1] \ne s[j'+1]\): Das Repeat lässt sich nicht gemeinsam nach rechts verlängern.
+maximal repeat-pair,"Ein Repeat-Paar, das links- und rechtsmaximal ist."
+maximal repeat-pair discovery problem,Gegeben \(s\) (und evtl. eine Mindestlänge \(\ell\)): Finde alle maximalen Repeat-Paare von \(s\).
+leaf annotation \((a; i)\),"Blatt mit Suffix \(s[i \ldots n]\) wird mit Startposition \(i\) und Linkszeichen \(a = s[i-1]\) annotiert: \(A(v, s[i-1]) = \{i\}\), sonst \(A(v,c) = \emptyset\)."
+"node annotation \(A(v, c)\)","Die Menge der Positionen, an denen \(\mathrm{string}(v)\) vorkommt und das Zeichen \(c\) links davon steht; entsteht durch Vereinigung der Annotationen der Kinder."
+maximal unique match (MUM),"Für \(s\), \(t\) und Mindestlänge \(\ell\) ein Tripel \((i, j, L)\) mit \(u = s[i \ldots i+L-1] = t[j \ldots j+L-1]\), \(L \ge \ell\), \(u\) kommt in \(s\) und \(t\) je genau einmal vor, und weder \(au\) noch \(ua\) kommt in beiden vor."
+maximal unique matches problem,"Gegeben \(s, t \in \Sigma^*\) und \(\ell \ge 1\): Finde alle MUMs von \(s\) und \(t\)."
+MUM-based genome alignment,MUMs sind fast sicher Teil jedes guten Alignments zweier ähnlicher Genome; sie werden als feste Anker gesetzt und nur die Bereiche dazwischen mit DP aligniert.
