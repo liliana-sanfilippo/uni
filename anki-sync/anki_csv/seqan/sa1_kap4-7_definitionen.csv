@@ -1,0 +1,86 @@
+alignment,"Eine endliche Sequenz über dem Alignment-Alphabet \(\mathcal{A}(\Sigma)\). Zeigt anschaulich, welches Zeichen von \(x\) zu welchem Zeichen von \(y\) gehört."
+alignment alphabet \(\mathcal{A}(\Sigma)\),"\(\mathcal{A}(\Sigma) := (\Sigma \cup \{-\})^2 \setminus \{(-,-)\}\): alle Spalten aus zwei Symbolen, außer der Spalte aus zwei Gaps."
+alignment as a matrix,Eine Matrix mit zwei Zeilen über \(\Sigma \cup \{-\}\) ohne die Spalte aus zwei Gaps; die \(i\)-te Zeile ergibt ohne Gaps die \(i\)-te Sequenz.
+gap character,Das Zeichen \(-\); steht in einer Alignmentspalte für eine Einfügung oder Löschung.
+indel column,"Eine Alignmentspalte, in der eines der beiden Zeichen ein Gap ist."
+match column (copy column),Eine Alignmentspalte der Form \(\binom{a}{a}\) mit \(a \in \Sigma\).
+mismatch column (substitution column),Eine Alignmentspalte der Form \(\binom{a}{b}\) mit \(a \ne b\).
+cost of an alignment column,"Die Kosten der entsprechenden Edit-Operation. Bei Einheitskosten: Match 0, Mismatch und Indel 1."
+cost of an alignment \(\mathrm{cost}(A)\),Die Summe der Spaltenkosten: \(\mathrm{cost}(A) = \sum_{i=1}^{n} \mathrm{cost}(A_i)\).
+"alignment distance \(d(x,y)\)","\(d(x, y) := \min\{\mathrm{cost}(A) : A \text{ ist Alignment von } x \text{ und } y\}\)."
+"cost-minimizing alignments \(A_{opt}(x,y)\)","Die Menge aller Alignments von \(x\) und \(y\) mit \(\mathrm{cost}(A) = d(x, y)\)."
+optimal alignment (cost model),"Ein kostenminimierendes Alignment, wenn die Kostenfunktion aus dem Kontext klar ist."
+alignment problem,"Gegeben zwei Sequenzen \(x, y \in \Sigma^*\) und eine Kostenfunktion: Finde die Alignmentdistanz von \(x\) und \(y\) und ein oder alle optimalen Alignments."
+alignment matrix (edit matrix) \(D\),"Eine \((|x|+1) \times (|y|+1)\)-Matrix mit \(D(i, j) := d(x[1 \ldots i], y[1 \ldots j])\); gesucht ist \(D(|x|, |y|) = d(x, y)\)."
+pull-type (backward) dynamic programming,"Die Matrix wird iterativ (zeilen-, spalten- oder diagonalweise) gefüllt; jede Zelle holt (pulls) ihre Werte aus bereits berechneten Zellen."
+backtracing matrix \(E\),"Matrix gleicher Größe wie \(D\); \(E(i, j)\) speichert die letzte Edit-Operation eines optimalen Alignments von \(x[1 \ldots i]\) und \(y[1 \ldots j]\), als drei Bits für M, D, I."
+backtracing,"Rekonstruktion eines optimalen Alignments rückwärts von \(E(m, n)\) nach \(E(0, 0)\), indem man den gespeicherten Operationen folgt."
+backtracking,"Technik, um systematisch alle Lösungen zu finden: Verzweigungspunkte beim Backtracing werden auf einen Stack gelegt und später die noch nicht genommenen Zweige abgearbeitet."
+all optimal alignments problem,Zähle alle optimalen Edit-Sequenzen (alle optimalen Alignments) von \(x \in \Sigma^m\) und \(y \in \Sigma^n\) auf.
+score of an alignment column,"Positiv für einen Match, negativ für einen Mismatch und für eine Indel-Spalte."
+indel cost,Der Betrag des (meist zeichenunabhängigen) Indel-Scores.
+score of an alignment \(\mathrm{score}(A)\),Die Summe der Spaltenscores: \(\mathrm{score}(A) = \sum_{i=1}^{n} \mathrm{score}(A_i)\).
+"alignment similarity \(s(x,y)\)","\(s(x, y) := \max\{\mathrm{score}(A) \mid A \text{ ist Alignment von } x \text{ und } y\}\)."
+score-maximizing alignments,"Die Menge aller Alignments von \(x\) und \(y\) mit \(\mathrm{score}(A) = s(x, y)\); bei klarer Scorefunktion auch optimale Alignments genannt."
+Universal Alignment Algorithm,In einer \((|x|+1) \times (|y|+1)\)-Matrix werden Abhängigkeiten über eine azyklische Vorgängerfunktion festgelegt; dann gilt \(S(v_S) = 0\) und \(S(v) = \max_{u \in \mathrm{pred}(v)} \{S(u) + \mathrm{score}(u \to v)\}\).
+predecessor function \(\mathrm{pred}(v)\),"Legt für jede Zelle \(v\) fest, aus welchen Zellen sie berechnet wird. Muss azyklisch sein; \(v_S = (0,0)\) hat keinen Vorgänger, \(v_E = (|x|, |y|)\) ist Vorgänger keiner Zelle."
+global alignment,"Beide Sequenzen werden vollständig, von Anfang bis Ende, aligniert."
+Needleman-Wunsch algorithm,"Der Algorithmus für globales Alignment: \(S(0,0) = 0\), Ränder \(S(i,0) = S(i-1,0) - \gamma\) bzw. \(S(0,j) = S(0,j-1) - \gamma\), innen das Maximum aus Diagonale \(+ \mathrm{score}(x[i], y[j])\), oben \(- \gamma\) und links \(- \gamma\). Ergebnis in \(S(|x|, |y|)\), Zeit \(O(|x| \cdot |y|)\)."
+gap cost \(\gamma\),Bei zeichenunabhängigem Gap-Score \(-\gamma\) ist \(\gamma > 0\) die Gapkosten pro Gap-Zeichen.
+semi-global alignment,"Die kurze Sequenz \(x\) wird vollständig gegen ein beliebiges Teilwort von \(y\) aligniert: global in \(x\), lokal in \(y\). Auch approximate string matching genannt."
+read mapping,Einen relativ kurzen Sequenzier-Read in einer großen Genomsequenz verorten; typische Anwendung des semiglobalen Alignments.
+free end gap alignment,Gaps am Anfang und am Ende sind in beiden Sequenzen kostenlos; für etwa gleich lange Sequenzen mit langem Overlap.
+local alignment,Ein optimales Alignment des am höchsten bewerteten Paars von Teilwörtern von \(x\) und \(y\).
+Smith-Waterman algorithm,"Der Algorithmus für lokales Alignment: Ränder 0, innen zusätzlich die Option \(S(0,0) = 0\) im Maximum; Ergebnis ist das Maximum der ganzen Matrix. Zeit \(O(|x| \cdot |y|)\)."
+gap,Ein zusammenhängender Block von Indels in derselben Sequenz.
+linear gap costs,Ein Gap der Länge \(\ell\) kostet \(\ell \cdot \gamma\). Ein langer Gap kostet so viel wie \(\ell\) Gaps der Länge 1.
+linear function,"\(g\) ist linear, wenn \(g(k + k') = g(k) + g(k')\) und \(g(\lambda x) = \lambda g(x)\)."
+general gap cost function,\(g : \mathbb{N} \to \mathbb{R}_0^+\) mit \(g(0) = 0\); ein Gap der Länge \(\ell\) kostet \(g(\ell)\).
+subadditive gap costs,"\(g(k + k') \le g(k) + g(k')\) für alle \(k, k' \ge 0\): Längere Gaps werden relativ weniger bestraft."
+codon gap cost function,"\(g(\ell) = \ell/3\) falls \(\ell \bmod 3 = 0\), sonst \(\ell + 2\). Sinnvoll in proteinkodierenden Regionen; nicht subadditiv."
+affine gap cost function,\(g(\ell) = d + (\ell - 1) \cdot e\) mit Gapöffnungskosten \(d > 0\) und Gapverlängerungskosten \(0 < e \le d\).
+gap open cost \(d\),"Wird pro zusammenhängendem Gap einmal bezahlt, nämlich für das erste (öffnende) Gap-Zeichen."
+gap extension cost \(e\),Wird für jedes weitere Gap-Zeichen eines Gaps bezahlt; \(0 < e \le d\).
+concave gap costs,"Ein weiterer Spezialfall allgemeiner Gapkosten, für den effizientere Algorithmen existieren; im Skript nicht behandelt."
+Gotoh algorithm,"Globales Alignment mit affinen Gapkosten in \(O(|x||y|)\) Zeit, mit drei Matrizen \(S\), \(V\) und \(H\)."
+"matrix \(V(i,j)\) (Gotoh)","Bester Score eines Alignments von \(x[1 \ldots i]\) und \(y[1 \ldots j]\), das mit einem Gap-Zeichen in \(y\) endet."
+"matrix \(H(i,j)\) (Gotoh)","Bester Score eines Alignments von \(x[1 \ldots i]\) und \(y[1 \ldots j]\), das mit einem Gap-Zeichen in \(x\) endet."
+dot plot,"\(x\) und \(y\) an den Achsen eines Koordinatensystems; jede Position \((i, j)\) mit \(x[i] = y[j]\) erhält einen Punkt. Zeit und Speicher \(O(mn)\)."
+filtered dot plot,"Ein Dotplot, in dem z.\,B. nur Punkte bleiben, die Teil eines gemeinsamen Teilworts der Länge \(\ge q\) sind."
+true pairwise alignment,Für zwei (vermutlich) ähnliche Sequenzen alle ähnlichen Regionen mit ihren (auch suboptimalen) Alignments ausgeben.
+large-scale database search,"Für eine Anfrage \(x\) und eine Datenbank \(Y\) schnell alle \(y \in Y\) finden, die mit \(x\) eine hinreichend ähnliche Region teilen, und sie mit Score ausgeben; das Alignment selbst ist kaum von Interesse."
+filtration phase,"Erste Phase der Datenbanksuche: Genauigkeit wird gegen Geschwindigkeit getauscht, um schnell Sequenzen auszusortieren, die der Anfrage unähnlich sind."
+verification phase,Zweite Phase der Datenbanksuche: Die verbliebenen Kandidaten werden mit den quadratischen Alignment-Algorithmen exakt geprüft.
+\(q\)-gram lemma,"Ein lokales Alignment der Länge \(\ell\) mit höchstens \(e\) Fehlern enthält mindestens \(T(\ell, q, e) := \ell + 1 - q \cdot (e + 1)\) gemeinsame \(q\)-Gramme."
+seed,"Ein Bereich starker lokaler Ähnlichkeit (z.\,B. ein \(q\)-Gramm-Treffer), der später zu einem längeren Match erweitert wird."
+\(q\)-gram index,"Eine Abbildung \(I : \Sigma^q \to \mathcal{P}(\{1, \dots, n-q+1\})\), die jedem \(q\)-Gramm \(z\) die aufsteigend sortierten Startpositionen von \(z\) in \(y\) zuordnet."
+occurrence count,\(|I(z)|\): die Anzahl der Vorkommen des \(q\)-Gramms \(z\) in \(y\).
+\(q\)-gram ranking function,"Ordnet jedem \(q\)-Gramm eine Zahl zwischen \(0\) und \(|\Sigma|^q - 1\) zu, z.\,B. seine Darstellung als Zahl zur Basis \(|\Sigma|\)."
+arrays first and pos,Effiziente Umsetzung des \(q\)-Gramm-Index: Die Positionen des \(q\)-Gramms mit Rang \(r\) stehen in pos von first\([r]\) bis first\([r+1] - 1\).
+BLAST,Basic Local Alignment Search Tool: verbreitetes Programm für Datenbanksuchen; findet hoch bewertete \(q\)-Gramm-Treffer und erweitert sie.
+BLASTP,Die BLAST-Variante für Proteinsequenzen.
+BLAST hit,"Für gegebenes \(q\) und \(k \ge 0\) ein Paar \((i, j)\) mit \(\mathrm{score}(x[i \ldots i+q-1], y[j \ldots j+q-1]) \ge k\)."
+\(k\)-neighborhood \(N_k(x)\),"\(N_k(x) := \{(z, i) \mid z \in \Sigma^q, 1 \le i \le m-q+1, \mathrm{score}(z, x[i \ldots i+q-1]) \ge k\}\): alle \(q\)-Gramme, die gegen ein \(q\)-Gramm der Anfrage hoch punkten."
+X-drop algorithm,"Erweitert einen Treffer ohne Gaps entlang der Diagonale, bis der Score unter \(M - X\) fällt (\(M\) = bisher bester Score, \(X\) = Drop-off-Parameter); der best bewertete Teil bleibt."
+drop-off parameter \(X\),"Vom Nutzer gewählter Parameter des X-Drop-Algorithmus: So weit darf der Score unter das bisherige Maximum fallen, bevor die Erweiterung stoppt."
+maximum segment pair (MSP),"Das Paar von Teilsequenzen um einen BLAST-Treffer, das die X-Drop-Erweiterung liefert."
+BLAST 2.0 (Gapped BLAST),"Sucht mit kleineren \(k\) und \(q\) Treffer und erweitert nur dort, wo zwei Treffer nah beieinander auf derselben Diagonale liegen (two-hit approach)."
+two-hit approach,"Nur Paare von Treffern auf derselben Diagonale in begrenztem Abstand werden erweitert, ab ihrem Mittelpunkt. Ähnlich sensitiv wie One-Hit, aber viel schneller."
+seed and extend,"Paradigma: zuerst kurze, exakte oder fast exakte Treffer (Seeds) finden, dann zu längeren Alignments erweitern."
+multiple (sequence) alignment,"Gleichzeitiges Alignment mehrerer Sequenzen, meist als Matrix mit einer Zeile pro Sequenz dargestellt."
+multiple alignment alphabet \(\mathcal{A}(k)\),\(\mathcal{A}(k) := (\Sigma \cup \{-\})^k \setminus \{(-)^k\}\): Spalten aus \(k\) Symbolen mit mindestens einem Zeichen aus \(\Sigma\).
+projection \(\pi_{\{i\}}\),Liest die \(i\)-te Zeile eines multiplen Alignments und lässt alle Gap-Zeichen weg.
+global multiple alignment,Eine \(k \times l\)-Matrix \(A\) mit \(\pi_{\{i\}}(A) = s_i\) für alle \(i\) und ohne Spalte aus lauter Gaps.
+projection \(\pi_I\) to an index set,"Wählt die Zeilen mit Indizes aus \(I \subseteq \{1, \dots, k\}\) aus und entfernt alle Spalten, die danach nur Gaps enthalten."
+sum-of-pairs cost \(\mathrm{cost}_{SP}(A)\),"Die Summe der Kosten aller paarweisen Projektionen: \(\mathrm{cost}_{SP}(A) = \sum_{1 \le p < q \le k} \mathrm{cost}_2(\pi_{\{p,q\}}(A))\)."
+sum-of-pairs score,Analog zu den SP-Kosten die Summe der Scores aller paarweisen Projektionen.
+multiple sequence alignment problem,Gegeben \(k\) Sequenzen und eine Kostenfunktion: Finde ein Alignment \(A_{opt}\) mit minimalen Kosten unter allen Alignments der \(k\) Sequenzen.
+optimal multiple alignment,Ein Alignment \(A_{opt}\) der \(k\) Sequenzen mit minimalen Kosten.
+optimal multiple alignment cost \(d_{SP}\),"\(d_{SP}(s_1, \dots, s_k) := \mathrm{cost}(A_{opt})\)."
+\(k\)-dimensional alignment matrix,"Verallgemeinerung der Alignmentmatrix mit einer Dimension pro Sequenz; jede innere Zelle hat \(2^k - 1\) Vorgänger, jeder Übergang entspricht einer Alignmentspalte."
+progressive alignment methods,"Heuristik: Zwei ähnliche Sequenzen (oder bestehende Alignments) werden aligniert, dann das nächste Paar, bis nur ein Alignment übrig ist. In der Praxis am weitesten verbreitet."
+segment-based methods,"Heuristik: Zuerst (eindeutige) konservierte Segmente finden, dann zu einem multiplen Alignment verketten."
+Carrillo-Lipman method,Verkleinert den Suchraum des exakten SP-Algorithmus in vielen praktischen Fällen deutlich und garantiert trotzdem eine optimale Lösung.
+center-star method,Einfache 2-Approximation für Sum-of-Pairs-Alignment: Das Ergebnis ist nie mehr als doppelt so teuer wie das Optimum.
+2-approximation,"Ein Verfahren, das nicht garantiert optimal ist, dessen Lösung aber höchstens doppelt so teuer ist wie die beste."
+divide-and-conquer multiple alignment,"MSA-Algorithmus (Stoye, 1998) ohne Gütegarantie, der in der Praxis gute Ergebnisse liefert."

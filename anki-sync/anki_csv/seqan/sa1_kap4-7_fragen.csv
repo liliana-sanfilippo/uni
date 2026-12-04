@@ -1,0 +1,146 @@
+Warum benutzt man Alignments statt Edit-Sequenzen?,"Beide sind äquivalent, aber im Alignment sieht man direkt, welches Zeichen von \(x\) zu welchem Zeichen von \(y\) gehört."
+"Wie sieht das Alignment zu \(x = \mathtt{AAB}\) und \(e = I_B\,C\,S_B\,D\) aus?","\(\binom{-\ \mathtt{A}\ \mathtt{A}\ \mathtt{B}}{\mathtt{B}\ \mathtt{A}\ \mathtt{B}\ -}\), also \(y = \mathtt{BAB}\)."
+Welche Alignmentspalte ist verboten?,Die Spalte aus zwei Gap-Zeichen \(\binom{-}{-}\).
+Welche drei Arten von Alignmentspalten gibt es?,"Match-Spalte \(\binom{a}{a}\), Mismatch-Spalte \(\binom{a}{b}\) mit \(a \ne b\) und Indel-Spalte (ein Zeichen ist ein Gap)."
+Welcher Alignmentspalte entspricht die Copy-Operation \(C\)?,Einer Match-Spalte \(\binom{a}{a}\).
+Welcher Alignmentspalte entspricht die Substitution \(S_b\) auf Zeichen \(a\)?,Einer Mismatch-Spalte \(\binom{a}{b}\) mit \(a \ne b\).
+Welcher Alignmentspalte entspricht die Insertion \(I_a\)?,Der Spalte \(\binom{-}{a}\) (Gap in der oberen Zeile).
+Welcher Alignmentspalte entspricht die Deletion \(D\) von Zeichen \(a\)?,Der Spalte \(\binom{a}{-}\) (Gap in der unteren Zeile).
+Welche Schranken gelten für die Länge eines Alignments von \(x \in \Sigma^m\) und \(y \in \Sigma^n\)?,"\(\max\{m, n\} \le |A| = |e| \le m + n\)."
+Warum ist ein Alignment höchstens \(m + n\) lang?,"Jede Spalte verbraucht mindestens ein Zeichen aus \(x\) oder \(y\), weil die Gap-Gap-Spalte verboten ist."
+Wann hat ein Alignment die Länge \(m + n\)?,Wenn nur Indel-Spalten benutzt werden.
+"Warum ist ein Alignment mindestens \(\max\{m, n\}\) lang?","Die erste Zeile enthält alle \(m\) Zeichen von \(x\), die zweite alle \(n\) Zeichen von \(y\)."
+"Wann hat ein Alignment die Länge \(\max\{m, n\}\)?","Wenn möglichst viele Match/Mismatch-Spalten und nur die minimale Anzahl \(\max\{m,n\} - \min\{m,n\}\) an Indels benutzt werden."
+"Was kosten Match-, Mismatch- und Indel-Spalten bei Einheitskosten?","Match 0, Mismatch 1, Indel 1."
+"Was ist der Unterschied zwischen \(\mathrm{cost}(A)\) und \(d(x,y)\)?","\(\mathrm{cost}(A)\) sind die Kosten eines bestimmten Alignments; \(d(x,y)\) ist das Minimum über alle Alignments von \(x\) und \(y\)."
+Was ist beim Alignment-Problem gesucht?,"Die Alignmentdistanz \(d(x,y)\) und ein oder alle optimalen Alignments."
+Warum zählt man nicht einfach alle Alignments auf?,Die Anzahl der Alignments wächst exponentiell; das ist in der Praxis nicht machbar.
+Welche Größe hat die Edit-Matrix \(D\) für \(x\) und \(y\)?,\((|x| + 1) \times (|y| + 1)\).
+"Was steht in \(D(i, j)\)?","Die Distanz der Präfixe: \(D(i, j) = d(x[1 \ldots i], y[1 \ldots j])\)."
+Wie wird die Edit-Matrix bei Einheitskosten initialisiert?,"\(D(0, j) = j\) und \(D(i, 0) = i\)."
+"Warum gilt \(D(0, j) = j\)?","\(\varepsilon\) lässt sich nur durch \(j\) Insertionen in \(y[1 \ldots j]\) umwandeln, das kostet \(j\)."
+"Wie lautet die Rekursion für \(D(i, j)\) bei Einheitskosten?","\(D(i, j) = \min\{D(i-1, j-1) + \mathbb{1}_{x[i] \ne y[j]},\ D(i-1, j) + 1,\ D(i, j-1) + 1\}\)."
+Welchen Alignmentspalten entsprechen die drei Fälle der Rekursion?,Diagonal: Match/Mismatch \(\binom{x[i]}{y[j]}\). Von oben: Deletion \(\binom{x[i]}{-}\). Von links: Insertion \(\binom{-}{y[j]}\).
+Aus welchen zwei Teilen besteht der Beweis der Rekursion (Theorem 12)?,"(1) Durch Verlängern der optimalen Teilalignments ist \(D(i,j)\) höchstens das Minimum der drei Werte. (2) Ein besseres Alignment würde schon für ein Teilproblem einen besseren Wert liefern, Widerspruch."
+Worüber wird beim Beweis von Theorem 12 induziert?,Über \(i + j\); die Induktionsbasis ist die Initialisierung.
+Warum ist eine naive rekursive Implementierung schlecht?,"Zwischenergebnisse werden immer wieder neu berechnet, z.\,B. braucht man \(D(5,5)\) für \(D(6,6)\) und auch für \(D(5,6)\)."
+In welcher Reihenfolge kann man die Edit-Matrix füllen?,"Zeilenweise, spaltenweise oder diagonalweise (mit \(i + j\) konstant)."
+Warum heißt der Algorithmus pull-type?,Jede Zelle holt sich ihren Wert aus bereits berechneten Vorgängerzellen.
+Wie groß ist die Edit-Distanz von \(x = \mathtt{BCACD}\) und \(y = \mathtt{DBADAD}\)?,"\(d(x, y) = D(5, 6) = 4\)."
+Nenne ein optimales Alignment von \(\mathtt{BCACD}\) und \(\mathtt{DBADAD}\).,"\(\binom{\mathtt{B\,C\,A\,C\,-\,D}}{\mathtt{D\,B\,A\,D\,A\,D}}\) mit Kosten 4."
+Wie viele optimale Alignments haben \(\mathtt{BCACD}\) und \(\mathtt{DBADAD}\)?,"Sieben (\(A_1\) bis \(A_7\)), alle mit Kosten 4."
+Welche Laufzeit hat die DP für die Alignmentdistanz?,\(O(mn)\): \((m+1)(n+1)\) Zellen in je konstanter Zeit.
+"Wie viel Platz braucht man, wenn nur die Distanz gesucht ist?","\(O(m + n)\), denn man braucht nur die vorige Zeile bzw. Spalte."
+"Wie viel Platz braucht man, wenn auch ein optimales Alignment gesucht ist?","\(O(mn)\), weil man für jede Zelle die gewählte Operation speichern muss (Backtracing-Matrix)."
+"Wie speichert man \(E(i,j)\) kompakt?","Als drei Bits für M (diagonal), D (vertikal) und I (horizontal); so lassen sich alle sieben nichtleeren Kombinationen darstellen."
+Wo beginnt und wo endet das Backtracing?,"Es beginnt bei \(E(m, n)\) und endet bei \(E(0, 0)\)."
+"Wohin geht man beim Backtracing nach M, D und I?","M: nach \((i-1, j-1)\). D: nach \((i-1, j)\). I: nach \((i, j-1)\)."
+Wie bewegt man sich beim Backtracing in der ersten Zeile und ersten Spalte?,"In der ersten Zeile immer nach links, in der ersten Spalte immer nach oben."
+Was ist der Unterschied zwischen Backtracing und Backtracking?,"Backtracing rekonstruiert ein optimales Alignment entlang der gespeicherten Pfeile. Backtracking findet systematisch alle Lösungen, indem es an Verzweigungen zurückspringt."
+Was wird beim Backtracking auf den Stack gelegt?,"Die Koordinaten jedes Verzweigungseintrags, welcher Zweig genommen wurde und die Länge der bisherigen Edit-Sequenz."
+Wann endet das Backtracking?,Sobald der Stack leer ist.
+In welcher Zeit lassen sich alle optimalen Alignments aufzählen?,"\(O(mn + z)\), wobei \(z\) die Gesamtlänge aller optimalen Edit-Sequenzen ist."
+Warum braucht man für lokale Vergleiche Scores statt Kosten?,"Eine Distanz kann nur Unterschiede bestrafen, nicht Ähnlichkeit belohnen. Da \(d(\varepsilon, \varepsilon) = 0\), wäre das leere Teilwort immer unter den besten."
+"Welche Vorzeichen haben die Scores von Match, Mismatch und Indel?","Match positiv, Mismatch und Indel negativ."
+Was bedeutet \quotedblbase{}optimal\textquotedblleft{} im Kosten- bzw. Score-Modell?,"Im Kostenmodell kostenminimierend (\(\mathrm{cost}(A) = d(x,y)\)), im Score-Modell scoremaximierend (\(\mathrm{score}(A) = s(x,y)\))."
+Was entspricht einem Alignment in der Alignmentmatrix?,Ein Pfad von der linken oberen zur rechten unteren Ecke.
+Was ist die Idee des Universal Alignment Algorithm?,Durch Ändern der Vorgängerfunktion lassen sich verschiedene Alignmentvarianten mit demselben DP-Schema lösen.
+Wie lautet die Formel des Universal Alignment Algorithm?,\(S(v) = \max_{u \in \mathrm{pred}(v)} \{S(u) + \mathrm{score}(u \to v)\}\) mit \(S(v_S) = 0\).
+Warum muss die Vorgängerfunktion azyklisch sein?,"Damit \(S\) wohldefiniert ist und man eine Reihenfolge findet, in der alle Vorgänger vor der Zelle berechnet sind."
+Was ist \(\mathrm{score}(u \to v)\)?,"Der Score der Alignmentspalte, die dem Schritt von Zelle \(u\) zu Zelle \(v\) entspricht."
+Welche Vorgänger haben die Zellen beim globalen Alignment?,"\((0,0)\) keinen; Randzellen \((i,0)\) bzw. \((0,j)\) je einen; innere Zellen drei (diagonal, oben, links)."
+Wie wird beim Needleman-Wunsch-Algorithmus initialisiert?,"\(S(0,0) = 0\), \(S(i, 0) = S(i-1, 0) - \gamma\) und \(S(0, j) = S(0, j-1) - \gamma\)."
+Wie lautet die Rekursion von Needleman-Wunsch?,"\(S(i,j) = \max\{S(i-1,j-1) + \mathrm{score}(x[i], y[j]),\ S(i-1,j) - \gamma,\ S(i,j-1) - \gamma\}\)."
+Wo steht beim globalen Alignment das Ergebnis?,"In \(S(|x|, |y|)\)."
+Wie hängt Needleman-Wunsch mit Theorem 12 zusammen?,"Es ist im Wesentlichen derselbe Algorithmus, nur mit Scores (Maximum) statt Einheitskosten (Minimum)."
+Wann benutzt man semiglobales Alignment?,"Wenn \(x\) kurz ist und man den besten Treffer von ganz \(x\) irgendwo in \(y\) sucht, z.\,B. beim Read Mapping."
+Wie ändert sich die Vorgängerfunktion beim semiglobalen Alignment?,"\(v_S\) ist Vorgänger jeder Zelle der ersten Zeile, und jede Zelle der letzten Zeile ist Vorgänger von \(v_E\), jeweils mit Score 0."
+Wie wird beim semiglobalen Alignment initialisiert?,"\(S(0,0) = 0\), \(S(i,0) = S(i-1,0) - \gamma\) (Gaps in \(y\) kosten) und \(S(0, j) = 0\) (Präfix-Gaps in \(x\) frei)."
+Wo steht beim semiglobalen Alignment das Ergebnis?,"Im Maximum der letzten Zeile: \(\max\{S(|x|, j) \mid 0 \le j \le |y|\}\)."
+Wann benutzt man Free-End-Gap-Alignment?,"Wenn zwei etwa gleich lange Sequenzen einen langen Overlap haben, z.\,B. bei der Genomassemblierung."
+Was unterscheidet Free-End-Gap- von semiglobalem Alignment?,"Beim Free-End-Gap-Alignment sind End-Gaps in beiden Sequenzen frei, beim semiglobalen nur in einer."
+Wie wird beim Free-End-Gap-Alignment initialisiert?,"Erste Zeile und erste Spalte sind 0: \(S(i, 0) = S(0, j) = 0\)."
+Wo steht beim Free-End-Gap-Alignment das Ergebnis?,Im Maximum über die letzte Zeile und die letzte Spalte.
+Wann benutzt man lokales Alignment?,"Wenn die Sequenzen weder global ähnlich sind noch an den Enden überlappen, aber eine sehr ähnliche Region teilen, z.\,B. eine konservierte Proteindomäne."
+Wie ändert sich die Vorgängerfunktion beim lokalen Alignment?,"\(v_S\) ist Vorgänger jeder Zelle, und jede Zelle ist Vorgänger von \(v_E\), jeweils mit Score 0."
+Wie lautet die Rekursion von Smith-Waterman?,"\(S(i,j) = \max\{0,\ S(i-1,j-1) + \mathrm{score}(x[i], y[j]),\ S(i-1,j) - \gamma,\ S(i,j-1) - \gamma\}\), Ränder 0."
+Wo steht beim lokalen Alignment das Ergebnis?,Im Maximum der gesamten Matrix.
+"Welche Laufzeit hat Smith-Waterman, und wie wäre der naive Ansatz?",\(O(|x| \cdot |y|)\). Naiv alle \(O(|x|^2|y|^2)\) Teilwortpaare global zu alignieren kostet \(O(|x|^3|y|^3)\).
+Warum ist der lokale Alignmentscore nie negativ?,Die leeren Teilwörter sind auch Kandidaten und haben Score 0.
+Warum soll der erwartete Score zufälliger Zeichen negativ sein?,"Sonst bekämen zufällige Sequenzen mit hoher Wahrscheinlichkeit große positive Scores, und man könnte Zufall nicht von echter Verwandtschaft unterscheiden."
+Warum sind kleine positive lokale Scores bedeutungslos?,"Schon ein einzelnes gleiches Zeichen liefert einen positiven Score, auch bei zufälligen Sequenzen."
+Was ist der Engpass von Smith-Waterman in der Praxis?,Die \(O(|x||y|)\) Laufzeit bei großen Vergleichen (daher Filter/Heuristiken) und noch mehr der \(O(|x||y|)\) Platz für die Backtracing-Matrix.
+Was kosten lineare Platzverfahren für Alignment?,Etwa einen Faktor zwei an Laufzeit.
+Was ist die Schwäche des Smith-Waterman-Begriffs lokaler Ähnlichkeit?,"Schlecht konservierte Zwischenstücke werden nicht verworfen; es entsteht ein Mosaik guter Fragmente, verbunden durch schlecht konservierte Teile. Maximaler Score heißt nicht maximaler Ähnlichkeitsgrad."
+Warum ergibt lokales Alignment mit einer Kostenfunktion keinen Sinn?,Das leere Alignment hätte immer die minimalen Kosten 0.
+Was ist bei linearen Gapkosten egal?,Ob man \(\ell\) aufeinanderfolgende Indels als einen langen Gap oder als \(\ell\) Gaps der Länge 1 auffasst.
+Warum braucht man allgemeinere Gapkosten als lineare?,Indels betreffen in biologischen Sequenzen oft mehrere Zeichen auf einmal.
+Was bedeutet Subadditivität anschaulich?,Ein langer Gap ist nicht teurer als mehrere kurze Gaps derselben Gesamtlänge; lange Gaps werden relativ weniger bestraft.
+Warum ist die Codon-Gapkostenfunktion nicht subadditiv?,"Gegenbeispiel: \(g(1 + 3) = g(4) = 6\), aber \(g(1) + g(3) = 3 + 1 = 4\), also \(g(4) > g(1) + g(3)\)."
+Welche Vorgänger hat eine Zelle bei allgemeinen Gapkosten?,Die Diagonale sowie alle Zellen darüber in derselben Spalte und alle Zellen links davon in derselben Zeile.
+Welche Laufzeit hat Alignment mit allgemeinen Gapkosten?,"\(O(|x||y|(|x| + |y|))\), also kubisch, weil jede Zelle \(O(|x| + |y|)\) Vorgänger hat."
+Wie lautet die Rekursion für globales Alignment mit allgemeinen Gapkosten \(g\)?,"\(S(i,j) = \max\{S(i-1,j-1) + \mathrm{score}(x[i],y[j]),\ \max_{i' < i}\{S(i',j) - g(i-i')\},\ \max_{j' < j}\{S(i,j') - g(j-j')\}\}\)."
+Welche Spezialfälle allgemeiner Gapkosten erlauben effizientere Algorithmen?,Affine Gapkosten und konkave Gapkosten.
+Wie lautet die affine Gapkostenfunktion?,\(g(\ell) = d + (\ell - 1) \cdot e\) mit \(d > 0\) und \(0 < e \le d\).
+Wie lassen sich affine Gapkosten rekursiv schreiben?,\(g(1) = d\) und \(g(\ell) = g(\ell - 1) + e\) für \(\ell > 1\).
+Was ist die Hauptidee des Gotoh-Algorithmus?,"Zusätzlich zu \(S\) wird der Zustand der letzten Spalte tabelliert: \(V\) für Alignments, die mit einem Gap in \(y\) enden, und \(H\) für solche mit Gap in \(x\)."
+"Wie berechnet Gotoh \(S(i,j)\)?","\(S(i,j) = \max\{S(i-1,j-1) + \mathrm{score}(x[i],y[j]),\ V(i,j),\ H(i,j)\}\)."
+"Wie berechnet Gotoh \(V(i,j)\)?","\(V(i,j) = \max\{S(i-1,j) - d,\ V(i-1,j) - e\}\): Gap neu öffnen oder vertikalen Gap verlängern."
+"Wie berechnet Gotoh \(H(i,j)\)?","\(H(i,j) = \max\{S(i,j-1) - d,\ H(i,j-1) - e\}\): Gap neu öffnen oder horizontalen Gap verlängern."
+"Wie werden \(V\), \(H\) und \(S\) bei Gotoh initialisiert?","\(V(0,j) = -\infty\), \(H(i,0) = -\infty\), \(S(0,0) = 0\), \(S(i,0) = V(i,0)\) und \(S(0,j) = H(0,j)\)."
+Warum werden die Ränder von \(V\) und \(H\) mit \(-\infty\) initialisiert?,Damit sie nicht zum Maximum in der ersten Zeile bzw. Spalte beitragen.
+Welche Laufzeit und welchen Platzbedarf hat Gotoh?,"\(O(|x||y|)\) Zeit und Platz, mit größerem konstanten Faktor als bei linearen Gapkosten."
+Warum ist der Speicherbedarf von Gotoh in der Praxis kaum größer als bei linearen Gapkosten?,"Für den Score braucht man nur zwei benachbarte Spalten von \(V\), \(H\) und \(S\), und für das Backtracing nur \(E\)."
+"Welchen optimalen globalen Score haben \(\mathtt{WW}\) und \(\mathtt{WNDW}\) mit BLOSUM62, \(d = 11\), \(e = 1\)?",10: zwei W-W-Matches (\(2 \cdot 11 = 22\)) und ein Gap der Länge 2 (\(-(11 + 1) = -12\)).
+Wie sieht das optimale Alignment von \(\mathtt{WW}\) und \(\mathtt{WNDW}\) mit affinen Gapkosten aus?,"\(\binom{\mathtt{W\,-\,-\,W}}{\mathtt{W\,N\,D\,W}}\): ein einziger Gap der Länge 2 statt zweier Gaps."
+Was bedeutet eine diagonale Punktreihe im Dotplot?,Ein gemeinsames Teilwort der beiden Sequenzen.
+Welchen Nachteil haben Dotplots gegenüber Alignments?,Sie liefern kein quantitatives Maß für die Ähnlichkeit.
+Warum ist ein ungefilterter Dotplot für DNA unübersichtlich?,Schon bei Zufallssequenzen ist jede Position mit Wahrscheinlichkeit \(1/|\Sigma| = 1/4\) markiert.
+Warum sind Dotplots trotzdem wichtig?,"Das menschliche Auge erkennt Muster, die abstrakte Zahlen nicht so leicht zeigen."
+Für welche zwei Zwecke wird paarweises Alignment benutzt?,Echtes paarweises Alignment (ähnliche Regionen samt Alignments zeigen) und großangelegte Datenbanksuche (schnell ähnliche Datenbankeinträge mit Score finden).
+Warum nutzen Datenbanksuchen meist lokales Alignment?,"Datenbankeinträge enthalten oft nur Teile eines Gens oder Proteins; lokale Overlaps werden trotzdem gefunden, und global ähnliche Sequenzen liefern auch lokal ein gutes Ergebnis."
+Aus welchen zwei Phasen besteht eine Filtermethode?,Filtration (schnell unähnliche Sequenzen aussortieren) und Verifikation (Kandidaten mit exaktem Algorithmus prüfen).
+Wie viele gemeinsame \(q\)-Gramme garantiert das \(q\)-Gramm-Lemma?,Mindestens \(\ell + 1 - q(e + 1)\) für ein Alignment der Länge \(\ell\) mit höchstens \(e\) Fehlern.
+Wie beweist man das \(q\)-Gramm-Lemma?,"Zwei gleiche Strings der Länge \(\ell\) teilen \(\ell - q + 1\) \(q\)-Gramme. Jeder Fehler zerstört höchstens \(q\) davon, also bleiben mindestens \(\ell - q + 1 - eq\)."
+Wofür benutzt man das \(q\)-Gramm-Lemma?,"Als Filter: Hat ein Kandidat zu wenige gemeinsame \(q\)-Gramme mit der Anfrage, kann er keine gute lokale Ähnlichkeit haben."
+"Wie baut man einen \(q\)-Gramm-Index naiv, und wie lange dauert das?",Mit einem Dictionary (\(q\)-Gramm \(\to\) Positionsliste) und einem gleitenden Fenster; \(O(|\Sigma|^q + qn)\).
+"Wie baut man einen \(q\)-Gramm-Index effizient, und wie lange dauert das?",Mit den Arrays first und pos und einer Ranking-Funktion in zwei Durchläufen über \(y\); \(O(|\Sigma|^q + n)\).
+Was passiert in den beiden Durchläufen beim Aufbau von first und pos?,1. Durchlauf: Vorkommen jedes \(q\)-Gramms zählen und first aufbauen. 2. Durchlauf: Startpositionen an die richtigen Stellen in pos schreiben.
+Warum ist die effiziente Variante des \(q\)-Gramm-Index schneller?,Der Rang des nächsten \(q\)-Gramms wird in konstanter statt in \(O(q)\) Zeit aktualisiert.
+Wie wird der Rang eines DNA-\(q\)-Gramms berechnet?,"Als Zahl zur Basis 4 mit \(\mathrm{rank}(\mathtt{A}) = 0\), \(\mathrm{rank}(\mathtt{C}) = 1\), \(\mathrm{rank}(\mathtt{G}) = 2\), \(\mathrm{rank}(\mathtt{T}) = 3\)."
+Was ist die Hauptidee von (Protein-)BLAST?,"Zuerst hoch bewertete \(q\)-Gramm-Treffer (BLAST-Hits) finden, dann ohne Gaps erweitern."
+Was unterscheidet einen BLAST-Hit von einem exakten \(q\)-Gramm-Treffer?,Die \(q\)-Gramme müssen nicht gleich sein; es reicht ein Score von mindestens \(k\).
+Wie wird die \(k\)-Nachbarschaft gespeichert?,"Wie ein \(q\)-Gramm-Index: Für jedes \(z \in \Sigma^q\) stehen in pos alle Positionen \(i\) mit \((z, i) \in N_k(x)\)."
+Wie wächst die Größe der \(k\)-Nachbarschaft?,Exponentiell mit \(q\) und mit \(1/k\); daher müssen \(q\) und \(k\) sorgfältig gewählt werden.
+Welche BLAST-Parameter wurden für PAM250 erfolgreich benutzt?,\(q = 4\) und \(k = 17\).
+Welche vier Schritte führt BLAST 1.4 pro Datenbanksequenz aus?,(1) BLAST-Hits finden. (2) Jeden Hit mit X-Drop ohne Gaps zu einem MSP erweitern und auf Signifikanz prüfen. (3) MSPs auf verschiedenen Diagonalen kombinieren. (4) Kombinierte Signifikanz berechnen.
+"Wie lange dauert es, die BLAST-Hits einer Datenbanksequenz \(y\) zu finden?","\(O(|y| + h)\), wobei \(h\) die Anzahl der Hits ist."
+Wann stoppt die X-Drop-Erweiterung?,Wenn der Score unter \(M - X\) fällt (\(M\) = bisher maximaler Score).
+In welche Richtungen wird ein BLAST-Hit erweitert?,"Entlang der Diagonale nach links oben und getrennt nach rechts unten, jeweils ohne Gaps."
+Was ändert BLAST 2.0 gegenüber BLAST 1.4?,"Kleinere \(k\) und \(q\) (mehr Hits), aber erweitert wird nur ab dem Mittelpunkt zweier Hits auf derselben Diagonale in begrenztem Abstand (two-hit)."
+Warum ist BLAST 2.0 schneller?,"Nur wenige Regionen werden erweitert, die Sensitivität bleibt aber ähnlich."
+Warum kamen die wichtigsten MSA-Ergebnisse erst in den 1980er/90er Jahren?,Wegen der hohen Rechenkomplexität ging der Fortschritt langsamer als beim paarweisen Alignment.
+Welche Spalte ist im multiplen Alignment verboten?,"Die Spalte, die nur aus Gaps besteht."
+"Was macht die Projektion \(\pi_{\{p,q\}}(A)\)?","Sie behält die Zeilen \(p\) und \(q\) und entfernt die Spalten, die dort nur Gaps haben; das Ergebnis ist ein paarweises Alignment."
+Warum entfernt die Projektion Spalten?,"Nach dem Auswählen der Zeilen können Spalten aus lauter Gaps entstehen, und die sind verboten."
+Warum ist MSA mehr als wiederholtes paarweises Alignment? (Muster),"Eigenschaften, die nur in vielen Sequenzen auftauchen, werden erst sichtbar, wenn alle gleichzeitig verglichen werden."
+Warum ist MSA mehr als wiederholtes paarweises Alignment? (Mehrdeutigkeit),"Zusätzliche Sequenzen können Mehrdeutigkeiten auflösen: Zu \(\mathtt{VIEQLA}\) und \(\mathtt{VINLA}\) zeigt \(\mathtt{VINQLA}\), welches Alignment richtig ist."
+Warum ist MSA mehr als wiederholtes paarweises Alignment? (Unterschiede),"Unähnliche Bereiche verwandter Sequenzen werden sichtbar, also Regionen evolutionärer Veränderung."
+"Für welche Anwendungen nutzt man MSA, um Ähnlichkeiten hervorzuheben?","Sequenzassemblierung, Molekülmodellierung und Struktur-Funktions-Schlüsse, Datenbanksuche, Primerdesign."
+"Für welche Anwendungen nutzt man MSA, um Unterschiede hervorzuheben?",Rekonstruktion phylogenetischer Bäume und Analyse von SNPs.
+Welche zwei Qualitätsmaße für multiple Alignments behandelt das Skript?,Sum-of-Pairs-Kosten (Kapitel 7) und Baumkosten (Kapitel 8).
+Was bezeichnet \(\mathrm{cost}_2\) bei SP-Kosten?,"Eine paarweise Alignment-Kostenfunktion (gewichtet oder ungewichtet, mit homogenen, affinen oder allgemeinen Gapkosten)."
+Wie viele paarweise Projektionen gehen in \(\mathrm{cost}_{SP}\) von \(k\) Sequenzen ein?,\(\binom{k}{2} = k(k-1)/2\).
+"Was ergibt \(\mathrm{cost}_{SP}\) für das Alignment aus Beispiel 32 (\(\mathtt{CGCTT}\), \(\mathtt{ACGGT}\), \(\mathtt{GCTGT}\)) bei Einheitskosten?",\(4 + 2 + 2 = 8\).
+Wie schwer ist das Sum-of-Pairs-Alignmentproblem?,"NP-schwer bezüglich der Anzahl \(k\) der Sequenzen (Wang und Jiang, 1994)."
+Warum kann man ein SP-optimales MSA nicht gierig aus optimalen paarweisen Alignments bauen?,Die Kombination optimaler paarweiser Alignments ist nicht unbedingt SP-optimal; Beispiel 34 liefert Kosten 8 statt 7.
+"Welche Sequenzen benutzt Beispiel 34, und was zeigt es?","\(s_1 = \mathtt{CGCG}\), \(s_2 = \mathtt{ACGC}\), \(s_3 = \mathtt{GCGA}\). Das gierig zusammengesetzte Alignment kostet 8, das SP-optimale nur 7."
+Wie verallgemeinert man Needleman-Wunsch auf \(k\) Sequenzen?,"Mit einer \(k\)-dimensionalen Alignmentmatrix; jeder Übergang \(u \to v\) ist eine Spalte \(c\) mit Kosten \(\mathrm{cost}_{SP}(c)\); gesucht ist ein Pfad minimalen Gewichts von \((0, \dots, 0)\) nach \((|s_1|, \dots, |s_k|)\)."
+"Wie viele Vorgänger hat eine innere Zelle der \(k\)-dimensionalen Matrix, und warum?","\(2^k - 1\): jede Sequenz trägt ein Zeichen bei oder nicht, außer der Spalte aus lauter Gaps."
+Wie lautet die Rekursion des exakten MSA-Algorithmus (Kostenversion)?,\(D(v) = \min_{u \in \mathrm{pred}(v)} \{D(u) + \mathrm{cost}(u \to v)\}\).
+Welchen Platzbedarf hat der exakte MSA-Algorithmus?,\(O(n_1 n_2 \cdots n_k) \subseteq O(n^k)\).
+Welche Laufzeit hat der exakte MSA-Algorithmus?,"\(O(n^k \cdot 2^k \cdot k^2)\) bei homogenen Gapkosten: \(n^k\) Zellen, \(2^k - 1\) Vorgänger, je \(O(k^2)\) für die SP-Kosten einer Spalte."
+Für wie viele Sequenzen ist der exakte MSA-Algorithmus praktikabel?,Für etwa sechs oder sieben typische Proteinsequenzen; vor allem der exponentielle Platz begrenzt.
+Welche zwei Klassen von MSA-Heuristiken nennt das Skript?,Progressive Alignmentmethoden und segmentbasierte Methoden.
+"Welche drei Ansätze gibt es, die beim SP-Modell bleiben?","Carrillo-Lipman (exakt, kleinerer Suchraum), Center-Star (2-Approximation) und Divide-and-Conquer (ohne Garantie, in der Praxis gut)."
+Warum ist Baumalignment biologisch besser motiviert als Sum-of-Pairs?,"Die Sequenzen stammen aus einem Stammbaum; SP behandelt alle Paare gleich, statt die baumartige Verwandtschaft abzubilden. Baumalignment ist aber noch schwerer zu berechnen."

@@ -1,0 +1,160 @@
+sequence comparison,"Die (Un-)Ähnlichkeit zwischen zwei oder mehr Sequenzen quantifizieren und zeigen, wo sie besonders ähnlich oder verschieden sind."
+exact string matching,"Finde alle Positionen in einer Sequenz (dem Text), an denen eine andere Sequenz (das Muster, pattern) vorkommt."
+approximate string matching,"Wie exakte Suche, aber das Vorkommen im Text darf sich in einigen Stellen vom Muster unterscheiden."
+multiple (approximate) string matching,"Finde alle Positionen, an denen irgendein Muster aus einer gegebenen Mustermenge (exakt oder approximativ) vorkommt."
+regular expression matching,"Finde alle Positionen in einem Text, die auf einen nach festen Regeln aufgebauten Ausdruck passen."
+approximate dictionary search,Finde zu einem Wort \(w\) das ähnlichste Wort in einer gegebenen Wortmenge (dem Wörterbuch).
+repeat discovery,Finde lange wiederholte Teile einer Sequenz.
+data compression,Den Speicherbedarf eines Textdatensatzes verringern.
+pattern discovery,"Finde alle \quotedblbase{}interessanten\textquotedblleft{} Teile einer Sequenz, z.\,B. überraschend häufige Teilwörter, Tandem-Repeats, Palindrome oder eindeutige Teilwörter."
+revision and change tracking,"Verschiedene Versionen eines Dokuments vergleichen, die Änderungen hervorheben und einen Patch erzeugen, der eine Version knapp in die andere überführt."
+error-correcting and re-synchronizing codes,"Codes für Bitfolgen, die Übertragungsfehler auf einem verrauschten Kanal korrigieren bzw. Sender und Empfänger wieder synchronisieren."
+natural numbers \(\mathbb{N}\),"\(\mathbb{N} := \{1, 2, 3, \dots\}\)."
+\(\mathbb{N}_0\),"\(\mathbb{N}_0 := \{0\} \cup \mathbb{N}\), die natürlichen Zahlen mit der Null."
+integers \(\mathbb{Z}\),"\(\mathbb{Z} := \{0, 1, -1, 2, -2, 3, -3, \dots\}\), die ganzen Zahlen."
+"real numbers \(\mathbb{R}\), \(\mathbb{R}_0^+\)","\(\mathbb{R}\) sind die reellen Zahlen, \(\mathbb{R}_0^+\) die nichtnegativen reellen Zahlen."
+absolute value (modulus),"Der Abstand einer Zahl \(x\) vom Ursprung, geschrieben \(|x|\); z.\,B. \(|-5| = |5| = 5\)."
+"closed interval \([a,b]\)","\([a,b] := \{x \in \mathbb{R} : a \le x \le b\}\)."
+half-open interval,"\([a,b[\; := \{x \in \mathbb{R} : a \le x < b\}\) bzw. \(]a,b] := \{x \in \mathbb{R} : a < x \le b\}\)."
+"open interval \(]a,b[\)","\(]a,b[\; := \{x \in \mathbb{R} : a < x < b\}\)."
+integer interval,"Für \(a, b \in \mathbb{Z}\) kann \([a,b]\) auch die ganzzahlige Menge \(\{a, a+1, \dots, b-1, b\}\) bedeuten, besonders bei Indizes."
+cardinality \(|S|\),"Die Anzahl der Elemente einer Menge \(S\). Ist sie nicht endlich, schreibt man \(|S| := \infty\)."
+"power set \(\mathcal{P}(S)\), \(2^S\)",Die Menge aller Teilmengen von \(S\).
+ordinary power \(n^k\),\(n^k := n \cdot \ldots \cdot n\) mit \(k\) Faktoren.
+factorial \(n!\),\(n! := n \cdot (n-1) \cdot (n-2) \cdot \ldots \cdot 2 \cdot 1\).
+permutation,Eine Umordnung von Elementen. \(k\) Elemente haben \(k!\) Permutationen.
+binomial coefficient \(\binom{n}{k}\),"\(\binom{n}{k} := \frac{n \cdot (n-1) \cdot \ldots \cdot (n-k+1)}{k!} = \frac{n!}{(n-k)! \cdot k!}\), gelesen \quotedblbase{}\(n\) choose \(k\)\textquotedblleft{}. Anzahl der \(k\)-elementigen Teilmengen einer \(n\)-elementigen Menge."
+Landau symbols,Andere Bezeichnung für die asymptotische O-Notation.
+\(f(n) \in O(g(n))\),"Für \(f, g : \mathbb{N} \to \mathbb{R}_0^+\): Es gibt \(n_0 \in \mathbb{N}\) und \(c > 0\), sodass \(f(n) \le c \cdot g(n)\) für alle \(n \ge n_0\)."
+class \(O(f(n))\),"Die Klasse aller Funktionen, die bis auf konstante Faktoren und Terme kleinerer Ordnung höchstens so schnell wachsen wie \(f(n)\)."
+polynomial growth,Eine Funktion in \(O(n^c)\) für eine Konstante \(c \in \mathbb{N}\). Sie muss selbst kein Polynom sein.
+exponential growth,Eine Funktion in \(O(c^n)\) für eine Konstante \(c > 1\).
+graph,"Ein Paar \(G = (V, E)\) aus einer Knotenmenge \(V\) und einer Kantenmenge \(E\); wie \(V\) und \(E\) genau aussehen, hängt vom Graphtyp ab."
+undirected graph,"\(V\) beliebig, \(E \subseteq \binom{V}{2}\), also Kanten als zweielementige Mengen \(\{u, v\}\) mit \(u \ne v\)."
+incident,"Eine Kante \(e = \{u, v\}\) ist inzident zu \(u\) und zu \(v\)."
+adjacent,"Zwei Knoten \(u\) und \(v\) sind adjazent, wenn eine Kante \(\{u, v\}\) sie verbindet."
+degree,Der Grad eines Knotens \(v\) ist die Anzahl der zu \(v\) inzidenten Kanten.
+path,"Eine Folge von \(n\) Knoten \((v_1, \dots, v_n)\), in der \(v_i\) und \(v_{i+1}\) für alle \(i = 1, \dots, n-1\) adjazent sind."
+simple graph,Ein Graph ohne parallele Kanten und ohne Schleifen. Die Definition \(E \subseteq \binom{V}{2}\) erzwingt das.
+loop,"Eine Kante, die einen Knoten mit sich selbst verbindet."
+parallel edges,Mehrere Kanten zwischen demselben Knotenpaar (bei gerichteten Graphen in derselben Richtung).
+directed graph (digraph),"\(V\) beliebig, \(E \subseteq V \times V\). Eine Kante \((u, v)\) ist ein Link von \(u\) nach \(v\), geschrieben \(u \to v\)."
+source and target of an edge,"Bei einer gerichteten Kante \((u, v)\) ist \(u\) die Quelle (source) und \(v\) das Ziel (target)."
+in-degree,"Anzahl der eingehenden Kanten eines Knotens \(v\), also der Kanten mit \(v\) als Ziel."
+out-degree,"Anzahl der ausgehenden Kanten eines Knotens \(v\), also der Kanten mit \(v\) als Quelle."
+balanced vertex,"Ein Knoten eines gerichteten Graphen, dessen Eingangsgrad gleich seinem Ausgangsgrad ist."
+directed path,"Ein Pfad \((v_1, \dots, v_n)\), in dem für alle \(i = 1, \dots, n-1\) eine Kante \(v_i \to v_{i+1}\) existiert."
+length of a path \(\ell(p)\),"Die Anzahl der Kanten entlang des Pfades. Für \(p = (v_1, \dots, v_n)\) gilt \(\ell(p) = n - 1\)."
+simple path,"Ein Pfad, dessen Knoten alle verschieden sind, außer möglicherweise der erste und der letzte."
+cycle,"Ein Pfad, dessen erster und letzter Knoten gleich sind."
+cyclic graph,"Ein Graph, der mindestens einen Zyklus enthält."
+acyclic graph,Ein Graph ohne Zyklus.
+connected vertices,"Zwei Knoten \(u\) und \(v\) sind verbunden, wenn es einen Pfad gibt, der in \(u\) beginnt und in \(v\) endet."
+connected (undirected) graph,"Ein ungerichteter Graph, in dem je zwei Knoten verbunden sind; andernfalls heißt er unzusammenhängend (disconnected)."
+weakly connected,"Ein gerichteter Graph ist schwach (oder einfach) zusammenhängend, wenn seine zugrunde liegende ungerichtete Variante zusammenhängend ist."
+strongly connected,"Ein gerichteter Graph, in dem es für je zwei Knoten \(u, v\) einen gerichteten Pfad von \(u\) nach \(v\) und einen von \(v\) nach \(u\) gibt."
+Eulerian path,"Ein Pfad, der jede Kante des Graphen genau einmal benutzt. Er ist nicht unbedingt einfach und kann Knoten mehrfach besuchen."
+source and sink of an Eulerian path,"Der erste Knoten heißt initial vertex oder source, der letzte final vertex oder sink."
+Eulerian cycle,"Ein Eulerpfad, dessen Quelle und Senke derselbe Knoten sind."
+balanced (connected undirected graph),"C1: Alle Knoten außer zwei haben geraden Grad (die zwei ungeraden sind Quelle und Senke). Oder C2: Alle Knoten haben geraden Grad (Quelle = Senke, beliebig wählbar)."
+balanced (connected directed graph),"C1: Alle Knoten außer zwei sind balanciert; die Quelle hat genau eine ausgehende Kante mehr als eingehende, die Senke genau eine eingehende mehr. Oder C2: Alle Knoten sind balanciert (Quelle = Senke, beliebig wählbar)."
+Hamiltonian path,"Ein Pfad, der jeden Knoten des Graphen genau einmal besucht."
+Hamiltonian cycle,"Ein Zyklus, der jeden Knoten besucht. Er entsteht aus einem Hamiltonpfad, wenn dessen Start- und Endknoten adjazent sind, durch Hinzunehmen dieser Kante."
+unrooted tree,"Ein zusammenhängender, azyklischer, ungerichteter Graph."
+leaf (unrooted tree),"Ein Knoten mit Grad 1, auch terminal node genannt."
+internal node,"Jeder Knoten eines Baums, der kein Blatt ist."
+binary unrooted tree,"Ein ungewurzelter Baum, dessen Knoten höchstens Grad 3 haben."
+multifurcating tree,"Ein Baum, der nicht binär ist."
+rooted tree,"Ein Baum, in dem ein Knoten als Wurzel (root) ausgezeichnet ist. Das erzeugt eine Hierarchie und einen gerichteten Graphen, dessen Kanten von der Wurzel weg zeigen."
+"parent, child, sibling, ancestor, descendant","Verwandtschaftsbegriffe für Knoten eines gewurzelten Baums, die sich aus der Hierarchie ab der Wurzel ergeben."
+degree (rooted tree),"Im gewurzelten Baum meint Grad den Ausgangsgrad. Die Wurzel hat Eingangsgrad 0, jeder andere Knoten Eingangsgrad 1."
+leaf (rooted tree),Ein Knoten mit (Ausgangs-)Grad 0.
+binary rooted tree,"Ein gewurzelter Baum, dessen Knoten höchstens (Ausgangs-)Grad 2 haben."
+depth of a node,\(\mathrm{depth}(v)\) ist die Länge des (eindeutigen) einfachen Pfads von der Wurzel zu \(v\).
+depth of a rooted tree,Die maximale Tiefe aller Knoten von \(T\).
+width of a depth \(d\),Die Anzahl der Knoten von \(T\) mit Tiefe \(d\).
+width of a rooted tree,Die maximale Breite über alle Tiefen.
+subtree rooted at \(v\),"Für einen Knoten \(v \ne\) Wurzel: der Baum, der übrig bleibt, wenn man die Kante, die in \(v\) endet, und die Komponente mit der Wurzel entfernt. Der Teilbaum an der Wurzel ist der ganze Baum."
+bipartite graph,"\(G = (U \cup V, E)\) mit disjunkten Partitionen \(U\) und \(V\); jede Kante verbindet Knoten verschiedener Partitionen, d.\,h. \(|e \cap U| = |e \cap V| = 1\) für alle \(e \in E\)."
+multigraph,Ein Graph mit parallelen Kanten. Im gerichteten Multigraphen haben parallele Kanten dieselbe Richtung.
+hypergraph,"Ein Graph, in dem eine Kante beliebig viele Knoten verbinden kann."
+hyperedge,"Eine Kante eines Hypergraphen, die beliebig viele Knoten enthält."
+vertex- / edge-weighted graph,Ein Graph mit Gewichtsfunktion \(W_V : V \to \mathbb{R}\) auf Knoten bzw. \(W_E : E \to \mathbb{R}\) auf Kanten (oder beidem).
+weight of a path \(w(p)\),"In einem kantengewichteten Graphen die Summe der Kantengewichte: \(w(p) = \sum_{i=1}^{n-1} W_E(v_i, v_{i+1})\)."
+Traveling Salesperson Problem (TSP),"Suche in einem kantengewichteten Graphen einen kürzesten (leichtesten) Hamiltonkreis, falls einer existiert."
+labeled graph,"Ein Graph, dessen Knoten und/oder Kanten mit Beschriftungen (labels) versehen sind; Beispiel: der Suffixbaum."
+edge list,Darstellung eines Graphen als eine Liste aller seiner Kanten.
+adjacency matrix,"Eine \(|V| \times |V|\)-Matrix, deren Einträge angeben, ob zwischen zwei Knoten eine Kante existiert; im gewichteten Fall stehen dort meist die Kantengewichte."
+adjacency lists,"Darstellung, die für jeden Knoten eine Liste seiner adjazenten Knoten speichert."
+finite alphabet \(\Sigma\),Eine endliche Menge.
+"character, letter, symbol",Ein Element eines Alphabets \(\Sigma\).
+DNA alphabet,"\(\{\mathrm{A}, \mathrm{C}, \mathrm{G}, \mathrm{T}\}\): Adenin, Cytosin, Guanin, Thymin."
+puRine / pYrimidine alphabet,"\(\{\mathrm{R}, \mathrm{Y}\}\) mit R = A oder G und Y = T oder C."
+amino acid one-letter code,"\(\{\mathrm{A}, \dots, \mathrm{Y}\} \setminus \{\mathrm{B}, \mathrm{J}, \mathrm{O}, \mathrm{U}, \mathrm{X}\}\), die 20 Aminosäuren."
+HydrophObe / hydroPhIle alphabet,"\(\{\mathrm{H}, \mathrm{P}\}\) oder \(\{\mathrm{O}, \mathrm{I}\}\)."
+positive / negative charge alphabet,"\(\{+, -\}\)."
+IUPAC codes,"Für DNA: A, C, G, T, U, R, Y, M, K, W, S, B, D, H, V, N. Für Proteine: \(\{\mathrm{A}, \dots, \mathrm{Z}\} \setminus \{\mathrm{J}, \mathrm{O}, \mathrm{U}\}\)."
+ASCII alphabet,American Standard Code for Information Interchange: eine 7-Bit-Kodierung (0-127) gängiger Zeichen in Computersystemen.
+alphanumeric subset of ASCII,"\(\{0, \dots, 9, \mathrm{A}, \dots, \mathrm{Z}, \mathrm{a}, \dots, \mathrm{z}\}\), kodiert durch 48-57, 65-90 und 97-122."
+alphabet size \(\sigma\),\(\sigma := |\Sigma|\); ein wichtiger Parameter bei der Komplexitätsanalyse von Algorithmen auf Sequenzen.
+"sequence (string, word)","\(s = s[1]s[2] \ldots s[n] = (s[1], \dots, s[n])\) mit \(s[i] \in \Sigma\) für \(i = 1, \dots, n\)."
+length \(|s|\),Die Anzahl der Symbole der Sequenz \(s\).
+reversal \(\overleftarrow{s}\),Die Sequenz mit umgekehrter Symbolreihenfolge: \(\overleftarrow{s} = s[n]s[n-1] \ldots s[1]\).
+empty sequence \(\varepsilon\),"Die Sequenz ohne Symbole, mit Länge 0."
+concatenation (juxtaposition),Das Hintereinanderschreiben von Sequenzen; die Länge ist die Summe der Einzellängen.
+\(\Sigma^n\),"Die Menge aller Sequenzen der Länge \(n\) über \(\Sigma\). Für \(n \ge 1\) gilt \(\Sigma^n = \{xa \mid x \in \Sigma^{n-1}, a \in \Sigma\}\)."
+\(\Sigma^0\),"\(\Sigma^0 = \{\varepsilon\}\): die Menge, die nur die leere Sequenz enthält (nicht die leere Menge)."
+\(\Sigma^*\),Die Menge aller Sequenzen über \(\Sigma\): \(\Sigma^* = \bigcup_{n \ge 0} \Sigma^n\).
+\(\Sigma^+\),Die Menge aller nichtleeren Sequenzen über \(\Sigma\): \(\Sigma^+ = \bigcup_{n \ge 1} \Sigma^n\).
+substring (subword),"Schreibt man \(s = uvw\), so ist jede der (möglicherweise leeren) Sequenzen \(u\), \(v\), \(w\) ein Teilwort von \(s\)."
+prefix,Bei \(s = uvw\) ist \(u\) ein Präfix von \(s\).
+suffix,Bei \(s = uvw\) ist \(w\) ein Suffix von \(s\).
+proper substring,"Ein Teilwort von \(s\), das von \(s\) verschieden ist."
+proper prefix / proper suffix,"Ein echtes Teilwort, das zugleich Präfix bzw. Suffix ist."
+overlap,"Gilt \(s = uv\) und \(s' = vw\) mit \(u, v, w \in \Sigma^*\), so haben \(s\) und \(s'\) einen Overlap der Länge \(|v|\)."
+\(s[i \ldots j]\),Das Teilwort von Position \(i\) bis \(j\): \(s[i]s[i+1] \ldots s[j]\) für \(i \le j\); für \(i > j\) per Konvention \(\varepsilon\).
+occurs at position \(i\),"Ein Teilwort \(w\) kommt an Position \(i\) in \(s\) vor, wenn \(s[i \ldots j] = w\) (dann ist \(j = i + |w| - 1\))."
+\(k\)-mer / \(q\)-gram,Ein Teilwort von \(s\) der Länge \(k\) (mit \(0 \le k \le |s|\)). Bei \quotedblbase{}Gramm\textquotedblleft{} heißt die Länge meist \(q\).
+subsequence,Für Positionen \(1 \le i_1 < i_2 < \dots < i_m \le |s|\) ist \(s[i_1]s[i_2] \ldots s[i_m]\) eine Teilfolge von \(s\); sie muss nicht zusammenhängend sein.
+\(q\)-gram profile,"Die Multimenge der \(q\)-Gramme einer Sequenz, also welche \(q\)-Gramme wie oft in ihr vorkommen."
+"de Bruijn subgraph \(B(s,q)\)","Für \(2 \le q \le |s|\) ein gerichteter Multigraph: Knoten sind die \((q-1)\)-Gramme von \(s\). Für jedes \(q\)-Gramm \(s[i \ldots i+q-1] = aub\) (\(i = 1, \dots, |s|-q+1\)) gibt es eine Kante von \(au\) nach \(ub\)."
+maximal,"Ein Kandidat, der das gesuchte Muster erfüllt und sich in keiner Weise erweitern lässt."
+maximum,Die größten unter den maximalen Kandidaten.
+minimal,"Ein Kandidat, der das gesuchte Muster erfüllt und sich in keiner Weise verkleinern lässt."
+minimum,Die kleinsten unter den minimalen Kandidaten.
+unique substring,"Ein Teilwort, das genau einmal in \(s\) vorkommt."
+minimal unique substring,"Ein eindeutiges Teilwort, das kein kürzeres eindeutiges Teilwort enthält."
+probability vector,"Ein (Zeilen-)Vektor mit nichtnegativen Einträgen, deren Summe 1 ist."
+stochastic matrix,Eine Matrix aus mehreren übereinander stehenden Wahrscheinlichkeitsvektoren; jede Zeile summiert sich zu 1.
+uniform distribution on \(\Sigma\),\(p_1 = \dots = p_\sigma = 1/\sigma\): jeder Buchstabe gleich wahrscheinlich.
+random text / i.i.d. text,"Independent and identically distributed: Jeder Buchstabe \(a_k\) erscheint an jeder Position mit seiner Häufigkeit \(p_k\), unabhängig von den anderen Positionen."
+binomial distribution,Wahrscheinlichkeit für \(k\) Erfolge in \(n\) unabhängigen Versuchen mit Erfolgswahrscheinlichkeit \(p_x\): \(P(K = k) = \binom{n}{k} p_x^k (1 - p_x)^{n-k}\).
+Poisson distribution,"\(P(K = k) \approx \frac{e^{-\lambda} \lambda^k}{k!}\) für großes \(n\), kleines \(p\) und \(np = \lambda > 0\). \(\lambda\) ist Erwartungswert und Varianz; gute Näherung für seltene Ereignisse."
+metric (distance),"Eine Funktion \(d : \mathcal{X} \times \mathcal{X} \to \mathbb{R}\), die Identität des Ununterscheidbaren, Symmetrie und Dreiecksungleichung erfüllt."
+identity of indiscernibles,"\(d(x, y) = 0\) genau dann, wenn \(x = y\)."
+symmetry,"\(d(x, y) = d(y, x)\) für alle \(x, y\)."
+triangle inequality,"\(d(x, y) \le d(x, z) + d(z, y)\) für alle \(x, y, z\)."
+nonnegativity,"\(d(x, y) \ge 0\) für alle \(x, y\); folgt aus den drei Metrik-Axiomen."
+metric space,"Ein Paar \((\mathcal{X}, d)\) aus einer Menge \(\mathcal{X}\) und einer Metrik \(d\) auf \(\mathcal{X}\)."
+pseudo-metric,"Erfüllt Symmetrie, Dreiecksungleichung und \(d(x, x) = 0\), aber es gibt \(x \ne y\) mit \(d(x, y) = 0\)."
+ultrametric,"Erfüllt Identität des Ununterscheidbaren, Symmetrie und die ultrametrische Dreiecksungleichung."
+ultrametric triangle inequality,"\(d(x, y) \le \max\{d(x, z), d(z, y)\}\) für alle \(x, y, z\); stärker als die gewöhnliche Dreiecksungleichung."
+transformation distance,"Die minimale Anzahl erlaubter Operationen, um ein Element \(x\) in ein Element \(y\) umzuformen. Die erlaubten Operationen charakterisieren die Distanz."
+Hamming distance \(d_H\),"Für \(x, y \in \Sigma^n\): \(d_H(x, y) := \sum_{i=1}^{n} [x_i \ne y_i]\), die Anzahl der Positionen, in denen sich \(x\) und \(y\) unterscheiden."
+indicator function \([\mathit{cond}]\),"Ist 1, wenn die Bedingung \(\mathit{cond}\) wahr ist, sonst 0."
+sequence graph of dimension \(n\),"Graph mit allen Wörtern aus \(\Sigma^n\) als Knoten; zwei Knoten sind genau dann verbunden, wenn ihre Hamming-Distanz 1 ist."
+edit distances (class),"Transformationsdistanzen auf \(\Sigma^*\): die minimale Anzahl von Edit-Operationen, um eine Quellsequenz \(x\) in eine Zielsequenz \(y\) umzuschreiben."
+edit operation C,Copy: das nächste Zeichen von \(x\) nach \(y\) kopieren.
+edit operation \(S_c\),Substitute: das nächste Zeichen von \(x\) in \(y\) durch \(c \in \Sigma\) ersetzen.
+edit operation \(I_c\),Insert: \(c\) an der aktuellen Position in \(y\) einfügen.
+edit operation D,Delete: das nächste Zeichen von \(x\) löschen (überspringen).
+indel operations,Sammelbegriff für Einfüge- und Löschoperationen.
+"longest common subsequence \(LCS(x,y)\)",Die Länge einer längsten gemeinsamen Teilfolge von \(x\) und \(y\).
+LCS distance \(d_{LCS}\),"Edit-Distanz mit Kosten C = 0, \(I_c\) = 1, D = 1 und ohne Substitution. Es gilt \(d_{LCS}(x, y) = |x| + |y| - 2 \cdot LCS(x, y)\)."
+(standard unit cost) edit distance \(d\),Edit-Distanz mit Kosten C = 0 und \(S_c\) = \(I_c\) = D = 1. Auch Levenshtein-Distanz genannt; die wichtigste in der Praxis.
+Levenshtein distance,"Anderer Name für die Einheitskosten-Edit-Distanz (Levenshtein, 1966)."
+edit alphabet \(E(\Sigma)\),"\(E(\Sigma) := \{C, S_c, I_c, D\}\) (bzw. eine passende Teilmenge je nach Distanz)."
+edit sequence,Eine Sequenz \(e \in E(\Sigma)^*\) über dem Edit-Alphabet.
+"edit function \(E(x, e)\)","\(E : \Sigma^* \times E(\Sigma)^* \to \Sigma^*\): wendet die Operationen von \(e\) von links nach rechts auf die Buchstaben von \(x\) an und erzeugt die Zielsequenz. Am Ende muss \(x\) aufgebraucht sein, sonst passt \(e\) nicht zu \(x\)."
+cost of an edit sequence,Die Summe der Kosten der einzelnen Edit-Operationen.
+edit distance for operation set \(E\),"\(d(x, y) := \min\{\mathrm{cost}(e) : e \in E^*, E(x, e) = y\}\)."

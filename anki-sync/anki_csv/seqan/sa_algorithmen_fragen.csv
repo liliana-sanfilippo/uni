@@ -1,0 +1,349 @@
+"Mit welchem Verfahren berechnet man die Alignmentdistanz \(d(x,y)\) zweier Sequenzen?","Mit dynamischer Programmierung über die Edit-Matrix \(D(i,j) = d(x[1 \ldots i], y[1 \ldots j])\) (Theorem 12 / Universal Alignment Algorithm)."
+Wie erhält man zusätzlich zur Distanz ein optimales Alignment?,"Beim Füllen der DP-Matrix die gewählten Fälle in der Backtracing-Matrix \(E\) speichern und von \((m,n)\) nach \((0,0)\) zurückverfolgen (Backtracing)."
+Mit welcher Technik zählt man alle optimalen Alignments auf?,Mit Backtracking über die Backtracing-Matrix: An jeder Verzweigung wird ein Stack-Eintrag angelegt und später der nächste Zweig genommen.
+"Welche Laufzeit hat die DP für die Alignmentdistanz, und warum?","\(O(mn)\): Es gibt \((m+1)(n+1)\) Zellen, und jede wird aus drei Vorgängern in konstanter Zeit berechnet."
+"Wie viel Platz braucht die DP, wenn nur die Distanz gesucht ist, und warum?",\(O(m + n)\): Für die nächste Zeile (Spalte) braucht man nur die vorige.
+"Wie viel Platz braucht die DP, wenn ein optimales Alignment ausgegeben werden soll, und warum?","\(O(mn)\): Für das Backtracing muss für jede Zelle gespeichert werden, welcher Fall gewählt wurde."
+Wie lange dauert das Backtracing eines Alignments?,\(O(|A|) \subseteq O(m + n)\): ein Schritt pro Alignmentspalte.
+Welche Laufzeit hat das Aufzählen aller optimalen Alignments?,\(O(mn + z)\): \(O(mn)\) für die Matrizen und \(z\) = Gesamtlänge aller optimalen Edit-Sequenzen für die Ausgabe.
+Warum ist eine naiv rekursive Implementierung der Rekurrenz exponentiell?,"Dieselben Teilprobleme werden immer wieder neu berechnet (z.\,B. \(D(5,5)\) für \(D(5,6)\), \(D(6,5)\) und \(D(6,6)\)); DP speichert jedes Ergebnis einmal."
+Warum zählt man nicht einfach alle Alignments auf?,Ihre Anzahl wächst exponentiell mit der Sequenzlänge.
+Was braucht die DP für die Alignmentdistanz als Eingabe?,"Zwei Sequenzen \(x \in \Sigma^m\), \(y \in \Sigma^n\) und eine Kostenfunktion für Alignmentspalten (z.\,B. Einheitskosten)."
+Was liefert die DP für die Alignmentdistanz?,"Die Matrix \(D\) mit \(d(x,y) = D(m,n)\) und, mit Backtracing-Matrix \(E\), ein oder alle optimalen Alignments."
+"Welchen Algorithmus nutzt man, wenn zwei Sequenzen vollständig miteinander verglichen werden sollen?",Globales Alignment: Needleman-Wunsch.
+"Welches Alignment nutzt man, um eine kurze Sequenz \(x\) bestmöglich in einer langen Sequenz \(y\) zu finden?","Semiglobales Alignment (approximate string matching): global in \(x\), lokal in \(y\); z.\,B. Read Mapping."
+"Welches Alignment nutzt man, um Überlappungen zweier etwa gleich langer Sequenzen zu finden?","Free-End-Gap-Alignment; z.\,B. für die Overlap-Phase der Genomassemblierung."
+"Welchen Algorithmus nutzt man, um die ähnlichste Region (z.\,B. eine konservierte Domäne) zweier Sequenzen zu finden?",Lokales Alignment: Smith-Waterman.
+Welcher Algorithmus erlaubt beliebige Gapkostenfunktionen \(g(\ell)\)?,Die DP mit allgemeinen Gapkosten: Jede Zelle hat zusätzlich alle Zellen darüber und links davon als Vorgänger.
+Welchen Algorithmus nutzt man für Alignment mit affinen Gapkosten?,"Den Gotoh-Algorithmus mit den drei Matrizen \(S\), \(V\) und \(H\)."
+"Welche Laufzeit hat Needleman-Wunsch, und warum?",\(O(|x| \cdot |y|)\): Jede der \((|x|+1)(|y|+1)\) Zellen hat höchstens drei Vorgänger.
+"Welche Laufzeit hat semiglobales Alignment, und warum?","\(O(|x| \cdot |y|)\): Nur Initialisierung (erste Zeile 0) und Auswertung (Maximum der letzten Zeile) ändern sich, nicht die Anzahl der Vorgänger pro Zelle."
+Welche Laufzeit hat Free-End-Gap-Alignment?,\(O(|x| \cdot |y|)\); nur Ränder (0) und Auswertung (Maximum über letzte Zeile und Spalte) ändern sich.
+"Welche Laufzeit hat Smith-Waterman, und warum ist das bemerkenswert?","\(O(|x| \cdot |y|)\). Naiv müsste man alle \(O(|x|^2|y|^2)\) Teilwortpaare global alignieren, das wären \(O(|x|^3|y|^3)\)."
+"Was ist bei Smith-Waterman der größere Engpass, Zeit oder Platz?",Der Platz: \(O(|x||y|)\) für die Backtracing-Matrix. Lineare Platzverfahren kosten etwa Faktor 2 Zeit.
+"Welche Laufzeit hat Alignment mit allgemeinen Gapkosten, und warum?","\(O(|x||y|(|x|+|y|))\), also kubisch: Jede Zelle hat \(O(|x|+|y|)\) Vorgänger (alle Zellen oberhalb und links)."
+"Welche Laufzeit hat Gotoh, und warum?",\(O(|x||y|)\): Drei Matrizen mit je konstant vielen Vorgängern pro Zelle; nur der konstante Faktor ist größer als bei linearen Gapkosten.
+Welchen Platz braucht Gotoh?,"\(O(|x||y|)\); für den Score allein genügen zwei Spalten von \(S\), \(V\), \(H\), für das Backtracing nur \(E\)."
+Warum ist Gotoh schneller als die DP mit allgemeinen Gapkosten?,"\(V\) und \(H\) merken sich den besten Score eines offenen Gaps; ein Gap wird nur geöffnet (\(-d\)) oder um eins verlängert (\(-e\)), statt über alle Gaplängen zu maximieren."
+Was braucht Needleman-Wunsch als Eingabe?,"Zwei Sequenzen \(x\), \(y\), eine Scorefunktion \(\mathrm{score}(a,b)\) (z.\,B. Matrix) und Gapkosten \(\gamma\)."
+Was liefert Needleman-Wunsch?,"Die globale Ähnlichkeit \(s_{global}(x,y) = S(|x|, |y|)\) und per Backtracing ein optimales globales Alignment."
+Was braucht semiglobales Alignment als Eingabe und was liefert es?,"Eingabe: kurze Sequenz \(x\), lange Sequenz \(y\), Scorefunktion, Gapkosten. Ausgabe: \(\max_j S(|x|, j)\) und die Stelle in \(y\), an der \(x\) am besten passt."
+Was braucht Smith-Waterman als Eingabe?,"Zwei Sequenzen, eine Scorefunktion mit positiven Matches und negativem Erwartungswert für zufällige Paare sowie Gapkosten \(\gamma\). Mit einer Kostenfunktion funktioniert es nicht."
+Was liefert Smith-Waterman?,"Den maximalen Eintrag der Matrix als lokalen Score \(s_{local}(x,y) \ge 0\) und per Backtracing bis zur ersten 0 ein optimales lokales Alignment."
+Was braucht Gotoh als Eingabe?,"Zwei Sequenzen, eine Scorefunktion (z.\,B. BLOSUM62), Gapöffnungskosten \(d\) und Gapverlängerungskosten \(e\) mit \(0 < e \le d\)."
+Was liefert Gotoh?,"Die Matrizen \(S\), \(V\), \(H\), den optimalen Score \(S(|x|,|y|)\) und per Backtracing ein optimales Alignment mit affinen Gapkosten."
+Was braucht die DP mit allgemeinen Gapkosten zusätzlich?,Eine Gapkostenfunktion \(g : \mathbb{N} \to \mathbb{R}_0^+\) mit \(g(0) = 0\) (oft subadditiv).
+Womit kann man zwei Sequenzen schnell visuell vergleichen?,Mit einem (gefilterten) Dotplot.
+"Welche Programme nutzt man, um eine Anfrage schnell gegen eine große Proteindatenbank zu suchen?","Heuristiken wie BLAST oder, deutlich schneller, DIAMOND."
+Womit kann man Kandidaten ohne gute lokale Ähnlichkeit schnell aussortieren?,Mit einem Filter auf Basis des \(q\)-Gramm-Lemmas: zu wenige gemeinsame \(q\)-Gramme heißt kein gutes lokales Alignment.
+Mit welcher Datenstruktur findet man schnell alle Vorkommen eines \(q\)-Gramms in \(y\)?,Mit einem \(q\)-Gramm-Index (Arrays first und pos).
+"Womit bewertet man, ob ein lokaler Alignmentscore zufällig ist?",Mit p-Wert bzw. e-Wert im Nullmodell; lokale Scores folgen näherungsweise einer Gumbel-Verteilung.
+Welche Laufzeit und welchen Platz hat ein Dotplot?,"\(O(mn)\) für beides: Jedes Positionspaar \((i,j)\) wird geprüft und dargestellt."
+"Welche Laufzeit hat der naive Aufbau eines \(q\)-Gramm-Index, und warum?","\(O(|\Sigma|^q + qn)\): Dictionary über alle \(q\)-Gramme, und für jedes der \(n\) Fenster wird das \(q\)-Gramm in \(O(q)\) neu gelesen."
+"Welche Laufzeit hat der effiziente Aufbau eines \(q\)-Gramm-Index, und warum?","\(O(|\Sigma|^q + n)\): Array first der Größe \(|\Sigma|^q\), zwei Durchläufe über \(y\), und der Rang des nächsten \(q\)-Gramms wird in \(O(1)\) aktualisiert."
+"Wie lange braucht BLAST, um die Hits einer Datenbanksequenz \(y\) zu finden?","\(O(|y| + h)\): Ein \(q\)-Fenster läuft über \(y\) (Rang-Update \(O(1)\)), und jeder der \(h\) Hits wird aus der \(k\)-Nachbarschaft gelesen."
+Wie groß wird die \(k\)-Nachbarschaft von BLAST?,"Sie wächst exponentiell mit \(q\) und mit \(1/k\); daher müssen \(q\) und \(k\) vorsichtig gewählt werden (PAM250: \(q = 4\), \(k = 17\))."
+Warum ist BLAST 2.0 schneller als BLAST 1.4?,"Es erweitert nur dort, wo zwei Hits auf derselben Diagonale nah beieinander liegen (two-hit); so werden nur wenige Regionen erweitert."
+"Wie viel schneller ist DIAMOND als BLAST, und warum?",Bei vielen Anfragen mehrere tausend Mal: Doppelte Indizierung von Anfrage und Datenbank und speichereffizient (wenige Cache-Misses).
+Was braucht BLAST als Eingabe?,"Eine Anfrage \(x\), eine Datenbank \(Y\), eine Scorematrix (z.\,B. PAM250 oder BLOSUM), die Parameter \(q\) und \(k\) für Hits, den Drop-off \(X\) und eine Signifikanzschwelle."
+Was liefert BLAST?,Datenbanksequenzen mit signifikanten Maximum Segment Pairs (MSPs) samt Score bzw. Signifikanz; das Alignment selbst ist zweitrangig.
+Was braucht ein \(q\)-Gramm-Index als Eingabe und was liefert er?,"Eingabe: Sequenz \(y\), \(q\) und eine Ranking-Funktion. Ausgabe: für jedes \(q\)-Gramm \(z\) die sortierten Startpositionen \(I(z)\) in \(y\)."
+"Was braucht man, um einen p-Wert für einen Alignmentscore anzugeben?","Ein Nullmodell (z.\,B. i.i.d. mit Zeichenhäufigkeiten \(f_c\)), die Sequenzlängen \(m\), \(n\) und für lokale Alignments die Konstanten \(C\), \(\lambda\) des Scoring-Schemas."
+"Welche Distanzen nutzt man, wenn Sequenzen sich durch Blockverschiebungen unterscheiden?",Die \(q\)-Gramm-Distanz und die Maximal-Matches-Distanz; die Edit-Distanz wäre dort unnötig groß.
+"Wie beschleunigt man die Suche aller Datenbanksequenzen mit \(d(x,y) \le t\)?","Mit Filtern, die eine untere Schranke für \(d\) liefern: \(q\)-Gramm-Distanz und Maximal-Matches-Distanz; nur die verbleibenden Kandidaten werden mit DP verifiziert."
+Wann darf ein \(q\)-Gramm-Filter eine Datenbanksequenz \(x\) verwerfen?,"Wenn \(d_q(x,y)/(2q) > t\), denn \(d_q(x,y)/(2q) \le d(x,y)\)."
+Wann darf ein Maximal-Matches-Filter eine Datenbanksequenz \(x\) verwerfen?,"Wenn \(\delta(x \| y) > t\) oder \(\delta(y \| x) > t\), denn beide sind \(\le d(x,y)\)."
+Mit welcher Strategie berechnet man die Maximal-Matches-Distanz \(\delta(x \| y)\)?,"Gierig: die Links-nach-rechts-Partition von \(x\) bzgl. \(y\) (jeweils längstes Teilwort von \(y\), dann ein Trennzeichen) ist minimal."
+"Welche Laufzeit hat die Berechnung der \(q\)-Gramm-Distanz mit Array, und warum?","\(O(\sigma^q + m + n)\): Array der Größe \(\sigma^q\) initialisieren und aufsummieren, je ein Durchlauf über \(x\) (+1) und \(y\) (\(-1\)) mit Rang-Update in \(O(1)\)."
+Welchen Platz braucht die \(q\)-Gramm-Distanz mit Array?,\(O(\sigma^q)\) für das Profilarray.
+Wie berechnet man die \(q\)-Gramm-Distanz für großes \(q\) noch in Linearzeit?,"Mit Hashing, das nur die Einträge ungleich 0 speichert; für \(q = O(\log(m+n))\) ergibt das \(O(m+n)\)."
+Wie lange dauert Ranking bzw. Unranking eines \(q\)-Gramms?,\(O(q)\) für beides.
+"Wie lange dauert das Rang-Update beim Verschieben des \(q\)-Fensters, und wie?",\(O(1)\). Fallend: \(r(ub) = (j \bmod \sigma^{q-1}) \cdot \sigma + r_\Sigma(b)\). Steigend: \(r(ub) = \lfloor j / \sigma \rfloor + r_\Sigma(b) \cdot \sigma^{q-1}\).
+"Welche Laufzeit hat die Berechnung von \(\delta(x \| y)\), und warum?","\(O(|x| + |y|)\): Suffixbaum von \(y\) in \(O(|y|)\) bauen, dann \(x\) einmal gierig durch den Baum lesen; die Wege haben zusammen Länge \(\le |x|\)."
+"Welche Laufzeit hat die naive Datenbanksuche nach \(d(x,y) \le t\)?",\(O(k \cdot mn)\) für \(k\) Datenbanksequenzen der Länge \(\le m\) und eine Anfrage der Länge \(n\).
+Wann lohnt sich ein Filter überhaupt?,Wenn die Filtration eine geringere Laufzeit hat als die Verifikation; die \(q\)-Gramm- und Maximal-Matches-Filter laufen in Linearzeit statt \(O(mn)\).
+Was braucht die Berechnung der \(q\)-Gramm-Distanz als Eingabe?,"Zwei Sequenzen \(x\), \(y\), die Länge \(q\) und eine Ranking-Funktion für \(q\)-Gramme (Alphabetkodierung \(r_\Sigma\))."
+Wie wählt man \(q\) für die \(q\)-Gramm-Distanz?,"So, dass jedes \(q\)-Gramm im Mittel etwa \(c \ge 1\) Mal vorkommt: \(q = (\log m - \log c)/\log \sigma\)."
+"Was braucht die Berechnung von \(\delta(x \| y)\), und was liefert sie?","Eingabe: \(x\), \(y\) und den Suffixbaum von \(y\). Ausgabe: die Links-nach-rechts-Partition von \(x\) und ihre Größe \(\delta(x \| y)\)."
+Was garantiert ein Filter für seine Ausgabe?,Keine falsch Negativen: Alle echten Treffer bleiben unter den Kandidaten. Falsch Positive werden erst in der Verifikation entfernt.
+"Welche Algorithmen finden alle Teilwörter \(y'\) eines Textes mit \(d(x, y') \le k\)?",Sellers' Algorithmus und Ukkonens Cutoff-Algorithmus; mit Textindex: Search Schemes mit bidirektionalen Indizes.
+Wie unterscheidet sich Sellers' Algorithmus vom semiglobalen Alignment?,"Gleiche DP, aber statt nur des besten Wertes werden alle Positionen der letzten Zeile mit \(D(m,j) \le k\) berichtet."
+Wie vermeidet man bei Sellers redundante benachbarte Treffer?,"Durch Nachbearbeitung: nur Läufe lokaler Minima berichten, z.\,B. als Intervall mit minimalem Wert."
+Wie macht man Approximate String Matching mit einem Textindex effizient?,"Mit Search Schemes (z.\,B. Pigeonhole oder MinU) und bidirektionalen Indizes, die Treffer nach links und rechts erweitern können."
+Welche Idee steckt hinter dem Pigeonhole-Search-Scheme?,Das Muster wird in \(k+1\) Teile zerlegt; bei höchstens \(k\) Fehlern passt mindestens ein Teil exakt. Jede Suche startet exakt mit einem Teil und erweitert dann mit Backtracking.
+"Welche Laufzeit hat Sellers' Algorithmus, und warum?",\(O(mn)\): Für jede der \(n\) Textpositionen wird eine Spalte der Länge \(m\) in konstanter Zeit pro Zelle berechnet.
+"Welchen Platz braucht Sellers' Algorithmus, und warum?","\(O(m)\) (plus Text): Nur aktuelle und vorige Spalte werden gebraucht, weil nur Endpositionen und Kosten ausgegeben werden."
+Warum ist Ukkonens Cutoff-Algorithmus schneller als Sellers?,"Es wird nur bis kurz nach dem last essential index gerechnet, da Werte darunter \(> k\) sind und keine Treffer liefern können. Im schlimmsten Fall bleibt es \(O(mn)\), in der Praxis viel schneller (das Skript nennt keine eigene Schranke)."
+Wie lautet der last essential index der 0-ten Spalte bei Ukkonen?,"\(i^*_0 = \min\{m, \lfloor k/\gamma \rfloor\}\), da die erste Spalte monoton von \(0\) bis \(m\gamma\) steigt."
+Warum ist MinU effizienter als das Pigeonhole-Scheme?,"Die Fehlerschranken \((L[i], U[i])\) wachsen langsamer, also gibt es weniger Backtracking; MinU ist trotzdem verlustfrei."
+Was braucht Sellers' bzw. Ukkonens Algorithmus als Eingabe?,"Muster \(x \in \Sigma^m\), Text \(y \in \Sigma^n\), Schwelle \(k \in \mathbb{N}_0\) und eine sinnvolle Kostenfunktion mit Indelkosten \(\gamma > 0\)."
+Was liefern Sellers' bzw. Ukkonens Algorithmus?,"Alle Endpositionen \(j\) mit \(D(m,j) \le k\) (\(k\)-approximate matches) und deren Kosten; Startpositionen erhält man bei Bedarf per Backtracing."
+Woraus besteht ein Search Scheme formal?,"Aus Suchen \(S = (\pi, L, U)\): Reihenfolge \(\pi\) der Musterteile und untere/obere Fehlerschranken \(L[i]\), \(U[i]\) nach den ersten \(i\) Teilen."
+Welche Scorematrizen nutzt man typischerweise für Proteinalignments?,Log-Odds-Matrizen wie PAM(\(t\)) und BLOSUM(\(s\)); BLOSUM ist am weitesten verbreitet.
+Womit erhöht man die Sensitivität bei der Suche nach homologen Transmembranproteinen?,"Mit einem bipartiten, positionsspezifischen Scoring: nicht-symmetrische SLIM-Matrix in TM-Helices der Anfrage, BLOSUM sonst."
+"Was braucht man, um eine Log-Odds-Scorematrix zu berechnen?","Beobachtete Paarhäufigkeiten \(M^t(a,b)\) homologer Positionen für eine Zeitspanne \(t\) und Hintergrundhäufigkeiten \(\pi_a\); dann \(\mathrm{score}(a,b) = \log \frac{M^t(a,b)}{\pi_a \pi_b}\)."
+Was braucht man zusätzlich für eine nicht-symmetrische Matrix wie SLIM?,"Zwei verschiedene Hintergrundverteilungen: \(\tau\) für die Anfrage (z.\,B. Transmembran) und \(\pi\) für die Datenbank: \(\log \frac{M(a,b)}{\tau_a \pi_b}\)."
+Ändert ein positionsspezifischer Score die Laufzeit des Alignments?,"Nein, der Algorithmus bleibt gleich; man ersetzt nur \(\mathrm{score}(x[i], y[j])\) durch \(\mathrm{score}(i, j)\)."
+Mit welchem Algorithmus sagt man eine einfache RNA-Sekundärstruktur mit maximalem Basenpaar-Score voraus?,Mit dem Nussinov-Algorithmus (DP auf Teilintervallen \(s[i \ldots j]\)).
+Warum lässt sich das RNA-Problem mit einer kontextfreien Grammatik und DP lösen?,Weil Basenpaare sich nicht kreuzen dürfen (keine Pseudoknoten); Strukturen zerfallen dann rekursiv in unabhängige Teilstrukturen.
+Wie lautet die Rekurrenz des Nussinov-Algorithmus?,"\(M(i,j) = \max\{M(i+1,j),\ M(i,j-1),\ M(i+1,j-1) + \mu(i,j),\ \max_{i+1<k<j}\{M(i,k-1) + M(k,j)\}\}\) für \(j - i > \delta\), sonst 0."
+"Welche Laufzeit hat Nussinov, und warum?","\(O(n^3)\): \(O(n^2)\) Intervalle \([i,j]\), und für den Fall \(S \to SS\) wird über \(O(n)\) Teilungspunkte \(k\) maximiert."
+Welchen Platz braucht Nussinov?,\(O(n^2)\) für die Matrizen \(M\) und \(T\).
+"In welcher Reihenfolge füllt man die Nussinov-Matrix, und warum?","Nach wachsender Intervalllänge \(d = j - i\) (diagonalweise), weil \(M(i,j)\) nur echte Teilintervalle braucht."
+Geht RNA-Faltung schneller als \(O(n^3)\)?,"Ja, mit dem Four-Russians-Speedup in \(O(n^3 / \log n)\) (nicht im Detail behandelt)."
+Was braucht der Nussinov-Algorithmus als Eingabe?,"Eine RNA-Sequenz \(s \in \{A,C,G,U\}^n\), Scores für die erlaubten Basenpaare (AU, CG, GU) und die Mindestschleifengröße \(\delta\)."
+Was liefert der Nussinov-Algorithmus?,"Den maximalen Score \(M(1,n)\), die Traceback-Matrix \(T\) und daraus eine optimale Struktur in Dot-Bracket-Notation."
+"Wie findet man das beste Alignment, das durch eine gegebene Zelle \((i_0, j_0)\) läuft?","Mit der Forward-Backward-Technik: Präfixe vorwärts, Suffixe rückwärts alignieren und kombinieren (Gesamtkostenmatrix \(T\))."
+Wofür wird die Forward-Backward-Technik verwendet?,"Hirschberg (lineares Alignment), Regionen fast-optimaler Alignments, Carrillo-Lipman-Schranken und Schnittpunkte für Divide-and-Conquer-MSA."
+Mit welchem Algorithmus berechnet man ein optimales globales Alignment in linearem Platz?,Mit Hirschbergs Algorithmus (Divide-and-Conquer mit Forward-Backward-Technik).
+Wie berechnet man ein lokales Alignment in linearem Platz?,"Endpunkt = Maximum der Vorwärts-Matrix, Startpunkt = Endpunkt des lokalen Alignments der umgedrehten Sequenzen; dazwischen globales Hirschberg-Alignment."
+Mit welchem Algorithmus findet man mehrere nicht-überlappende suboptimale lokale Alignments?,Mit dem Waterman-Eggert-Algorithmus.
+Warum nimmt man für suboptimale lokale Alignments nicht einfach die nächstbesten Matrixeinträge?,Wegen Redundanz (stark überlappende Alignments) und Shadowing (gute Alignments werden von einem nahen besseren verdeckt).
+Wie arbeitet der Waterman-Eggert-Algorithmus?,"Nach Smith-Waterman werden die Match/Mismatch-Schritte des berichteten Alignments verboten und die Matrix ab dessen Startpunkt neu berechnet, bis sich Zeile bzw. Spalte nicht mehr ändern; dann wiederholen."
+"Wie lange dauert die Berechnung der Gesamtkostenmatrix \(T\), und warum?","\(O(mn)\): \(D\) und \(D^{rev}\) sind je eine normale DP, und \(T(i,j) = D(i,j) + D^{rev}(i,j)\) bei additiven Kosten."
+Wie lange dauert die Berechnung der Zusatzkostenmatrix \(C\)?,"\(O(mn)\), denn \(C(i,j) = T(i,j) - d(x,y)\)."
+"Welchen Platz braucht Hirschberg, und warum?","\(O(m + n)\): Alle Matrixberechnungen laufen zeilenweise mit zwei Zeilen, und das Alignment hat höchstens \(m + n\) Spalten."
+"Welche Laufzeit hat Hirschberg, und warum?","\(O(mn)\): Erst \(mn\) Zellen, dann die Hälfte, dann ein Viertel usw.; insgesamt \(mn(1 + 1/2 + 1/4 + \ldots) \le 2mn\) (geometrische Reihe)."
+Kann man Alignment mit allgemeinen Gapkosten in linearem Platz berechnen?,"Nein, nicht einmal den Score: Jede Zelle braucht alle Zellen links und oberhalb."
+Welche Laufzeit hat Waterman-Eggert für \(K\) Alignments?,Erwartet \(O(mn + \sum_{k=1}^{K} L_k^2)\) mit \(L_k\) = Länge des \(k\)-ten Alignments; im schlimmsten Fall \(O(mnK)\).
+Warum ist Waterman-Eggert im Erwartungsfall schnell?,Bei negativem erwarteten Score ist die lokale Matrix größtenteils 0; neu berechnet wird nur ein Bereich kaum größer als das Alignment selbst.
+"Was braucht die Forward-Backward-Technik, und was liefert sie?","Eingabe: \(x\), \(y\) und eine Kostenfunktion (bei affinen Kosten auch \(V\), \(H\), \(V^{rev}\), \(H^{rev}\)). Ausgabe: Gesamtkostenmatrix \(T\) und Zusatzkostenmatrix \(C\)."
+"Was braucht Hirschberg, und was liefert er?","Eingabe: \(x\), \(y\) und lineare Gapkosten \(g(\ell) = \ell\gamma\) (affin nach Myers-Miller möglich). Ausgabe: ein optimales globales Alignment."
+Wie bestimmt Hirschberg den Schnittpunkt?,"Mittlere Zeile \(m' = \lceil m/2 \rceil\) vorwärts und rückwärts berechnen; die Spalte \(n'\) mit \(C(m', n') = 0\) liegt auf einem optimalen Pfad."
+"Was braucht Waterman-Eggert, und was liefert es?","Eingabe: zwei Sequenzen, Scorefunktion, Gapkosten und die gewünschte Anzahl \(K\). Ausgabe: \(K\) nicht-überlappende lokale Alignments in absteigender Score-Reihenfolge."
+Wie berechnet man ein SP-optimales multiples Alignment exakt?,Mit dem Universal Alignment Algorithm auf einer \(k\)-dimensionalen Alignmentmatrix (Verallgemeinerung von Needleman-Wunsch).
+"Wie schwer ist SP-Alignment, und was folgt daraus?","NP-schwer bezüglich \(k\). Daher: exakt nur für wenige Sequenzen, Suchraum beschneiden (Carrillo-Lipman), Approximation (Center-Star) oder Heuristiken (progressiv, DCA, segmentbasiert)."
+Welches Verfahren beschneidet den Suchraum des exakten MSA und bleibt trotzdem exakt?,"Carrillo-Lipman (Branch-and-Bound): Nur Zellen, deren paarweise Projektionen fast-optimal sein können, werden betrachtet."
+Welches einfache Verfahren liefert ein SP-Alignment mit Gütegarantie?,"Die Center-Star-Methode, eine 2-Approximation."
+Wie behandelt man affine Gapkosten im multiplen Alignment praktisch?,"Mit quasi-natürlichen Gapkosten (Altschul): nur eine Spalte zurückschauen, ob ein Gap neu beginnt; natürliche Gapkosten bräuchten exponentiell viele History-Matrizen."
+"Welche Laufzeit hat das exakte SP-MSA, und warum?","\(O(n^k \cdot 2^k \cdot k^2)\): \(O(n^k)\) Zellen, je \(2^k - 1\) Vorgänger, und die SP-Kosten einer Spalte kosten \(O(k^2)\) (alle Paare)."
+Welchen Platz braucht das exakte SP-MSA?,\(O(n_1 n_2 \cdots n_k) \subseteq O(n^k)\) für die \(k\)-dimensionale Matrix; praktisch daher nur 6 bis 7 Proteinsequenzen.
+Was bringt die Hirschberg-Idee beim multiplen Alignment?,"Nur eine Dimension weniger Platz: \(O(n^{k-1})\) statt \(O(n^k)\), für \(k = 12\) also immer noch \(O(n^{11})\)."
+Welche Laufzeit hat exaktes MSA mit quasi-natürlichen Gapkosten?,"\(O(n^k \, 2^{2k} k^2)\): um den Faktor \(2^k\) langsamer; der Platz bleibt \(O(n^k)\)."
+Wie schnell ist Carrillo-Lipman?,Im schlimmsten Fall weiterhin exponentiell; praktisch für etwa 7 bis 10 Proteine der Länge 300 bis 400. Statt aller \(O(n^k)\) Zellen wird nur die Menge \(B\) berechnet.
+Wovon hängt die Größe des Suchraums \(B\) bei Carrillo-Lipman ab?,"Von der Güte der heuristischen Schranke \(\mathrm{cost}_{SP}(A_{heur})\) und davon, wie stark die Projektionen des optimalen MSA von den optimalen paarweisen Alignments abweichen; vor allem von der Sequenzähnlichkeit."
+"Welche Laufzeit hat Center-Star, und warum?",\(O(k^2 n^2)\): \(\binom{k}{2}\) paarweise Alignments zu je \(O(n^2)\); das Zusammensetzen kostet nur \(O(k^2 n)\).
+Welchen Platz braucht Center-Star?,\(O(k^2 n)\) für die gespeicherten paarweisen Alignments und das multiple Alignment; die Distanzen selbst gehen in linearem Platz.
+"Was braucht das exakte MSA, und was liefert es?","Eingabe: \(k\) Sequenzen und eine paarweise Kostenfunktion \(\mathrm{cost}_2\) (für SP-Kosten). Ausgabe: \(d_{SP}(s_1,\ldots,s_k)\) und ein optimales multiples Alignment."
+Was muss man für Carrillo-Lipman vorberechnen?,"Ein heuristisches MSA \(A_{heur}\) (z.\,B. Center-Star oder progressiv), alle optimalen paarweisen Distanzen \(d(s_p, s_q)\) und alle Gesamtkostenmatrizen \(T_{(x,y)}\)."
+"Wie lautet die Carrillo-Lipman-Schranke \(U_{(x,y)}\)?","\(U_{(x,y)} = \mathrm{cost}_{SP}(A_{heur}) - \sum_{(p,q) \ne (x,y)} d(s_p, s_q)\); Zellen mit \(T_{(x,y)}(i_x, i_y) > U_{(x,y)}\) werden ausgeschlossen."
+Wie implementiert man Carrillo-Lipman geschickt?,"Push-type: eine Warteschlange aktiver Zellen ab \((0,\ldots,0)\); Nachfolger werden nur aktiviert, wenn sie die Schranken erfüllen (z.\,B. Dijkstra-artig)."
+Was braucht die Center-Star-Methode als Eingabe?,"\(k\) Sequenzen und eine paarweise Distanz, die die Dreiecksungleichung erfüllt (sonst gilt die 2-Approximation nicht)."
+Welche Schritte hat die Center-Star-Methode?,"(1) Alle paarweisen Distanzen, (2) Zentrum \(s_c\) mit minimaler Summe \(d_c = \sum_p d(s_c, s_p)\), (3) die optimalen Alignments von \(s_c\) mit allen anderen zu einem MSA zusammensetzen."
+Was garantiert die Ausgabe der Center-Star-Methode?,\(\mathrm{cost}_{SP}(A_c) \le 2 \cdot \mathrm{cost}_{SP}(A_{opt})\).
+Mit welchem Algorithmus löst man das Minimum-Mutation-Problem für ein Zeichen pro Blatt?,"Mit dem Fitch-Algorithmus (Bottom-up: Kandidatenmengen, Top-down: Auswahl)."
+Mit welchem Algorithmus löst man das Baumalignment-Problem exakt?,Mit Sankoffs Algorithmus auf einer \(k\)-dimensionalen Matrix; die inneren Zeichen werden dabei mit Fitch bestimmt.
+Wie kann man das verallgemeinerte Baumalignment-Problem angehen?,Sankoff für alle (exponentiell vielen) Baumtopologien oder als Steinerbaum-Problem im Sequenzraum; beides praktisch kaum machbar.
+Welches Verfahren wird in der Praxis am häufigsten für MSA verwendet?,"Progressives Alignment entlang eines Leitbaums (Clustal, T-COFFEE, MUSCLE)."
+Welches Teilproblem muss progressives Alignment lösen?,"Zwei Alignments (Profile) miteinander alignieren: paarweise DP über Spalten statt Zeichen, mit einem Spalten-gegen-Spalten-Score."
+Welche Schritte führt Clustal aus?,"(1) Alle paarweisen Ähnlichkeiten, (2) Leitbaum mit Neighbor Joining, (3) progressives Alignment entlang des Baums."
+Welche Schritte führt T-COFFEE aus?,"(1) Primäre Bibliothek lokaler/globaler Alignments, (2) positionsspezifische (erweiterte) Bibliothek mit Gewichten, (3) progressive Heuristik statt des schweren Maximum-Weight-Alignments."
+Welche Stufen hat MUSCLE?,"(1) Draft progressive (\(k\)-mer-Distanz, UPGMA/NJ), (2) Improved progressive (Kimura-Distanz, neuer Baum), (3) Refinement (Bipartitionen, Profile neu alignieren, nach SP-Score annehmen)."
+"Welche Laufzeit hat der Fitch-Algorithmus, und warum?","\(O(k|\Sigma|)\) Zeit und Platz: höchstens \(k - 1\) innere Knoten, und jede Mengenoperation kostet \(O(|\Sigma|)\)."
+"Welche Laufzeit hat Sankoffs Algorithmus, und warum?","\(O(n^k 2^k k |\Sigma|)\): wie exaktes MSA, aber für jede Spalte müssen zusätzlich die inneren Zeichen optimiert werden (Fitch)."
+Wie schwer sind Baumalignment und verallgemeinertes Baumalignment?,Beide NP-schwer; das verallgemeinerte Problem (Baum unbekannt) ist noch schwerer.
+Welche Laufzeit haben die meisten progressiven Verfahren?,"\(O(n^2 k^2)\), also quadratisch; viel schneller als exaktes Baumalignment."
+"Welche Laufzeit hat das Alignieren zweier Alignments, und warum?","\(O(n_A n_B k_A k_B)\): \(n_A n_B\) Zellen, und jeder Spaltenscore summiert über alle \(k_A k_B\) Zeichenpaare."
+Wie bekommt man das Alignieren zweier Alignments auf \(O(n_A n_B)\)?,"Bei konstantem Alphabet jede Spalte als Häufigkeitsvektor speichern: \(\mathrm{cost}(A_i, B_j) = \sum_{c,c'} a_c b_{c'} \mathrm{cost}(c,c')\) in konstanter Zeit."
+Wie schwer ist das exakte Alignieren zweier Alignments mit affinen Gapkosten?,NP-schwer; deshalb nutzt man dort Heuristiken.
+Was braucht der Fitch-Algorithmus als Eingabe?,"Einen (gewurzelten, binären) Baum mit einem Zeichen an jedem Blatt; Einheitskosten."
+Was liefert der Fitch-Algorithmus?,Eine Beschriftung der inneren Knoten mit minimaler Anzahl Zeichenwechsel entlang der Kanten.
+Was ist Eingabe und Ausgabe des Baumalignment-Problems?,Eingabe: Baum \(T\) mit \(k\) Sequenzen an den Blättern und \(\mathrm{cost}_2\). Ausgabe: Sequenzen für die inneren Knoten und ein Alignment mit minimalen Baumkosten.
+Was braucht progressives Alignment als Eingabe?,"Die Sequenzen, einen Leitbaum (meist aus paarweisen Distanzen) und einen Score für Spalte-gegen-Spalte."
+Was ist die Schwäche progressiver Verfahren bezüglich der Ausgabe?,"\quotedblbase{}Once a gap, always a gap\textquotedblleft{}: frühe Fehler bleiben. Es gibt keine globale Zielfunktion, und das Ergebnis hängt stark vom Leitbaum ab."
+Welche Idee hat Divide-and-Conquer-Alignment (DCA)?,"Alle Sequenzen an guten Schnittpunkten teilen (erste in der Mitte, Rest mit minimalen multiplen Zusatzkosten), rekursiv weiter; unter Länge \(L\) exakt alignieren."
+Woran bewertet DCA einen Schnitt?,"An den multiplen Zusatzkosten: der Summe der paarweisen Zusatzkosten \(C_{p,q}(c_p, c_q)\) aus den Zusatzkostenmatrizen."
+Welche Idee haben segmentbasierte MSA-Methoden wie DIALIGN?,"Ganze lokale Ähnlichkeiten (Segmente, z.\,B. gapfreie Diagonalen) bewerten, eine konsistente Teilmenge gierig auswählen und daraus ein Alignment bauen."
+Wie lange dauert bei DCA die Suche nach einem Schnitt?,\(O(k^2 n^2 + n^{k-1})\) Zeit und \(O(k^2 n^2)\) Platz: \(\binom{k}{2}\) Zusatzkostenmatrizen und ein Suchraum der Größe \(n_2 \cdots n_k\).
+Welche Gesamtlaufzeit hat DCA?,"\(O(k^2 n^2 + n^{k-1} + 2^k n L^{k-1} k^2)\): nur eine Dimension weniger als das exakte Verfahren, aber nur polynomieller Platz \(O(k^2 n^2 + L^k)\)."
+"Wie lange dauert es, alle Diagonalen für DIALIGN zu berechnen?","\(O(n^3)\); \(O(n^2)\), wenn die Diagonallänge durch eine Konstante beschränkt ist."
+Was braucht DCA als Eingabe?,"\(k\) Sequenzen, eine paarweise Kostenfunktion (für Zusatzkostenmatrizen), die Längenschranke \(L\) und einen exakten MSA-Algorithmus für die kurzen Teile."
+Wie gewichtet DIALIGN eine Diagonale \(D\)?,"\(w_D = -\log P_D(l_D, s_D)\), wobei \(P_D\) die Wahrscheinlichkeit ist, dass ein Zufallssegment der Länge \(l_D\) mindestens \(s_D\) Matches hat."
+Warum hängt ein segmentbasiertes Alignment weniger von Parametern ab?,"Es nutzt keine Gapkosten im üblichen Sinn; die Segmente stehen für sich, und Bereiche ohne Segment bleiben unaligniert."
+Warum löst man Genomassemblierung nicht als Shortest Common Superstring exakt?,"SCS ist NP-schwer, und Reads haben Fehler und Lücken; man nutzt Heuristiken (OLC, de Bruijn)."
+Welche drei Schritte hat das OLC-Verfahren?,"Overlap (Free-End-Gap-Alignment aller Readpaare, beide Orientierungen), Layout (Overlap-Graph, disjunkte lange Pfade = Contigs), Consensus (MSA der Reads pro Contig)."
+Wie assembliert man mit de-Bruijn-Graphen?,"De-Bruijn-Subgraph aller \(k\)-mere der Reads (und Revers-Komplemente) bauen, schwach abgedeckte Bereiche und Bubbles entfernen, nicht-verzweigende Pfade als Contigs ausgeben."
+Welche Strategien gibt es für hybride Assemblierung?,"Gap Filling (Short-Read-Contigs mit Long Reads verbinden), Long Reads mit Short Reads korrigieren und dann OLC, oder Long Reads assemblieren und das Genom mit Short Reads korrigieren."
+"Wie bestimmt man, wie viele Sequenzen dasselbe \((k+1)\)-mer-Profil wie \(s\) haben?","Als Anzahl der Euler-Pfade im de-Bruijn-Subgraphen \(DBG(s,k)\); ist er azyklisch, gibt es nur \(s\) selbst."
+Mit welcher Datenstruktur speichert man eine \(k\)-mer-Menge platzsparend für einen de-Bruijn-Graphen?,"Mit einem Bloom-Filter; Kanten werden nicht gespeichert, sondern durch \(\sigma\) Anfragen nach den möglichen Nachfolger-\(k\)-meren getestet."
+"Welche Laufzeit und welchen Platz hat die Overlap-Phase von OLC, und warum?",\(O(k^2 n^2)\) Zeit und \(O(k^2 + n)\) Platz für \(k\) Reads der Länge \(\le n\): \(O(k^2)\) Free-End-Gap-Alignments zu je \(O(n^2)\) Zeit und \(O(n)\) Platz.
+Warum ist OLC für sehr große Datensätze problematisch?,Der Overlap-Graph hat zwei Knoten pro Read und potenziell quadratisch viele Kanten und muss komplett im Speicher liegen.
+Warum skaliert de-Bruijn-Assemblierung besser als OLC?,"Der Speicher hängt von der Anzahl verschiedener \(k\)-mere ab (höchstens \(\sigma^k\), etwa Genomgröße), nicht von der Anzahl der Reads."
+Wie groß ist der vollständige de-Bruijn-Graph der Dimension \(k\)?,\(\sigma^k\) Knoten und \(\sigma^{k+1}\) Kanten.
+Welche Fehler kann ein Bloom-Filter machen?,"Nur falsch Positive (probably-contains), keine falsch Negativen."
+Was braucht OLC als Eingabe und was liefert es?,Eingabe: eine Menge von Reads (ggf. mit Mate-Pair-Information). Ausgabe: Contigs mit Konsensussequenzen.
+Was braucht de-Bruijn-Assemblierung als Eingabe?,Die Reads und die \(k\)-mer-Länge \(k\); ausgegeben werden Contigs (nicht-verzweigende Pfade bzw. Unitigs).
+Was braucht ein Bloom-Filter?,"Ein Bitarray \(B\) der Länge \(m\) und \(h\) Hashfunktionen. Einfügen setzt alle \(h\) Bits; Test liefert wahr, wenn alle \(h\) Bits gesetzt sind."
+Wann nutzt man einen Pattern-Index und wann einen Text-Index?,"Pattern-Index (z.\,B. BLAST): Datenbank ändert sich oft, jede Anfrage durchsucht die Datenbank. Text-Index (Suffixbaum, -array, BWT): Datenbank fest, viele Anfragen."
+Mit welchen Datenstrukturen löst man exaktes String Matching schnell?,"Suffixbaum, Suffixarray (mit lcp) und BWT/FM-Index (Backward Search)."
+Wie findet man alle minimalen eindeutigen Teilwörter mit dem Suffixbaum?,Für jede Blattkante unter einem inneren Knoten \(w\) ist \(wa\) (\(a\) = erstes Kantenzeichen) ein Kandidat; davon die kürzesten behalten.
+Wie findet man alle maximalen Repeat-Paare?,"Bottom-up über den Suffixbaum: Blätter mit Linkszeichen annotieren, an inneren Knoten Positionen verschiedener Kinder (rechtsmaximal) mit verschiedenen Linkszeichen (linksmaximal) kombinieren."
+Wie findet man alle MUMs zweier Sequenzen \(s\) und \(t\)?,"Im generalisierten Suffixbaum von $s\#t\$\(: innere Knoten mit Stringtiefe \)\ge \ell\(, genau zwei Blattkindern (eins aus \)s\(, eins aus \)t$) und verschiedenen Linkszeichen."
+Welcher einfache Algorithmus baut Suffixbäume und ist in der Praxis schnell?,"WOTD (Write Only Top Down): rekursive Gruppierung der verbleibenden Suffixe nach dem ersten Zeichen, Kante mit lcp beschriften."
+Wie verhalten sich Pattern- und Text-Index bei \(k\) Anfragen?,"Pattern-Index: \(O(k(m + N))\). Text-Index: \(O(N + km)\), da nur einmal in \(O(N)\) vorverarbeitet wird."
+Warum braucht ein Suffixbaum nur \(O(n)\) Platz?,"Höchstens \(n\) Blätter, \(n - 1\) innere Knoten und \(2n - 2\) Kanten; Kantenbeschriftungen werden als Start- und Endposition in \(s\) gespeichert."
+In welcher Zeit kann man Suffixbäume bauen?,"In Linearzeit (Weiner, McCreight, Ukkonen, Farach); WOTD ist im schlimmsten Fall quadratisch."
+"Welche Worst-Case-Laufzeit hat WOTD, und warum?","\(O(n^2)\), z.\,B. für \(a^n\): Auf jeder Tiefe \(i\) werden \(n - i\) Suffixe betrachtet, \(\sum (n-i) = n(n+1)/2\)."
+"Welche erwartete Laufzeit hat WOTD, und warum?","\(O(n \log_\sigma n)\): Verzweigungsknoten haben im Mittel Tiefe \(O(\log_\sigma n)\), und Suffixe auf Blattkanten werden nicht weiter gelesen."
+Warum ist WOTD in der Praxis oft schneller als Linearzeit-Verfahren?,"Gute Cache-Lokalität, Teilbäume unabhängig (parallelisierbar) und lazy Konstruktion möglich."
+"Wie lange dauert es mit Suffixbaum zu entscheiden, ob \(p\) in \(s\) vorkommt?","\(O(|p|)\) bei konstantem Alphabet, unabhängig von \(|s|\): ein Zeichen pro Schritt entlang des Pfads."
+Wie zählt man Vorkommen von \(p\) im Suffixbaum in \(O(|p|)\)?,Vorab jeden Knoten bottom-up mit der Anzahl Blätter darunter annotieren; dann den Wert am Knoten unter der Position von \(p\) ablesen.
+Wie lange dauert das Auflisten aller \(z\) Vorkommen von \(p\) mit dem Suffixbaum?,"\(O(|p| + z)\): Position von \(p\) finden, dann die \(z\) Blätter darunter ablesen."
+"Was kostet das Finden der richtigen Kante, wenn das Alphabet nicht konstant ist?","Liste: \(O(\sigma)\) Zeit. Binärer Suchbaum: \(O(\log \sigma)\) Zeit. Array: \(O(1)\) Zeit, aber \(\Theta(\sigma)\) Platz pro Knoten."
+Welche Laufzeit hat die Suche nach minimalen eindeutigen Teilwörtern?,"Linear: Suffixbaum in \(O(n)\), jeder Knoten und jede Kante wird einmal betrachtet, Längenfilter linear."
+Welche Laufzeit und welchen Platz hat die Suche nach maximalen Repeat-Paaren?,"\(O(n + z)\) Zeit (\(z\) = Anzahl maximaler Repeat-Paare, bis \(O(n^2)\)) und \(O(n)\) Platz, da Annotationen nach Verarbeitung des Elternknotens verworfen werden."
+"Welche Laufzeit hat die MUM-Suche zweier Sequenzen, und warum?","\(O(|s| + |t|)\): Linear viele innere Knoten, und jede der vier Prüfungen geht in konstanter Zeit."
+"Was braucht WOTD, und was liefert es?","Eingabe: $s\$$ mit eindeutigem Sentinel. Ausgabe: der Suffixbaum, dessen Blätter mit Suffix-Startpositionen beschriftet sind."
+"Was braucht die Suche nach maximalen Repeat-Paaren, und was liefert sie?","Eingabe: Suffixbaum von $s\$\( (Blätter mit Startposition \)i\( und Linkszeichen \)s[i-1]\(), ggf. Mindestlänge. Ausgabe: alle maximalen Repeat-Paare \)((i,j),(i',j'))$."
+"Was braucht die MUM-Suche, und was liefert sie?","Eingabe: \(s\), \(t\), Mindestlänge \(\ell\) und den generalisierten Suffixbaum von $s\#t\$\(. Ausgabe: Tripel \)(i, j, L)$ aller MUMs."
+Warum braucht ein generalisierter Suffixbaum eindeutige Trennzeichen?,"Sonst entstehen künstliche Teilwörter über die Grenze (z.\,B. \(\mathtt{bb}\) in \(\mathtt{ab}\cdot\mathtt{ba}\))."
+Wie erhält man das Suffixarray aus dem Suffixbaum?,Tiefensuche mit alphabetisch sortierten Kindern; Blattbeschriftungen in Besuchsreihenfolge anhängen.
+Welche direkten Konstruktionsverfahren für Suffixarrays behandelt das Skript?,"Vergleichsbasiertes Sortieren (Mergesort/Quicksort), Manber-Myers (Präfixverdopplung) und Skew (Linearzeit, ohne Details)."
+Mit welchem Algorithmus berechnet man das lcp-Array in Linearzeit?,"Mit dem Algorithmus von Kasai et al.: Suffixe in Textreihenfolge \(p = 0, 1, \ldots\) statt in Rangreihenfolge bearbeiten."
+Welche Laufzeit hat die Konstruktion des Suffixarrays aus dem Suffixbaum?,\(O(n)\): jede der linear vielen Kanten wird einmal hinab und einmal hinauf traversiert.
+"Welche Laufzeit hat Suffixarray-Konstruktion durch vergleichsbasiertes Sortieren, und warum?","\(O(n^2 \log n)\): \(O(n \log n)\) Vergleiche, und jeder Suffixvergleich kostet bis zu \(O(n)\)."
+Welche Laufzeit hat Suffixarray-Konstruktion mit Quicksort im schlimmsten und im mittleren Fall?,"Schlimmster Fall \(O(n^3)\) (\(O(n^2)\) Vergleiche zu je \(O(n)\)). Mittlerer Fall \(O(n \log^2 n)\), da zufällige Suffixe sich nach \(O(\log_\sigma n)\) Zeichen unterscheiden."
+"Welche Laufzeit hat Manber-Myers, und warum?","\(O(n \log n)\): höchstens \(\lceil \log_2 n \rceil\) Phasen, jede verdoppelt die sortierte Präfixlänge per Bucket-Sort in \(O(n)\)."
+Welcher Algorithmus baut Suffixarrays direkt in Linearzeit?,"Skew (Kärkkäinen und Sanders, 2003), \(O(n)\)."
+Wie lange dauert die Berechnung von rank aus pos?,\(O(n)\) mit einer Schleife: \(\mathrm{rank}[\mathrm{pos}[r]] = r\).
+"Welche Laufzeit hat die naive lcp-Berechnung, und warum?",\(O(n^2)\): Für jedes der \(n\) benachbarten Suffixpaare wird bis zu \(O(n)\) verglichen.
+Warum läuft Kasais lcp-Algorithmus in \(O(n)\)?,"Lemma: \(\mathrm{lcp}[\mathrm{rank}[p+1]] \ge \mathrm{lcp}[\mathrm{rank}[p]] - 1\), also überspringt man \(L - 1\) Zeichen. Amortisiert: \(L\) sinkt höchstens \(n\)-mal, steigt also höchstens \(2n\)-mal, insgesamt \(\le 3n\) Vergleiche."
+Wie schnell ist exaktes String Matching mit dem Suffixarray?,\(O(|p| \log n)\) per binärer Suche; mit lcp-Information \(O(|p| + \log n)\).
+"Was braucht Manber-Myers, und was liefert es?",Eingabe: $s\$\( über geordnetem Alphabet. Ausgabe: das Suffixarray pos (nach Phase \)k\( sind alle Suffixe nach den ersten \)2^k$ Zeichen sortiert).
+"Was braucht Kasais Algorithmus, und was liefert er?","Eingabe: $s\$\(, pos und rank. Ausgabe: das lcp-Array mit \)\mathrm{lcp}[0] = \mathrm{lcp}[n+1] = -1$."
+"Was braucht ein Suffixarray, um den Suffixbaum vollständig zu ersetzen?",Zusätzliche Arrays wie lcp (enhanced suffix array); innere Knoten entsprechen lcp-Intervallen.
+Wie berechnet man die BWT effizient?,"Aus dem Suffixarray: \(\mathrm{bwt}(t)[i] = t[\mathrm{pos}[i] - 1]\) (zyklisch, also $\$\( für \)\mathrm{pos}[i] = 0$)."
+Mit welchem Verfahren rekonstruiert man den Text aus der BWT?,Mit LF-Mapping: Das \(i\)-te Vorkommen von \(c\) in \(L\) ist dasselbe Textzeichen wie das \(i\)-te Vorkommen von \(c\) in \(F\); man läuft rückwärts ab $\$$.
+Wie sucht man ein Muster direkt auf der BWT?,Mit Backward Search: vom letzten Musterzeichen aus das Intervall in \(F\) bestimmen und es per LF-Mapping für jedes vorherige Zeichen einschränken.
+Womit komprimiert man die BWT?,Mit Run-Length-Encoding (oder Move-to-Front); gleiche Zeichen stehen in der BWT oft zusammen (Linkskontext).
+Wie berechnet man Matching Statistics von \(s\) bezüglich \(p\) mit der BWT?,"BWT von $p\$\( bauen, mit \)s$ Backward Search, solange das Intervall nicht leer ist; sonst zum Eltern-lcp-Intervall wechseln und weitermachen."
+Welche Read-Mapper arbeiten auf der BWT?,"BWA und Bowtie: semiglobales Alignment für kurze Reads, Smith-Waterman-artige Heuristik für längere."
+"Welche Funktionen ergänzt der FM-Index zur BWT, und wozu?","rank und select, damit \(LF(i) = \mathrm{select}(L[i], \mathrm{rank}(i))\) schnell geht."
+Was macht die MOVE-Datenstruktur?,"LF-artige Schritte direkt auf der lauflängenkodierten BWT: Für jeden Lauf werden Zeichen, Länge, Ziellauf und Offset gespeichert."
+Was kostet die BWT-Berechnung über die Rotationsmatrix?,\(O(n^2)\) Platz und mindestens quadratische Zeit; daher besser über das Suffixarray.
+"Wie implementiert man select im FM-Index, und was kostet das?","\(\mathrm{select}(c, i) = C[c] + i\) mit kumulativen Zählern \(C[c]\): \(O(\sigma)\) Platz, \(O(1)\) Zeit."
+Was kostet rank im FM-Index?,Trivial \(O(n)\) Platz und \(O(1)\) Zeit; kompakter mit etwa \(O(\log \log_w \sigma)\) Zeit.
+Wie lange dauert Count im FM-Index?,\(O(|p|)\) durch iterierte Backward Search.
+"Wie lange dauert Locate im FM-Index, und wie verbessert man das?",Naiv \(O(n)\) LF-Schritte bis zum $\$$; mit gespeicherten Stichproben (Checkmarks) wird die Kette kurz gehalten.
+Wie viel Platz braucht die lauflängenkodierte BWT?,"\(O(r)\), wobei \(r\) die Anzahl der Läufe ist."
+Was leistet der r-Index?,\(O(r)\) Platz und LF-Mapping in nahezu konstanter Zeit (eine Variante: konstant bei fast \(O(r)\) Platz).
+Wie schnell ist ein MOVE-Schritt?,"Inkrementell mit Fast-Forward (asymptotisch nicht optimal); mit Laufaufteilung konstant viele Schritte (optimal, aber in der Praxis langsamer)."
+"Was braucht Backward Search, und was liefert sie?","Eingabe: BWT \(L\), Spalte \(F\) (bzw. \(C\)-Array und rank) und das Muster \(p\). Ausgabe: das \(F\)-Intervall der Vorkommen (Anzahl = Intervallgröße); Positionen erst mit Suffixarray-Stichproben."
+Was braucht die BWT-Rücktransformation?,Nur \(L = \mathrm{bwt}(t)\); \(F\) erhält man durch Sortieren von \(L\).
+Welche vier Werte speichert MOVE pro Lauf?,"Zeichen \(c\), Länge \(\ell\), to-run (Lauf, in den der Laufkopf nach einem Schritt fällt) und den Offset dort."
+"Wie aligniert man ganze Genome, ohne \(O(mn)\) zu bezahlen?","Seed-and-Chain: exakte Seeds (MUMs oder MEMs) finden, eine beste Kette kompatibler Seeds wählen, Lücken mit normalem Alignment füllen."
+Mit welchem Algorithmus löst man das Chaining-Problem?,Schwerster Pfad im azyklischen Seed-Graphen per topologischer Sortierung und DP; noch schneller mit Heaviest Increasing Subsequence.
+Welche Schritte führt MUMmer aus?,"(1) MUMs per generalisiertem Suffixbaum, (2) schwerste Kette kompatibler (kollinearer) MUMs, (3) kurze Lücken (bis 5000 bp) per Alignment füllen."
+Wann nutzt man MAUVE statt MUMmer?,Wenn Genome Rearrangements haben: MAUVE sucht mehrere lokal kollineare Blöcke (LCBs) statt einer kollinearen Kette.
+Welche Schritte führt MAUVE aus?,"(1) multiMUMs, (2) Leitbaum, (3) Anker in LCBs zerlegen, (4) rekursiv weitere Anker suchen, (5) jedes LCB progressiv alignieren."
+Wie lange dauert die Suche nach multiMEMs im generalisierten Suffixbaum?,"Einfach in \(O(n + kr)\) (\(n\) = Gesamtlänge, \(r\) = Anzahl rechtsmaximaler Matches); mit Erweiterungen in \(O(n)\)."
+Wie lange dauert die Suche nach MUMs von \(k\) Sequenzen?,\(O(n)\) mit \(n\) = Gesamtlänge.
+"Welche Laufzeit hat Chaining von \(z\) Seeds, und warum?","\(O(z^2)\) als schwerster Pfad im DAG (\(O(|V| + |E|)\), bis \(z^2\) Kanten), oder \(O(z \log z)\) mit geschickteren Verfahren. Dijkstra wäre \(O(|V|^2)\)."
+Welche Laufzeit haben die ersten beiden Phasen von MUMmer?,"\(O(|s_1| + \cdots + |s_k| + z^2)\) bzw. mit \(z \log z\); die Lückenfüllung kann im schlimmsten Fall dominieren (z.\,B. ohne MUMs)."
+Was ist Eingabe und Ausgabe des Chaining-Problems?,"Eingabe: Seeds \(r_1, \ldots, r_z\) mit Gewicht (Länge) und Partialordnung \(r_i \prec r_j\). Ausgabe: eine Kette von start nach stop mit maximalem Gewicht."
+"Wann wählt man MUMs, wann MEMs als Seeds?","MUMs sind verlässliche Anker (Eindeutigkeit, vermutlich orthologe Regionen); bei mehr als zwei Genomen gibt es aber kaum MUMs, daher nutzt MUMmer 3 multiMEMs."
+Welche Algorithmen laufen in \(O(mn)\) Zeit?,"Edit-Distanz-DP, Needleman-Wunsch, semiglobal, Free-End-Gap, Smith-Waterman, Gotoh, Sellers, Forward-Backward (\(T\), \(C\)), Hirschberg und Dotplot."
+Welche Verfahren laufen in Linearzeit (in der Eingabegröße)?,"\(q\)-Gramm-Distanz (bei passendem \(q\)), Maximal-Matches-Distanz, Suffixbaum-/Suffixarray-Konstruktion (Ukkonen, Skew), Kasai, minimale eindeutige Teilwörter, MUMs; maximale Repeats in \(O(n + z)\)."
+Welche Verfahren sind kubisch?,Alignment mit allgemeinen Gapkosten (\(O(|x||y|(|x|+|y|))\)) und Nussinov (\(O(n^3)\)).
+Welche Verfahren sind exponentiell in der Sequenzanzahl \(k\)?,"Exaktes SP-MSA (\(O(n^k 2^k k^2)\)), Sankoff (\(O(n^k 2^k k |\Sigma|)\)), Carrillo-Lipman (worst case) und DCA (Term \(n^{k-1}\))."
+Welche Probleme der Vorlesung sind NP-schwer?,"SP-MSA, Baumalignment, verallgemeinertes Baumalignment, Shortest Common Superstring und exaktes Alignment zweier Alignments mit affinen Gapkosten."
+Welche Verfahren brauchen eine Scorematrix (Ähnlichkeit) statt einer Kostenfunktion?,"Smith-Waterman und alles Lokale (Waterman-Eggert, BLAST, DIAMOND); auch Needleman-Wunsch und Gotoh werden meist mit Scores formuliert."
+Welche Verfahren werden mit einer Kostenfunktion (Distanz) formuliert?,"Edit-Distanz-DP, Sellers/Ukkonen, Forward-Backward/Hirschberg, exaktes MSA, Carrillo-Lipman, Center-Star, DCA, Fitch/Sankoff."
+Welches Verfahren setzt die Dreiecksungleichung voraus?,"Die Center-Star-Methode, für die 2-Approximation."
+Welche Verfahren brauchen einen Baum als Eingabe?,"Fitch, Sankoff (Baumalignment) und progressives Alignment (Leitbaum); MAUVE berechnet sich einen Leitbaum selbst."
+Welche Verfahren benutzen einen (generalisierten) Suffixbaum?,"Exaktes String Matching, minimale eindeutige Teilwörter, maximale Repeats, MUMs/MEMs, Maximal-Matches-Distanz und MUMmer."
+Welche Verfahren nutzen die Forward-Backward-Technik?,"Hirschberg, Carrillo-Lipman (Gesamtkostenmatrizen) und DCA (Zusatzkostenmatrizen)."
+Wo wird Free-End-Gap-Alignment als Baustein benutzt?,In der Overlap-Phase der OLC-Assemblierung.
+Wo wird progressives Alignment als Baustein benutzt?,"In Clustal, T-COFFEE, MUSCLE und für die LCBs in MAUVE; auch als Startlösung für Carrillo-Lipman."
+Was ist der Unterschied zwischen einem Filter und einer Heuristik wie BLAST?,"Ein Filter verwirft nie einen echten Treffer (keine falsch Negativen). Eine Heuristik liefert meist das Richtige, kann aber Treffer übersehen."
+Was ist der Unterschied zwischen Laufzeit- und Korrektheitsheuristik?,"Laufzeitheuristik: immer optimal, nur meist schnell (Carrillo-Lipman). Korrektheitsheuristik: schnell, aber ohne Optimalitätsgarantie (DCA, progressiv, segmentbasiert)."
+Welche Verfahren sparen Speicher gegenüber dem Standard?,"Hirschberg (\(O(m+n)\) statt \(O(mn)\)), Sellers (\(O(m)\)), Suffixarray statt Suffixbaum, BWT/FM-Index, r-Index und MOVE (\(O(r)\)), Bloom-Filter für \(k\)-mer-Mengen."
+Was macht die DP aus Theorem 12 (Edit-Matrix)?,"Sie berechnet die Alignmentdistanz \(d(x,y)\), indem sie die Distanzen aller Präfixpaare \(D(i,j)\) aus den drei Nachbarn oben, links und diagonal bestimmt."
+Was macht Backtracing?,"Es rekonstruiert ein optimales Alignment, indem es von \((m,n)\) aus den gespeicherten Entscheidungen der Backtracing-Matrix \(E\) rückwärts bis \((0,0)\) folgt."
+Was macht Backtracking beim Alignment?,"Es zählt alle optimalen Alignments auf, indem es an jeder Verzweigung von \(E\) einen Stack-Eintrag anlegt und nach jeder fertigen Lösung den nächsten offenen Zweig nimmt."
+Was macht der Universal Alignment Algorithm?,"Er berechnet für eine frei gewählte azyklische Vorgängerfunktion \(S(v) = \max_{u \in \mathrm{pred}(v)}\{S(u) + \mathrm{score}(u \to v)\}\). So beschreibt er globales, semiglobales, Free-End-Gap- und lokales Alignment mit einem Schema."
+Was macht der Needleman-Wunsch-Algorithmus?,"Er berechnet ein optimales globales Alignment zweier Sequenzen (beide vollständig, von Anfang bis Ende) mit Scorefunktion und linearen Gapkosten."
+Was macht semiglobales Alignment?,Es aligniert die kurze Sequenz \(x\) vollständig gegen das am besten passende Teilwort der langen Sequenz \(y\); Gaps am Anfang und Ende von \(x\) sind kostenlos.
+Was macht Free-End-Gap-Alignment?,Es findet die beste Überlappung zweier Sequenzen; Gaps am Anfang und Ende sind in beiden Sequenzen kostenlos.
+Was macht der Smith-Waterman-Algorithmus?,"Er findet das Teilwortpaar von \(x\) und \(y\) mit dem höchsten globalen Alignmentscore, also ein optimales lokales Alignment; negative Präfixe werden durch die Option 0 abgeschnitten."
+Was macht die DP mit allgemeinen Gapkosten?,"Sie berechnet ein optimales Alignment, bei dem ein Gap der Länge \(\ell\) beliebige Kosten \(g(\ell)\) hat, indem sie für jede Zelle alle möglichen Gaplängen nach oben und links betrachtet."
+Was macht der Gotoh-Algorithmus?,"Er berechnet ein optimales Alignment mit affinen Gapkosten in quadratischer Zeit, indem \(V\) und \(H\) den besten Score von Alignments speichern, die mit einem vertikalen bzw. horizontalen Gap enden."
+Was macht ein Dotplot?,"Er markiert jedes Positionspaar \((i,j)\) mit \(x[i] = y[j]\); diagonale Punktreihen zeigen gemeinsame Teilwörter."
+Was macht ein Filter im Dotplot?,"Er entfernt zufällige Einzeltreffer und behält nur Punkte, die Teil eines gemeinsamen Teilworts der Länge \(\ge q\) sind."
+Was macht ein Filter auf Basis des \(q\)-Gramm-Lemmas?,"Er sortiert Datenbankregionen aus, die mit der Anfrage weniger als \(\ell + 1 - q(e+1)\) \(q\)-Gramme teilen, weil sie kein lokales Alignment der Länge \(\ell\) mit \(\le e\) Fehlern enthalten können."
+Was macht ein \(q\)-Gramm-Index?,Er liefert für jedes \(q\)-Gramm \(z\) schnell die Liste aller Startpositionen von \(z\) in einer Sequenz (umgesetzt mit Arrays first und pos).
+Was macht BLAST?,"Es sucht in einer Datenbank Sequenzen, die mit der Anfrage eine signifikante lokale Ähnlichkeit teilen: hoch bewertete \(q\)-Gramm-Hits finden, ohne Gaps erweitern, Signifikanz bewerten."
+Was macht die \(k\)-Nachbarschaft in BLAST?,"Sie listet vorab alle \(q\)-Gramme auf, die gegen ein \(q\)-Gramm der Anfrage einen Score \(\ge k\) erreichen, damit Hits beim Scannen der Datenbank sofort nachgeschlagen werden können."
+Was macht der X-Drop-Algorithmus?,"Er erweitert einen Hit ohne Gaps entlang der Diagonale in beide Richtungen, bis der Score um mehr als \(X\) unter das bisherige Maximum fällt, und behält den besten Teil (MSP)."
+Was macht der Two-Hit-Ansatz von BLAST 2.0?,"Er erweitert nur dort, wo zwei Hits auf derselben Diagonale nah beieinander liegen, ab ihrem Mittelpunkt; das spart viele unnötige Erweiterungen."
+Was macht DIAMOND?,"Es aligniert DNA- oder Proteinsequenzen sehr schnell gegen eine Proteindatenbank, per Seed-and-Extend mit doppelter Indizierung von Anfrage und Datenbank."
+Was macht der Algorithmus zur \(q\)-Gramm-Distanz?,"Er zählt die \(q\)-Gramme von \(x\) (+1) und \(y\) (\(-1\)) in einem Array nach Rang und summiert die Beträge: \(d_q(x,y) = \sum_z |p_q(x)_z - p_q(y)_z|\)."
+Was macht eine Ranking-Funktion für \(q\)-Gramme?,"Sie bildet jedes \(q\)-Gramm bijektiv auf eine Zahl in \([0, \sigma^q - 1]\) ab (als Zahl zur Basis \(\sigma\)); Unranking macht das rückgängig."
+Was macht der Algorithmus zur Maximal-Matches-Distanz?,Er deckt \(x\) gierig von links mit möglichst langen Teilwörtern von \(y\) ab (Suche im Suffixbaum von \(y\)) und zählt die nötigen Trennzeichen; das ist \(\delta(x \| y)\).
+Was machen \(q\)-Gramm- und Maximal-Matches-Filter bei der Datenbanksuche?,"Sie berechnen in Linearzeit untere Schranken für die Edit-Distanz und verwerfen Sequenzen, deren Schranke schon über \(t\) liegt; nur der Rest wird mit DP geprüft."
+"Was macht das Aufzählen der Euler-Pfade in \(DBG(s,k)\)?",Es findet alle Sequenzen mit demselben \((k+1)\)-mer-Profil wie \(s\); jede Sequenz entspricht genau einem Euler-Pfad.
+Was macht ein Bloom-Filter?,"Er speichert eine Menge (z.\,B. von \(k\)-meren) platzsparend in einem Bitarray mit \(h\) Hashfunktionen und beantwortet \quotedblbase{}ist enthalten?\textquotedblleft{} mit möglichen falsch Positiven, aber ohne falsch Negative."
+Was macht das Kompaktieren eines de-Bruijn-Graphen?,Es fasst nicht-verzweigende Pfade zu einem Knoten (Unitig) zusammen und spart so Platz und Rechenzeit.
+Was macht ein gefärbter de-Bruijn-Graph?,"Er speichert zu jedem \(k\)-mer eine Farbmenge, also in welchen Gruppen (z.\,B. Genomen) es vorkommt; das ist für Pangenomik nützlich."
+Was macht Sellers' Algorithmus?,"Er findet alle Endpositionen \(j\) im Text, an denen ein Teilwort mit Edit-Distanz \(\le k\) zum Muster endet, indem er die semiglobale Kostenmatrix spaltenweise berechnet und die letzte Zeile prüft."
+Was macht Ukkonens Cutoff-Algorithmus?,"Dasselbe wie Sellers, aber pro Spalte nur bis kurz nach dem last essential index; Zellen, die sicher \(> k\) sind, werden nicht berechnet."
+Was macht das Pigeonhole-Search-Scheme?,"Es teilt das Muster in \(k+1\) Teile, sucht in \(k+1\) Suchen je einen Teil exakt und erweitert dann mit Backtracking nach links und rechts, bis höchstens \(k\) Fehler erreicht sind."
+Was macht das MinU-Search-Scheme?,Es ist ein verlustfreies Search Scheme mit langsamer wachsenden Fehlerschranken als Pigeonhole und spart dadurch Backtracking.
+Was macht ein bidirektionaler Index?,"Er erlaubt, einen Teiltreffer im Text wahlweise nach links oder nach rechts zu verlängern (z.\,B. bidirektionale BWT, b-move); das brauchen Search Schemes."
+Was macht Columba?,Approximate String Matching mit dem MinU-Search-Scheme (bis \(k = 13\)) auf dem b-move-Index; es filtert redundante Treffer.
+Was macht die Konstruktion einer Log-Odds-Matrix?,"Sie vergleicht, wie oft \(a\) und \(b\) in homologen Sequenzen gepaart sind, mit der Zufallserwartung \(\pi_a \pi_b\), und nimmt den Logarithmus: positiv heißt ähnlich, negativ heißt unähnlich."
+Was macht das bipartite Scoring nach Müller et al.?,"Es nutzt in den Transmembranhelices der Anfrage die SLIM-Matrix und sonst BLOSUM, also einen positionsabhängigen Score in der Smith-Waterman-Matrix."
+Was macht der Nussinov-Algorithmus?,"Er findet eine nicht kreuzende RNA-Sekundärstruktur mit maximaler Summe der Basenpaar-Scores, per DP über alle Teilintervalle \(s[i \ldots j]\) nach den Grammatikfällen ungepaart, gepaart und geteilt."
+Was macht der Traceback beim Nussinov-Algorithmus?,Er baut aus der Matrix \(T\) die Dot-Bracket-Notation; bei \(S \to SS\) verzweigt er in zwei Teilstrukturen.
+Was macht die Forward-Backward-Technik?,"Sie berechnet für jede Zelle \((i,j)\) die Kosten des besten Alignments durch diese Zelle (Gesamtkostenmatrix \(T = D + D^{rev}\)) und den Mehrpreis gegenüber dem Optimum (\(C = T - d\))."
+Was macht Hirschbergs Algorithmus?,"Er berechnet ein optimales globales Alignment in linearem Platz: mittlere Zeile per Forward-Backward, Schnittspalte mit \(C = 0\) wählen, oberen und unteren Teil rekursiv lösen."
+Was macht die Umkehrtechnik beim lokalen Alignment in linearem Platz?,Sie findet den Startpunkt des besten lokalen Alignments als Endpunkt des lokalen Alignments der umgedrehten Sequenzen; danach reicht globales Hirschberg-Alignment.
+Was macht der Waterman-Eggert-Algorithmus?,Er findet nacheinander die besten nicht-überlappenden suboptimalen lokalen Alignments: nach jedem gefundenen Alignment dessen Diagonalschritte verbieten und den betroffenen Teil der Matrix neu berechnen.
+Was haben Huang und Miller zu Waterman-Eggert beigetragen?,Eine Umsetzung mit affinen Gapkosten in linearem Platz.
+Was macht der exakte MSA-Algorithmus?,"Er berechnet ein SP-optimales Alignment von \(k\) Sequenzen als kürzesten Pfad durch eine \(k\)-dimensionale Matrix, bei dem jeder Schritt einer Spalte mit SP-Kosten entspricht."
+Was machen quasi-natürliche Gapkosten?,"Sie nähern affine (natürliche) Gapkosten im MSA, indem sie nur die vorige Spalte betrachten, um zu entscheiden, ob ein Gap neu geöffnet wird."
+Was macht der Carrillo-Lipman-Algorithmus?,"Er berechnet weiterhin ein exakt SP-optimales MSA, betrachtet aber nur Zellen, deren paarweise Projektionen höchstens \(U_{(x,y)}\) kosten können; der Rest des Suchraums wird ausgeschlossen."
+Was machen die Programme MSA und QALIGN?,Sie implementieren die Carrillo-Lipman-Suchraumreduktion.
+Was macht die Center-Star-Methode?,Sie wählt die Sequenz mit minimaler Distanzsumme zu allen anderen als Zentrum und setzt deren optimale paarweise Alignments zu einem MSA zusammen; das kostet höchstens doppelt so viel wie das Optimum.
+Was macht Divide-and-Conquer-Alignment (DCA)?,"Es zerschneidet alle Sequenzen rekursiv an Stellen mit minimalen multiplen Zusatzkosten, aligniert kurze Stücke exakt und fügt die Teilalignments zusammen."
+Was macht TWOALIGN?,"Ein segmentbasiertes MSA, das (suboptimale) lokale Alignments (Smith-Waterman/Waterman-Eggert) als Segmente nutzt und gierig konsistent zusammensetzt."
+Was macht DIALIGN?,"Es baut ein MSA aus gapfreien Diagonalen: statistisch gewichten (mit Overlap-Gewicht über mehrere Sequenzen), gierig konsistente auswählen, den Rest unaligniert lassen."
+Was macht der Fitch-Algorithmus?,"Er beschriftet die inneren Knoten eines Baums so mit Zeichen, dass die Anzahl der Änderungen entlang der Kanten minimal ist: bottom-up Kandidatenmengen (Schnitt, sonst Vereinigung), top-down Auswahl."
+Was macht Sankoffs Algorithmus?,"Er löst das Baumalignment exakt: DP auf der \(k\)-dimensionalen Matrix, wobei jede Spalte mit Baumkosten bewertet und die Zeichen der inneren Knoten dabei optimal gewählt werden."
+Was macht der Steinerbaum-Ansatz im Sequenzraum?,"Er formuliert verallgemeinertes Baumalignment als Suche nach einem Baum minimalen Gewichts (Edit-Distanzen), der alle gegebenen Sequenzen enthält und zusätzliche innere Sequenzen (Steinerknoten) haben darf."
+Was macht progressives Alignment?,"Es baut ein MSA schrittweise, indem es entlang eines Leitbaums bottom-up jeweils zwei Sequenzen oder Alignments aligniert."
+Was macht das Alignieren zweier Alignments?,"Es aligniert zwei feste Alignments per paarweiser DP über Spalten, wobei zwei Spalten mit der Summe aller Zeichenpaar-Kosten bewertet werden."
+Was macht Clustal?,"Progressives MSA: paarweise Scores, Leitbaum mit Neighbor Joining, dann progressives Alignment, mit viel Expertenwissen (Matrizen, affine Gaps)."
+Was macht T-COFFEE?,"Es kombiniert viele, auch widersprüchliche Alignments zu einer gewichteten Bibliothek von Positionspaaren und baut daraus progressiv ein MSA, das möglichst viele unterstützte Paare enthält."
+Was macht MUSCLE?,"Iteriertes progressives MSA: grober Entwurf mit \(k\)-mer-Distanzen, verbesserter Baum mit Kimura-Distanzen, dann Verfeinerung durch Neu-Alignieren von Bipartitionen, wenn der SP-Score steigt."
+Was macht das OLC-Verfahren?,"Es assembliert ein Genom aus Reads: Overlaps aller Readpaare berechnen, im Overlap-Graphen lange Pfade als Contigs wählen, pro Contig einen Konsensus bilden."
+Was macht de-Bruijn-Assemblierung?,"Sie assembliert ein Genom aus vielen kurzen Reads über den Graphen ihrer \(k\)-mere, bereinigt ihn (geringe Abdeckung, Bubbles) und gibt nicht-verzweigende Pfade als Contigs aus."
+Was macht ein hybrider Assembler?,"Er kombiniert viele genaue Short Reads mit wenigen langen, fehlerreicheren Long Reads, etwa zum Verbinden von Contigs oder zur Fehlerkorrektur."
+Was macht der WOTD-Algorithmus?,"Er baut einen Suffixbaum top-down: Die verbleibenden Suffixe eines Knotens werden nach dem ersten Zeichen gruppiert, jede Gruppe bekommt eine Kante mit ihrem lcp, dann rekursiv weiter."
+Was macht die Mustersuche im Suffixbaum?,"Sie liest \(p\) von der Wurzel entlang der Kanten; gelingt das, kommt \(p\) vor, und die Blätter darunter sind die Startpositionen."
+Was macht die Suche nach dem längsten passenden Präfix im Suffixbaum?,"Sie findet das längste Präfix \(p'\) von \(p\), das Teilwort von \(s\) ist, indem sie so weit wie möglich im Baum liest; Baustein für Maximal-Matches-Distanz und Matching Statistics."
+Was macht der Algorithmus für minimale eindeutige Teilwörter?,"Er findet alle kürzesten Teilwörter, die nur einmal in \(s\) vorkommen: Kandidaten sind Knotenstring plus erstes Zeichen einer Blattkante."
+Was macht der Algorithmus für maximale Repeat-Paare?,"Er findet alle Paare gleicher Teilwörter, die sich weder nach links noch nach rechts gemeinsam verlängern lassen, durch bottom-up-Kombination der Linkszeichen-Annotationen im Suffixbaum."
+Was macht der MUM-Algorithmus?,"Er findet alle maximalen Teilwörter, die in \(s\) und \(t\) jeweils genau einmal vorkommen, über Knoten des generalisierten Suffixbaums mit genau zwei Blattkindern."
+Was macht die Tiefensuche über den Suffixbaum bei der Suffixarray-Konstruktion?,Sie liest die Blattbeschriftungen in lexikographischer Reihenfolge ab; das ergibt pos.
+Was macht die Suffixarray-Konstruktion durch Sortieren?,"Sie sortiert die Suffix-Startpositionen mit einem Vergleichssortierverfahren, wobei zwei Suffixe zeichenweise verglichen werden."
+Was macht der Manber-Myers-Algorithmus?,Er baut das Suffixarray durch Präfixverdopplung: Nach Phase \(k\) sind alle Suffixe nach ihren ersten \(2^k\) Zeichen sortiert; die Verfeinerung nutzt die Reihenfolge aus der vorigen Phase.
+Was macht der Skew-Algorithmus?,Er konstruiert das Suffixarray direkt in Linearzeit (ohne Details im Skript).
+Was macht die Schleife \(\mathrm{rank}[\mathrm{pos}[r]] = r\)?,Sie berechnet das inverse Suffixarray rank: für jede Textposition den Rang ihres Suffixes.
+Was macht Kasais Algorithmus?,"Er berechnet das lcp-Array in Linearzeit, indem er Suffixe in Textreihenfolge bearbeitet und die bereits bekannten \(L - 1\) gleichen Zeichen überspringt."
+Was macht die Suche im Suffixarray?,"Eine binäre Suche nach dem Intervall von pos, dessen Suffixe mit \(p\) beginnen; mit lcp-Werten werden unnötige Zeichenvergleiche gespart."
+Was macht die Burrows-Wheeler-Transformation?,"Sie permutiert den Text in die letzte Spalte der sortierten zyklischen Rotationen. Gleiche Zeichen stehen dann oft zusammen (gut komprimierbar), und die Transformation ist umkehrbar."
+Was macht das LF-Mapping?,"Es bildet eine Zeile mit Zeichen \(c\) in \(L\) auf die Zeile ab, in der dasselbe Textzeichen in \(F\) steht; so läuft man im Text um eine Position nach links (Rücktransformation)."
+Was macht Backward Search?,"Sie findet das Intervall aller Vorkommen eines Musters in der BWT, indem sie das Muster von hinten nach vorn liest und das Intervall per LF-Mapping von erstem und letztem passendem Zeichen einschränkt."
+Was macht Run-Length-Encoding?,"Es ersetzt Läufe gleicher Zeichen ab einer Mindestlänge durch Anzahl und Zeichen (z.\,B. \(\mathtt{EEEEE} \to \mathtt{5E}\))."
+Was macht die Berechnung der Matching Statistics?,"Sie bestimmt für jede Position \(i\) von \(s\) die Länge \(M[i]\) des längsten Präfixes von \(s[i \ldots n]\), das Teilwort von \(p\) ist."
+Was macht der FM-Index?,"Er ergänzt die BWT um rank und select, sodass LF-Mapping, Count und (mit Stichproben) Locate schnell gehen, ohne den Text zu speichern."
+Was macht die Operation Count im FM-Index?,"Sie gibt die Anzahl der Vorkommen eines Musters zurück, nämlich die Größe des Intervalls nach der Backward Search."
+Was macht die Operation Locate im FM-Index?,"Sie bestimmt zu einer Zeile der BWT die Textposition, indem sie LF-Schritte bis zu einer gespeicherten Stichprobe (oder bis $\$$) zählt."
+Was macht der r-Index?,"Er führt rank, select bzw. LF-Mapping direkt auf der lauflängenkodierten BWT aus und braucht nur \(O(r)\) Platz."
+Was macht die MOVE-Operation?,"Sie bildet eine Position \((\text{Lauf}, \text{Offset})\) in \(L\) auf die Position des linken Textnachbarn ab: über to-run und Offset, dann Fast-Forward in den richtigen Lauf."
+Was machen BWA und Bowtie?,Sie mappen Sequenzier-Reads auf ein Referenzgenom mit einem BWT-basierten Index.
+Was macht die multiMEM-Suche im generalisierten Suffixbaum?,"Sie findet Knoten, unter denen jede Sequenz mindestens ein Blatt hat (rechtsmaximal), und prüft die Zeichen links der Vorkommen (linksmaximal)."
+Was macht Chaining?,"Es wählt aus allen Seeds eine Kette, die in allen Genomen gleich geordnet ist (kollinear), mit maximaler Gesamtlänge, als schwersten Pfad im Seed-DAG."
+Was macht MUMmer?,"Es aligniert ganze Genome: MUMs (bzw. multiMEMs in Version 3) als Anker, schwerste kollineare Kette, Lücken mit normalem Alignment füllen."
+Was macht MAUVE?,"Es aligniert mehrere Genome mit Rearrangements: multiMUMs als Anker, lokal kollineare Blöcke bilden, rekursiv verfeinern und jeden Block progressiv alignieren."

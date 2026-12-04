@@ -1,0 +1,92 @@
+Welche Grundidee steckt hinter dem biologischen Sequenzvergleich?,"Evolutionäre Verwandtschaft impliziert strukturelle und funktionale Ähnlichkeit, und diese impliziert wiederum Sequenzähnlichkeit."
+Welches Alphabet und welche typische Länge haben DNA-Sequenzen?,4 Nukleotide; Länge etwa \(10^3\) bis \(10^9\).
+Welches Alphabet und welche typische Länge haben RNA-Sequenzen?,4 Nukleotide; Länge etwa \(10^2\) bis \(10^3\).
+Welches Alphabet und welche typische Länge haben Proteinsequenzen?,20 Aminosäuren; Länge etwa \(10^2\) bis \(10^3\).
+Nenne Anwendungsbereiche von Sequenzen außerhalb der Molekularbiologie.,"Phonetik, Audiodateien (Sprache, Vogelgesang), Grafik, Textverarbeitung, Informationsübertragung, Internet und Text-Datenbanken."
+Wie groß sind die Alphabete in der Phonetik für Englisch und Japanisch?,Englisch: 40 Phoneme. Japanisch: 113 Moren (Silben).
+Wie lässt sich ein Bild als Sequenz auffassen?,"Als zweidimensionale Sequenz von \((r, g, b)\)-Vektoren mit \(r, g, b \in [0, 255]\), die die Farbintensitäten eines Pixels kodieren."
+Wie lassen sich Audiodateien als Sequenzen auffassen?,"Als diskrete mehrdimensionale Daten (z.\,B. Frequenz, Energie) über die Zeit."
+Was unterscheidet exakte von approximativer Suche?,Bei der approximativen Suche darf ein Vorkommen im Text einige Unterschiede zum Muster haben; bei der exakten Suche muss es genau übereinstimmen.
+Warum sucht man beim multiple string matching nicht jedes Muster einzeln?,"Es gibt oft elegantere und effizientere Methoden, die alle Muster gemeinsam suchen."
+Wofür ist approximate dictionary search nützlich?,Für die Korrektur von Rechtschreibfehlern.
+Wofür ist repeat discovery nützlich?,Für Datenkompression und für die Genomanalyse.
+Auf welchem Sequenzproblem beruhen Versionskontrollsysteme wie Git oder Subversion?,"Auf revision and change tracking: Versionen vergleichen, Änderungen hervorheben und Patches erzeugen."
+Welche Probleme stellen sich bei fehlerkorrigierenden Codes?,Die Entwicklung neuer Codes sowie effiziente Kodier- und Dekodieralgorithmen.
+Welche Vorkenntnisse setzt die Vorlesung voraus?,"Exakte Suchalgorithmen (naiv, Boyer-Moore, Boyer-Moore-Horspool, Knuth-Morris-Pratt), vergleichsbasiertes Sortieren und asymptotische Komplexitätsanalyse (O-Notation)."
+Welche Themen bleiben für Sequenzanalyse 3 übrig?,"Indexkonstruktion in Linearzeit, schnelle approximative Suche (z.\,B. Bit-Shifting), fortgeschrittene Filter (z.\,B. gapped \(q\)-grams), effiziente fortgeschrittene Scorefunktionen und Kombinatorik auf Sequenzen."
+"Wie viele Elemente hat die Potenzmenge von \(S\), und warum?","\(|\mathcal{P}(S)| = 2^{|S|}\), weil jedes Element entweder in die Teilmenge aufgenommen wird oder nicht: zwei Möglichkeiten pro Element."
+Wie leitet man die Anzahl der \(k\)-elementigen Teilmengen einer \(n\)-elementigen Menge her?,"\(n\) Wahlen für das erste, \(n-1\) für das zweite Element usw., also \(n \cdot (n-1) \cdot \ldots \cdot (n-k+1)\). Durch \(k!\) teilen, weil die Reihenfolge egal ist. Ergebnis: \(\binom{n}{k}\)."
+"Was kann \([a,b]\) außer einem reellen Intervall noch bedeuten?","Für \(a, b \in \mathbb{Z}\) die ganzzahlige Menge \(\{a, a+1, \dots, b\}\), besonders bei Indizes."
+Warum ist \(f(n) = O(g(n))\) keine echte Gleichheit?,\(O(g(n))\) ist eine Klasse von Funktionen; gemeint ist \(f(n) \in O(g(n))\).
+Wie lautet die Hierarchie der wichtigsten O-Klassen?,\(O(1) \subset O(\log n) \subset O(\sqrt{n}) \subset O(n / \log n) \subset O(n) \subset O(n \log n) \subset O(n \sqrt{n}) \subset O(n^2) \subset O(n^3) \subset O(n^{\log n}) \subset O(2^n) \subset O(3^n) \subset O(n!) \subset O(n^n)\).
+Hat \(n^{2.5} + \log \log n\) polynomielles Wachstum?,"Ja: Die Funktion liegt in \(O(n^c)\) für eine Konstante \(c\) (z.\,B. \(c = 3\)). Sie muss selbst kein Polynom sein."
+Was ist der Unterschied zwischen einer Kante als Menge und einer Kante als Tupel?,"Eine Menge \(\{u, v\}\) hat keine Reihenfolge (ungerichteter Graph); ein Tupel \((u, v)\) ist geordnet (gerichteter Graph, \(u \to v\))."
+Was verbietet die Definition \(E \subseteq \binom{V}{2}\) für ungerichtete Graphen?,Parallele Kanten und Schleifen; der Graph ist dadurch einfach.
+Was erlaubt und was verbietet \(E \subseteq V \times V\) für gerichtete Graphen?,"Schleifen sind erlaubt, parallele Kanten (gleiches Paar in gleicher Reihenfolge) nicht. Bei Bedarf kann man Schleifen zusätzlich verbieten."
+Welche Länge hat ein Pfad mit \(n\) Knoten?,"\(n - 1\), die Anzahl seiner Kanten."
+Was ist der Unterschied zwischen schwach und stark zusammenhängenden gerichteten Graphen?,Schwach: Die ungerichtete Variante ist zusammenhängend. Stark: Für je zwei Knoten gibt es gerichtete Pfade in beide Richtungen.
+Ist ein Eulerpfad immer ein einfacher Pfad?,"Nein. Er benutzt jede Kante genau einmal, kann aber Knoten mehrfach besuchen."
+Wann existiert in einem zusammenhängenden Graphen ein Eulerpfad?,"Genau dann, wenn der Graph balanciert ist (Bedingung C1 oder C2)."
+Wie lauten die Bedingungen C1 und C2 für einen ungerichteten Graphen?,"C1: Alle Knoten außer zwei haben geraden Grad; die beiden ungeraden sind Quelle und Senke. C2: Alle Knoten haben geraden Grad; Quelle = Senke, beliebig wählbar."
+Wie lauten die Bedingungen C1 und C2 für einen gerichteten Graphen?,"C1: Alle Knoten außer zwei sind balanciert; die Quelle hat eine ausgehende Kante mehr, die Senke eine eingehende mehr. C2: Alle Knoten sind balanciert; Quelle = Senke, beliebig wählbar."
+Was unterscheidet einen Eulerpfad von einem Hamiltonpfad?,"Ein Eulerpfad benutzt jede Kante genau einmal, ein Hamiltonpfad besucht jeden Knoten genau einmal."
+Welches prominente Entscheidungsproblem gehört zu Hamiltonkreisen?,"Zu entscheiden, ob ein gegebener Graph einen Hamiltonkreis enthält. Dieses Problem ist NP-vollständig."
+Was sucht das Traveling Salesperson Problem?,"In einem kantengewichteten Graphen einen kürzesten (leichtesten) Hamiltonkreis, falls einer existiert."
+Wie verändert das Wurzeln eines Baums den Begriff Grad?,"Die Wurzel hat Eingangsgrad 0, alle anderen Knoten Eingangsgrad 1. Nur der Ausgangsgrad variiert, daher meint Grad im gewurzelten Baum den Ausgangsgrad."
+Wohin zeigen die Kanten eines gewurzelten Baums?,Per Definition immer von der Wurzel weg.
+Wann ist ein ungewurzelter bzw. ein gewurzelter Baum binär?,Ungewurzelt: Alle Knoten haben höchstens Grad 3. Gewurzelt: Alle Knoten haben höchstens Ausgangsgrad 2.
+"Was passiert, wenn man aus einem Baum eine Kante entfernt?",Der Baum zerfällt in zwei Zusammenhangskomponenten.
+Welche drei Darstellungen eines Graphen gibt es?,"Kantenliste, Adjazenzmatrix und Adjazenzlisten."
+Was steht in der Adjazenzmatrix eines ungewichteten bzw. gewichteten Graphen?,Ungewichtet: binäre Einträge (Kante ja/nein). Gewichtet: meist die Kantengewichte.
+Wofür können Knoten- und Kantengewichte stehen?,"Knoten: z.\,B. ein Mindestscore, um den Knoten zu erreichen. Kanten: z.\,B. Kosten oder Weglänge zwischen zwei Knoten."
+Welcher gelabelte Graph kommt in der Vorlesung vor?,Der Suffixbaum (Kapitel 10).
+Was ist \(\Sigma^0\)?,\(\{\varepsilon\}\): die Menge mit der leeren Sequenz als einzigem Element. Weder die leere Menge noch die leere Sequenz selbst.
+Was unterscheidet ein Teilwort von einer Teilfolge?,"Ein Teilwort ist zusammenhängend, eine Teilfolge nicht unbedingt. Jedes Teilwort ist eine Teilfolge, aber nicht umgekehrt."
+Ist BBB ein Teilwort oder eine Teilfolge von ABBAB? Und ABB?,"BBB ist eine Teilfolge, aber kein Teilwort. ABB ist beides, sogar ein Präfix."
+Haben zwei beliebige Sequenzen immer einen Overlap?,"Ja, immer einen Overlap der Länge 0."
+An wie vielen Positionen von \(s\) beginnt ein \(k\)-mer?,"An den \(|s| - k + 1\) Positionen \(1, \dots, |s| - k + 1\)."
+Wie viele nichtleere Teilwort-Vorkommen hat eine Sequenz der Länge \(n\)?,"\(1 + 2 + \dots + n = \binom{n+1}{2} = \frac{(n+1) \cdot n}{2}\), weil ein Teilwort durch Start \(i\) und Ende \(j\) mit \(1 \le i \le j \le n\) festgelegt ist."
+"Wie viele Möglichkeiten gibt es, ein Teilwort einschließlich des leeren auszuwählen?","\(\binom{n+2}{2}\), denn das leere Teilwort kommt \(n+1\)-mal vor (vor dem ersten und nach jedem Zeichen)."
+"Wie viele Möglichkeiten gibt es, eine Teilfolge auszuwählen?","\(2^n\) insgesamt (jede Position ja oder nein), also exponentiell in \(n\); für Länge \(k\) genau \(\binom{n}{k}\)."
+Liefern verschiedene Positionsauswahlen immer verschiedene Teilwörter?,"Nein. Für \(s = \) AAA gilt z.\,B. \(s[1 \ldots 2] = s[2 \ldots 3] = \) AA."
+Welche Wörter haben dasselbe 1-Gramm-Profil wie \(s\)?,Genau die Permutationen der Symbole von \(s\).
+"Wie entsteht im de-Bruijn-Teilgraphen \(B(s,q)\) die Kante zu einem \(q\)-Gramm \(aub\)?","Als Kante vom \((q-1)\)-Gramm \(au\) zum \((q-1)\)-Gramm \(ub\). Kommt das \(q\)-Gramm \(m\)-mal vor, gibt es \(m\) parallele Kanten."
+"Warum ist \(B(s,q)\) immer zusammenhängend und balanciert?","Weil die \(q\)-Gramme von \(s\) in ihrer Reihenfolge einen Eulerpfad durch \(B(s,q)\) bilden."
+Was besagt Satz 1 über \(q\)-Gramm-Profile?,"Für \(q \ge 2\) ist die Anzahl verschiedener Sequenzen mit demselben \(q\)-Gramm-Profil wie \(s\) gleich der Anzahl verschiedener Eulerpfade in \(B(s,q)\). Ist \(B(s,q)\) azyklisch, gibt es nur einen Eulerpfad und kein anderes Wort."
+"Reicht ein Zyklus in \(B(s,q)\), damit ein anderes Wort mit gleichem \(q\)-Gramm-Profil existiert?","Nein. Ein Zyklus ist notwendig, aber nicht hinreichend; z.\,B. hat \(B(\mathrm{GATTATTACA}, 4)\) zwei Zyklen, aber nur einen Eulerpfad."
+Welches andere Wort hat dasselbe 2-Gramm-Profil wie GATTGAT?,GATGATT.
+"Welche Wörter haben dasselbe 4-Gramm-Profil wie GATTGAT, und warum?","ATTGATT, TTGATTG und TGATTGA, denn \(B(s, 4)\) ist ein Eulerkreis, der in jedem seiner vier Knoten beginnen kann."
+Gibt es ein anderes Wort mit demselben 4-Gramm-Profil wie GATTACA?,"Nein: \(B(\mathrm{GATTACA}, 4)\) enthält keinen Zyklus und hat daher nur einen Eulerpfad."
+Welches andere Wort hat dasselbe 4-Gramm-Profil wie GATTATTAATTACA?,GATTAATTATTACA.
+"Welche Teilmengen aufeinanderfolgender Werte (mindestens zwei) von \(\{1, 4, 5, 6, 8, 9, 11, 13, 14, 15\}\) sind maximal und welche maximum?","Maximal: \(\{4,5,6\}\), \(\{8,9\}\), \(\{13,14,15\}\). Maximum: \(\{4,5,6\}\) und \(\{13,14,15\}\)."
+Was sind die minimalen und die minimum eindeutigen Teilwörter von ABABBA?,"Minimal: ABA, BAB, BB. Minimum: nur BB."
+"Warum sucht man zuerst maximale Kandidaten, wenn man ein Maximum sucht?",Weil die Maximum-Lösungen genau die größten unter den maximalen Kandidaten sind; das schränkt die Suche ein.
+"Wie groß ist im i.i.d.-Modell die Wahrscheinlichkeit, dass ein zufälliges Wort \(X\) der Länge \(q\) gleich \(x = x_1 \ldots x_q\) ist?","\(P(X = x) = \prod_{i=1}^{q} p_{k(x_i)}\), bei Gleichverteilung \(1/\sigma^q\)."
+Wie oft erwartet man ein Wort \(x\) der Länge \(q\) in einem Zufallstext der Länge \(n + q - 1\)?,"\(n \cdot p_x\) mal, mit \(p_x = P(X = x)\) und \(n\) möglichen Startpositionen."
+Warum ist die Wahrscheinlichkeit für genau \(k\) Vorkommen eines Wortes schwer zu berechnen?,"Vorkommen an benachbarten Positionen sind nicht unabhängig: Beginnt \(x\) an Position 17, kann es meist nicht auch an Position 18 beginnen."
+"Wann sind die Vorkommen unabhängig, sodass die Binomialverteilung gilt?","Für \(q = 1\), also einzelne Buchstaben, weil sich die Vorkommen dann nicht überlappen."
+Wann approximiert man die Binomial- durch die Poisson-Verteilung?,"Wenn \(n\) sehr groß und \(p\) sehr klein ist, ihr Produkt \(np = \lambda > 0\) aber fest; gut für seltene Ereignisse."
+Was ist der Parameter \(\lambda\) der Poisson-Verteilung?,Sowohl der Erwartungswert als auch die Varianz.
+"Wie wahrscheinlich enthalten zwei zufällige Wörter \(s, t \in \Sigma^n\) ein Zeichen \(a\) gleich oft?","\(\sum_{k=0}^{n} \left( \binom{n}{k} \left(\frac{1}{\sigma}\right)^k \left(1 - \frac{1}{\sigma}\right)^{n-k} \right)^2\): die Wahrscheinlichkeit für genau \(k\) Vorkommen in einem Wort, quadriert und über alle \(k\) summiert."
+"Warum reicht es nicht, Sequenzen nur auf Gleichheit zu prüfen?","Viele Aufgaben brauchen ein Maß für Unterschiede, z.\,B. Namen mit unsicherer Schreibweise, Tippfehler, fehlerbehaftete Messungen, Redundanz im genetischen Code oder die Suche nach ähnlichen Proteinen mit bekannter Funktion."
+Gib ein Beispiel für Redundanz im genetischen Code.,"64 Codons kodieren 20 Aminosäuren; z.\,B. kodieren GCA, GCC, GCG und GCU (kurz GCN) alle für Alanin."
+Welche Eigenschaft soll eine Distanz zwischen Sequenzen grundsätzlich haben?,"Sie soll genau dann 0 sein, wenn die Sequenzen gleich sind, und sonst die Unterschiede quantifizieren."
+"Welche Eigenschaft folgt aus den drei Metrik-Axiomen, ohne selbst Axiom zu sein?","Die Nichtnegativität \(d(x, y) \ge 0\)."
+Wie macht man aus einer Pseudometrik eine echte Metrik?,"Auf einer anderen Menge \(\mathcal{X}'\), in der jede Gruppe von Elementen mit Abstand 0 zueinander zu einem einzigen Element zusammengezogen wird."
+Wie verhalten sich Pseudometrik und Ultrametrik zur Metrik?,"Eine Pseudometrik ist schwächer (allgemeiner) als eine Metrik, eine Ultrametrik ist spezieller (stärker)."
+Wo sind Ultrametriken besonders wichtig?,In der Phylogenetik.
+Warum erfüllt jede Transformationsdistanz automatisch die Dreiecksungleichung?,Weil sie als Minimum definiert ist: Man kann \(x\) über \(z\) nach \(y\) umformen; die direkte minimale Umformung ist höchstens so teuer wie dieser Umweg.
+Auf welche Metrik-Eigenschaft muss man bei Transformationsdistanzen besonders achten?,"Auf die Symmetrie: Die erlaubten Operationen müssen sie gewährleisten. Die Identität ist meist leicht zu prüfen, die Dreiecksungleichung gilt automatisch."
+Wie groß ist die Hamming-Distanz von GATTTACAGTAGGTCC und GATTCACACTAGGTCA?,"3; die Sequenzen unterscheiden sich an den Positionen 5, 9 und 16."
+Für welche Sequenzen ist die Hamming-Distanz definiert?,"Nur für gleich lange Sequenzen. Als Edit-Distanz kann man sie für verschiedene Längen als \(\infty\) definieren, was praktisch keinen Unterschied macht."
+Wie viele Kanten hat der Sequenzgraph der Dimension \(n\) über einem Alphabet der Größe \(\sigma\)?,"\(\sigma^n \cdot n \cdot (\sigma - 1) / 2\): \(\sigma^n\) Knoten mit je \(n(\sigma - 1)\) Nachbarn, und jede Kante wird doppelt gezählt."
+"Welche Kosten haben C, \(S_c\), \(I_c\) und D bei Hamming-, LCS- und Edit-Distanz?","Hamming: 0, 1, \(\infty\), \(\infty\). LCS: 0, \(\infty\), 1, 1. Edit: 0, 1, 1, 1."
+Warum muss Kopieren (C) immer Kosten 0 haben?,"Damit \(d(x, x) = 0\) für alle \(x\) gilt."
+"Warum ändert sich die LCS-Distanz nicht, wenn Substitution Kosten \(\ge 2\) statt \(\infty\) hat?",Jede Substitution lässt sich durch eine Löschung und eine Einfügung (Kosten 2) ersetzen; eine Substitution mit Kosten \(\ge 2\) bringt also nie einen Vorteil.
+Wie hängen LCS-Distanz und längste gemeinsame Teilfolge zusammen?,"\(d_{LCS}(x, y) = |x| + |y| - 2 \cdot LCS(x, y)\)."
+Was ergibt die Edit-Sequenz CCDCC\(S_{\mathrm{A}}\)\(I_{\mathrm{C}}\)C angewendet auf GATTTTA?,GATTACA.
+Welche Edit-Distanzen sind laut Satz 6 Metriken?,"Alle drei: Hamming-Distanz, LCS-Distanz und Edit-Distanz."
+Wie beweist man die Symmetrie der Edit-Distanz?,"Aus einer optimalen Edit-Sequenz \(e\) mit \(E(x, e) = y\) baut man \(f\): jedes D wird zu einem passenden \(I_c\) und umgekehrt, Substitutionen setzen das Zeichen aus \(x\) ein, C bleibt. Dann ist \(\mathrm{cost}(f) = \mathrm{cost}(e)\) und \(E(y, f) = x\), also \(d(y,x) \le d(x,y)\). Zweimal angewendet folgt Gleichheit."
+Unter welchen Operationen ist die Edit-Distanz invariant (Satz 7)?,"Unter bijektiven Umbenennungen des Alphabets (\(d(x,y) = d(\pi(x), \pi(y))\)) und unter Umkehrung beider Sequenzen (\(d(x,y) = d(\overleftarrow{x}, \overleftarrow{y})\))."
+Welche Folgerung ergibt sich aus Satz 7 für DNA?,Zwei DNA-Sequenzen haben dieselbe Edit-Distanz wie ihre reversen Komplemente.
+Wann passt eine Edit-Sequenz \(e\) nicht zu einer Sequenz \(x\)?,Wenn \(x\) nach Anwendung aller Operationen von \(e\) nicht vollständig aufgebraucht ist.
