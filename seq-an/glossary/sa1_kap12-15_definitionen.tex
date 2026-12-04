@@ -1,5 +1,8 @@
 % ============================================================
 % Sequenzanalyse 1 (WS 2025/26), Kapitel 12-15: DEFINITIONEN
+% ANGEPASST an das Skript SS 2023 (Pruefungsstoff Kap. 1-13): nicht pruefungsrelevante
+% Eintraege stehen jetzt in sa_nicht_pruefungsrelevant_2023.tex; Verweise auf Saetze,
+% Lemmata, Beispiele und Abbildungen folgen der Nummerierung des Skripts 2023.
 % Einbinden mit \input{sa1_kap12-15_definitionen}
 % Benoetigt: glossaries, amsmath, amssymb und eine Glossar-Art "defi"
 % Hinweis: Ab Kapitel 12 beginnen Positionen bei 0.
@@ -7,7 +10,7 @@
 
 
 % ============================================================
-% Kapitel 12: Suffix Arrays
+% Kapitel 12: Suffix Arrays   [Skript 2023: Kap. 8]
 % ============================================================
 
 % --- 12.1 Motivation ----------------------------------------
@@ -107,7 +110,7 @@
 }
 
 \newglossaryentry{lemma65}{
-    name={Lemma 65 (lcp of consecutive text positions)},
+    name={Lemma 8.5 (lcp of consecutive text positions)},
     description={Ist $L := \mathrm{lcp}[\mathrm{rank}[p]]$, dann gilt $\mathrm{lcp}[\mathrm{rank}[p+1]] \ge L - 1$.},
     type=defi
 }
@@ -126,7 +129,7 @@
 
 
 % ============================================================
-% Kapitel 13: Burrows-Wheeler Transformation
+% Kapitel 13: Burrows-Wheeler Transformation   [Skript 2023: Kap. 9]
 % ============================================================
 
 \newglossaryentry{bwt}{
@@ -172,7 +175,7 @@
 }
 
 \newglossaryentry{bwt-central-property}{
-    name={central property of the BWT (Observation 70)},
+    name={central property of the BWT (Beobachtung 9.4)},
     description={Das $i$-te Vorkommen eines Zeichens $x$ in $L$ entspricht demselben Textzeichen wie das $i$-te Vorkommen von $x$ in $F$.},
     type=defi
 }
@@ -207,11 +210,6 @@
     type=defi
 }
 
-\newglossaryentry{matching-statistics}{
-    name={matching statistics},
-    description={Für eine lange Sequenz $s$ der Länge $n$ und ein Muster $p$ das Array $M$ mit $M[i]$ = Länge des längsten Präfixes von $s[i \ldots n]$, das Teilwort von $p$ ist.},
-    type=defi
-}
 
 \newglossaryentry{bwt-read-mappers}{
     name={BWA / Bowtie},
@@ -221,102 +219,7 @@
 
 
 % ============================================================
-% Kapitel 14: Using the BWT Efficiently
-% ============================================================
-
-\newglossaryentry{fm-index}{
-    name={FM-index},
-    description={Die BWT ergänzt um die Zugriffsfunktionen rank und select (Ferragina und Manzini, 2005), womit LF-Mapping schnell geht.},
-    type=defi
-}
-
-\newglossaryentry{fm-rank}{
-    name={$\mathrm{rank}(i)$ (FM-index)},
-    description={Die Anzahl der Vorkommen des Zeichens $L[i]$ in $L$ vor Index $i$.},
-    type=defi
-}
-
-\newglossaryentry{fm-select}{
-    name={$\mathrm{select}(c, i)$ (FM-index)},
-    description={Die Position des $i$-ten Vorkommens des Zeichens $c$ in $F$.},
-    type=defi
-}
-
-\newglossaryentry{lf-formula}{
-    name={$LF(i)$ via rank and select},
-    description={$LF(i) = \mathrm{select}(L[i], \mathrm{rank}(i))$.},
-    type=defi
-}
-
-\newglossaryentry{accumulative-count}{
-    name={accumulative count $C[c]$},
-    description={$C[c] = |\{i \mid F[i] < c\}|$: der Index direkt vor dem ersten Vorkommen von $c$ in $F$; damit $\mathrm{select}(c, i) = C[c] + i$.},
-    type=defi
-}
-
-\newglossaryentry{fm-count}{
-    name={Count},
-    description={Gibt die Anzahl der Vorkommen eines Musters $p$ in $t$ zurück, durch iterierte Backward Search in $O(|p|)$.},
-    type=defi
-}
-
-\newglossaryentry{fm-locate}{
-    name={Locate},
-    description={Gibt zu einem Index in $L$ die Textposition zurück, indem LF-Schritte bis zum $\$$ (oder zu einem gespeicherten Checkmark) gezählt werden.},
-    type=defi
-}
-
-\newglossaryentry{checkmarks}{
-    name={checkmarks (sampling)},
-    description={Für eine Teilmenge der Indizes in $L$ gespeicherte Textpositionen, damit Locate nur kurze LF-Ketten braucht; Kompromiss zwischen Zeit und Platz.},
-    type=defi
-}
-
-\newglossaryentry{r-index}{
-    name={r-index},
-    description={Datenstruktur (Gagie, Navarro und Prezza, 2018), die rank und select direkt auf der lauflängenkodierten BWT unterstützt: $O(r)$ Platz und LF-Mapping in fast konstanter Zeit.},
-    type=defi
-}
-
-\newglossaryentry{move-datastructure}{
-    name={MOVE datastructure},
-    description={Konzeptionell einfache Datenstruktur auf der lauflängenkodierten BWT, die pro Lauf vier Werte speichert und LF-artige Schritte ohne Dekompression erlaubt; noch besser als der r-Index.},
-    type=defi
-}
-
-\newglossaryentry{move-run-observation}{
-    name={runs in $L$ and $F$},
-    description={Wegen der zentralen BWT-Eigenschaft ist jeder Lauf in $L$ auch ein Lauf in $F$ (dort meist Teil eines längeren Laufs), in permutierter Reihenfolge.},
-    type=defi
-}
-
-\newglossaryentry{move-run-fields}{
-    name={MOVE run fields $c$, $\ell$, to-run, $o_L$},
-    description={Pro Lauf: $c$ = Zeichen, $\ell$ = Länge, to-run = Lauf, in dem der Kopf des Laufs nach einem LF-Schritt in $L$ landet, $o_L$ = Offset des Kopfs in diesem Lauf.},
-    type=defi
-}
-
-\newglossaryentry{move-position}{
-    name={position in MOVE},
-    description={Ein Paar $(i, o)$ aus Laufindex $i$ in $L$ und Offset $o$ mit $0 \le o < \ell_i$.},
-    type=defi
-}
-
-\newglossaryentry{move-operation}{
-    name={MOVE operation},
-    description={Bildet eine Position in $L$, die das Textzeichen $t[j]$ darstellt, auf die Position des linken Nachbarn $t[j-1]$ ab: $\mathrm{MOVE}(i, o) = \mathrm{ff}(i.\text{to-run},\ o + i.o_L)$. (Im Skript steht $o - i.o_L$, die Beispielrechnung dort nutzt aber $+$, z.\,B. $\mathrm{MOVE}(1,0) = \mathrm{ff}(1,1)$.)},
-    type=defi
-}
-
-\newglossaryentry{fast-forward}{
-    name={fast forward ff},
-    description={$\mathrm{ff}(i^*, o^*) = (i^*, o^*)$, falls $o^* < \ell_{i^*}$, sonst $\mathrm{ff}(i^*+1, o^* - \ell_{i^*})$: schiebt eine Position so lange in die folgenden Läufe, bis der Offset im Lauf liegt.},
-    type=defi
-}
-
-
-% ============================================================
-% Kapitel 15: Whole Genome Alignment
+% Kapitel 15: Whole Genome Alignment   [Skript 2023: Kap. 13]
 % ============================================================
 
 \newglossaryentry{whole-genome-alignment}{

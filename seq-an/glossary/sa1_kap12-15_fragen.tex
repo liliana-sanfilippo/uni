@@ -1,5 +1,8 @@
 % ============================================================
 % Sequenzanalyse 1 (WS 2025/26), Kapitel 12-15: FRAGEN
+% ANGEPASST an das Skript SS 2023 (Pruefungsstoff Kap. 1-13): nicht pruefungsrelevante
+% Eintraege stehen jetzt in sa_nicht_pruefungsrelevant_2023.tex; Verweise auf Saetze,
+% Lemmata, Beispiele und Abbildungen folgen der Nummerierung des Skripts 2023.
 % Einbinden mit \input{sa1_kap12-15_fragen}
 % Benoetigt: glossaries, amsmath, amssymb und eine Glossar-Art "frage"
 % name = Frage, description = Antwort
@@ -8,7 +11,7 @@
 
 
 % ============================================================
-% Kapitel 12: Suffix Arrays
+% Kapitel 12: Suffix Arrays   [Skript 2023: Kap. 8]
 % ============================================================
 
 % --- 12.1 Motivation ----------------------------------------
@@ -229,12 +232,12 @@
 
 \newglossaryentry{frage-kasai-key}{
     name={Welche Beobachtung nutzt Kasais Algorithmus?},
-    description={Lemma 65: $\mathrm{lcp}[\mathrm{rank}[p+1]] \ge \mathrm{lcp}[\mathrm{rank}[p]] - 1$. Die ersten $L - 1$ Zeichen muss man also nicht vergleichen.},
+    description={Lemma 8.5: $\mathrm{lcp}[\mathrm{rank}[p+1]] \ge \mathrm{lcp}[\mathrm{rank}[p]] - 1$. Die ersten $L - 1$ Zeichen muss man also nicht vergleichen.},
     type=frage
 }
 
 \newglossaryentry{frage-lemma65-why}{
-    name={Warum gilt Lemma 65?},
+    name={Warum gilt Lemma 8.5?},
     description={Entfernt man das erste Zeichen zweier Suffixe mit lcp $L > 0$, haben die Reste lcp $L - 1$; $\mathrm{left}[p] + 1$ steht irgendwo links von $p + 1$, und alles dazwischen teilt ein mindestens so langes Präfix.},
     type=frage
 }
@@ -267,13 +270,13 @@
 
 \newglossaryentry{frage-sa-applications}{
     name={Welche Anwendungen lassen sich mit Suffixarrays umsetzen?},
-    description={Exaktes String Matching, Matching Statistics, Burrows-Wheeler-Transformation, FM-Index und viele Suffixbaum-Anwendungen.},
+    description={Exaktes String Matching ($O(|p| \log n)$ bzw. $O(|p| + \log n)$ mit lcp-Array), BWT und viele Suffixbaum-Anwendungen; Matching Statistics und FM-Index nennt das Skript 2023 nur.},
     type=frage
 }
 
 
 % ============================================================
-% Kapitel 13: Burrows-Wheeler Transformation
+% Kapitel 13: Burrows-Wheeler Transformation   [Skript 2023: Kap. 9]
 % ============================================================
 
 % --- 13.1 Introduction --------------------------------------
@@ -317,7 +320,7 @@
 }
 
 \newglossaryentry{frage-left-context-example}{
-    name={Wie erklärt Beispiel 69 das Gruppieren gleicher Zeichen in der BWT?},
+    name={Wie erklärt Beispiel 9.3 das Gruppieren gleicher Zeichen in der BWT?},
     description={In englischem Text folgt auf viele Rotationen, die mit $\mathtt{he}$ beginnen, als Vorgänger meist $\mathtt{t}$ (\quotedblbase{}the\textquotedblleft{}); diese $\mathtt{t}$ stehen in $L$ zusammen.},
     type=frage
 }
@@ -409,7 +412,7 @@
 }
 
 \newglossaryentry{frage-example72-result}{
-    name={Wo kommt $\mathtt{BARBAR}$ in $\mathtt{RHABARBERBARBARA}$ vor (Beispiel 72)?},
+    name={Wo kommt $\mathtt{BARBAR}$ in $\mathtt{RHABARBERBARBARA}$ vor (Beispiel 9.6)?},
     description={Genau einmal, an Position 9 (Suffixarraywert an Index 7 in $F$).},
     type=frage
 }
@@ -446,27 +449,9 @@
     type=frage
 }
 
-\newglossaryentry{frage-ms-bwt-of-which}{
-    name={Von welchem String baut man für Matching Statistics die BWT?},
-    description={Vom (kurzen) Muster $p\$$; mit $s$ wird dann Backward Search gemacht.},
-    type=frage
-}
-
-\newglossaryentry{frage-ms-how}{
-    name={Wie berechnet man Matching Statistics mit der BWT?},
-    description={Backward Search mit $s$, solange das Intervall nicht leer ist; sonst zum Eltern-lcp-Intervall des letzten nichtleeren Intervalls wechseln und weitersuchen, bis der Anfang von $s$ erreicht ist.},
-    type=frage
-}
-
-\newglossaryentry{frage-ms-parent-interval}{
-    name={Was bedeutet der Wechsel zum Eltern-lcp-Intervall bei Matching Statistics?},
-    description={Man entfernt das hintere, nicht verzweigende Stück des vorigen Treffers, um weiter nach links verlängern zu können.},
-    type=frage
-}
-
 
 % ============================================================
-% Kapitel 14: Using the BWT Efficiently
+% Kapitel 14: Using the BWT Efficiently   [Skript 2023: Kap. entfaellt]
 % ============================================================
 
 \newglossaryentry{frage-bwt-original-purpose}{
@@ -475,147 +460,9 @@
     type=frage
 }
 
-\newglossaryentry{frage-ch14-goal}{
-    name={Was ist das Ziel von Kapitel 14?},
-    description={LF-Mapping und Backward Search mit noch weniger Platz umzusetzen, nämlich auf der lauflängenkodierten BWT.},
-    type=frage
-}
-
-% --- 14.1 FM-Index ------------------------------------------
-
-\newglossaryentry{frage-fm-what}{
-    name={Was ist der FM-Index?},
-    description={Die BWT mit den beiden Zugriffsfunktionen rank und select, mit denen LF-Mapping schnell geht.},
-    type=frage
-}
-
-\newglossaryentry{frage-fm-lf}{
-    name={Wie berechnet man $LF(i)$ mit rank und select?},
-    description={$LF(i) = \mathrm{select}(L[i], \mathrm{rank}(i))$.},
-    type=frage
-}
-
-\newglossaryentry{frage-fm-select-impl}{
-    name={Wie implementiert man select effizient?},
-    description={$\mathrm{select}(c, i) = C[c] + i$ mit $C[c] = |\{i \mid F[i] < c\}|$: $O(\sigma)$ Platz und konstante Zeit.},
-    type=frage
-}
-
-\newglossaryentry{frage-fm-rank-impl}{
-    name={Wie implementiert man rank?},
-    description={Trivial: für jeden Index den Rang speichern, $O(n)$ Platz und $O(1)$ Zeit. Kompakter mit fast konstanter Zeit $O(\log \log_w \sigma)$.},
-    type=frage
-}
-
-\newglossaryentry{frage-fm-count}{
-    name={Wie lange dauert Count im FM-Index?},
-    description={$O(|p|)$ durch iterierte Backward Search.},
-    type=frage
-}
-
-\newglossaryentry{frage-fm-locate}{
-    name={Wie lange dauert Locate naiv, und warum ist das schlecht?},
-    description={$O(n)$, da man LF-Schritte bis zum $\$$ zählt; für lange Texte zu langsam.},
-    type=frage
-}
-
-\newglossaryentry{frage-fm-locate-tradeoff}{
-    name={Welcher Kompromiss löst das Locate-Problem?},
-    description={Nicht für alle Indizes (zu viel Platz) und nicht für keinen (zu langsam), sondern für einige Checkmarks die Position speichern, sodass LF-Ketten kurz bleiben.},
-    type=frage
-}
-
-% --- 14.2 r-Index -------------------------------------------
-
-\newglossaryentry{frage-r-index-what}{
-    name={Was leistet der r-Index?},
-    description={rank und select direkt auf der lauflängenkodierten BWT: $O(r)$ Platz und LF-Mapping in fast konstanter Zeit.},
-    type=frage
-}
-
-\newglossaryentry{frage-r-index-complex}{
-    name={Woraus besteht der r-Index?},
-    description={Aus einem komplizierten Verbund von Bitvektoren, dünn besetzten Bitvektoren, Wavelet-Bäumen und weiteren Hilfsstrukturen.},
-    type=frage
-}
-
-% --- 14.3 MOVE ----------------------------------------------
-
-\newglossaryentry{frage-move-advantage}{
-    name={Was ist der Vorteil von MOVE gegenüber dem r-Index?},
-    description={Noch bessere Ergebnisse bei deutlich einfacherem Konzept.},
-    type=frage
-}
-
-\newglossaryentry{frage-move-observation}{
-    name={Welche Beobachtung liegt MOVE zugrunde?},
-    description={Wegen der zentralen BWT-Eigenschaft ist jeder Lauf in $L$ auch ein Lauf in $F$ (dort oft Teil eines längeren Laufs), nur in anderer Reihenfolge.},
-    type=frage
-}
-
-\newglossaryentry{frage-move-fields}{
-    name={Welche vier Werte speichert MOVE pro Lauf?},
-    description={$c$ (Zeichen), $\ell$ (Länge), to-run (Lauf in $L$, in dem der Laufkopf nach einem LF-Schritt landet) und $o_L$ (Offset dort).},
-    type=frage
-}
-
-\newglossaryentry{frage-move-position}{
-    name={Wie wird eine Position in $L$ bei MOVE dargestellt?},
-    description={Als Paar (Laufindex $i$, Offset $o$) mit $0 \le o < \ell_i$.},
-    type=frage
-}
-
-\newglossaryentry{frage-move-vs-lf}{
-    name={Wie unterscheidet sich MOVE vom LF-Mapping?},
-    description={LF startet in $F$, geht horizontal nach $L$ und zurück nach $F$. MOVE startet in $L$, geht zum Lauf in $F$ und horizontal zurück nach $L$; beides führt zum linken Textnachbarn.},
-    type=frage
-}
-
-\newglossaryentry{frage-move-formula}{
-    name={Wie berechnet man $\mathrm{MOVE}(i, o)$?},
-    description={$\mathrm{ff}(i.\text{to-run},\ o + i.o_L)$ und dann Fast-Forward, bis der Offset im Lauf liegt. (Im Skript ist $o - i.o_L$ gedruckt, die Beispielrechnung nutzt aber $+$.)},
-    type=frage
-}
-
-\newglossaryentry{frage-move-ff-why}{
-    name={Wozu braucht MOVE die Fast-Forward-Funktion ff?},
-    description={Nach dem Sprung kann der Offset größer als die Lauflänge sein; ff schiebt die Position in die folgenden Läufe, bis sie in einem Lauf liegt.},
-    type=frage
-}
-
-\newglossaryentry{frage-move-optimal}{
-    name={Ist der einfache MOVE mit Fast-Forward asymptotisch optimal?},
-    description={Nein. Eine Variante mit Laufaufteilung garantiert konstant viele Schritte pro MOVE, ist aber in der Praxis langsamer.},
-    type=frage
-}
-
-\newglossaryentry{frage-example75-bwt}{
-    name={Wie lautet die BWT von $\mathtt{aacaabaaabaa\$}$, und wie viele Läufe hat sie?},
-    description={$\mathtt{aabbac\$aaaaaa}$ mit $r = 6$ Läufen.},
-    type=frage
-}
-
-\newglossaryentry{frage-example75-move}{
-    name={Wie verläuft $\mathrm{MOVE}(6, 5)$ in Beispiel 75?},
-    description={Zuerst $\mathrm{ff}(3, 5)$, dann $\mathrm{ff}(4, 4)$, $\mathrm{ff}(5, 3)$ und schließlich $\mathrm{ff}(6, 2) = (6, 2)$.},
-    type=frage
-}
-
-\newglossaryentry{frage-move-search}{
-    name={Wie zählt man mit MOVE die Vorkommen eines Musters?},
-    description={Backward Search mit oberer und unterer Position: beide per MOVE abbilden, dann laufweise nach unten bzw. oben gehen, bis das nächste Musterzeichen erreicht ist.},
-    type=frage
-}
-
-\newglossaryentry{frage-example75-count}{
-    name={Wie oft kommt $\mathtt{aaba}$ in $\mathtt{aacaabaaabaa\$}$ vor (Beispiel 75)?},
-    description={Zweimal.},
-    type=frage
-}
-
 
 % ============================================================
-% Kapitel 15: Whole Genome Alignment
+% Kapitel 15: Whole Genome Alignment   [Skript 2023: Kap. 13]
 % ============================================================
 
 \newglossaryentry{frage-wga-when}{

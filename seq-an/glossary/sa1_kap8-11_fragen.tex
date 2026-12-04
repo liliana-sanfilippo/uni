@@ -1,5 +1,8 @@
 % ============================================================
 % Sequenzanalyse 1 (WS 2025/26), Kapitel 8-11: FRAGEN
+% ANGEPASST an das Skript SS 2023 (Pruefungsstoff Kap. 1-13): nicht pruefungsrelevante
+% Eintraege stehen jetzt in sa_nicht_pruefungsrelevant_2023.tex; Verweise auf Saetze,
+% Lemmata, Beispiele und Abbildungen folgen der Nummerierung des Skripts 2023.
 % Einbinden mit \input{sa1_kap8-11_fragen}
 % Benoetigt: glossaries, amsmath, amssymb und eine Glossar-Art "frage"
 % name = Frage, description = Antwort
@@ -7,7 +10,7 @@
 
 
 % ============================================================
-% Kapitel 8: Tree Alignment and Progressive Alignment
+% Kapitel 8: Tree Alignment and Progressive Alignment   [Skript 2023: Kap. 12]
 % ============================================================
 
 % --- 8.1 Definition of Tree Alignment -----------------------
@@ -61,7 +64,7 @@
 }
 
 \newglossaryentry{frage-example37}{
-    name={Welche Baumkosten hat das Alignment aus Beispiel 37 ($\mathtt{LCD}$, $\mathtt{LVCR}$, $\mathtt{VC}$, $\mathtt{LC}$, innen $\mathtt{LVCD}$ und $\mathtt{LVC}$) bei Einheitskosten?},
+    name={Welche Baumkosten hat das Alignment aus Beispiel 12.3 ($\mathtt{LCD}$, $\mathtt{LVCR}$, $\mathtt{VC}$, $\mathtt{LC}$, innen $\mathtt{LVCD}$ und $\mathtt{LVC}$) bei Einheitskosten?},
     description={$1 + 1 + 1 + 1 + 1 = 5$, je 1 für die fünf Baumkanten.},
     type=frage
 }
@@ -141,14 +144,14 @@
 }
 
 \newglossaryentry{frage-fitch-figure}{
-    name={Wie viele Zeichenwechsel hat das Fitch-Beispiel aus Abbildung 8.2?},
+    name={Wie viele Zeichenwechsel hat das Fitch-Beispiel aus Abbildung 12.2?},
     description={5.},
     type=frage
 }
 
 \newglossaryentry{frage-fitch-gap-character}{
     name={Wie kann Fitch Gaps behandeln?},
-    description={Indem man das Gap-Zeichen $-$ als zusätzliches Zeichen des Alphabets auffasst (wie in Abbildung 8.2 mit $\Sigma = \{A,C,G,T,-\}$).},
+    description={Indem man das Gap-Zeichen $-$ als zusätzliches Zeichen des Alphabets auffasst (wie in Abbildung 12.2 mit $\Sigma = \{A,C,G,T,-\}$).},
     type=frage
 }
 
@@ -170,364 +173,9 @@
     type=frage
 }
 
-% --- 8.3 Generalized Tree Alignment -------------------------
-
-\newglossaryentry{frage-generalized-difference}{
-    name={Was unterscheidet das verallgemeinerte Baumalignment vom normalen?},
-    description={Der Baum ist nicht gegeben, sondern wird mit optimiert.},
-    type=frage
-}
-
-\newglossaryentry{frage-generalized-naive}{
-    name={Wie könnte man das verallgemeinerte Baumalignment naiv lösen, und warum geht das nicht?},
-    description={Sankoff für alle Baumtopologien ausführen; es gibt aber exponentiell viele Topologien in $k$.},
-    type=frage
-}
-
-\newglossaryentry{frage-generalized-steiner}{
-    name={Als welches Graphproblem lässt sich das verallgemeinerte Baumalignment formulieren?},
-    description={Als Steinerbaum-Problem im Sequenzraum (Knoten = alle Sequenzen, Gewichte = Edit-Distanzen).},
-    type=frage
-}
-
-\newglossaryentry{frage-figure83}{
-    name={Welchen Steinerbaum zeigt Abbildung 8.3 für $\mathtt{AA}$, $\mathtt{CA}$, $\mathtt{AT}$, $\mathtt{GC}$?},
-    description={Einen Baum mit dem zusätzlichen Steinerknoten $\mathtt{AC}$ und Gesamtkosten 4.},
-    type=frage
-}
-
-\newglossaryentry{frage-generalized-practice}{
-    name={Wie erfolgreich sind Verfahren für das verallgemeinerte Baumalignment in der Praxis?},
-    description={Nur sehr begrenzt; der Ansatz ist elegant, aber praktisch nicht machbar.},
-    type=frage
-}
-
-% --- 8.4 Progressive Alignment ------------------------------
-
-\newglossaryentry{frage-progressive-simplest}{
-    name={Wie funktioniert progressives Alignment in der einfachsten Version?},
-    description={$s_1$ und $s_2$ alignieren, dann $s_3$ hinzufügen, dann $s_4$ usw.},
-    type=frage
-}
-
-\newglossaryentry{frage-progressive-order}{
-    name={In welcher Reihenfolge fügt man beim progressiven Alignment meist Sequenzen hinzu?},
-    description={Die ähnlichsten zuerst, damit man mit einem gut gestützten, fehlerfreien Alignment beginnt.},
-    type=frage
-}
-
-\newglossaryentry{frage-progressive-vs-tree}{
-    name={Was unterscheidet progressives Alignment entlang eines Leitbaums vom Baumalignment?},
-    description={Es optimiert keine globale Zielfunktion, sondern weist den inneren Knoten gierig bottom-up multiple Alignments zu.},
-    type=frage
-}
-
-\newglossaryentry{frage-progressive-advantages}{
-    name={Welche Vorteile hat progressives Alignment?},
-    description={Effizient ($O(n^2 k^2)$); frühe Schritte alignieren ähnliche Sequenzen mit wenigen Fehlern; familienspezifische Motive werden früh erkannt.},
-    type=frage
-}
-
-\newglossaryentry{frage-progressive-time}{
-    name={Welche Laufzeit haben die meisten progressiven Verfahren?},
-    description={Quadratisch: $O(n^2 k^2)$.},
-    type=frage
-}
-
-\newglossaryentry{frage-progressive-disadv-errors}{
-    name={Was ist der erste Nachteil progressiven Alignments?},
-    description={Frühe Fehler können nicht mehr korrigiert werden, auch wenn spätere Sequenzen es nahelegen (\quotedblbase{}once a gap, always a gap\textquotedblleft{}).},
-    type=frage
-}
-
-\newglossaryentry{frage-progressive-disadv-objective}{
-    name={Was ist der zweite Nachteil progressiven Alignments?},
-    description={Es gibt keine globale Zielfunktion; die Qualität des Ergebnisses ist daher schwer zu bewerten.},
-    type=frage
-}
-
-\newglossaryentry{frage-progressive-disadv-tree}{
-    name={Was ist der dritte Nachteil progressiven Alignments?},
-    description={Es braucht vorab einen Leitbaum, und Fehler darin wirken sich stark aus; Henne-Ei-Problem, da MSAs oft zur Baumberechnung dienen.},
-    type=frage
-}
-
-\newglossaryentry{frage-figure85}{
-    name={Was zeigt Abbildung 8.5 (\texttt{A-CG}/\texttt{ACG-} gegen \texttt{ATTG})?},
-    description={Bottom-up lässt sich lokal nicht entscheiden, welche Variante richtig ist; erst der Rest des Baums zeigt, dass die zweite wahrscheinlich stimmt.},
-    type=frage
-}
-
-% --- 8.4.1 Aligning Two Alignments --------------------------
-
-\newglossaryentry{frage-align-alignments-why}{
-    name={Warum muss man beim progressiven Alignment zwei Alignments alignieren können?},
-    description={Weil an inneren Knoten des Leitbaums zwei Teilalignments (oder Sequenz und Alignment) zusammengeführt werden.},
-    type=frage
-}
-
-\newglossaryentry{frage-align-alignments-how}{
-    name={Wie aligniert man zwei Alignments?},
-    description={Wie zwei Sequenzen per DP, nur sind die Einheiten Alignmentspalten, bewertet mit einem Spalten-gegen-Spalten-Score.},
-    type=frage
-}
-
-\newglossaryentry{frage-column-cost-example}{
-    name={Was kostet das Alignieren der Spalten $(\mathtt{A}, \mathtt{G}, \mathtt{T}, -)$ und $(\mathtt{A}, \mathtt{G})$ bei Einheitskosten?},
-    description={$0 + 1 + 1 + 0 + 1 + 1 + 1 + 1 = 6$ (Summe über alle 8 Zeichenpaare).},
-    type=frage
-}
-
-\newglossaryentry{frage-align-alignments-time}{
-    name={Welche Laufzeit hat das Alignieren zweier Alignments, und warum?},
-    description={$O(n_A n_B k_A k_B)$: $n_A n_B$ Zellen, und jede Spaltenbewertung summiert über $k_A k_B$ Paare.},
-    type=frage
-}
-
-\newglossaryentry{frage-align-alignments-faster}{
-    name={Wie beschleunigt man das Alignieren zweier Alignments auf $O(n_A n_B)$?},
-    description={Bei konstantem Alphabet Spalten als Zählvektoren speichern; dann ist der Spaltenscore $\sum_{c,c'} a_c b_{c'} \mathrm{cost}(c,c')$ in konstanter Zeit.},
-    type=frage
-}
-
-\newglossaryentry{frage-align-alignments-affine}{
-    name={Was ist das Problem mit affinen Gapkosten beim Alignieren zweier Alignments?},
-    description={Die exakte Behandlung ist NP-schwer (Kececioglu und Starrett); man nutzt Heuristiken.},
-    type=frage
-}
-
-% --- 8.5 Software -------------------------------------------
-
-\newglossaryentry{frage-clustal-versions}{
-    name={Welche Versionen von Clustal gibt es?},
-    description={Clustal V, Clustal W, Clustal X (mit X-Windows-Oberfläche) und Clustal $\Omega$.},
-    type=frage
-}
-
-\newglossaryentry{frage-clustal-steps}{
-    name={Welche drei Schritte führt Clustal aus?},
-    description={(1) Alle paarweisen optimalen Alignmentscores $s(s_i, s_j)$, (2) Leitbaum per Neighbor Joining, (3) progressives Alignment entlang des Baums.},
-    type=frage
-}
-
-\newglossaryentry{frage-clustal-success}{
-    name={Warum ist Clustal $\Omega$ so erfolgreich?},
-    description={Viel Expertenwissen (passende Scorematrizen, affine Gaps), daher schnell und oft besser als rein theoretisch optimierte Alignments, plus einfache Bedienung.},
-    type=frage
-}
-
-\newglossaryentry{frage-tcoffee-steps}{
-    name={Welche drei Phasen hat T-COFFEE?},
-    description={(1) Primäre Bibliothek von Alignments, (2) positionsspezifische Bibliothek mit Gewichten für Positionspaare, (3) progressive Heuristik statt Maximum-Weight-Alignment.},
-    type=frage
-}
-
-\newglossaryentry{frage-tcoffee-primary-content}{
-    name={Was kann die primäre Bibliothek von T-COFFEE enthalten?},
-    description={Beliebige, auch widersprüchliche Alignments: optimale globale/lokale, suboptimale lokale, heuristische MSAs, mit verschiedenen Scorings; standardmäßig von Clustal W.},
-    type=frage
-}
-
-\newglossaryentry{frage-tcoffee-weight}{
-    name={Was bedeutet das Gewicht eines Positionspaars in der erweiterten Bibliothek von T-COFFEE?},
-    description={Wie viele Alignments der primären Bibliothek diese Paarung stützen.},
-    type=frage
-}
-
-\newglossaryentry{frage-tcoffee-no-matrix}{
-    name={Welchen Vorteil hat es, dass T-COFFEE in Phase 2 keine Substitutionsmatrix nutzt?},
-    description={Die verschiedenen Scoring-Schemata der primären Bibliothek behalten ihren Einfluss auf das Ergebnis.},
-    type=frage
-}
-
-\newglossaryentry{frage-tcoffee-heuristic}{
-    name={Warum berechnet T-COFFEE nicht direkt ein Maximum-Weight-Alignment?},
-    description={Das ist rechnerisch schwer; daher eine progressive Heuristik.},
-    type=frage
-}
-
-\newglossaryentry{frage-muscle-name}{
-    name={Wofür steht MUSCLE?},
-    description={Multiple Sequence Comparison by Log-Expectation.},
-    type=frage
-}
-
-\newglossaryentry{frage-muscle-stages}{
-    name={Welche drei Stufen hat MUSCLE?},
-    description={Draft progressive, Improved progressive, Refinement; nach jeder Stufe liegt ein MSA vor.},
-    type=frage
-}
-
-\newglossaryentry{frage-muscle-stage1}{
-    name={Was passiert in MUSCLE Stufe 1?},
-    description={Ähnlichkeiten per $k$-mer-Zählung oder Fractional Identity, Distanzmatrix $D_1$, Baum $T_1$ per UPGMA oder NJ, progressives Alignment $MSA_1$.},
-    type=frage
-}
-
-\newglossaryentry{frage-muscle-stage2}{
-    name={Was passiert in MUSCLE Stufe 2?},
-    description={Kimura-Distanzen aus $MSA_1$, neuer Baum $T_2$ per UPGMA, Vergleich mit $T_1$; nur geänderte Teilbäume werden neu aligniert ($MSA_2$). Kann iteriert werden.},
-    type=frage
-}
-
-\newglossaryentry{frage-muscle-stage2-why}{
-    name={Warum berechnet MUSCLE in Stufe 2 einen neuen Baum?},
-    description={Die $k$-mer-Distanz aus Stufe 1 ist ungenau und liefert einen suboptimalen Baum; die Kimura-Distanz ist genauer, braucht aber ein Alignment.},
-    type=frage
-}
-
-\newglossaryentry{frage-muscle-stage2-stop}{
-    name={Wann stoppt die Iteration in MUSCLE Stufe 2?},
-    description={Wenn die Anzahl geänderter Knoten zwischen den Bäumen nicht mehr sinkt (Konvergenz).},
-    type=frage
-}
-
-\newglossaryentry{frage-muscle-stage3}{
-    name={Was passiert in MUSCLE Stufe 3?},
-    description={Eine Kante von $T_2$ löschen (Bipartition), beide Teilalignments extrahieren (reine Gap-Spalten weg), gegeneinander neu alignieren, übernehmen, wenn der SP-Score steigt; bis zur Konvergenz.},
-    type=frage
-}
-
-\newglossaryentry{frage-muscle-stage3-order}{
-    name={In welcher Reihenfolge besucht MUSCLE in Stufe 3 die Kanten, und welchen Effekt hat das?},
-    description={Nach abnehmendem Abstand von der Wurzel: zuerst einzelne Sequenzen, dann eng verwandte Gruppen neu alignieren.},
-    type=frage
-}
-
 
 % ============================================================
-% Kapitel 9: Genome Assembly
-% ============================================================
-
-\newglossaryentry{frage-assembly-why-important}{
-    name={Warum bleibt Genomassemblierung wichtig?},
-    description={Solange man Chromosomen nicht in einem Stück von Telomer zu Telomer sequenzieren kann, muss man sie aus Reads zusammensetzen.},
-    type=frage
-}
-
-\newglossaryentry{frage-assembly-informal-problem}{
-    name={Was ist das Problem an der informellen Definition der Genomassemblierung?},
-    description={Sie ist unterbestimmt: Es ist nicht gesagt, wie genau das Genom mit den Reads zusammenhängt und welche Eigenschaften es haben soll.},
-    type=frage
-}
-
-\newglossaryentry{frage-scs-unrealistic}{
-    name={Warum ist die Shortest-Common-Superstring-Version unrealistisch?},
-    description={Reads sind nicht fehlerfrei, und manche Genomregionen sind gar nicht abgedeckt, sodass Lücken entstehen.},
-    type=frage
-}
-
-\newglossaryentry{frage-scs-complexity}{
-    name={Wie schwer ist das Shortest-Common-Superstring-Problem?},
-    description={NP-schwer (Maier und Storer, 1977); robustere Varianten sind noch schwerer. Daher Heuristiken.},
-    type=frage
-}
-
-\newglossaryentry{frage-assembly-two-approaches}{
-    name={Welche zwei wichtigsten heuristischen Assembly-Ansätze behandelt das Skript?},
-    description={Overlap-Layout-Consensus (OLC) und Assembly mit de-Bruijn-Graphen.},
-    type=frage
-}
-
-\newglossaryentry{frage-olc-reverse}{
-    name={Warum vergleicht man in der Overlap-Phase auch $s_i$ mit $\overleftarrow{s_j}$?},
-    description={Man sieht einem Read nicht an, von welchem DNA-Strang er stammt; beide Orientierungen müssen getestet werden.},
-    type=frage
-}
-
-\newglossaryentry{frage-olc-overlap-method}{
-    name={Mit welchem Alignment berechnet man in OLC die Overlaps?},
-    description={Mit Free-End-Gap-Alignment, meist mit einem Filter, sodass nur substantielle Overlaps mit hohem Score bleiben.},
-    type=frage
-}
-
-\newglossaryentry{frage-overlap-graph-vertices}{
-    name={Welche Knoten und Kanten hat der Overlap-Graph?},
-    description={Pro Read zwei Knoten ($s^t$, $s^h$) mit gerichteter Read-Kante (Gewicht $l(s)$); pro Overlap eine ungerichtete Kante zwischen den Read-Enden (Gewicht $-\mathrm{ovl}(o)$).},
-    type=frage
-}
-
-\newglossaryentry{frage-layout-contigs}{
-    name={Wie erhält man in der Layout-Phase die Contigs?},
-    description={Durch Extraktion disjunkter langer Pfade aus dem Overlap-Graphen, oft mit einer Spannbaum-Heuristik.},
-    type=frage
-}
-
-\newglossaryentry{frage-consensus-how}{
-    name={Wie berechnet man in der Consensus-Phase die Contig-Sequenz?},
-    description={Meist durch ein multiples Alignment der Reads entlang des Contig-Pfads.},
-    type=frage
-}
-
-\newglossaryentry{frage-mate-pairs-use}{
-    name={Wie nutzt man Mate Pairs bzw. Paired-End-Reads beim Assembly?},
-    description={Als zusätzliche Kanten im Overlap-Graphen oder als Heuristik zur Fehlerkorrektur in der Nachbearbeitung.},
-    type=frage
-}
-
-\newglossaryentry{frage-olc-time}{
-    name={Welche Laufzeit und welchen Platz hat die Overlap-Phase für $k$ Reads der Länge $\le n$?},
-    description={$O(k^2 n^2)$ Zeit und $O(k^2 + n)$ Platz: $O(k^2)$ Free-End-Gap-Alignments mit je $O(n^2)$ Zeit und $O(n)$ Platz.},
-    type=frage
-}
-
-\newglossaryentry{frage-olc-memory-problem}{
-    name={Warum ist OLC für große (z.\,B. eukaryotische) Datensätze schwierig?},
-    description={Der Overlap-Graph muss komplett im Speicher liegen: zwei Knoten pro Read und potenziell quadratisch viele Kanten.},
-    type=frage
-}
-
-\newglossaryentry{frage-dbg-motivation}{
-    name={Warum wurde Assembly mit de-Bruijn-Graphen entwickelt?},
-    description={Next-Generation-Sequencing lieferte Hunderte Millionen bis Milliarden kurze Reads, für die der Overlap-Graph zu viel Speicher brauchte.},
-    type=frage
-}
-
-\newglossaryentry{frage-dbg-memory}{
-    name={Welchen Vorteil hat de-Bruijn-Assembly beim Speicher?},
-    description={Der Speicherbedarf hängt nicht von der Datengröße (Anzahl Reads) ab, sondern von der Anzahl verschiedener $k$-mere.},
-    type=frage
-}
-
-\newglossaryentry{frage-dbg-reverse}{
-    name={Warum nimmt man bei de-Bruijn-Assembly auch die $k$-mere der Revers-Komplemente auf?},
-    description={Weil unbekannt ist, von welchem DNA-Strang ein Read stammt.},
-    type=frage
-}
-
-\newglossaryentry{frage-dbg-cleaning}{
-    name={Wie wird der de-Bruijn-Graph vor der Contig-Ausgabe bereinigt?},
-    description={Schlecht abgedeckte Bereiche werden entfernt und kleine Bubbles (oft Sequenzierfehler) flachgedrückt.},
-    type=frage
-}
-
-\newglossaryentry{frage-dbg-contigs}{
-    name={Was wird bei de-Bruijn-Assembly als Contig ausgegeben?},
-    description={Lange nicht-verzweigende Pfade.},
-    type=frage
-}
-
-\newglossaryentry{frage-hybrid-motivation}{
-    name={Warum entstand hybride Assembly?},
-    description={Mit Long-Read-Sequenzierung (PacBio, ONT) gibt es oft zwei Datensätze: viele genaue Short Reads und weniger Long Reads, die beim Layout helfen.},
-    type=frage
-}
-
-\newglossaryentry{frage-hybrid-strategies}{
-    name={Welche drei hybriden Strategien gibt es?},
-    description={Gap Filling (Short-Read-Contigs mit Long Reads verbinden), Long Reads mit Short Reads korrigieren und per OLC assemblieren, Long Reads assemblieren und das Genom mit Short Reads korrigieren.},
-    type=frage
-}
-
-\newglossaryentry{frage-long-reads-haplotypes}{
-    name={Wofür werden sehr lange Reads zunehmend genutzt?},
-    description={Um die beiden Haplotypen eines diploiden Genoms getrennt zu assemblieren, z.\,B. für Populationsgenomik und Krankheitsassoziationen.},
-    type=frage
-}
-
-
-% ============================================================
-% Kapitel 10: Suffix Trees
+% Kapitel 10: Suffix Trees   [Skript 2023: Kap. 7.1-7.6]
 % ============================================================
 
 % --- 10.1 Motivation ----------------------------------------
@@ -788,7 +436,7 @@
 
 
 % ============================================================
-% Kapitel 11: Suffix Tree Applications
+% Kapitel 11: Suffix Tree Applications   [Skript 2023: Kap. 7.7]
 % ============================================================
 
 % --- 11.1 Exact String Matching -----------------------------
@@ -824,13 +472,13 @@
 }
 
 \newglossaryentry{frage-example50-aba}{
-    name={Kommt $p = \mathtt{aba}$ in $s = \mathtt{abbab}$ vor (Beispiel 50)?},
+    name={Kommt $p = \mathtt{aba}$ in $s = \mathtt{abbab}$ vor (Beispiel 7.7)?},
     description={Nein: Nach $\mathtt{ab}$ erreicht man $\mathrm{node}(\mathtt{ab})$, aber es gibt keine $\mathtt{a}$-Kante.},
     type=frage
 }
 
 \newglossaryentry{frage-example50-b}{
-    name={Wo kommt $p = \mathtt{b}$ in $s = \mathtt{abbab}$ vor (Beispiel 50)?},
+    name={Wo kommt $p = \mathtt{b}$ in $s = \mathtt{abbab}$ vor (Beispiel 7.7)?},
     description={An den Positionen 2, 3 und 5 (Blätter unter $\mathrm{node}(\mathtt{b})$).},
     type=frage
 }
@@ -906,7 +554,7 @@
 }
 
 \newglossaryentry{frage-example54}{
-    name={Welche Repeat-Paare in $\mathtt{agagctcgagc}$ (Beispiel 54) sind maximal?},
+    name={Welche Repeat-Paare in $\mathtt{agagctcgagc}$ (Beispiel 7.11) sind maximal?},
     description={$((2,5),(8,11))$ = $\mathtt{gagc}$, $((1,2),(3,4))$ = $\mathtt{ag}$ und $((1,2),(10,11))$ = $\mathtt{ag}$.},
     type=frage
 }
@@ -948,7 +596,7 @@
 }
 
 \newglossaryentry{frage-example57}{
-    name={Welches Repeat-Paar wird in Beispiel 57 ($\mathtt{ggcgctgcgcc}$) am Knoten $\mathtt{gcgc}$ berichtet?},
+    name={Welches Repeat-Paar wird in Beispiel 7.14 ($\mathtt{ggcgctgcgcc}$) am Knoten $\mathtt{gcgc}$ berichtet?},
     description={$((2,5),(7,10))$ aus den Blattlisten $(t;7)$ und $(g;2)$ mit verschiedenen Linkszeichen.},
     type=frage
 }
@@ -1022,13 +670,13 @@
 }
 
 \newglossaryentry{frage-example60-cgt}{
-    name={Warum ist $\mathtt{cgt}$ in Beispiel 60 kein MUM?},
+    name={Warum ist $\mathtt{cgt}$ in Beispiel 7.17 kein MUM?},
     description={Es ist nicht linksmaximal: Beide Vorkommen haben links das Zeichen $\mathtt{t}$.},
     type=frage
 }
 
 \newglossaryentry{frage-mum-alignment}{
-    name={Wie hängen MUMs mit einem optimalen Alignment zusammen (Beispiel 60)?},
+    name={Wie hängen MUMs mit einem optimalen Alignment zusammen (Beispiel 7.17)?},
     description={Beide MUMs $\mathtt{ct}$ und $\mathtt{tcgt}$ sind Teil des optimalen Alignments $\binom{\mathtt{cct-tcgt}}{\mathtt{-ctgtcgt}}$.},
     type=frage
 }
