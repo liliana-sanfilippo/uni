@@ -1,0 +1,422 @@
+% ============================================================
+% Sequenzanalyse 1 (WS 2025/26), Kapitel 12-15: DEFINITIONEN
+% Einbinden mit \input{sa1_kap12-15_definitionen}
+% Benoetigt: glossaries, amsmath, amssymb und eine Glossar-Art "defi"
+% Hinweis: Ab Kapitel 12 beginnen Positionen bei 0.
+% ============================================================
+
+
+% ============================================================
+% Kapitel 12: Suffix Arrays
+% ============================================================
+
+% --- 12.1 Motivation ----------------------------------------
+
+\newglossaryentry{suffix-array-informal}{
+    name={suffix array (informal)},
+    description={Das Array der Startpositionen aller Suffixe in aufsteigender lexikographischer Reihenfolge; entspricht den Blattbeschriftungen eines Suffixbaums mit sortierten Kindern, von links nach rechts gelesen.},
+    type=defi
+}
+
+\newglossaryentry{enhanced-suffix-array}{
+    name={enhanced (extended) suffix array},
+    description={Ein Suffixarray mit Zusatzinformation (z.\,B. lcp-Array), das zum Suffixbaum äquivalent ist und ihn vollständig ersetzen kann.},
+    type=defi
+}
+
+% --- 12.2 Basic Definitions ---------------------------------
+
+\newglossaryentry{suffix-array-pos}{
+    name={suffix array pos},
+    description={Für $s \in \Sigma^n$ eine Permutation von $\{0, \dots, n\}$, sodass $\mathrm{pos}[r]$ die Startposition des lexikographisch $r$-kleinsten Suffixes von $s\$$ ist.},
+    type=defi
+}
+
+\newglossaryentry{inverse-suffix-array}{
+    name={inverse suffix array rank},
+    description={Eine Permutation von $\{0, \dots, n\}$, sodass $\mathrm{rank}[p]$ der lexikographische Rang des Suffixes ab Position $p$ ist; $\mathrm{rank}[\mathrm{pos}[r]] = r$ und $\mathrm{pos}[\mathrm{rank}[p]] = p$.},
+    type=defi
+}
+
+\newglossaryentry{sentinel-smallest}{
+    name={sentinel convention in suffix arrays},
+    description={$\$$ ist kleiner als jedes Zeichen aus $\Sigma$ und kommt nur an Position $n$ vor; daher $\mathrm{rank}[n] = 0$ und $\mathrm{pos}[0] = n$.},
+    type=defi
+}
+
+\newglossaryentry{lcp-array}{
+    name={longest common prefix array lcp},
+    description={$\mathrm{lcp}[r]$ ist die Länge des längsten gemeinsamen Präfixes der Suffixe ab $\mathrm{pos}[r-1]$ und $\mathrm{pos}[r]$, für $1 \le r \le n$; per Konvention $\mathrm{lcp}[0] = \mathrm{lcp}[n+1] = -1$.},
+    type=defi
+}
+
+\newglossaryentry{lcp-interval}{
+    name={$d$-interval (lcp interval)},
+    description={Ein Intervall $[i,j]$, $i < j$, im Suffixarray mit $\mathrm{lcp}[i] < d$, $\mathrm{lcp}[r] \ge d$ für $i < r \le j$ (mindestens einmal $= d$) und $\mathrm{lcp}[j+1] < d$. Entspricht genau einem inneren Knoten der Stringtiefe $d$ im Suffixbaum.},
+    type=defi
+}
+
+% --- 12.3 Construction --------------------------------------
+
+\newglossaryentry{sa-from-suffix-tree}{
+    name={suffix array construction from a suffix tree},
+    description={Tiefensuche mit alphabetisch sortierten Kindern; jedes erreichte Blatt hängt seine Startposition an pos an. Linearzeit.},
+    type=defi
+}
+
+\newglossaryentry{sa-comparison-sort}{
+    name={suffix array construction by comparison sorting},
+    description={Die Suffix-Startpositionen mit Mergesort oder Quicksort sortieren, wobei jeder Vergleich zweier Suffixe bis zu $O(n)$ Zeichen braucht.},
+    type=defi
+}
+
+\newglossaryentry{manber-myers}{
+    name={Manber-Myers algorithm},
+    description={Suffixarray-Konstruktion in $O(n \log n)$ durch Präfixverdopplung (nach Karp, Miller und Rosenberg): Nach Phase $k$ sind alle Suffixe nach ihren ersten $2^k$ Zeichen sortiert.},
+    type=defi
+}
+
+\newglossaryentry{doubling-technique}{
+    name={doubling technique},
+    description={Die Reihenfolge nach $2^k$ Zeichen ergibt sich aus der Reihenfolge nach $2^{k-1}$ Zeichen: Gruppen mit gleichen ersten $2^{k-1}$ Zeichen werden nach dem Rang ihrer Fortsetzung ab Offset $2^{k-1}$ aus der Vorphase verfeinert.},
+    type=defi
+}
+
+\newglossaryentry{bucket}{
+    name={bucket (Manber-Myers)},
+    description={Eine Gruppe von Suffixen, die in den bisher berücksichtigten ersten $2^k$ Zeichen übereinstimmen.},
+    type=defi
+}
+
+\newglossaryentry{skew-algorithm}{
+    name={Skew algorithm},
+    description={Suffixarray-Konstruktion direkt in $O(n)$ Zeit (Kärkkäinen und Sanders, 2003); im Skript ohne Details.},
+    type=defi
+}
+
+\newglossaryentry{left-array}{
+    name={$\mathrm{left}[p]$},
+    description={$\mathrm{left}[p] := \mathrm{pos}[\mathrm{rank}[p] - 1]$: die Startposition des Suffixes, das im Suffixarray direkt vor dem Suffix ab $p$ steht.},
+    type=defi
+}
+
+\newglossaryentry{kasai-algorithm}{
+    name={Kasai's algorithm},
+    description={Berechnet das lcp-Array aus $s\$$, pos und rank in $O(n)$, indem es Suffixe in Textreihenfolge $p = 0, 1, \dots$ bearbeitet und bereits bekannte gleiche Zeichen überspringt.},
+    type=defi
+}
+
+\newglossaryentry{lemma65}{
+    name={Lemma 65 (lcp of consecutive text positions)},
+    description={Ist $L := \mathrm{lcp}[\mathrm{rank}[p]]$, dann gilt $\mathrm{lcp}[\mathrm{rank}[p+1]] \ge L - 1$.},
+    type=defi
+}
+
+\newglossaryentry{lcp-extension}{
+    name={LongestCommonPrefixExtension$(p_1, p_2, L)$},
+    description={Vergleicht die Suffixe ab $p_1$ und $p_2$ erst ab Offset $L$, da die ersten $L$ Zeichen bekanntermaßen gleich sind, und liefert die lcp-Länge.},
+    type=defi
+}
+
+\newglossaryentry{amortized-analysis}{
+    name={amortized analysis},
+    description={Laufzeitanalyse über den gesamten Ablauf statt pro Schritt; bei Kasai: $L$ sinkt höchstens $n$-mal und ist höchstens $n$, steigt also insgesamt höchstens $2n$-mal.},
+    type=defi
+}
+
+
+% ============================================================
+% Kapitel 13: Burrows-Wheeler Transformation
+% ============================================================
+
+\newglossaryentry{bwt}{
+    name={Burrows-Wheeler transformation $\mathrm{bwt}(t)$},
+    description={Für $t = s\$$ die letzte Spalte $L$ der $(n+1) \times (n+1)$-Matrix $M$, die alle zyklischen Rotationen von $t$ lexikographisch sortiert enthält: $\mathrm{bwt}(t)[i] := M(i, n)$.},
+    type=defi
+}
+
+\newglossaryentry{rotation-matrix}{
+    name={matrix $M$ of sorted cyclic rotations},
+    description={Die Matrix, deren Zeilen die lexikographisch sortierten zyklischen Rotationen von $t = s\$$ sind.},
+    type=defi
+}
+
+\newglossaryentry{column-f}{
+    name={first column $F$},
+    description={Die erste Spalte von $M$: alle Zeichen von $t$ alphabetisch sortiert; entsteht durch Sortieren von $L$.},
+    type=defi
+}
+
+\newglossaryentry{column-l}{
+    name={last column $L$},
+    description={Die letzte Spalte von $M$, also $\mathrm{bwt}(t)$; jedes Zeichen in $L$ ist das Vorgängerzeichen des Zeichens in $F$ derselben Zeile.},
+    type=defi
+}
+
+\newglossaryentry{bwt-from-sa}{
+    name={BWT via suffix array},
+    description={$\mathrm{bwt}(t)[i] = t[\mathrm{left}[i]]$ mit $\mathrm{left}[i] = (\mathrm{pos}[i] - 1) \bmod (n+1)$: das Zeichen vor jedem Suffix in Suffixarray-Reihenfolge.},
+    type=defi
+}
+
+\newglossaryentry{left-context}{
+    name={left context},
+    description={Das Phänomen, dass in der BWT gleiche Zeichen oft gruppiert sind, weil gleiche Kontexte (z.\,B. $\mathtt{he}$) meist dieselben Vorgänger (z.\,B. $\mathtt{t}$) haben.},
+    type=defi
+}
+
+\newglossaryentry{retransformation}{
+    name={retransformation},
+    description={Die Rekonstruktion des Originaltexts aus der BWT (Dekompression); möglich, weil die BWT bijektiv ist.},
+    type=defi
+}
+
+\newglossaryentry{bwt-central-property}{
+    name={central property of the BWT (Observation 70)},
+    description={Das $i$-te Vorkommen eines Zeichens $x$ in $L$ entspricht demselben Textzeichen wie das $i$-te Vorkommen von $x$ in $F$.},
+    type=defi
+}
+
+\newglossaryentry{lf-mapping}{
+    name={Last-to-Front mapping (LF mapping)},
+    description={Abbildung von einem Zeichen in $L$ auf dieselbe Textstelle in $F$ (über die zentrale Eigenschaft); damit läuft man im Text eine Position nach links.},
+    type=defi
+}
+
+\newglossaryentry{backward-search}{
+    name={backward search},
+    description={Exakte Mustersuche direkt auf der BWT: das Muster von hinten nach vorn lesen und ein Intervall in $F$ per LF-Mapping von erstem und letztem passendem Vorgänger schrittweise einschränken.},
+    type=defi
+}
+
+\newglossaryentry{run-length-encoding}{
+    name={run-length encoding (RLE)},
+    description={Ersetzt Läufe gleicher Zeichen ab einer Mindestlänge (Standard 3) durch Anzahl und Zeichen, z.\,B. $\mathtt{EEEEE} \to \mathtt{5E}$.},
+    type=defi
+}
+
+\newglossaryentry{rlbwt}{
+    name={run-length compressed BWT (RLBWT)},
+    description={Die lauflängenkodierte BWT; Platz $O(r)$, wobei $r$ die Anzahl der Läufe gleicher Zeichen in $\mathrm{bwt}(t)$ ist.},
+    type=defi
+}
+
+\newglossaryentry{move-to-front}{
+    name={move-to-front},
+    description={Weitere Kompressionstechnik, die von der Gruppierung gleicher Zeichen in der BWT profitiert.},
+    type=defi
+}
+
+\newglossaryentry{matching-statistics}{
+    name={matching statistics},
+    description={Für eine lange Sequenz $s$ der Länge $n$ und ein Muster $p$ das Array $M$ mit $M[i]$ = Länge des längsten Präfixes von $s[i \ldots n]$, das Teilwort von $p$ ist.},
+    type=defi
+}
+
+\newglossaryentry{bwt-read-mappers}{
+    name={BWA / Bowtie},
+    description={Read-Mapper auf Basis der BWT: semiglobales Alignment für kurze Anfragen, Smith-Waterman-artige Heuristik für längere mit mehr Fehlern.},
+    type=defi
+}
+
+
+% ============================================================
+% Kapitel 14: Using the BWT Efficiently
+% ============================================================
+
+\newglossaryentry{fm-index}{
+    name={FM-index},
+    description={Die BWT ergänzt um die Zugriffsfunktionen rank und select (Ferragina und Manzini, 2005), womit LF-Mapping schnell geht.},
+    type=defi
+}
+
+\newglossaryentry{fm-rank}{
+    name={$\mathrm{rank}(i)$ (FM-index)},
+    description={Die Anzahl der Vorkommen des Zeichens $L[i]$ in $L$ vor Index $i$.},
+    type=defi
+}
+
+\newglossaryentry{fm-select}{
+    name={$\mathrm{select}(c, i)$ (FM-index)},
+    description={Die Position des $i$-ten Vorkommens des Zeichens $c$ in $F$.},
+    type=defi
+}
+
+\newglossaryentry{lf-formula}{
+    name={$LF(i)$ via rank and select},
+    description={$LF(i) = \mathrm{select}(L[i], \mathrm{rank}(i))$.},
+    type=defi
+}
+
+\newglossaryentry{accumulative-count}{
+    name={accumulative count $C[c]$},
+    description={$C[c] = |\{i \mid F[i] < c\}|$: der Index direkt vor dem ersten Vorkommen von $c$ in $F$; damit $\mathrm{select}(c, i) = C[c] + i$.},
+    type=defi
+}
+
+\newglossaryentry{fm-count}{
+    name={Count},
+    description={Gibt die Anzahl der Vorkommen eines Musters $p$ in $t$ zurück, durch iterierte Backward Search in $O(|p|)$.},
+    type=defi
+}
+
+\newglossaryentry{fm-locate}{
+    name={Locate},
+    description={Gibt zu einem Index in $L$ die Textposition zurück, indem LF-Schritte bis zum $\$$ (oder zu einem gespeicherten Checkmark) gezählt werden.},
+    type=defi
+}
+
+\newglossaryentry{checkmarks}{
+    name={checkmarks (sampling)},
+    description={Für eine Teilmenge der Indizes in $L$ gespeicherte Textpositionen, damit Locate nur kurze LF-Ketten braucht; Kompromiss zwischen Zeit und Platz.},
+    type=defi
+}
+
+\newglossaryentry{r-index}{
+    name={r-index},
+    description={Datenstruktur (Gagie, Navarro und Prezza, 2018), die rank und select direkt auf der lauflängenkodierten BWT unterstützt: $O(r)$ Platz und LF-Mapping in fast konstanter Zeit.},
+    type=defi
+}
+
+\newglossaryentry{move-datastructure}{
+    name={MOVE datastructure},
+    description={Konzeptionell einfache Datenstruktur auf der lauflängenkodierten BWT, die pro Lauf vier Werte speichert und LF-artige Schritte ohne Dekompression erlaubt; noch besser als der r-Index.},
+    type=defi
+}
+
+\newglossaryentry{move-run-observation}{
+    name={runs in $L$ and $F$},
+    description={Wegen der zentralen BWT-Eigenschaft ist jeder Lauf in $L$ auch ein Lauf in $F$ (dort meist Teil eines längeren Laufs), in permutierter Reihenfolge.},
+    type=defi
+}
+
+\newglossaryentry{move-run-fields}{
+    name={MOVE run fields $c$, $\ell$, to-run, $o_L$},
+    description={Pro Lauf: $c$ = Zeichen, $\ell$ = Länge, to-run = Lauf, in dem der Kopf des Laufs nach einem LF-Schritt in $L$ landet, $o_L$ = Offset des Kopfs in diesem Lauf.},
+    type=defi
+}
+
+\newglossaryentry{move-position}{
+    name={position in MOVE},
+    description={Ein Paar $(i, o)$ aus Laufindex $i$ in $L$ und Offset $o$ mit $0 \le o < \ell_i$.},
+    type=defi
+}
+
+\newglossaryentry{move-operation}{
+    name={MOVE operation},
+    description={Bildet eine Position in $L$, die das Textzeichen $t[j]$ darstellt, auf die Position des linken Nachbarn $t[j-1]$ ab: $\mathrm{MOVE}(i, o) = \mathrm{ff}(i.\text{to-run},\ o + i.o_L)$. (Im Skript steht $o - i.o_L$, die Beispielrechnung dort nutzt aber $+$, z.\,B. $\mathrm{MOVE}(1,0) = \mathrm{ff}(1,1)$.)},
+    type=defi
+}
+
+\newglossaryentry{fast-forward}{
+    name={fast forward ff},
+    description={$\mathrm{ff}(i^*, o^*) = (i^*, o^*)$, falls $o^* < \ell_{i^*}$, sonst $\mathrm{ff}(i^*+1, o^* - \ell_{i^*})$: schiebt eine Position so lange in die folgenden Läufe, bis der Offset im Lauf liegt.},
+    type=defi
+}
+
+
+% ============================================================
+% Kapitel 15: Whole Genome Alignment
+% ============================================================
+
+\newglossaryentry{whole-genome-alignment}{
+    name={whole genome alignment},
+    description={Alignment ganzer Genome; sinnvoll nur bei globaler Ähnlichkeit (gemeinsamer Aufbau). Praktisch per Seeds und Chaining statt per quadratischer DP.},
+    type=defi
+}
+
+\newglossaryentry{genome-rearrangement-studies}{
+    name={genome rearrangement studies},
+    description={Methoden für Genome ohne gemeinsamen Aufbau, bei denen ein Whole Genome Alignment nicht sinnvoll ist.},
+    type=defi
+}
+
+\newglossaryentry{wga-seed}{
+    name={seed (whole genome alignment)},
+    description={Ein identischer oder sehr ähnlicher Teilbereich der Genome, der als Anker für das Alignment dient (meist MUM oder MEM).},
+    type=defi
+}
+
+\newglossaryentry{multi-mum}{
+    name={MUM / multiMUM (several sequences)},
+    description={Ein Teilwort $w$, das in jeder Sequenz $s_1, \dots, s_k$ genau einmal vorkommt und sich nicht in allen Sequenzen gleichzeitig nach links oder rechts verlängern lässt.},
+    type=defi
+}
+
+\newglossaryentry{mem}{
+    name={maximal exact match (MEM) / multiMEM},
+    description={Ein Teilwort $w$, das in allen Sequenzen vorkommt (auch mehrfach) und sich nicht in allen gleichzeitig nach links oder rechts verlängern lässt.},
+    type=defi
+}
+
+\newglossaryentry{mem-formal}{
+    name={MEM (formal)},
+    description={Ein Tupel $(i_1, \dots, i_k; L)$ mit $w = s_1[i_1 \ldots i_1+L-1] = \dots = s_k[i_k \ldots i_k+L-1]$, mindestens zwei verschiedenen Zeichen links und mindestens zwei verschiedenen Zeichen rechts der Vorkommen.},
+    type=defi
+}
+
+\newglossaryentry{chaining}{
+    name={chaining},
+    description={Das Verbinden gefundener Seeds zu einem Genomalignment, modelliert als schwerster Pfad in einem Graphen der Seeds.},
+    type=defi
+}
+
+\newglossaryentry{seed-partial-order}{
+    name={partial order $\prec$ on seeds},
+    description={$r_i \prec r_j$ genau dann, wenn das Ende von $r_i$ in $s_1$ und in $s_2$ vor dem Anfang von $r_j$ liegt.},
+    type=defi
+}
+
+\newglossaryentry{chaining-graph}{
+    name={chaining graph},
+    description={Gerichteter, knotengewichteter Graph mit Knoten $R \cup \{\mathrm{start}, \mathrm{stop}\}$, Kanten $r_i \to r_j$ für $r_i \prec r_j$ sowie von start und nach stop; Gewicht = Seedlänge, start und stop haben Gewicht 0.},
+    type=defi
+}
+
+\newglossaryentry{chaining-problem}{
+    name={chaining problem},
+    description={Finde eine Kette $(\mathrm{start}, r_{i_1}, \dots, r_{i_\ell}, \mathrm{stop})$ entlang von Kanten mit maximalem Gewicht $w(c) = \sum_{j=1}^{\ell} w(r_{i_j})$.},
+    type=defi
+}
+
+\newglossaryentry{heaviest-increasing-subsequence}{
+    name={heaviest increasing subsequence},
+    description={Verfahren, mit dem Chaining schneller wird, weil sich die Seeds linear ordnen lassen (Abouelhoda und Ohlebusch).},
+    type=defi
+}
+
+\newglossaryentry{mummer}{
+    name={MUMmer},
+    description={Programm für das Alignment ganzer Genome: MUMs per generalisiertem Suffixbaum, schwerste Kette kompatibler MUMs, kurze Lücken (bis 5000 bp) per Alignment füllen; Version 3 nutzt multiMEMs.},
+    type=defi
+}
+
+\newglossaryentry{compatible-mums}{
+    name={compatible MUMs},
+    description={Eine Menge von MUMs, die sich linear (in allen Genomen gleich) anordnen lassen.},
+    type=defi
+}
+
+\newglossaryentry{mauve}{
+    name={MAUVE},
+    description={Programm für multiples Genomalignment mit Rearrangements: multiMUMs als Anker, mehrere lokal kollineare Blöcke statt einer Kette, rekursives Ankern, progressives Alignment der Blöcke.},
+    type=defi
+}
+
+\newglossaryentry{rearrangement}{
+    name={rearrangement},
+    description={Umordnung großer Genomabschnitte (Verschiebung, Umkehrung), sodass die Genome nicht mehr kollinear sind.},
+    type=defi
+}
+
+\newglossaryentry{lcb}{
+    name={locally collinear block (LCB)},
+    description={Eine Gruppe von Ankern, die in allen Genomen in derselben Reihenfolge liegen; MAUVE wählt gierig die zuverlässigsten Blöcke.},
+    type=defi
+}
+
+\newglossaryentry{recursive-anchoring}{
+    name={recursive anchoring},
+    description={MAUVE sucht in den noch nicht alignierten Bereichen innerhalb und außerhalb der LCBs mit weniger strengen Parametern weitere Anker.},
+    type=defi
+}

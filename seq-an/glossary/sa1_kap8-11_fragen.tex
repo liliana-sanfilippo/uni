@@ -1,0 +1,1034 @@
+% ============================================================
+% Sequenzanalyse 1 (WS 2025/26), Kapitel 8-11: FRAGEN
+% Einbinden mit \input{sa1_kap8-11_fragen}
+% Benoetigt: glossaries, amsmath, amssymb und eine Glossar-Art "frage"
+% name = Frage, description = Antwort
+% ============================================================
+
+
+% ============================================================
+% Kapitel 8: Tree Alignment and Progressive Alignment
+% ============================================================
+
+% --- 8.1 Definition of Tree Alignment -----------------------
+
+\newglossaryentry{frage-sp-biologically-weak}{
+    name={Warum sind Sum-of-Pairs-Kosten biologisch schlecht motiviert?},
+    description={Sie behandeln alle Sequenzpaare gleich, obwohl die Sequenzen über einen phylogenetischen Baum verwandt sind.},
+    type=frage
+}
+
+\newglossaryentry{frage-tree-alignment-idea}{
+    name={Was ist die Idee des Baumalignments?},
+    description={Nur Paare bewerten, die im Baum durch eine Kante verbunden sind; dafür werden Sequenzen für die inneren Knoten erschlossen.},
+    type=frage
+}
+
+\newglossaryentry{frage-tree-alignment-nodes}{
+    name={Was steht beim Baumalignment an Blättern und inneren Knoten?},
+    description={An den $k$ Blättern die gegebenen Sequenzen, an den $K - k$ inneren Knoten erschlossene (zunächst unbekannte) Sequenzen.},
+    type=frage
+}
+
+\newglossaryentry{frage-tree-cost-formula}{
+    name={Wie lauten die Baumkosten eines erweiterten Alignments $A$?},
+    description={$\mathrm{cost}^{(T)}_{Tree}(A) = \sum_{(p,q) \in E(T)} \mathrm{cost}_2(\pi_{\{p,q\}}(A))$.},
+    type=frage
+}
+
+\newglossaryentry{frage-tree-vs-sp-sum}{
+    name={Worin unterscheiden sich SP-Kosten und Baumkosten formal?},
+    description={SP summiert über alle Paare $1 \le p < q \le k$, Baumkosten nur über die Kanten des Baums (inkl. innerer Sequenzen).},
+    type=frage
+}
+
+\newglossaryentry{frage-tree-output}{
+    name={Was ist beim Baumalignment-Problem gesucht?},
+    description={Sequenzen für die inneren Knoten und ein Alignment aller $K$ Sequenzen mit minimalen Baumkosten; das Alignment der Blätter wird daraus extrahiert.},
+    type=frage
+}
+
+\newglossaryentry{frage-parsimony-rationale}{
+    name={Warum minimiert man beim Baumalignment die Mutationen entlang der Kanten?},
+    description={Parsimonie-Prinzip: Das Alignment mit den wenigsten Mutationen spiegelt vermutlich die wahre Evolution am besten wider.},
+    type=frage
+}
+
+\newglossaryentry{frage-parsimony-guarantee}{
+    name={Ist die sparsamste Zuordnung garantiert biologisch richtig?},
+    description={Nein; in manchen Spezialfällen ist sie sogar wahrscheinlich falsch.},
+    type=frage
+}
+
+\newglossaryentry{frage-example37}{
+    name={Welche Baumkosten hat das Alignment aus Beispiel 37 ($\mathtt{LCD}$, $\mathtt{LVCR}$, $\mathtt{VC}$, $\mathtt{LC}$, innen $\mathtt{LVCD}$ und $\mathtt{LVC}$) bei Einheitskosten?},
+    description={$1 + 1 + 1 + 1 + 1 = 5$, je 1 für die fünf Baumkanten.},
+    type=frage
+}
+
+\newglossaryentry{frage-tree-why-hard-gaps}{
+    name={Was macht das Finden der inneren Sequenzen schwierig?},
+    description={Die Gaps: Für einzelne Zeichen ist es leicht (Fitch), für ganze Sequenzen mit Indels nicht.},
+    type=frage
+}
+
+% --- 8.2 Solving the Tree Alignment Problem -----------------
+
+\newglossaryentry{frage-tree-alignment-np}{
+    name={Wie schwer ist das Baumalignment-Problem?},
+    description={NP-schwer (Elias, 2006).},
+    type=frage
+}
+
+\newglossaryentry{frage-tree-alignment-easy-case}{
+    name={Welcher Spezialfall des Baumalignments ist einfach?},
+    description={Ein einzelnes Zeichen pro Blatt: das Minimum-Mutation-Problem, lösbar mit Fitch.},
+    type=frage
+}
+
+\newglossaryentry{frage-fitch-assumptions}{
+    name={Für welche Kosten und welche Bäume ist Fitch im Original formuliert?},
+    description={Für Einheitskosten und gewurzelte binäre Bäume.},
+    type=frage
+}
+
+\newglossaryentry{frage-fitch-unrooted}{
+    name={Was tut man bei Fitch mit einem ungewurzelten Baum?},
+    description={Eine beliebige Wurzel wählen; das Ergebnis ist immer dasselbe.},
+    type=frage
+}
+
+\newglossaryentry{frage-fitch-phases}{
+    name={Aus welchen zwei Phasen besteht der Fitch-Algorithmus?},
+    description={Bottom-up: Kandidatenmengen $R_i$ berechnen. Top-down: für jeden inneren Knoten ein Zeichen wählen.},
+    type=frage
+}
+
+\newglossaryentry{frage-fitch-bottom-up-rule}{
+    name={Wie berechnet Fitch die Menge $R_i$ eines inneren Knotens mit Kindern $j$ und $k$?},
+    description={$R_i = R_j \cap R_k$, wenn der Schnitt nicht leer ist, sonst $R_i = R_j \cup R_k$.},
+    type=frage
+}
+
+\newglossaryentry{frage-fitch-union-meaning}{
+    name={Was bedeutet es bei Fitch, wenn eine Vereinigung statt eines Schnitts gebildet wird?},
+    description={An dieser Stelle ist eine Mutation nötig; die Anzahl der Vereinigungen ist die minimale Mutationsanzahl.},
+    type=frage
+}
+
+\newglossaryentry{frage-fitch-top-down-rule}{
+    name={Wie wählt Fitch top-down das Zeichen $x_j$ eines Knotens mit Elter $i$?},
+    description={$x_j = x_i$, wenn $x_i \in R_j$; sonst ein beliebiges Zeichen aus $R_j$.},
+    type=frage
+}
+
+\newglossaryentry{frage-fitch-root}{
+    name={Wie wählt Fitch das Zeichen der Wurzel?},
+    description={Beliebig aus $R_{root}$.},
+    type=frage
+}
+
+\newglossaryentry{frage-fitch-time}{
+    name={Welche Laufzeit hat Fitch, und warum?},
+    description={$O(k|\Sigma|)$ Zeit und Platz: höchstens $k - 1$ innere Knoten und $O(|\Sigma|)$ pro Mengenoperation.},
+    type=frage
+}
+
+\newglossaryentry{frage-fitch-traversals}{
+    name={Wie implementiert man die beiden Fitch-Phasen als Baumdurchläufe?},
+    description={Bottom-up als Post-Order-Durchlauf, top-down als Pre-Order- (Tiefen-)Durchlauf.},
+    type=frage
+}
+
+\newglossaryentry{frage-fitch-figure}{
+    name={Wie viele Zeichenwechsel hat das Fitch-Beispiel aus Abbildung 8.2?},
+    description={5.},
+    type=frage
+}
+
+\newglossaryentry{frage-fitch-gap-character}{
+    name={Wie kann Fitch Gaps behandeln?},
+    description={Indem man das Gap-Zeichen $-$ als zusätzliches Zeichen des Alphabets auffasst (wie in Abbildung 8.2 mit $\Sigma = \{A,C,G,T,-\}$).},
+    type=frage
+}
+
+\newglossaryentry{frage-sankoff-idea}{
+    name={Wie funktioniert Sankoffs Algorithmus im Prinzip?},
+    description={Wie das exakte SP-MSA auf einer $k$-dimensionalen Matrix, aber jede Spalte wird mit Baumkosten bewertet; die Zeichen der inneren Knoten werden dabei mit Fitch optimal gewählt.},
+    type=frage
+}
+
+\newglossaryentry{frage-sankoff-time}{
+    name={Welche Laufzeit hat Sankoffs Algorithmus?},
+    description={$O(n^k 2^k k |\Sigma|)$; höher als bei SP wegen der inneren Optimierung.},
+    type=frage
+}
+
+\newglossaryentry{frage-sankoff-affine}{
+    name={Lässt sich Sankoffs Algorithmus auf affine Gapkosten erweitern?},
+    description={Ja (Knudsen, 2003).},
+    type=frage
+}
+
+% --- 8.3 Generalized Tree Alignment -------------------------
+
+\newglossaryentry{frage-generalized-difference}{
+    name={Was unterscheidet das verallgemeinerte Baumalignment vom normalen?},
+    description={Der Baum ist nicht gegeben, sondern wird mit optimiert.},
+    type=frage
+}
+
+\newglossaryentry{frage-generalized-naive}{
+    name={Wie könnte man das verallgemeinerte Baumalignment naiv lösen, und warum geht das nicht?},
+    description={Sankoff für alle Baumtopologien ausführen; es gibt aber exponentiell viele Topologien in $k$.},
+    type=frage
+}
+
+\newglossaryentry{frage-generalized-steiner}{
+    name={Als welches Graphproblem lässt sich das verallgemeinerte Baumalignment formulieren?},
+    description={Als Steinerbaum-Problem im Sequenzraum (Knoten = alle Sequenzen, Gewichte = Edit-Distanzen).},
+    type=frage
+}
+
+\newglossaryentry{frage-figure83}{
+    name={Welchen Steinerbaum zeigt Abbildung 8.3 für $\mathtt{AA}$, $\mathtt{CA}$, $\mathtt{AT}$, $\mathtt{GC}$?},
+    description={Einen Baum mit dem zusätzlichen Steinerknoten $\mathtt{AC}$ und Gesamtkosten 4.},
+    type=frage
+}
+
+\newglossaryentry{frage-generalized-practice}{
+    name={Wie erfolgreich sind Verfahren für das verallgemeinerte Baumalignment in der Praxis?},
+    description={Nur sehr begrenzt; der Ansatz ist elegant, aber praktisch nicht machbar.},
+    type=frage
+}
+
+% --- 8.4 Progressive Alignment ------------------------------
+
+\newglossaryentry{frage-progressive-simplest}{
+    name={Wie funktioniert progressives Alignment in der einfachsten Version?},
+    description={$s_1$ und $s_2$ alignieren, dann $s_3$ hinzufügen, dann $s_4$ usw.},
+    type=frage
+}
+
+\newglossaryentry{frage-progressive-order}{
+    name={In welcher Reihenfolge fügt man beim progressiven Alignment meist Sequenzen hinzu?},
+    description={Die ähnlichsten zuerst, damit man mit einem gut gestützten, fehlerfreien Alignment beginnt.},
+    type=frage
+}
+
+\newglossaryentry{frage-progressive-vs-tree}{
+    name={Was unterscheidet progressives Alignment entlang eines Leitbaums vom Baumalignment?},
+    description={Es optimiert keine globale Zielfunktion, sondern weist den inneren Knoten gierig bottom-up multiple Alignments zu.},
+    type=frage
+}
+
+\newglossaryentry{frage-progressive-advantages}{
+    name={Welche Vorteile hat progressives Alignment?},
+    description={Effizient ($O(n^2 k^2)$); frühe Schritte alignieren ähnliche Sequenzen mit wenigen Fehlern; familienspezifische Motive werden früh erkannt.},
+    type=frage
+}
+
+\newglossaryentry{frage-progressive-time}{
+    name={Welche Laufzeit haben die meisten progressiven Verfahren?},
+    description={Quadratisch: $O(n^2 k^2)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-progressive-disadv-errors}{
+    name={Was ist der erste Nachteil progressiven Alignments?},
+    description={Frühe Fehler können nicht mehr korrigiert werden, auch wenn spätere Sequenzen es nahelegen (\quotedblbase{}once a gap, always a gap\textquotedblleft{}).},
+    type=frage
+}
+
+\newglossaryentry{frage-progressive-disadv-objective}{
+    name={Was ist der zweite Nachteil progressiven Alignments?},
+    description={Es gibt keine globale Zielfunktion; die Qualität des Ergebnisses ist daher schwer zu bewerten.},
+    type=frage
+}
+
+\newglossaryentry{frage-progressive-disadv-tree}{
+    name={Was ist der dritte Nachteil progressiven Alignments?},
+    description={Es braucht vorab einen Leitbaum, und Fehler darin wirken sich stark aus; Henne-Ei-Problem, da MSAs oft zur Baumberechnung dienen.},
+    type=frage
+}
+
+\newglossaryentry{frage-figure85}{
+    name={Was zeigt Abbildung 8.5 (\texttt{A-CG}/\texttt{ACG-} gegen \texttt{ATTG})?},
+    description={Bottom-up lässt sich lokal nicht entscheiden, welche Variante richtig ist; erst der Rest des Baums zeigt, dass die zweite wahrscheinlich stimmt.},
+    type=frage
+}
+
+% --- 8.4.1 Aligning Two Alignments --------------------------
+
+\newglossaryentry{frage-align-alignments-why}{
+    name={Warum muss man beim progressiven Alignment zwei Alignments alignieren können?},
+    description={Weil an inneren Knoten des Leitbaums zwei Teilalignments (oder Sequenz und Alignment) zusammengeführt werden.},
+    type=frage
+}
+
+\newglossaryentry{frage-align-alignments-how}{
+    name={Wie aligniert man zwei Alignments?},
+    description={Wie zwei Sequenzen per DP, nur sind die Einheiten Alignmentspalten, bewertet mit einem Spalten-gegen-Spalten-Score.},
+    type=frage
+}
+
+\newglossaryentry{frage-column-cost-example}{
+    name={Was kostet das Alignieren der Spalten $(\mathtt{A}, \mathtt{G}, \mathtt{T}, -)$ und $(\mathtt{A}, \mathtt{G})$ bei Einheitskosten?},
+    description={$0 + 1 + 1 + 0 + 1 + 1 + 1 + 1 = 6$ (Summe über alle 8 Zeichenpaare).},
+    type=frage
+}
+
+\newglossaryentry{frage-align-alignments-time}{
+    name={Welche Laufzeit hat das Alignieren zweier Alignments, und warum?},
+    description={$O(n_A n_B k_A k_B)$: $n_A n_B$ Zellen, und jede Spaltenbewertung summiert über $k_A k_B$ Paare.},
+    type=frage
+}
+
+\newglossaryentry{frage-align-alignments-faster}{
+    name={Wie beschleunigt man das Alignieren zweier Alignments auf $O(n_A n_B)$?},
+    description={Bei konstantem Alphabet Spalten als Zählvektoren speichern; dann ist der Spaltenscore $\sum_{c,c'} a_c b_{c'} \mathrm{cost}(c,c')$ in konstanter Zeit.},
+    type=frage
+}
+
+\newglossaryentry{frage-align-alignments-affine}{
+    name={Was ist das Problem mit affinen Gapkosten beim Alignieren zweier Alignments?},
+    description={Die exakte Behandlung ist NP-schwer (Kececioglu und Starrett); man nutzt Heuristiken.},
+    type=frage
+}
+
+% --- 8.5 Software -------------------------------------------
+
+\newglossaryentry{frage-clustal-versions}{
+    name={Welche Versionen von Clustal gibt es?},
+    description={Clustal V, Clustal W, Clustal X (mit X-Windows-Oberfläche) und Clustal $\Omega$.},
+    type=frage
+}
+
+\newglossaryentry{frage-clustal-steps}{
+    name={Welche drei Schritte führt Clustal aus?},
+    description={(1) Alle paarweisen optimalen Alignmentscores $s(s_i, s_j)$, (2) Leitbaum per Neighbor Joining, (3) progressives Alignment entlang des Baums.},
+    type=frage
+}
+
+\newglossaryentry{frage-clustal-success}{
+    name={Warum ist Clustal $\Omega$ so erfolgreich?},
+    description={Viel Expertenwissen (passende Scorematrizen, affine Gaps), daher schnell und oft besser als rein theoretisch optimierte Alignments, plus einfache Bedienung.},
+    type=frage
+}
+
+\newglossaryentry{frage-tcoffee-steps}{
+    name={Welche drei Phasen hat T-COFFEE?},
+    description={(1) Primäre Bibliothek von Alignments, (2) positionsspezifische Bibliothek mit Gewichten für Positionspaare, (3) progressive Heuristik statt Maximum-Weight-Alignment.},
+    type=frage
+}
+
+\newglossaryentry{frage-tcoffee-primary-content}{
+    name={Was kann die primäre Bibliothek von T-COFFEE enthalten?},
+    description={Beliebige, auch widersprüchliche Alignments: optimale globale/lokale, suboptimale lokale, heuristische MSAs, mit verschiedenen Scorings; standardmäßig von Clustal W.},
+    type=frage
+}
+
+\newglossaryentry{frage-tcoffee-weight}{
+    name={Was bedeutet das Gewicht eines Positionspaars in der erweiterten Bibliothek von T-COFFEE?},
+    description={Wie viele Alignments der primären Bibliothek diese Paarung stützen.},
+    type=frage
+}
+
+\newglossaryentry{frage-tcoffee-no-matrix}{
+    name={Welchen Vorteil hat es, dass T-COFFEE in Phase 2 keine Substitutionsmatrix nutzt?},
+    description={Die verschiedenen Scoring-Schemata der primären Bibliothek behalten ihren Einfluss auf das Ergebnis.},
+    type=frage
+}
+
+\newglossaryentry{frage-tcoffee-heuristic}{
+    name={Warum berechnet T-COFFEE nicht direkt ein Maximum-Weight-Alignment?},
+    description={Das ist rechnerisch schwer; daher eine progressive Heuristik.},
+    type=frage
+}
+
+\newglossaryentry{frage-muscle-name}{
+    name={Wofür steht MUSCLE?},
+    description={Multiple Sequence Comparison by Log-Expectation.},
+    type=frage
+}
+
+\newglossaryentry{frage-muscle-stages}{
+    name={Welche drei Stufen hat MUSCLE?},
+    description={Draft progressive, Improved progressive, Refinement; nach jeder Stufe liegt ein MSA vor.},
+    type=frage
+}
+
+\newglossaryentry{frage-muscle-stage1}{
+    name={Was passiert in MUSCLE Stufe 1?},
+    description={Ähnlichkeiten per $k$-mer-Zählung oder Fractional Identity, Distanzmatrix $D_1$, Baum $T_1$ per UPGMA oder NJ, progressives Alignment $MSA_1$.},
+    type=frage
+}
+
+\newglossaryentry{frage-muscle-stage2}{
+    name={Was passiert in MUSCLE Stufe 2?},
+    description={Kimura-Distanzen aus $MSA_1$, neuer Baum $T_2$ per UPGMA, Vergleich mit $T_1$; nur geänderte Teilbäume werden neu aligniert ($MSA_2$). Kann iteriert werden.},
+    type=frage
+}
+
+\newglossaryentry{frage-muscle-stage2-why}{
+    name={Warum berechnet MUSCLE in Stufe 2 einen neuen Baum?},
+    description={Die $k$-mer-Distanz aus Stufe 1 ist ungenau und liefert einen suboptimalen Baum; die Kimura-Distanz ist genauer, braucht aber ein Alignment.},
+    type=frage
+}
+
+\newglossaryentry{frage-muscle-stage2-stop}{
+    name={Wann stoppt die Iteration in MUSCLE Stufe 2?},
+    description={Wenn die Anzahl geänderter Knoten zwischen den Bäumen nicht mehr sinkt (Konvergenz).},
+    type=frage
+}
+
+\newglossaryentry{frage-muscle-stage3}{
+    name={Was passiert in MUSCLE Stufe 3?},
+    description={Eine Kante von $T_2$ löschen (Bipartition), beide Teilalignments extrahieren (reine Gap-Spalten weg), gegeneinander neu alignieren, übernehmen, wenn der SP-Score steigt; bis zur Konvergenz.},
+    type=frage
+}
+
+\newglossaryentry{frage-muscle-stage3-order}{
+    name={In welcher Reihenfolge besucht MUSCLE in Stufe 3 die Kanten, und welchen Effekt hat das?},
+    description={Nach abnehmendem Abstand von der Wurzel: zuerst einzelne Sequenzen, dann eng verwandte Gruppen neu alignieren.},
+    type=frage
+}
+
+
+% ============================================================
+% Kapitel 9: Genome Assembly
+% ============================================================
+
+\newglossaryentry{frage-assembly-why-important}{
+    name={Warum bleibt Genomassemblierung wichtig?},
+    description={Solange man Chromosomen nicht in einem Stück von Telomer zu Telomer sequenzieren kann, muss man sie aus Reads zusammensetzen.},
+    type=frage
+}
+
+\newglossaryentry{frage-assembly-informal-problem}{
+    name={Was ist das Problem an der informellen Definition der Genomassemblierung?},
+    description={Sie ist unterbestimmt: Es ist nicht gesagt, wie genau das Genom mit den Reads zusammenhängt und welche Eigenschaften es haben soll.},
+    type=frage
+}
+
+\newglossaryentry{frage-scs-unrealistic}{
+    name={Warum ist die Shortest-Common-Superstring-Version unrealistisch?},
+    description={Reads sind nicht fehlerfrei, und manche Genomregionen sind gar nicht abgedeckt, sodass Lücken entstehen.},
+    type=frage
+}
+
+\newglossaryentry{frage-scs-complexity}{
+    name={Wie schwer ist das Shortest-Common-Superstring-Problem?},
+    description={NP-schwer (Maier und Storer, 1977); robustere Varianten sind noch schwerer. Daher Heuristiken.},
+    type=frage
+}
+
+\newglossaryentry{frage-assembly-two-approaches}{
+    name={Welche zwei wichtigsten heuristischen Assembly-Ansätze behandelt das Skript?},
+    description={Overlap-Layout-Consensus (OLC) und Assembly mit de-Bruijn-Graphen.},
+    type=frage
+}
+
+\newglossaryentry{frage-olc-reverse}{
+    name={Warum vergleicht man in der Overlap-Phase auch $s_i$ mit $\overleftarrow{s_j}$?},
+    description={Man sieht einem Read nicht an, von welchem DNA-Strang er stammt; beide Orientierungen müssen getestet werden.},
+    type=frage
+}
+
+\newglossaryentry{frage-olc-overlap-method}{
+    name={Mit welchem Alignment berechnet man in OLC die Overlaps?},
+    description={Mit Free-End-Gap-Alignment, meist mit einem Filter, sodass nur substantielle Overlaps mit hohem Score bleiben.},
+    type=frage
+}
+
+\newglossaryentry{frage-overlap-graph-vertices}{
+    name={Welche Knoten und Kanten hat der Overlap-Graph?},
+    description={Pro Read zwei Knoten ($s^t$, $s^h$) mit gerichteter Read-Kante (Gewicht $l(s)$); pro Overlap eine ungerichtete Kante zwischen den Read-Enden (Gewicht $-\mathrm{ovl}(o)$).},
+    type=frage
+}
+
+\newglossaryentry{frage-layout-contigs}{
+    name={Wie erhält man in der Layout-Phase die Contigs?},
+    description={Durch Extraktion disjunkter langer Pfade aus dem Overlap-Graphen, oft mit einer Spannbaum-Heuristik.},
+    type=frage
+}
+
+\newglossaryentry{frage-consensus-how}{
+    name={Wie berechnet man in der Consensus-Phase die Contig-Sequenz?},
+    description={Meist durch ein multiples Alignment der Reads entlang des Contig-Pfads.},
+    type=frage
+}
+
+\newglossaryentry{frage-mate-pairs-use}{
+    name={Wie nutzt man Mate Pairs bzw. Paired-End-Reads beim Assembly?},
+    description={Als zusätzliche Kanten im Overlap-Graphen oder als Heuristik zur Fehlerkorrektur in der Nachbearbeitung.},
+    type=frage
+}
+
+\newglossaryentry{frage-olc-time}{
+    name={Welche Laufzeit und welchen Platz hat die Overlap-Phase für $k$ Reads der Länge $\le n$?},
+    description={$O(k^2 n^2)$ Zeit und $O(k^2 + n)$ Platz: $O(k^2)$ Free-End-Gap-Alignments mit je $O(n^2)$ Zeit und $O(n)$ Platz.},
+    type=frage
+}
+
+\newglossaryentry{frage-olc-memory-problem}{
+    name={Warum ist OLC für große (z.\,B. eukaryotische) Datensätze schwierig?},
+    description={Der Overlap-Graph muss komplett im Speicher liegen: zwei Knoten pro Read und potenziell quadratisch viele Kanten.},
+    type=frage
+}
+
+\newglossaryentry{frage-dbg-motivation}{
+    name={Warum wurde Assembly mit de-Bruijn-Graphen entwickelt?},
+    description={Next-Generation-Sequencing lieferte Hunderte Millionen bis Milliarden kurze Reads, für die der Overlap-Graph zu viel Speicher brauchte.},
+    type=frage
+}
+
+\newglossaryentry{frage-dbg-memory}{
+    name={Welchen Vorteil hat de-Bruijn-Assembly beim Speicher?},
+    description={Der Speicherbedarf hängt nicht von der Datengröße (Anzahl Reads) ab, sondern von der Anzahl verschiedener $k$-mere.},
+    type=frage
+}
+
+\newglossaryentry{frage-dbg-reverse}{
+    name={Warum nimmt man bei de-Bruijn-Assembly auch die $k$-mere der Revers-Komplemente auf?},
+    description={Weil unbekannt ist, von welchem DNA-Strang ein Read stammt.},
+    type=frage
+}
+
+\newglossaryentry{frage-dbg-cleaning}{
+    name={Wie wird der de-Bruijn-Graph vor der Contig-Ausgabe bereinigt?},
+    description={Schlecht abgedeckte Bereiche werden entfernt und kleine Bubbles (oft Sequenzierfehler) flachgedrückt.},
+    type=frage
+}
+
+\newglossaryentry{frage-dbg-contigs}{
+    name={Was wird bei de-Bruijn-Assembly als Contig ausgegeben?},
+    description={Lange nicht-verzweigende Pfade.},
+    type=frage
+}
+
+\newglossaryentry{frage-hybrid-motivation}{
+    name={Warum entstand hybride Assembly?},
+    description={Mit Long-Read-Sequenzierung (PacBio, ONT) gibt es oft zwei Datensätze: viele genaue Short Reads und weniger Long Reads, die beim Layout helfen.},
+    type=frage
+}
+
+\newglossaryentry{frage-hybrid-strategies}{
+    name={Welche drei hybriden Strategien gibt es?},
+    description={Gap Filling (Short-Read-Contigs mit Long Reads verbinden), Long Reads mit Short Reads korrigieren und per OLC assemblieren, Long Reads assemblieren und das Genom mit Short Reads korrigieren.},
+    type=frage
+}
+
+\newglossaryentry{frage-long-reads-haplotypes}{
+    name={Wofür werden sehr lange Reads zunehmend genutzt?},
+    description={Um die beiden Haplotypen eines diploiden Genoms getrennt zu assemblieren, z.\,B. für Populationsgenomik und Krankheitsassoziationen.},
+    type=frage
+}
+
+
+% ============================================================
+% Kapitel 10: Suffix Trees
+% ============================================================
+
+% --- 10.1 Motivation ----------------------------------------
+
+\newglossaryentry{frage-why-indexing}{
+    name={Warum lohnt sich Indizierung bei biologischen Sequenzdatenbanken?},
+    description={Die Datenbanken wachsen schnell, aber vorhandene Daten ändern sich kaum; ein Index kann einmal gebaut und oft genutzt werden.},
+    type=frage
+}
+
+\newglossaryentry{frage-pattern-index-cost}{
+    name={Was kostet eine Anfrage beim Pattern-Index-Ansatz mindestens?},
+    description={$\Theta(m + N)$, auch ohne Treffer, weil die ganze Datenbank durchsucht wird; immer noch viel schneller als $O(mN)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-text-index-cost}{
+    name={Was kostet eine Anfrage beim Text-Index-Ansatz ohne Treffer?},
+    description={Nur $\Theta(m)$, nach einer Vorverarbeitung in $O(N)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-index-k-queries}{
+    name={Was kosten $k$ Anfragen beim Pattern- bzw. Text-Index?},
+    description={Pattern-Index: $O(k(m + N))$. Text-Index: $O(N + km)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-text-index-when}{
+    name={Wann lohnt sich ein Text-Index?},
+    description={Sobald die Anzahl $k$ der Anfragen auf derselben Datenbank groß genug ist; Indizierung ist zwar linear, hat aber einen hohen konstanten Faktor.},
+    type=frage
+}
+
+\newglossaryentry{frage-blast-index-type}{
+    name={Ist BLAST ein Pattern- oder ein Text-Index-Verfahren?},
+    description={Ein Pattern-Index-Verfahren.},
+    type=frage
+}
+
+\newglossaryentry{frage-st-both}{
+    name={Kann der Suffixbaum als Pattern- oder als Text-Index dienen?},
+    description={Als beides.},
+    type=frage
+}
+
+% --- 10.2 Informal Introduction -----------------------------
+
+\newglossaryentry{frage-why-not-all-substrings}{
+    name={Warum speichert man nicht einfach alle Teilwörter von $s$?},
+    description={Es gibt $O(n^2)$ verschiedene Teilwörter; das braucht zu viel Speicher.},
+    type=frage
+}
+
+\newglossaryentry{frage-observation43}{
+    name={Welche Beobachtung macht einen Suffixindex möglich?},
+    description={Jedes Teilwort von $s$ ist Präfix eines Suffixes, und es gibt nur $n$ Suffixe.},
+    type=frage
+}
+
+\newglossaryentry{frage-suffix-list-size}{
+    name={Wie groß ist die Liste aller Suffixe insgesamt?},
+    description={$n + 1$ Elemente, aber Gesamtlänge $\Theta(n^2)$, da $n/2$ Suffixe Länge $\ge n/2$ haben.},
+    type=frage
+}
+
+\newglossaryentry{frage-st-central-idea}{
+    name={Was ist die zentrale Idee des Suffixbaums?},
+    description={Gemeinsame Präfixe von Suffixen zusammenfassen, indem man die Suffixe lexikographisch sortiert; das ergibt eine Baumstruktur.},
+    type=frage
+}
+
+\newglossaryentry{frage-sentinel-why}{
+    name={Warum hängt man einen Sentinel $\$$ an?},
+    description={Damit kein Suffix Präfix eines anderen ist; dann endet jedes Suffix in einem eigenen Blatt (Bijektion Suffixe zu Blättern).},
+    type=frage
+}
+
+\newglossaryentry{frage-without-sentinel}{
+    name={Wo enden Suffixe im Suffixbaum ohne Sentinel?},
+    description={Geschachtelte Suffixe enden mitten auf einer Kante oder in einem inneren Knoten statt in einem Blatt.},
+    type=frage
+}
+
+\newglossaryentry{frage-suffixes-cabca}{
+    name={Welche Suffixe hat $\mathtt{cabca\$}$?},
+    description={$\$$, $\mathtt{a\$}$, $\mathtt{ca\$}$, $\mathtt{bca\$}$, $\mathtt{abca\$}$, $\mathtt{cabca\$}$.},
+    type=frage
+}
+
+\newglossaryentry{frage-st-properties}{
+    name={Welche Eigenschaften hat der Suffixbaum von $s\$$?},
+    description={Bijektion zwischen Suffixen und Blättern; jeder innere Knoten hat $\ge 2$ Kinder; ausgehende Kanten beginnen mit verschiedenen Zeichen; Kanten tragen Teilwörter von $s\$$.},
+    type=frage
+}
+
+\newglossaryentry{frage-st-find-substring}{
+    name={Wie findet man ein Teilwort $s'$ im Suffixbaum?},
+    description={Von der Wurzel $|s'|$ Zeichen entlang eines Pfads lesen; der Pfad kann mitten auf einer Kante enden.},
+    type=frage
+}
+
+% --- 10.3 Formal Introduction -------------------------------
+
+\newglossaryentry{frage-trie-vs-sigmaplus}{
+    name={Was unterscheidet einen $\Sigma$-Baum (Trie) von einem $\Sigma^+$-Baum?},
+    description={Im Trie trägt jede Kante genau ein Zeichen, im $\Sigma^+$-Baum einen nichtleeren String.},
+    type=frage
+}
+
+\newglossaryentry{frage-compact-meaning}{
+    name={Was heißt, ein $\Sigma^+$-Baum ist kompakt?},
+    description={Kein Knoten außer evtl. der Wurzel hat genau ein Kind.},
+    type=frage
+}
+
+\newglossaryentry{frage-depth-vs-stringdepth}{
+    name={Was ist der Unterschied zwischen Tiefe und Stringtiefe eines Knotens?},
+    description={Die Tiefe zählt Kanten, die Stringtiefe Zeichen; im Trie sind sie gleich, sonst gilt $\mathrm{stringdepth}(v) \ge \mathrm{depth}(v)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-st-formal}{
+    name={Wie ist der Suffixbaum formal definiert?},
+    description={Als der kompakte $\Sigma^+$-Baum $T$ mit $\mathrm{words}(T)$ = Menge aller Teilwörter von $s$.},
+    type=frage
+}
+
+\newglossaryentry{frage-gst-vs-many}{
+    name={Warum nimmt man einen großen generalisierten Suffixbaum statt $k$ einzelner Suffixbäume?},
+    description={Der große Baum enthält die Teilwörter aller Strings gemeinsam und erlaubt Vergleiche; die Sammlung einzelner Bäume ist dafür meist nutzlos.},
+    type=frage
+}
+
+\newglossaryentry{frage-gst-separators}{
+    name={Warum braucht man im generalisierten Suffixbaum eindeutige Trennzeichen $\$_1, \ldots, \$_k$?},
+    description={Sonst entstehen künstliche Teilwörter über die Grenzen: $\mathtt{ab}$ und $\mathtt{ba}$ ergäben $\mathtt{abba}$ mit $\mathtt{bb}$.},
+    type=frage
+}
+
+\newglossaryentry{frage-gst-two}{
+    name={Welchen String indiziert der generalisierte Suffixbaum zweier Strings $s$ und $t$?},
+    description={$s\#t\$$.},
+    type=frage
+}
+
+% --- 10.4 Space requirements --------------------------------
+
+\newglossaryentry{frage-trie-size}{
+    name={Wie viele Knoten hat ein Suffix-Trie?},
+    description={Im Allgemeinen $O(n^2)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-lemma45-proof}{
+    name={Wie beweist man, dass ein Suffixbaum höchstens $n - 1$ innere Knoten hat?},
+    description={$E = L + I - 1$ (jeder Knoten außer der Wurzel hat eine Eingangskante) und $E \ge 2I$ (innere Knoten verzweigen), also $I \le L - 1 \le n - 1$.},
+    type=frage
+}
+
+\newglossaryentry{frage-st-edges}{
+    name={Wie viele Kanten hat ein Suffixbaum höchstens?},
+    description={$2n - 2$, denn $E = L + I - 1$.},
+    type=frage
+}
+
+\newglossaryentry{frage-st-label-problem}{
+    name={Warum kann man die Kantenbeschriftungen nicht explizit speichern?},
+    description={Ihre Gesamtlänge kann $O(n^2)$ sein.},
+    type=frage
+}
+
+\newglossaryentry{frage-st-linear-space}{
+    name={Warum braucht ein Suffixbaum trotzdem nur $O(n)$ Platz?},
+    description={Linear viele Knoten und Kanten, und jede Kante speichert nur zwei Zahlen (Start- und Endposition in $s$).},
+    type=frage
+}
+
+\newglossaryentry{frage-gst-space}{
+    name={Wie viel Platz braucht der generalisierte Suffixbaum von $s_1, \ldots, s_k$?},
+    description={$O(\sum_{i=1}^{k} |s_i|)$.},
+    type=frage
+}
+
+% --- 10.5 WOTD ----------------------------------------------
+
+\newglossaryentry{frage-linear-constructions}{
+    name={Welche Linearzeit-Konstruktionen für Suffixbäume gibt es?},
+    description={Weiner (1973), McCreight (1976), Ukkonen (1995), Farach (1997).},
+    type=frage
+}
+
+\newglossaryentry{frage-wotd-why}{
+    name={Warum behandelt das Skript WOTD statt eines Linearzeitverfahrens?},
+    description={WOTD ist einfach zu erklären und in der Praxis schnell, obwohl der Worst Case quadratisch ist.},
+    type=frage
+}
+
+\newglossaryentry{frage-wotd-start}{
+    name={Womit startet WOTD?},
+    description={Mit der Wurzel und der Menge aller nichtleeren Suffixe von $s\$$ als verbleibende Suffixe.},
+    type=frage
+}
+
+\newglossaryentry{frage-wotd-step1}{
+    name={Was macht WOTD als Erstes an einem Knoten $\mathrm{node}(u)$?},
+    description={Die verbleibenden Suffixe nach ihrem ersten Zeichen in $c$-Gruppen einteilen.},
+    type=frage
+}
+
+\newglossaryentry{frage-wotd-singleton}{
+    name={Was macht WOTD mit einer $c$-Gruppe aus genau einem String $w$?},
+    description={Eine Blattkante mit Beschriftung $cw$.},
+    type=frage
+}
+
+\newglossaryentry{frage-wotd-group}{
+    name={Was macht WOTD mit einer $c$-Gruppe aus mindestens zwei Strings?},
+    description={Eine Kante $cv$ zu einem Verzweigungsknoten $\mathrm{node}(ucv)$, wobei $v$ das lcp der Gruppe ist (evtl. $\varepsilon$); dessen verbleibende Suffixe sind $\{w \mid vw \in \text{Gruppe}\}$.},
+    type=frage
+}
+
+\newglossaryentry{frage-wotd-example-root}{
+    name={Welche Gruppen bildet WOTD an der Wurzel für $\mathtt{abbabbab\$}$?},
+    description={Die $\$$-Gruppe (Blatt), die $\mathtt{a}$-Gruppe (lcp $\mathtt{b}$, Kante $\mathtt{ab}$) und die $\mathtt{b}$-Gruppe (lcp $\varepsilon$, Kante $\mathtt{b}$, fünf verbleibende Suffixe).},
+    type=frage
+}
+
+\newglossaryentry{frage-wotd-worst}{
+    name={Welche Worst-Case-Laufzeit hat WOTD, und für welches Beispiel?},
+    description={$O(n^2)$ für $s = a^n$: Auf Tiefe $i$ werden $n - i$ Suffixe betrachtet, $\sum_{j=1}^{n} j = n(n+1)/2$.},
+    type=frage
+}
+
+\newglossaryentry{frage-wotd-average}{
+    name={Welche erwartete Laufzeit hat WOTD, und warum?},
+    description={$O(n \log_\sigma n)$: Die tiefsten Verzweigungsknoten liegen im Mittel auf Tiefe $O(\log_\sigma n)$, und Blattkanten-Suffixe werden nicht mehr gelesen.},
+    type=frage
+}
+
+\newglossaryentry{frage-wotd-parallel}{
+    name={Warum lässt sich WOTD gut parallelisieren?},
+    description={Die Teilbäume werden unabhängig voneinander gebaut.},
+    type=frage
+}
+
+\newglossaryentry{frage-wotd-cache}{
+    name={Warum hat WOTD gute Cache-Lokalität?},
+    description={Ein Teilbaum hängt nur von seiner kleinen Menge verbleibender Suffixe ab (write-only), die oft in den Cache passt.},
+    type=frage
+}
+
+\newglossaryentry{frage-wotd-lazy}{
+    name={Warum eignet sich WOTD für lazy Konstruktion?},
+    description={Pfade werden top-down in der Reihenfolge gebaut, in der man sie durchsucht; ein Teilbaum entsteht erst beim ersten Besuch.},
+    type=frage
+}
+
+
+% ============================================================
+% Kapitel 11: Suffix Tree Applications
+% ============================================================
+
+% --- 11.1 Exact String Matching -----------------------------
+
+\newglossaryentry{frage-esm-variants}{
+    name={Welche drei Varianten des exakten String Matchings unterscheidet das Skript?},
+    description={Entscheiden, ob $p$ in $s$ vorkommt; Vorkommen zählen; alle Startpositionen auflisten.},
+    type=frage
+}
+
+\newglossaryentry{frage-esm-decide}{
+    name={Wie entscheidet man mit dem Suffixbaum, ob $p$ in $s$ vorkommt, und wie lange dauert das?},
+    description={$p$ von der Wurzel aus lesen; gelingt das, ist $p$ Teilwort. $O(|p|)$ bei konstantem Alphabet, unabhängig von $|s|$.},
+    type=frage
+}
+
+\newglossaryentry{frage-esm-count-naive}{
+    name={Warum zählt man Vorkommen nicht einfach durch Zählen der Blätter unter $p$?},
+    description={Das dauert proportional zur Anzahl der Blätter, nicht $O(|p|)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-esm-count}{
+    name={Wie zählt man Vorkommen von $p$ in $O(|p|)$?},
+    description={Vorab bottom-up jeden Knoten mit der Anzahl seiner Blätter annotieren; dann am Knoten direkt unter (oder an) der Position von $p$ ablesen.},
+    type=frage
+}
+
+\newglossaryentry{frage-esm-list}{
+    name={Wie listet man alle $z$ Vorkommen von $p$, und wie lange dauert das?},
+    description={Position von $p$ in $O(|p|)$ finden, dann die $z$ Blätter darunter mit ihren Startpositionen ausgeben: $O(|p| + z)$, optimal.},
+    type=frage
+}
+
+\newglossaryentry{frage-example50-aba}{
+    name={Kommt $p = \mathtt{aba}$ in $s = \mathtt{abbab}$ vor (Beispiel 50)?},
+    description={Nein: Nach $\mathtt{ab}$ erreicht man $\mathrm{node}(\mathtt{ab})$, aber es gibt keine $\mathtt{a}$-Kante.},
+    type=frage
+}
+
+\newglossaryentry{frage-example50-b}{
+    name={Wo kommt $p = \mathtt{b}$ in $s = \mathtt{abbab}$ vor (Beispiel 50)?},
+    description={An den Positionen 2, 3 und 5 (Blätter unter $\mathrm{node}(\mathtt{b})$).},
+    type=frage
+}
+
+\newglossaryentry{frage-esm-alphabet}{
+    name={Welche Datenstrukturen gibt es für die ausgehenden Kanten, wenn das Alphabet nicht konstant ist?},
+    description={Liste: Platz wie Grad, $O(\sigma)$ Zeit. Binärer Suchbaum: gleicher Platz, $O(\log \sigma)$ Zeit. Array: $O(1)$ Zeit, aber $\Theta(\sigma)$ Platz.},
+    type=frage
+}
+
+\newglossaryentry{frage-longest-prefix-use}{
+    name={Wofür braucht man die Suche nach dem längsten passenden Präfix?},
+    description={Für weitergehende Vergleichsmodelle wie die Maximal-Matches-Distanz oder Matching Statistics.},
+    type=frage
+}
+
+% --- 11.2 Minimum Unique Substrings -------------------------
+
+\newglossaryentry{frage-mus-application}{
+    name={Wofür sind minimale eindeutige Teilwörter nützlich?},
+    description={Zum Beispiel für das Design von DNA-Primern.},
+    type=frage
+}
+
+\newglossaryentry{frage-mus-property-repeat}{
+    name={Wo endet im Suffixbaum ein Teilwort, das mindestens zweimal vorkommt?},
+    description={Auf einem Pfad, der in einer Kante zu einem Verzweigungsknoten endet (oder in diesem Knoten).},
+    type=frage
+}
+
+\newglossaryentry{frage-mus-property-unique}{
+    name={Wo endet im Suffixbaum ein Teilwort, das genau einmal vorkommt?},
+    description={Innerhalb einer Blattkante.},
+    type=frage
+}
+
+\newglossaryentry{frage-mus-candidates}{
+    name={Welche Kandidaten betrachtet der Algorithmus für minimale eindeutige Teilwörter?},
+    description={Für jede Blattkante unter $\mathrm{node}(w)$ mit erstem Zeichen $a$ den String $wa$: $w$ kommt mehrfach vor, $wa$ nur einmal.},
+    type=frage
+}
+
+\newglossaryentry{frage-mus-sentinel}{
+    name={Warum schließt man $\$$ bei minimalen eindeutigen Teilwörtern aus?},
+    description={$\$$ ist trivialerweise ein minimales eindeutiges Teilwort.},
+    type=frage
+}
+
+\newglossaryentry{frage-example52}{
+    name={Welche minimalen eindeutigen Teilwörter hat $\mathtt{ABABB}$?},
+    description={$\mathtt{BA}$ und $\mathtt{BB}$ (Kandidaten waren $\mathtt{ABA}$, $\mathtt{ABB}$, $\mathtt{BA}$, $\mathtt{BB}$).},
+    type=frage
+}
+
+\newglossaryentry{frage-mus-time}{
+    name={Welche Laufzeit hat der Algorithmus für minimale eindeutige Teilwörter, und warum?},
+    description={Linear: Suffixbaum in Linearzeit, jeder Knoten und jede Kante wird einmal besucht, und der Längenfilter ist linear.},
+    type=frage
+}
+
+% --- 11.3 Maximal Repeat-Pairs ------------------------------
+
+\newglossaryentry{frage-repeat-overlap}{
+    name={Dürfen sich die beiden Instanzen eines Repeat-Paars überlappen?},
+    description={Ja.},
+    type=frage
+}
+
+\newglossaryentry{frage-why-maximal-repeats}{
+    name={Warum betrachtet man maximale Repeat-Paare?},
+    description={Kürzere Repeat-Paare sind oft in längeren enthalten; maximale entfernen diese Redundanz, und alle anderen lassen sich daraus ableiten.},
+    type=frage
+}
+
+\newglossaryentry{frage-example54}{
+    name={Welche Repeat-Paare in $\mathtt{agagctcgagc}$ (Beispiel 54) sind maximal?},
+    description={$((2,5),(8,11))$ = $\mathtt{gagc}$, $((1,2),(3,4))$ = $\mathtt{ag}$ und $((1,2),(10,11))$ = $\mathtt{ag}$.},
+    type=frage
+}
+
+\newglossaryentry{frage-max-repeats-phases}{
+    name={Aus welchen zwei Phasen besteht der Algorithmus für maximale Repeat-Paare?},
+    description={(1) Blätter annotieren (Startposition und Linkszeichen). (2) Bottom-up Repeat-Paare berichten und gleichzeitig die inneren Knoten annotieren.},
+    type=frage
+}
+
+\newglossaryentry{frage-max-repeats-root}{
+    name={Warum ignoriert der Algorithmus Blattkanten direkt an der Wurzel?},
+    description={Die Wurzel entspricht Repeats der Länge 0, die nicht interessieren.},
+    type=frage
+}
+
+\newglossaryentry{frage-max-repeats-report}{
+    name={Welche Paare berichtet der Algorithmus an einem Knoten $v$ beim Verarbeiten des Kindes $w$?},
+    description={$((i, i+q-1), (j, j+q-1))$ mit $q = \mathrm{stringdepth}(v)$, $i \in A(v, \sigma)$, $j \in A(w, \sigma')$ und $\sigma \ne \sigma'$.},
+    type=frage
+}
+
+\newglossaryentry{frage-max-repeats-left}{
+    name={Wie garantiert der Algorithmus Linksmaximalität?},
+    description={Es werden nur Positionen mit verschiedenen Linkszeichen kombiniert ($\sigma \ne \sigma'$).},
+    type=frage
+}
+
+\newglossaryentry{frage-max-repeats-right}{
+    name={Wie garantiert der Algorithmus Rechtsmaximalität?},
+    description={Kombiniert werden nur Positionen aus verschiedenen Kindern von $v$; deren Kanten beginnen mit verschiedenen Zeichen, also unterscheiden sich die Zeichen rechts von $\mathrm{string}(v)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-max-repeats-merge}{
+    name={Was passiert nach dem Berichten mit den Annotationen von $v$ und $w$?},
+    description={Sie werden vereinigt: $A(v,c) \cup A(w,c)$ für jedes Zeichen $c$.},
+    type=frage
+}
+
+\newglossaryentry{frage-example57}{
+    name={Welches Repeat-Paar wird in Beispiel 57 ($\mathtt{ggcgctgcgcc}$) am Knoten $\mathtt{gcgc}$ berichtet?},
+    description={$((2,5),(7,10))$ aus den Blattlisten $(t;7)$ und $(g;2)$ mit verschiedenen Linkszeichen.},
+    type=frage
+}
+
+\newglossaryentry{frage-max-repeats-time}{
+    name={Welche Laufzeit hat der Algorithmus für maximale Repeat-Paare, und warum?},
+    description={$O(n + z)$: Suffixbaum in $O(n)$, jeder Knoten einmal besucht, Listen werden verkettet, und die Ausgabe ist linear in der Anzahl $z$ der Paare.},
+    type=frage
+}
+
+\newglossaryentry{frage-max-repeats-count}{
+    name={Wie viele maximale Repeat-Paare kann ein String der Länge $n$ haben?},
+    description={Im schlimmsten Fall $O(n^2)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-max-repeats-space}{
+    name={Warum braucht der Algorithmus für maximale Repeat-Paare nur $O(n)$ Platz?},
+    description={Die Annotation eines Knotens wird nicht mehr gebraucht, sobald sein Elternknoten verarbeitet ist.},
+    type=frage
+}
+
+\newglossaryentry{frage-max-repeats-optimal}{
+    name={Warum ist der Algorithmus für maximale Repeat-Paare optimal?},
+    description={Zeit und Platz sind linear in Eingabegröße plus Ausgabegröße.},
+    type=frage
+}
+
+% --- 11.4 Maximal Unique Matches ----------------------------
+
+\newglossaryentry{frage-mum-motivation}{
+    name={Warum braucht man MUMs für Genomvergleiche?},
+    description={DP in $O(mn)$ ist für Millionen bis Milliarden Basen zu langsam; ähnliche Genome teilen lange identische, eindeutige Teilwörter, die als Anker dienen.},
+    type=frage
+}
+
+\newglossaryentry{frage-mum-conditions}{
+    name={Welche drei Bedingungen muss ein MUM erfüllen?},
+    description={Länge $\ge \ell$; kommt in $s$ und in $t$ je genau einmal vor; ist links- und rechtsmaximal.},
+    type=frage
+}
+
+\newglossaryentry{frage-mum-in-gst}{
+    name={Wie zeigt sich ein MUM im generalisierten Suffixbaum von $s\#t\$$?},
+    description={Als Verzweigungsknoten mit genau zwei Kindern, beides Blätter, eines aus $s$ und eines aus $t$.},
+    type=frage
+}
+
+\newglossaryentry{frage-mum-checks}{
+    name={Welche vier Prüfungen macht der MUM-Algorithmus an jedem Verzweigungsknoten?},
+    description={(1) Stringtiefe $\ge \ell$, (2) genau zwei Kinder, beide Blätter, (3) ein Blatt aus $s$, eines aus $t$, (4) verschiedene Zeichen links ($x[i-1] \ne x[j-1]$) oder Anfang.},
+    type=frage
+}
+
+\newglossaryentry{frage-mum-right-maximal}{
+    name={Warum muss ein MUM genau in einem Verzweigungsknoten enden?},
+    description={Wegen der Rechtsmaximalität: Endete er mitten auf einer Kante, ließe er sich in beiden Sequenzen gleich nach rechts verlängern.},
+    type=frage
+}
+
+\newglossaryentry{frage-mum-time}{
+    name={Welche Laufzeit hat der MUM-Algorithmus, und warum?},
+    description={$O(|x|)$ für $x = s\#t\$$: linear viele Verzweigungsknoten und vier Prüfungen in konstanter Zeit.},
+    type=frage
+}
+
+\newglossaryentry{frage-example60}{
+    name={Welche MUMs haben $s = \mathtt{ccttcgt}$ und $t = \mathtt{ctgtcgt}$ für $\ell = 2$?},
+    description={$(2, 1, 2)$ = $\mathtt{ct}$ und $(4, 4, 4)$ = $\mathtt{tcgt}$.},
+    type=frage
+}
+
+\newglossaryentry{frage-example60-cgt}{
+    name={Warum ist $\mathtt{cgt}$ in Beispiel 60 kein MUM?},
+    description={Es ist nicht linksmaximal: Beide Vorkommen haben links das Zeichen $\mathtt{t}$.},
+    type=frage
+}
+
+\newglossaryentry{frage-mum-alignment}{
+    name={Wie hängen MUMs mit einem optimalen Alignment zusammen (Beispiel 60)?},
+    description={Beide MUMs $\mathtt{ct}$ und $\mathtt{tcgt}$ sind Teil des optimalen Alignments $\binom{\mathtt{cct-tcgt}}{\mathtt{-ctgtcgt}}$.},
+    type=frage
+}

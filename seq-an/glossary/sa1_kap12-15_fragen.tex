@@ -1,0 +1,783 @@
+% ============================================================
+% Sequenzanalyse 1 (WS 2025/26), Kapitel 12-15: FRAGEN
+% Einbinden mit \input{sa1_kap12-15_fragen}
+% Benoetigt: glossaries, amsmath, amssymb und eine Glossar-Art "frage"
+% name = Frage, description = Antwort
+% Hinweis: Ab Kapitel 12 beginnen Positionen bei 0.
+% ============================================================
+
+
+% ============================================================
+% Kapitel 12: Suffix Arrays
+% ============================================================
+
+% --- 12.1 Motivation ----------------------------------------
+
+\newglossaryentry{frage-sa-motivation}{
+    name={Warum wurde das Suffixarray erfunden?},
+    description={Suffixbäume brauchten Anfang der 1990er etwa 30 bis 40 Bytes pro Zeichen; das flache Suffixarray ist speichereffizienter und erfasst trotzdem das Wesentliche.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa-from-tree-view}{
+    name={Wie liest man das Suffixarray am Suffixbaum ab?},
+    description={Kinder jedes inneren Knotens alphabetisch ordnen und die Blattbeschriftungen von links nach rechts lesen.},
+    type=frage
+}
+
+\newglossaryentry{frage-esa-vs-st}{
+    name={Kann ein Suffixarray den Suffixbaum vollständig ersetzen?},
+    description={Ja, als erweitertes Suffixarray (mit lcp und weiteren Tabellen); manche Probleme sind darauf sogar einfacher, andere schwieriger.},
+    type=frage
+}
+
+% --- 12.2 Basic Definitions ---------------------------------
+
+\newglossaryentry{frage-sa-pos-meaning}{
+    name={Was steht in $\mathrm{pos}[r]$?},
+    description={Die Startposition des lexikographisch $r$-kleinsten Suffixes von $s\$$.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa-rank-meaning}{
+    name={Was steht in $\mathrm{rank}[p]$?},
+    description={Der lexikographische Rang des Suffixes, das an Position $p$ beginnt.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa-pos-rank-relation}{
+    name={Wie hängen pos und rank zusammen?},
+    description={Sie sind inverse Permutationen: $\mathrm{rank}[\mathrm{pos}[r]] = r$ und $\mathrm{pos}[\mathrm{rank}[p]] = p$.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa-sentinel-values}{
+    name={Welche Werte haben $\mathrm{pos}[0]$ und $\mathrm{rank}[n]$, und warum?},
+    description={$\mathrm{pos}[0] = n$ und $\mathrm{rank}[n] = 0$, weil $\$$ das kleinste Zeichen ist und nur an Position $n$ steht.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa-missing-info}{
+    name={Welche Information des Suffixbaums fehlt im reinen Suffixarray?},
+    description={Die inneren Knoten; das Suffixarray kennt nur die Reihenfolge der Blätter. Das lcp-Array liefert diese Information nach.},
+    type=frage
+}
+
+\newglossaryentry{frage-lcp-meaning}{
+    name={Was steht in $\mathrm{lcp}[r]$?},
+    description={Die Länge des längsten gemeinsamen Präfixes der Suffixe ab $\mathrm{pos}[r-1]$ und $\mathrm{pos}[r]$.},
+    type=frage
+}
+
+\newglossaryentry{frage-lcp-boundary}{
+    name={Warum setzt man $\mathrm{lcp}[0] = \mathrm{lcp}[n+1] = -1$?},
+    description={Konvention, um Randfälle nicht gesondert behandeln zu müssen.},
+    type=frage
+}
+
+\newglossaryentry{frage-example63-pos}{
+    name={Wie lautet das Suffixarray von $\mathtt{abbab\$}$?},
+    description={$\mathrm{pos} = (5, 3, 0, 4, 2, 1)$ für die Suffixe $\$$, $\mathtt{ab\$}$, $\mathtt{abbab\$}$, $\mathtt{b\$}$, $\mathtt{bab\$}$, $\mathtt{bbab\$}$.},
+    type=frage
+}
+
+\newglossaryentry{frage-example63-lcp}{
+    name={Wie lautet das lcp-Array von $\mathtt{abbab\$}$?},
+    description={$\mathrm{lcp} = (-1, 0, 2, 0, 1, 1, -1)$ für $r = 0, \dots, 6$.},
+    type=frage
+}
+
+\newglossaryentry{frage-example63-rank}{
+    name={Wie lautet das inverse Suffixarray rank von $\mathtt{abbab\$}$?},
+    description={$\mathrm{rank} = (2, 5, 4, 1, 3, 0)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-node-to-interval}{
+    name={Welche Struktur im Suffixarray entspricht einem inneren Knoten des Suffixbaums?},
+    description={Ein lcp-Intervall: die Blätter unter dem Knoten bilden ein zusammenhängendes Intervall in pos.},
+    type=frage
+}
+
+\newglossaryentry{frage-lcp-interval-conditions}{
+    name={Welche drei Bedingungen erfüllt ein $d$-Intervall $[i,j]$?},
+    description={$\mathrm{lcp}[i] < d$; $\mathrm{lcp}[r] \ge d$ für alle $i < r \le j$, mit mindestens einmal Gleichheit; $\mathrm{lcp}[j+1] < d$.},
+    type=frage
+}
+
+\newglossaryentry{frage-lcp-interval-equality}{
+    name={Warum muss in einem $d$-Intervall mindestens ein $\mathrm{lcp}[r] = d$ sein?},
+    description={Sonst wären alle lcp-Werte $> d$, und der zugehörige Knoten hätte eine größere Stringtiefe als $d$.},
+    type=frage
+}
+
+% --- 12.3 Construction --------------------------------------
+
+\newglossaryentry{frage-sa-from-st-time}{
+    name={Wie lange dauert die Suffixarray-Konstruktion aus dem Suffixbaum, und warum?},
+    description={$O(n)$: Tiefensuche, bei der jede der linear vielen Kanten einmal hinab und einmal hinauf durchlaufen wird.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa-from-st-memory}{
+    name={Wie geht die Konstruktion besonders einfach, wenn der Suffixbaum in DFS-Reihenfolge gespeichert ist?},
+    description={Speicher von links nach rechts durchlaufen, aktuelle Stringtiefe mitführen und Blattzeiger sammeln; Blattnummer = Blattzeiger minus Stringtiefe.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa-direct-why}{
+    name={Warum sind direkte Konstruktionsverfahren für Suffixarrays wichtiger?},
+    description={Ein Hauptgrund für Suffixarrays war, den Suffixbaum gar nicht erst bauen zu müssen.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa-sort-time}{
+    name={Welche Laufzeit hat Suffixarray-Konstruktion durch optimales Vergleichssortieren, und warum?},
+    description={$O(n^2 \log n)$: $O(n \log n)$ Vergleiche, und ein Suffixvergleich kostet bis zu $O(n)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa-quicksort-worst}{
+    name={Welche Worst-Case-Laufzeit hat Suffixarray-Konstruktion mit Quicksort?},
+    description={$O(n^3)$: $O(n^2)$ Vergleiche zu je $O(n)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa-quicksort-why}{
+    name={Warum ist Quicksort trotzdem attraktiv für Suffixarrays?},
+    description={Schnell in der Praxis und in place: Außer Text und pos wird kein Speicher gebraucht.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa-average}{
+    name={Welche mittlere Laufzeit hat Suffixarray-Konstruktion durch Sortieren, und warum?},
+    description={$O(n \log^2 n)$: Zufällige Suffixe unterscheiden sich nach $O(\log_\sigma n)$ Zeichen, also kostet ein Vergleich im Mittel $O(\log n)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa-sort-weakness}{
+    name={Bei welchen Texten ist Suffixsortieren durch Vergleich schlecht?},
+    description={Bei Texten mit langen Wiederholungen, da sich Suffixe dann erst spät unterscheiden.},
+    type=frage
+}
+
+\newglossaryentry{frage-mm-phase0}{
+    name={Was passiert in Phase 0 des Manber-Myers-Algorithmus?},
+    description={Die Suffixe werden nach ihrem ersten Zeichen in $\sigma$ Buckets eingeteilt, in Linearzeit.},
+    type=frage
+}
+
+\newglossaryentry{frage-mm-invariant}{
+    name={Welche Invariante gilt nach Phase $k$ von Manber-Myers?},
+    description={Alle Suffixe sind nach ihren ersten $2^k$ Zeichen korrekt sortiert.},
+    type=frage
+}
+
+\newglossaryentry{frage-mm-refine}{
+    name={Wie verfeinert Manber-Myers in Phase $k$ die Sortierung?},
+    description={Innerhalb jedes Buckets mit gleichen ersten $2^{k-1}$ Zeichen wird nach dem Rang der Fortsetzung ab Offset $2^{k-1}$ aus der Vorphase sortiert (Bucket-Sort).},
+    type=frage
+}
+
+\newglossaryentry{frage-mm-phases}{
+    name={Wie viele Phasen braucht Manber-Myers höchstens?},
+    description={$K = \lceil \log_2 n \rceil$, denn dann ist $2^K \ge n$.},
+    type=frage
+}
+
+\newglossaryentry{frage-mm-time}{
+    name={Welche Laufzeit hat Manber-Myers, und warum?},
+    description={$O(n \log n)$: $O(\log n)$ Phasen, jede ist ein Bucket-Sort in $O(n)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-example64}{
+    name={Wie viele Phasen braucht Manber-Myers für $\mathtt{MAMMAMIAMMAMIA\$}$?},
+    description={Höchstens $\lceil \log_2 15 \rceil = 4$; tatsächlich ist es schon nach 3 Phasen fertig.},
+    type=frage
+}
+
+\newglossaryentry{frage-example64-result}{
+    name={Wie lautet das Suffixarray von $\mathtt{MAMMAMIAMMAMIA\$}$?},
+    description={$(14, 13, 10, 4, 7, 1, 12, 6, 9, 3, 0, 11, 5, 8, 2)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-skew}{
+    name={Welcher Algorithmus baut Suffixarrays direkt in Linearzeit?},
+    description={Skew (Kärkkäinen und Sanders, 2003).},
+    type=frage
+}
+
+\newglossaryentry{frage-rank-from-pos}{
+    name={Wie berechnet man rank aus pos, und wie lange dauert das?},
+    description={Mit der Schleife $\mathrm{rank}[\mathrm{pos}[r]] = r$ für alle $r$, in $O(n)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-lcp-naive}{
+    name={Wie berechnet man lcp naiv, und wie lange dauert das?},
+    description={Für jedes $r$ die Suffixe ab $\mathrm{pos}[r-1]$ und $\mathrm{pos}[r]$ bis zum ersten Mismatch vergleichen: $O(n^2)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-kasai-order}{
+    name={In welcher Reihenfolge berechnet Kasai die lcp-Werte?},
+    description={In Textreihenfolge $p = 0, 1, \dots, n-1$; $\mathrm{lcp}[\mathrm{rank}[p]]$ wird also in scheinbar zufälliger Reihenfolge gefüllt.},
+    type=frage
+}
+
+\newglossaryentry{frage-kasai-key}{
+    name={Welche Beobachtung nutzt Kasais Algorithmus?},
+    description={Lemma 65: $\mathrm{lcp}[\mathrm{rank}[p+1]] \ge \mathrm{lcp}[\mathrm{rank}[p]] - 1$. Die ersten $L - 1$ Zeichen muss man also nicht vergleichen.},
+    type=frage
+}
+
+\newglossaryentry{frage-lemma65-why}{
+    name={Warum gilt Lemma 65?},
+    description={Entfernt man das erste Zeichen zweier Suffixe mit lcp $L > 0$, haben die Reste lcp $L - 1$; $\mathrm{left}[p] + 1$ steht irgendwo links von $p + 1$, und alles dazwischen teilt ein mindestens so langes Präfix.},
+    type=frage
+}
+
+\newglossaryentry{frage-kasai-left-same}{
+    name={Was gilt, wenn $\mathrm{left}[p+1] = \mathrm{left}[p] + 1$?},
+    description={Dann ist $\mathrm{lcp}[\mathrm{rank}[p+1]] = L - 1$ genau, da es derselbe Vergleich ohne das erste Zeichen ist.},
+    type=frage
+}
+
+\newglossaryentry{frage-kasai-time}{
+    name={Warum läuft Kasais Algorithmus in $O(n)$?},
+    description={Amortisiert: $L \le n$, $L$ wird höchstens $n$-mal verringert, steigt also insgesamt höchstens $2n$-mal; jeder der $n$ Aufrufe endet mit einem Mismatch. Insgesamt $\le 3n$ Zeichenvergleiche.},
+    type=frage
+}
+
+\newglossaryentry{frage-kasai-input}{
+    name={Was braucht Kasais Algorithmus als Eingabe?},
+    description={Den String $s\$$, sein Suffixarray pos und das inverse Suffixarray rank.},
+    type=frage
+}
+
+% --- 12.4 Applications --------------------------------------
+
+\newglossaryentry{frage-sa-search-time}{
+    name={Wie schnell ist exaktes String Matching mit dem Suffixarray?},
+    description={$O(|p| \log n)$ per binärer Suche, mit lcp-Array $O(|p| + \log n)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-sa-applications}{
+    name={Welche Anwendungen lassen sich mit Suffixarrays umsetzen?},
+    description={Exaktes String Matching, Matching Statistics, Burrows-Wheeler-Transformation, FM-Index und viele Suffixbaum-Anwendungen.},
+    type=frage
+}
+
+
+% ============================================================
+% Kapitel 13: Burrows-Wheeler Transformation
+% ============================================================
+
+% --- 13.1 Introduction --------------------------------------
+
+\newglossaryentry{frage-bwt-idea}{
+    name={Was ist die zentrale Idee der BWT?},
+    description={Die zyklischen Rotationen des Texts sortieren; in der letzten Spalte stehen gleiche Zeichen dann gruppiert.},
+    type=frage
+}
+
+\newglossaryentry{frage-bwt-two-goals}{
+    name={Welche zwei Anforderungen erfüllt die BWT?},
+    description={Sie macht den Text gut komprimierbar und erlaubt trotzdem wichtige Algorithmen (z.\,B. Suche) direkt auf den transformierten Daten.},
+    type=frage
+}
+
+\newglossaryentry{frage-bwt-bijective}{
+    name={Warum kann man nach der BWT den Originaltext zurückgewinnen?},
+    description={Die Transformation (mit Sentinel) ist bijektiv; die Rücktransformation geht per LF-Mapping.},
+    type=frage
+}
+
+% --- 13.2 Transformation and Retransformation ---------------
+
+\newglossaryentry{frage-bwt-definition}{
+    name={Wie ist die BWT definiert?},
+    description={Für $t = s\$$ die letzte Spalte der Matrix $M$ aller lexikographisch sortierten zyklischen Rotationen von $t$.},
+    type=frage
+}
+
+\newglossaryentry{frage-bwt-naive-cost}{
+    name={Was kostet die BWT-Berechnung direkt über die Matrix $M$?},
+    description={$O(n^2)$ Platz und mindestens quadratische Zeit.},
+    type=frage
+}
+
+\newglossaryentry{frage-bwt-efficient}{
+    name={Wie berechnet man die BWT effizient?},
+    description={Aus dem Suffixarray: jeden Eintrag von pos um 1 verringern (modulo $n+1$) und das Zeichen dort nehmen: $\mathrm{bwt}(t)[i] = t[(\mathrm{pos}[i] - 1) \bmod (n+1)]$.},
+    type=frage
+}
+
+\newglossaryentry{frage-left-context-example}{
+    name={Wie erklärt Beispiel 69 das Gruppieren gleicher Zeichen in der BWT?},
+    description={In englischem Text folgt auf viele Rotationen, die mit $\mathtt{he}$ beginnen, als Vorgänger meist $\mathtt{t}$ (\quotedblbase{}the\textquotedblleft{}); diese $\mathtt{t}$ stehen in $L$ zusammen.},
+    type=frage
+}
+
+\newglossaryentry{frage-f-from-l}{
+    name={Wie erhält man die erste Spalte $F$ aus der BWT?},
+    description={Durch lexikographisches Sortieren von $L = \mathrm{bwt}(t)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-l-precursor}{
+    name={In welcher Beziehung steht in einer Zeile von $M$ das Zeichen in $L$ zum Zeichen in $F$?},
+    description={Das Zeichen in $L$ ist im Text der Vorgänger des Zeichens in $F$ (wegen der zyklischen Rotation).},
+    type=frage
+}
+
+\newglossaryentry{frage-central-property}{
+    name={Was besagt die zentrale Eigenschaft der BWT?},
+    description={Das $i$-te Vorkommen eines Zeichens $x$ in $L$ und das $i$-te Vorkommen von $x$ in $F$ sind dasselbe Zeichen im Text.},
+    type=frage
+}
+
+\newglossaryentry{frage-lf-steps}{
+    name={Welche Schritte hat die Rücktransformation per LF-Mapping?},
+    description={(1) Mit $\$$ in $L$ beginnen. (2) Dasselbe Vorkommen in $F$ suchen (zentrale Eigenschaft). (3) Das Zeichen in $L$ derselben Zeile ist der Vorgänger. Schritte 2 und 3 bis zum $\$$ wiederholen.},
+    type=frage
+}
+
+\newglossaryentry{frage-lf-direction}{
+    name={In welcher Richtung rekonstruiert das LF-Mapping den Text?},
+    description={Von hinten nach vorn (rechts nach links).},
+    type=frage
+}
+
+\newglossaryentry{frage-example71-bwt}{
+    name={Wie lautet die BWT von $\mathtt{STETSTESTE\$}$?},
+    description={$\mathtt{ETTTET\$SSSE}$.},
+    type=frage
+}
+
+\newglossaryentry{frage-example71-f}{
+    name={Wie lautet die Spalte $F$ zu $L = \mathtt{ETTTET\$SSSE}$?},
+    description={$F = \mathtt{\$EEESSSTTTT}$.},
+    type=frage
+}
+
+% --- 13.3 Exact String Matching -----------------------------
+
+\newglossaryentry{frage-backward-search-direction}{
+    name={Warum heißt die BWT-Suche Backward Search?},
+    description={Sie verarbeitet das Muster von hinten nach vorn, wie das LF-Mapping.},
+    type=frage
+}
+
+\newglossaryentry{frage-backward-search-steps}{
+    name={Welche Schritte hat Backward Search?},
+    description={(1) Intervall aller $p[i]$ in $F$ bestimmen (Start $i = |p|-1$). (2) Dasselbe Intervall in $L$ betrachten. (3) Einträge gleich $p[i-1]$ per LF-Mapping nach $F$ abbilden; neues Intervall. Wiederholen bis $i = 0$ oder Intervall leer.},
+    type=frage
+}
+
+\newglossaryentry{frage-backward-search-first-last}{
+    name={Warum reicht es bei Backward Search, nur zwei Einträge per LF-Mapping abzubilden?},
+    description={Die passenden Einträge bilden in $F$ wieder ein Intervall; es genügt, das erste und das letzte passende Zeichen abzubilden.},
+    type=frage
+}
+
+\newglossaryentry{frage-backward-search-empty}{
+    name={Was bedeutet ein leeres Intervall bei Backward Search?},
+    description={Das Muster kommt im Text nicht vor.},
+    type=frage
+}
+
+\newglossaryentry{frage-backward-search-count}{
+    name={Woran sieht man nach Backward Search die Anzahl der Vorkommen?},
+    description={An der Größe des letzten Intervalls (Anzahl der passenden Vorgänger zum ersten Musterzeichen).},
+    type=frage
+}
+
+\newglossaryentry{frage-backward-search-position}{
+    name={Wie erhält man nach Backward Search die Textpositionen?},
+    description={Wenn das Suffixarray mitgespeichert ist: Die Einträge von pos im gefundenen $F$-Intervall sind die Startpositionen.},
+    type=frage
+}
+
+\newglossaryentry{frage-example72-bwt}{
+    name={Wie lautet die BWT von $\mathtt{RHABARBERBARBARA\$}$?},
+    description={$\mathtt{ARHBBBRRARBRAAEA\$}$.},
+    type=frage
+}
+
+\newglossaryentry{frage-example72-result}{
+    name={Wo kommt $\mathtt{BARBAR}$ in $\mathtt{RHABARBERBARBARA}$ vor (Beispiel 72)?},
+    description={Genau einmal, an Position 9 (Suffixarraywert an Index 7 in $F$).},
+    type=frage
+}
+
+% --- 13.4 Other Applications --------------------------------
+
+\newglossaryentry{frage-bwt-read-mappers}{
+    name={Welche Read-Mapper arbeiten auf der BWT, und wie?},
+    description={BWA und Bowtie: semiglobales Alignment für kurze Anfragen, Smith-Waterman-artige Heuristik für längere mit höheren Fehlerraten.},
+    type=frage
+}
+
+\newglossaryentry{frage-bwt-compression-why}{
+    name={Warum komprimiert man lieber die BWT als den Originaltext?},
+    description={In der BWT stehen gleiche Zeichen gruppiert; Move-to-Front oder RLE komprimieren das viel besser.},
+    type=frage
+}
+
+\newglossaryentry{frage-rle-threshold}{
+    name={Welchen Schwellwert nutzt RLE standardmäßig, und was bedeutet das?},
+    description={3: einzelne und doppelte Zeichen bleiben, ab drei gleichen Zeichen wird z.\,B. $\mathtt{ccc} \to \mathtt{3c}$.},
+    type=frage
+}
+
+\newglossaryentry{frage-example73}{
+    name={Was ergibt RLE für $\mathtt{STETSTESTE\$}$ und für seine BWT?},
+    description={Für den Text keinen Vorteil. Für die BWT $\mathtt{ETTTET\$SSSE}$ ergibt sich $\mathtt{E3TET\$3SE}$, zwei Zeichen kürzer.},
+    type=frage
+}
+
+\newglossaryentry{frage-rlbwt-space}{
+    name={Wie viel Platz braucht die lauflängenkodierte BWT?},
+    description={$O(r)$, wobei $r$ die Anzahl der Läufe in $\mathrm{bwt}(t)$ ist.},
+    type=frage
+}
+
+\newglossaryentry{frage-ms-bwt-of-which}{
+    name={Von welchem String baut man für Matching Statistics die BWT?},
+    description={Vom (kurzen) Muster $p\$$; mit $s$ wird dann Backward Search gemacht.},
+    type=frage
+}
+
+\newglossaryentry{frage-ms-how}{
+    name={Wie berechnet man Matching Statistics mit der BWT?},
+    description={Backward Search mit $s$, solange das Intervall nicht leer ist; sonst zum Eltern-lcp-Intervall des letzten nichtleeren Intervalls wechseln und weitersuchen, bis der Anfang von $s$ erreicht ist.},
+    type=frage
+}
+
+\newglossaryentry{frage-ms-parent-interval}{
+    name={Was bedeutet der Wechsel zum Eltern-lcp-Intervall bei Matching Statistics?},
+    description={Man entfernt das hintere, nicht verzweigende Stück des vorigen Treffers, um weiter nach links verlängern zu können.},
+    type=frage
+}
+
+
+% ============================================================
+% Kapitel 14: Using the BWT Efficiently
+% ============================================================
+
+\newglossaryentry{frage-bwt-original-purpose}{
+    name={Wofür wurde die BWT ursprünglich entwickelt, und wofür nutzt man sie heute zusätzlich?},
+    description={Ursprünglich für Kompression und Dekompression (iteriertes LF-Mapping); später auch für String Matching mit Seed-and-Extend (Backward Search).},
+    type=frage
+}
+
+\newglossaryentry{frage-ch14-goal}{
+    name={Was ist das Ziel von Kapitel 14?},
+    description={LF-Mapping und Backward Search mit noch weniger Platz umzusetzen, nämlich auf der lauflängenkodierten BWT.},
+    type=frage
+}
+
+% --- 14.1 FM-Index ------------------------------------------
+
+\newglossaryentry{frage-fm-what}{
+    name={Was ist der FM-Index?},
+    description={Die BWT mit den beiden Zugriffsfunktionen rank und select, mit denen LF-Mapping schnell geht.},
+    type=frage
+}
+
+\newglossaryentry{frage-fm-lf}{
+    name={Wie berechnet man $LF(i)$ mit rank und select?},
+    description={$LF(i) = \mathrm{select}(L[i], \mathrm{rank}(i))$.},
+    type=frage
+}
+
+\newglossaryentry{frage-fm-select-impl}{
+    name={Wie implementiert man select effizient?},
+    description={$\mathrm{select}(c, i) = C[c] + i$ mit $C[c] = |\{i \mid F[i] < c\}|$: $O(\sigma)$ Platz und konstante Zeit.},
+    type=frage
+}
+
+\newglossaryentry{frage-fm-rank-impl}{
+    name={Wie implementiert man rank?},
+    description={Trivial: für jeden Index den Rang speichern, $O(n)$ Platz und $O(1)$ Zeit. Kompakter mit fast konstanter Zeit $O(\log \log_w \sigma)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-fm-count}{
+    name={Wie lange dauert Count im FM-Index?},
+    description={$O(|p|)$ durch iterierte Backward Search.},
+    type=frage
+}
+
+\newglossaryentry{frage-fm-locate}{
+    name={Wie lange dauert Locate naiv, und warum ist das schlecht?},
+    description={$O(n)$, da man LF-Schritte bis zum $\$$ zählt; für lange Texte zu langsam.},
+    type=frage
+}
+
+\newglossaryentry{frage-fm-locate-tradeoff}{
+    name={Welcher Kompromiss löst das Locate-Problem?},
+    description={Nicht für alle Indizes (zu viel Platz) und nicht für keinen (zu langsam), sondern für einige Checkmarks die Position speichern, sodass LF-Ketten kurz bleiben.},
+    type=frage
+}
+
+% --- 14.2 r-Index -------------------------------------------
+
+\newglossaryentry{frage-r-index-what}{
+    name={Was leistet der r-Index?},
+    description={rank und select direkt auf der lauflängenkodierten BWT: $O(r)$ Platz und LF-Mapping in fast konstanter Zeit.},
+    type=frage
+}
+
+\newglossaryentry{frage-r-index-complex}{
+    name={Woraus besteht der r-Index?},
+    description={Aus einem komplizierten Verbund von Bitvektoren, dünn besetzten Bitvektoren, Wavelet-Bäumen und weiteren Hilfsstrukturen.},
+    type=frage
+}
+
+% --- 14.3 MOVE ----------------------------------------------
+
+\newglossaryentry{frage-move-advantage}{
+    name={Was ist der Vorteil von MOVE gegenüber dem r-Index?},
+    description={Noch bessere Ergebnisse bei deutlich einfacherem Konzept.},
+    type=frage
+}
+
+\newglossaryentry{frage-move-observation}{
+    name={Welche Beobachtung liegt MOVE zugrunde?},
+    description={Wegen der zentralen BWT-Eigenschaft ist jeder Lauf in $L$ auch ein Lauf in $F$ (dort oft Teil eines längeren Laufs), nur in anderer Reihenfolge.},
+    type=frage
+}
+
+\newglossaryentry{frage-move-fields}{
+    name={Welche vier Werte speichert MOVE pro Lauf?},
+    description={$c$ (Zeichen), $\ell$ (Länge), to-run (Lauf in $L$, in dem der Laufkopf nach einem LF-Schritt landet) und $o_L$ (Offset dort).},
+    type=frage
+}
+
+\newglossaryentry{frage-move-position}{
+    name={Wie wird eine Position in $L$ bei MOVE dargestellt?},
+    description={Als Paar (Laufindex $i$, Offset $o$) mit $0 \le o < \ell_i$.},
+    type=frage
+}
+
+\newglossaryentry{frage-move-vs-lf}{
+    name={Wie unterscheidet sich MOVE vom LF-Mapping?},
+    description={LF startet in $F$, geht horizontal nach $L$ und zurück nach $F$. MOVE startet in $L$, geht zum Lauf in $F$ und horizontal zurück nach $L$; beides führt zum linken Textnachbarn.},
+    type=frage
+}
+
+\newglossaryentry{frage-move-formula}{
+    name={Wie berechnet man $\mathrm{MOVE}(i, o)$?},
+    description={$\mathrm{ff}(i.\text{to-run},\ o + i.o_L)$ und dann Fast-Forward, bis der Offset im Lauf liegt. (Im Skript ist $o - i.o_L$ gedruckt, die Beispielrechnung nutzt aber $+$.)},
+    type=frage
+}
+
+\newglossaryentry{frage-move-ff-why}{
+    name={Wozu braucht MOVE die Fast-Forward-Funktion ff?},
+    description={Nach dem Sprung kann der Offset größer als die Lauflänge sein; ff schiebt die Position in die folgenden Läufe, bis sie in einem Lauf liegt.},
+    type=frage
+}
+
+\newglossaryentry{frage-move-optimal}{
+    name={Ist der einfache MOVE mit Fast-Forward asymptotisch optimal?},
+    description={Nein. Eine Variante mit Laufaufteilung garantiert konstant viele Schritte pro MOVE, ist aber in der Praxis langsamer.},
+    type=frage
+}
+
+\newglossaryentry{frage-example75-bwt}{
+    name={Wie lautet die BWT von $\mathtt{aacaabaaabaa\$}$, und wie viele Läufe hat sie?},
+    description={$\mathtt{aabbac\$aaaaaa}$ mit $r = 6$ Läufen.},
+    type=frage
+}
+
+\newglossaryentry{frage-example75-move}{
+    name={Wie verläuft $\mathrm{MOVE}(6, 5)$ in Beispiel 75?},
+    description={Zuerst $\mathrm{ff}(3, 5)$, dann $\mathrm{ff}(4, 4)$, $\mathrm{ff}(5, 3)$ und schließlich $\mathrm{ff}(6, 2) = (6, 2)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-move-search}{
+    name={Wie zählt man mit MOVE die Vorkommen eines Musters?},
+    description={Backward Search mit oberer und unterer Position: beide per MOVE abbilden, dann laufweise nach unten bzw. oben gehen, bis das nächste Musterzeichen erreicht ist.},
+    type=frage
+}
+
+\newglossaryentry{frage-example75-count}{
+    name={Wie oft kommt $\mathtt{aaba}$ in $\mathtt{aacaabaaabaa\$}$ vor (Beispiel 75)?},
+    description={Zweimal.},
+    type=frage
+}
+
+
+% ============================================================
+% Kapitel 15: Whole Genome Alignment
+% ============================================================
+
+\newglossaryentry{frage-wga-when}{
+    name={Wann ist ein Whole Genome Alignment sinnvoll?},
+    description={Nur bei globaler Ähnlichkeit der Genome (gemeinsamer Aufbau); sonst nutzt man Methoden der Genom-Rearrangement-Analyse.},
+    type=frage
+}
+
+\newglossaryentry{frage-wga-why-not-dp}{
+    name={Warum aligniert man ganze Genome nicht per DP?},
+    description={Quadratische (bzw. im multiplen Fall exponentielle) Laufzeit ist bei so großen Datenmengen viel zu langsam.},
+    type=frage
+}
+
+\newglossaryentry{frage-wga-two-steps}{
+    name={Aus welchen zwei Schritten bestehen die meisten Verfahren für Whole Genome Alignment?},
+    description={(1) Identische oder sehr ähnliche Teilbereiche (Seeds) finden, (2) diese bestmöglich verketten (Chaining); ggf. rekursiv auf noch nicht alignierten Bereichen.},
+    type=frage
+}
+
+% --- 15.1 Seed Detection ------------------------------------
+
+\newglossaryentry{frage-wga-seed-types}{
+    name={Welche zwei Arten von Seeds nutzt man beim Whole Genome Alignment?},
+    description={MUMs (maximal unique matches) und MEMs (maximal exact matches).},
+    type=frage
+}
+
+\newglossaryentry{frage-mum-vs-mem}{
+    name={Was unterscheidet einen MEM von einem MUM?},
+    description={Ein MEM darf in einer Sequenz mehrfach vorkommen; ein MUM kommt in jeder Sequenz genau einmal vor.},
+    type=frage
+}
+
+\newglossaryentry{frage-mem-maximal-formal}{
+    name={Wie drückt man die Maximalität eines MEMs formal aus?},
+    description={Unter den Zeichen links aller Vorkommen sind mindestens zwei verschiedene, und ebenso rechts.},
+    type=frage
+}
+
+\newglossaryentry{frage-multimem-in-gst}{
+    name={Welche Knoten im generalisierten Suffixbaum entsprechen rechtsmaximalen exakten Matches aller Sequenzen?},
+    description={Innere Knoten, unter denen für jede Eingabesequenz mindestens ein Blatt liegt.},
+    type=frage
+}
+
+\newglossaryentry{frage-multimem-algorithm}{
+    name={Wie findet man multiMEMs?},
+    description={Bottom-up durch den generalisierten Suffixbaum, an jedem Knoten die Sequenzen und Positionen der Blätter darunter speichern; Linksmaximalität über die Zeichen links der Startpositionen prüfen.},
+    type=frage
+}
+
+\newglossaryentry{frage-multimem-time}{
+    name={Welche Laufzeit hat die einfache multiMEM-Suche?},
+    description={$O(n + kr)$ mit $n$ = Gesamtlänge der $k$ Genome und $r$ = Anzahl rechtsmaximaler exakter Matches; mit Erweiterungen $O(n)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-multimum-condition}{
+    name={Welche zusätzliche Bedingung gilt für multiMUMs im Suffixbaum?},
+    description={Unter dem Endpunkt muss jede Sequenz genau einem Blatt entsprechen.},
+    type=frage
+}
+
+\newglossaryentry{frage-multimum-time}{
+    name={Wie schnell findet man MUMs von $k$ Sequenzen?},
+    description={In $O(n)$.},
+    type=frage
+}
+
+% --- 15.2 Chaining ------------------------------------------
+
+\newglossaryentry{frage-chaining-graph}{
+    name={Wie sieht der Graph für das Chaining-Problem aus?},
+    description={Knoten: Seeds plus start und stop. Kanten: $r_i \to r_j$ für $r_i \prec r_j$, sowie von start zu allen und von allen zu stop. Knotengewicht: Seedlänge (start und stop: 0).},
+    type=frage
+}
+
+\newglossaryentry{frage-chaining-order}{
+    name={Wann gilt $r_i \prec r_j$?},
+    description={Wenn $r_i$ sowohl in $s_1$ als auch in $s_2$ vor dem Beginn von $r_j$ endet.},
+    type=frage
+}
+
+\newglossaryentry{frage-chaining-goal}{
+    name={Was ist beim Chaining-Problem gesucht?},
+    description={Ein Pfad von start nach stop mit maximalem Gesamtgewicht (Summe der Seedlängen).},
+    type=frage
+}
+
+\newglossaryentry{frage-chaining-dijkstra}{
+    name={Was würde Chaining mit Dijkstra kosten?},
+    description={$O(|V|^2)$ bzw. mit Tricks $O(|V| \log |V|)$.},
+    type=frage
+}
+
+\newglossaryentry{frage-chaining-dag}{
+    name={Wie löst man Chaining besser, und warum geht das?},
+    description={Der Graph ist azyklisch: topologisch sortieren und per DP den schwersten Pfad in $O(|V| + |E|)$ finden, also $O(z^2)$ (bzw. $O(z \log z)$).},
+    type=frage
+}
+
+\newglossaryentry{frage-chaining-his}{
+    name={Wie lässt sich Chaining noch weiter beschleunigen?},
+    description={Da die Seeds linear geordnet werden können, mit einem Heaviest-Increasing-Subsequence-Algorithmus.},
+    type=frage
+}
+
+% --- 15.3 MUMmer --------------------------------------------
+
+\newglossaryentry{frage-mummer-steps}{
+    name={Welche drei Schritte führt MUMmer aus?},
+    description={(1) Alle MUMs per generalisiertem Suffixbaum, (2) Kette kompatibler MUMs mit maximalem Gewicht, (3) kurze Lücken (bis 5000 bp) per Alignment füllen; lange bleiben unaligniert.},
+    type=frage
+}
+
+\newglossaryentry{frage-mummer-time}{
+    name={Welche Laufzeit haben die ersten beiden Phasen von MUMmer?},
+    description={$O(|s_1| + \dots + |s_k| + z^2)$ oder $O(|s_1| + \dots + |s_k| + z \log z)$, je nach Chaining-Verfahren.},
+    type=frage
+}
+
+\newglossaryentry{frage-mummer-phase3}{
+    name={Wann dominiert die dritte Phase von MUMmer die Laufzeit?},
+    description={Im schlimmsten Fall, z.\,B. wenn kein MUM gefunden wird. Bei global ähnlichen Genomen bleiben aber nur wenige, kleine Lücken.},
+    type=frage
+}
+
+\newglossaryentry{frage-mummer-why-mums}{
+    name={Warum nutzten MUMmer 1 und 2 MUMs als Seeds?},
+    description={Eindeutigkeit ist ein starker Hinweis, dass die Regionen wirklich einander entsprechen (orthologe Bereiche); MUMs sind verlässliche Anker.},
+    type=frage
+}
+
+\newglossaryentry{frage-mummer3}{
+    name={Warum nutzt MUMmer 3 multiMEMs statt MUMs?},
+    description={Bei mehr als zwei Genomen gibt es kaum MUMs, die in allen vorkommen und überall eindeutig sind; MEMs sind weniger restriktiv, und das Chaining wird nicht komplizierter.},
+    type=frage
+}
+
+% --- 15.4 MAUVE ---------------------------------------------
+
+\newglossaryentry{frage-mauve-vs-mummer}{
+    name={Was kann MAUVE, was MUMmer nicht kann?},
+    description={Rearrangements behandeln: MAUVE sucht mehrere lokal kollineare Blöcke statt einer einzigen kollinearen Kette.},
+    type=frage
+}
+
+\newglossaryentry{frage-mauve-seeds}{
+    name={Welche Seeds nutzt MAUVE?},
+    description={multiMUMs.},
+    type=frage
+}
+
+\newglossaryentry{frage-mauve-steps}{
+    name={Welche fünf Schritte führt MAUVE aus?},
+    description={(1) multiMUMs finden, (2) daraus einen Leitbaum berechnen, (3) Anker auswählen und in LCBs zerlegen, (4) rekursiv weitere Anker in und außerhalb der LCBs suchen, (5) jedes LCB progressiv entlang des Leitbaums alignieren.},
+    type=frage
+}
+
+\newglossaryentry{frage-mauve-selection}{
+    name={Wie wählt MAUVE die Blöcke für das globale \quotedblbase{}Alignment\textquotedblleft{} aus?},
+    description={Gierig die zuverlässigsten Blöcke; danach rekursiv mit weniger strengen Parametern auf den noch nicht alignierten Bereichen.},
+    type=frage
+}

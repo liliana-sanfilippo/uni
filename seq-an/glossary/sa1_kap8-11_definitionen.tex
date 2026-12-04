@@ -1,0 +1,653 @@
+% ============================================================
+% Sequenzanalyse 1 (WS 2025/26), Kapitel 8-11: DEFINITIONEN
+% Einbinden mit \input{sa1_kap8-11_definitionen}
+% Benoetigt: glossaries, amsmath, amssymb und eine Glossar-Art "defi"
+% ============================================================
+
+
+% ============================================================
+% Kapitel 8: Tree Alignment and Progressive Alignment
+% ============================================================
+
+% --- 8.1 Definition of Tree Alignment -----------------------
+
+\newglossaryentry{tree-alignment}{
+    name={tree alignment},
+    description={Multiples Alignment, dessen Bewertung die baumartige (phylogenetische) Verwandtschaft der Sequenzen widerspiegelt statt alle Paare gleich zu behandeln.},
+    type=defi
+}
+
+\newglossaryentry{alignment-tree-t}{
+    name={tree $T$ for tree alignment},
+    description={Ein gegebener Baum mit $K$ Knoten; die $k$ Blätter tragen die gegebenen Sequenzen, die $K - k$ inneren Knoten tragen erschlossene Sequenzen.},
+    type=defi
+}
+
+\newglossaryentry{extended-alignment}{
+    name={extended alignment},
+    description={Ein Alignment, das neben den gegebenen Sequenzen $s_1, \dots, s_k$ auch die (zunächst unbekannten) inneren Sequenzen $s_{k+1}, \dots, s_K$ enthält.},
+    type=defi
+}
+
+\newglossaryentry{tree-alignment-cost}{
+    name={tree alignment cost $\mathrm{cost}^{(T)}_{Tree}(A)$},
+    description={Die Summe der paarweisen Kosten aller Sequenzpaare, die im Baum durch eine Kante verbunden sind: $\sum_{(p,q) \in E(T)} \mathrm{cost}_2(\pi_{\{p,q\}}(A))$.},
+    type=defi
+}
+
+\newglossaryentry{tree-alignment-score}{
+    name={tree alignment score},
+    description={Analog zu den Baumkosten die Summe der paarweisen Scores entlang der Baumkanten.},
+    type=defi
+}
+
+\newglossaryentry{tree-alignment-problem}{
+    name={tree alignment problem},
+    description={Gegeben ein Baum $T$ mit $k$ Sequenzen an den Blättern und $\mathrm{cost}_2$: Finde Sequenzen $s_{k+1}, \dots, s_K$ für die inneren Knoten und ein Alignment $A$ aller $K$ Sequenzen mit minimalen Baumkosten.},
+    type=defi
+}
+
+\newglossaryentry{parsimony-principle}{
+    name={parsimony principle},
+    description={Das Alignment, das die Anzahl der Mutationen entlang der Baumkanten minimiert, gibt vermutlich die wahre Evolutionsgeschichte am besten wieder.},
+    type=defi
+}
+
+\newglossaryentry{most-parsimonious-assignment}{
+    name={most parsimonious assignment},
+    description={Die Sequenzen an den inneren Knoten, die die Baumkosten minimieren.},
+    type=defi
+}
+
+% --- 8.2 Solving the Tree Alignment Problem -----------------
+
+\newglossaryentry{minimum-mutation-problem}{
+    name={minimum mutation problem},
+    description={Gegeben ein phylogenetischer Baum mit einem Zeichen an jedem Blatt: Beschrifte die inneren Knoten so mit Zeichen, dass die Anzahl der Zeichenwechsel entlang der Kanten minimal ist.},
+    type=defi
+}
+
+\newglossaryentry{fitch-algorithm}{
+    name={Fitch algorithm},
+    description={Löst das Minimum-Mutation-Problem für Einheitskosten auf einem gewurzelten binären Baum in zwei Phasen: bottom-up Kandidatenmengen, top-down Auswahl.},
+    type=defi
+}
+
+\newglossaryentry{fitch-bottom-up}{
+    name={Fitch: bottom-up phase},
+    description={Blatt $i$: $R_i = \{x_i\}$. Innerer Knoten $i$ mit Kindern $j$, $k$: $R_i = R_j \cap R_k$, falls nicht leer, sonst $R_i = R_j \cup R_k$.},
+    type=defi
+}
+
+\newglossaryentry{fitch-top-down}{
+    name={Fitch: top-down phase},
+    description={Wurzel: beliebiges $x \in R_{root}$. Knoten $j$ mit Elter $i$: $x_j = x_i$, falls $x_i \in R_j$, sonst ein beliebiges $x \in R_j$.},
+    type=defi
+}
+
+\newglossaryentry{post-order-traversal}{
+    name={post-order traversal (bottom-up)},
+    description={Baumdurchlauf, der an jedem Knoten erst rekursiv die Teilbäume und danach den Knoten selbst besucht.},
+    type=defi
+}
+
+\newglossaryentry{pre-order-traversal}{
+    name={pre-order (depth-first) traversal (top-down)},
+    description={Baumdurchlauf ab der Wurzel, der an jedem Knoten erst den Knoten selbst und danach rekursiv die Teilbäume besucht.},
+    type=defi
+}
+
+\newglossaryentry{sankoff-algorithm}{
+    name={Sankoff's algorithm},
+    description={Exponentieller exakter Algorithmus für das Baumalignment auf der $k$-dimensionalen Alignmentmatrix: Jede Spalte wird mit Baumkosten bewertet, die inneren Zeichen werden dabei (Fitch-artig) optimiert.},
+    type=defi
+}
+
+% --- 8.3 Generalized Tree Alignment -------------------------
+
+\newglossaryentry{generalized-tree-alignment-problem}{
+    name={generalized tree alignment problem},
+    description={Gegeben nur die Sequenzen $s_1, \dots, s_k$: Finde einen Baum $T$, Sequenzen für seine inneren Knoten und ein multiples Alignment mit minimalen Baumkosten.},
+    type=defi
+}
+
+\newglossaryentry{sequence-space}{
+    name={sequence space},
+    description={Der vollständige gewichtete Graph, dessen Knoten alle Sequenzen aus $\Sigma^*$ sind und dessen Kantengewichte die Edit-Distanzen sind.},
+    type=defi
+}
+
+\newglossaryentry{steiner-tree}{
+    name={Steiner tree},
+    description={Für eine endliche Knotenmenge $V'$ ein Baum mit Knotenmenge $V'' \supseteq V'$ und minimalem Gesamtkantengewicht.},
+    type=defi
+}
+
+\newglossaryentry{steiner-node}{
+    name={Steiner node},
+    description={Ein zusätzlicher Knoten eines Steinerbaums, der nicht zu den gegebenen Knoten gehört (im Sequenzraum: eine erschlossene Sequenz).},
+    type=defi
+}
+
+% --- 8.4 Progressive Alignment ------------------------------
+
+\newglossaryentry{progressive-alignment}{
+    name={progressive alignment},
+    description={Schnelle Heuristik für MSA: Sequenzen bzw. Alignments werden nacheinander zu einem wachsenden Alignment hinzugefügt, z.\,B. die ähnlichsten zuerst.},
+    type=defi
+}
+
+\newglossaryentry{guide-tree}{
+    name={alignment guide tree},
+    description={Ein gewurzelter Baum, entlang dessen Ästen beim progressiven Alignment bottom-up und gierig Alignments für die inneren Knoten gebildet werden; keine globale Zielfunktion.},
+    type=defi
+}
+
+\newglossaryentry{once-a-gap}{
+    name={once a gap, always a gap},
+    description={Begriff von Feng und Doolittle: Bei progressivem Alignment können frühe Fehler (Gaps) später nicht mehr korrigiert werden.},
+    type=defi
+}
+
+\newglossaryentry{aligning-two-alignments}{
+    name={aligning two alignments},
+    description={Paarweises Alignment zweier fester Alignments, bei dem nicht Zeichen, sondern Alignmentspalten aligniert werden.},
+    type=defi
+}
+
+\newglossaryentry{column-column-cost}{
+    name={column-column cost $\mathrm{cost}(A_i, B_j)$},
+    description={Die Summe der Kosten aller Zeichenpaare zwischen Spalte $A_i$ ($k_A$ Zeilen) und Spalte $B_j$ ($k_B$ Zeilen): $\sum_{p,q} \mathrm{cost}(A_i[p], B_j[q])$.},
+    type=defi
+}
+
+\newglossaryentry{column-count-vector}{
+    name={alignment column as count vector},
+    description={Darstellung einer Spalte als $(a_{c_1}, \dots, a_{c_\sigma}, a_-)$ mit den Anzahlen jedes Zeichens; dann $\mathrm{cost}(A_i, B_j) = \sum_{c,c'} a_c b_{c'} \mathrm{cost}(c, c')$.},
+    type=defi
+}
+
+% --- 8.5 Software -------------------------------------------
+
+\newglossaryentry{clustal}{
+    name={Clustal},
+    description={Programmfamilie (Clustal V, W, X, $\Omega$) für progressives MSA entlang eines Leitbaums: paarweise Scores, Neighbor Joining, progressives Alignment.},
+    type=defi
+}
+
+\newglossaryentry{neighbor-joining}{
+    name={Neighbor Joining},
+    description={Verfahren (Saitou und Nei), das aus paarweisen Distanzen einen Baum berechnet; Clustal nutzt es für den Leitbaum.},
+    type=defi
+}
+
+\newglossaryentry{upgma}{
+    name={UPGMA},
+    description={Clusterverfahren zur Baumkonstruktion aus einer Distanzmatrix; MUSCLE nutzt es (alternativ Neighbor Joining).},
+    type=defi
+}
+
+\newglossaryentry{t-coffee}{
+    name={T-COFFEE},
+    description={MSA-Programm in drei Schritten: primäre Bibliothek, positionsspezifische (erweiterte) Bibliothek, progressive Heuristik.},
+    type=defi
+}
+
+\newglossaryentry{primary-library}{
+    name={primary library (T-COFFEE)},
+    description={Eine Sammlung beliebiger (auch widersprüchlicher) lokaler und globaler Alignments der Sequenzen, standardmäßig von Clustal W erzeugt.},
+    type=defi
+}
+
+\newglossaryentry{position-specific-library}{
+    name={position-specific (extended) library (T-COFFEE)},
+    description={Gibt für jedes Paar alignierter Positionen ein Gewicht an, nämlich wie viele Alignments der primären Bibliothek dieses Paar stützen; ohne Substitutionsmatrix.},
+    type=defi
+}
+
+\newglossaryentry{maximum-weight-alignment}{
+    name={maximum weight alignment},
+    description={Ein Alignment, das das Gesamtgewicht der enthaltenen Positionspaare maximiert; rechnerisch schwer, daher nutzt T-COFFEE eine Heuristik.},
+    type=defi
+}
+
+\newglossaryentry{muscle}{
+    name={MUSCLE},
+    description={Multiple Sequence Comparison by Log-Expectation (Edgar): iteriertes progressives MSA in drei Stufen (Draft progressive, Improved progressive, Refinement).},
+    type=defi
+}
+
+\newglossaryentry{fractional-identity}{
+    name={fractional identity},
+    description={Ähnlichkeitsmaß zweier Sequenzen: der Anteil identischer Positionen in ihrem Alignment.},
+    type=defi
+}
+
+\newglossaryentry{kmer-distance}{
+    name={$k$-mer distance (MUSCLE)},
+    description={Schnelles, ungefähres Distanzmaß aus $k$-mer-Zählungen, das MUSCLE in Stufe 1 ohne Alignment nutzt.},
+    type=defi
+}
+
+\newglossaryentry{kimura-distance}{
+    name={Kimura distance},
+    description={Genaueres Distanzmaß, das ein Alignment voraussetzt; MUSCLE berechnet damit in Stufe 2 einen besseren Baum.},
+    type=defi
+}
+
+\newglossaryentry{restricted-partitioning}{
+    name={tree-dependent restricted partitioning},
+    description={Verfeinerung in MUSCLE Stufe 3: Eine Baumkante löschen (Bipartition), beide Teilalignments extrahieren, neu gegeneinander alignieren und bei besserem SP-Score übernehmen.},
+    type=defi
+}
+
+\newglossaryentry{bipartition}{
+    name={bipartition},
+    description={Zerlegung der Sequenzen in zwei disjunkte Teilmengen durch Löschen einer Baumkante.},
+    type=defi
+}
+
+
+% ============================================================
+% Kapitel 9: Genome Assembly
+% ============================================================
+
+\newglossaryentry{genome-assembly-informal}{
+    name={genome assembly (informal)},
+    description={Gegeben eine (meist große) Menge von DNA-Sequenzier-Reads: Finde eine Genomsequenz (bzw. mehrere Chromosomen), die alle Reads enthält.},
+    type=defi
+}
+
+\newglossaryentry{shortest-common-superstring}{
+    name={shortest common superstring (scs)},
+    description={Für eine Menge $S$ von Strings eine kürzeste Sequenz $g$, die jedes $s \in S$ als Teilwort enthält; NP-schwer.},
+    type=defi
+}
+
+\newglossaryentry{sequencing-read}{
+    name={sequencing read},
+    description={Ein vom Sequenziergerät gelesenes Stück DNA; es ist nicht bekannt, von welchem Strang es stammt, und es kann Fehler enthalten.},
+    type=defi
+}
+
+\newglossaryentry{olc}{
+    name={Overlap, Layout, Consensus (OLC)},
+    description={Klassisches Assembly-Schema: Overlaps aller Readpaare berechnen, im Overlap-Graphen Contigs auswählen, für jedes Contig einen Konsensus bilden.},
+    type=defi
+}
+
+\newglossaryentry{overlap-phase}{
+    name={overlap phase},
+    description={Berechnet für alle Paare $(s_i, s_j)$ und $(s_i, \overleftarrow{s_j})$ (Revers-Komplement) mit Free-End-Gap-Alignment die Overlaps und behält nur gut bewertete in der Menge $O$.},
+    type=defi
+}
+
+\newglossaryentry{overlap-graph}{
+    name={overlap graph $G(S, O)$},
+    description={Gewichteter Graph mit zwei Knoten $s^t$ (tail) und $s^h$ (head) pro Read, einer gerichteten Read-Kante dazwischen und ungerichteten Overlap-Kanten zwischen überlappenden Read-Enden.},
+    type=defi
+}
+
+\newglossaryentry{read-edge}{
+    name={read edge},
+    description={Gerichtete Kante von $s^t$ nach $s^h$ mit Gewicht $l(s)$, der Länge des Reads.},
+    type=defi
+}
+
+\newglossaryentry{overlap-edge}{
+    name={overlap edge},
+    description={Ungerichtete Kante zwischen zwei überlappenden Read-Enden mit Gewicht $-\mathrm{ovl}(o)$ (negative Overlaplänge).},
+    type=defi
+}
+
+\newglossaryentry{layout-phase}{
+    name={layout phase},
+    description={Baut den Overlap-Graphen und extrahiert disjunkte lange Pfade (z.\,B. mit einer Spannbaum-Heuristik), die zusammenhängenden Chromosomenregionen entsprechen.},
+    type=defi
+}
+
+\newglossaryentry{contig}{
+    name={contig},
+    description={Eine zusammenhängende, assemblierte Region eines Chromosoms (ein langer Pfad im Overlap- bzw. de-Bruijn-Graphen).},
+    type=defi
+}
+
+\newglossaryentry{consensus-phase}{
+    name={consensus phase},
+    description={Berechnet für jedes Contig eine Konsensussequenz, meist durch multiples Alignment der Reads entlang seines Pfads.},
+    type=defi
+}
+
+\newglossaryentry{mate-pairs}{
+    name={mate pairs / paired-end reads},
+    description={Read-Paare mit bekanntem ungefähren Abstand und bekannter relativer Orientierung auf dem Chromosom; nützlich als zusätzliche Kanten oder zur Fehlerkorrektur.},
+    type=defi
+}
+
+\newglossaryentry{dbg-assembly}{
+    name={assembly using de Bruijn graphs},
+    description={Assembly-Ansatz für viele kurze Reads: de-Bruijn-Subgraph aller $k$-mere (inkl. Revers-Komplemente), Bereinigung, nicht-verzweigende Pfade als Contigs.},
+    type=defi
+}
+
+\newglossaryentry{coverage}{
+    name={coverage},
+    description={Wie oft eine Region (bzw. ein $k$-mer) von Reads abgedeckt wird; Bereiche mit geringer Abdeckung werden aus dem de-Bruijn-Graphen entfernt.},
+    type=defi
+}
+
+\newglossaryentry{bubble}{
+    name={bubble (in a de Bruijn graph)},
+    description={Kleine Verzweigung, die sich gleich wieder schließt und oft von Sequenzierfehlern stammt; wird beim Bereinigen \quotedblbase{}flachgedrückt\textquotedblleft{}.},
+    type=defi
+}
+
+\newglossaryentry{hybrid-assembly}{
+    name={hybrid assembly},
+    description={Assembly, die viele kurze, sehr genaue Reads mit weniger langen Reads (PacBio, Oxford Nanopore) kombiniert.},
+    type=defi
+}
+
+\newglossaryentry{gap-filling}{
+    name={gap filling and assembly upgrade},
+    description={Hybride Strategie: Short Reads mit de-Bruijn-Graphen assemblieren, dann die Contigs mit Long Reads verbinden.},
+    type=defi
+}
+
+\newglossaryentry{long-read-read-correction}{
+    name={long read only with read error correction},
+    description={Hybride Strategie: Short Reads auf Long Reads mappen, um deren Fehler zu korrigieren, dann die korrigierten Long Reads per OLC assemblieren.},
+    type=defi
+}
+
+\newglossaryentry{long-read-genome-correction}{
+    name={long read only with genome correction},
+    description={Hybride Strategie: Long Reads per OLC assemblieren, dann Short Reads auf das Genom mappen, um Fehler zu korrigieren.},
+    type=defi
+}
+
+
+% ============================================================
+% Kapitel 10: Suffix Trees
+% ============================================================
+
+% --- 10.1 Motivation ----------------------------------------
+
+\newglossaryentry{indexing}{
+    name={indexing},
+    description={Vorverarbeitung von Sequenzen, um relevante Information in einer Datenstruktur (Index) für schnelle Anfragen abzulegen.},
+    type=defi
+}
+
+\newglossaryentry{pattern-index}{
+    name={pattern-index approach},
+    description={Die Anfrage wird vorverarbeitet und die ganze Datenbank bei jeder Anfrage durchsucht: mindestens $\Theta(m + N)$ pro Anfrage, Datenbank darf sich ändern (z.\,B. BLAST).},
+    type=defi
+}
+
+\newglossaryentry{text-index}{
+    name={text-index approach},
+    description={Die Datenbank wird vorab indiziert; jede Anfrage kostet dann ohne Treffer nur $\Theta(m)$. Lohnt sich bei vielen Anfragen auf einer selten geänderten Datenbank.},
+    type=defi
+}
+
+% --- 10.2 Informal Introduction -----------------------------
+
+\newglossaryentry{suffix-tree-informal}{
+    name={suffix tree (informal)},
+    description={Ein Baum, der alle Suffixe eines Strings speichert und gemeinsame Präfixe von Suffixen zusammenfasst; damit ein Index aller Teilwörter.},
+    type=defi
+}
+
+\newglossaryentry{sentinel}{
+    name={sentinel \$},
+    description={Ein Sonderzeichen $\$ \notin \Sigma$ am Ende des Strings (meist lexikographisch kleinstes Zeichen), damit kein Suffix Präfix eines anderen ist.},
+    type=defi
+}
+
+\newglossaryentry{nested-suffix}{
+    name={nested suffix},
+    description={Ein Suffix, das Präfix eines anderen Suffixes ist; ohne Sentinel endet es mitten auf einer Kante oder in einem inneren Knoten.},
+    type=defi
+}
+
+% --- 10.3 Formal Introduction -------------------------------
+
+\newglossaryentry{sigma-tree}{
+    name={$\Sigma$-tree (trie)},
+    description={Gewurzelter Baum, dessen Kanten mit je einem Zeichen aus $\Sigma \cup \{\$\}$ beschriftet sind, wobei kein Knoten zwei ausgehende Kanten mit demselben Zeichen hat.},
+    type=defi
+}
+
+\newglossaryentry{sigma-plus-tree}{
+    name={$\Sigma^+$-tree},
+    description={Gewurzelter Baum mit nichtleeren Strings als Kantenbeschriftungen, wobei keine zwei ausgehenden Kanten eines Knotens mit demselben Zeichen beginnen.},
+    type=defi
+}
+
+\newglossaryentry{compact-tree}{
+    name={compact $\Sigma^+$-tree},
+    description={Ein $\Sigma^+$-Baum, in dem kein Knoten außer evtl. der Wurzel genau ein Kind hat; alle inneren Knoten verzweigen.},
+    type=defi
+}
+
+\newglossaryentry{string-of-node}{
+    name={$\mathrm{string}(v)$},
+    description={Die Konkatenation der Kantenbeschriftungen auf dem Pfad von der Wurzel zu $v$.},
+    type=defi
+}
+
+\newglossaryentry{string-depth}{
+    name={string depth},
+    description={$\mathrm{stringdepth}(v) := |\mathrm{string}(v)|$; in einem $\Sigma^+$-Baum gilt $\mathrm{stringdepth}(v) \ge \mathrm{depth}(v)$.},
+    type=defi
+}
+
+\newglossaryentry{node-of-string}{
+    name={$\mathrm{node}(x)$},
+    description={Der Knoten $v$ mit $\mathrm{string}(v) = x$, falls er existiert; $\mathrm{node}(\varepsilon)$ ist die Wurzel.},
+    type=defi
+}
+
+\newglossaryentry{displays}{
+    name={$T$ displays $x$},
+    description={$x$ lässt sich von der Wurzel aus entlang eines Pfads lesen: Es gibt einen Knoten $v$ und einen String $y$ mit $xy = \mathrm{string}(v)$.},
+    type=defi
+}
+
+\newglossaryentry{words-of-tree}{
+    name={$\mathrm{words}(T)$},
+    description={Die Menge aller Strings, die $T$ darstellt (displays).},
+    type=defi
+}
+
+\newglossaryentry{suffix-tree}{
+    name={suffix tree},
+    description={Der kompakte $\Sigma^+$-Baum $T$ mit $\mathrm{words}(T) = \{s' \mid s' \text{ ist Teilwort von } s\}$; meist für $s\$$, sodass jedes Suffix in einem Blatt endet.},
+    type=defi
+}
+
+\newglossaryentry{suffix-trie}{
+    name={suffix trie},
+    description={Der nicht kompakte Baum aller Suffixe mit einem Zeichen pro Kante; hat im Allgemeinen $O(n^2)$ Knoten.},
+    type=defi
+}
+
+\newglossaryentry{internal-edge}{
+    name={internal edge},
+    description={Eine Kante, die zu einem inneren Knoten führt.},
+    type=defi
+}
+
+\newglossaryentry{leaf-edge}{
+    name={leaf edge},
+    description={Eine Kante, die zu einem Blatt führt.},
+    type=defi
+}
+
+\newglossaryentry{generalized-suffix-tree}{
+    name={generalized suffix tree},
+    description={Der Suffixbaum von $s_1\$_1 s_2\$_2 \ldots s_k\$_k$ mit verschiedenen Sentinels $\$_1 < \dots < \$_k \notin \Sigma$; für zwei Strings meist von $s\#t\$$.},
+    type=defi
+}
+
+% --- 10.4 Space requirements --------------------------------
+
+\newglossaryentry{st-internal-node-bound}{
+    name={Lemma 45 (internal nodes of a suffix tree)},
+    description={Der Suffixbaum eines Strings der Länge $n$ hat höchstens $n - 1$ innere Knoten (und höchstens $2n - 2$ Kanten).},
+    type=defi
+}
+
+\newglossaryentry{edge-label-pointers}{
+    name={edge label representation},
+    description={Kantenbeschriftungen werden nicht als String gespeichert, sondern als Start- und Endposition des entsprechenden Teilworts in $s\$$.},
+    type=defi
+}
+
+% --- 10.5 WOTD ----------------------------------------------
+
+\newglossaryentry{wotd}{
+    name={WOTD algorithm (Write Only Top Down)},
+    description={Einfache Suffixbaum-Konstruktion: Knoten werden rekursiv top-down aus der Menge ihrer verbleibenden Suffixe aufgebaut; worst case $O(n^2)$, erwartet $O(n \log_\sigma n)$.},
+    type=defi
+}
+
+\newglossaryentry{remaining-suffixes}{
+    name={remaining suffixes $R(\mathrm{node}(u))$},
+    description={$\{v \mid uv \text{ ist Suffix von } s\$\}$: die Reste aller Suffixe, die mit $u$ beginnen; gespeichert als Startpositionen.},
+    type=defi
+}
+
+\newglossaryentry{c-group}{
+    name={$c$-group},
+    description={$\mathrm{group}(\mathrm{node}(u), c) := \{w \mid cw \in R(\mathrm{node}(u))\}$: die verbleibenden Suffixe, die mit $c$ beginnen (ohne $c$).},
+    type=defi
+}
+
+\newglossaryentry{lcp}{
+    name={longest common prefix (lcp)},
+    description={Das längste gemeinsame Präfix einer Menge von Strings; bei WOTD die Beschriftung einer Kante zu einem Verzweigungsknoten.},
+    type=defi
+}
+
+\newglossaryentry{lazy-construction}{
+    name={lazy construction},
+    description={Ein Teilbaum wird erst gebaut, wenn er zum ersten Mal durchlaufen wird; bei WOTD einfach möglich.},
+    type=defi
+}
+
+\newglossaryentry{linear-st-construction}{
+    name={linear-time suffix tree construction},
+    description={Suffixbäume lassen sich in Linearzeit bauen (Weiner 1973, McCreight 1976, Ukkonen 1995, Farach 1997).},
+    type=defi
+}
+
+
+% ============================================================
+% Kapitel 11: Suffix Tree Applications
+% ============================================================
+
+% --- 11.1 Exact String Matching -----------------------------
+
+\newglossaryentry{exact-string-matching-problem}{
+    name={exact string matching problem (three variants)},
+    description={Gegeben Text $s$ und Muster $p$: (1) entscheiden, ob $p$ in $s$ vorkommt, (2) die Vorkommen zählen, (3) alle Startpositionen auflisten.},
+    type=defi
+}
+
+\newglossaryentry{longest-matching-prefix}{
+    name={longest matching prefix},
+    description={Das längste Präfix $p'$ von $p$, das Teilwort von $s$ ist; mit dem Suffixbaum in $O(|p'|)$ findbar.},
+    type=defi
+}
+
+% --- 11.2 Minimum Unique Substrings -------------------------
+
+\newglossaryentry{pattern-discovery-vs-matching}{
+    name={pattern discovery (vs. pattern matching)},
+    description={Analyse nur eines Strings, um interessante Bereiche zu entdecken, statt ein gegebenes Muster zu suchen.},
+    type=defi
+}
+
+\newglossaryentry{minimum-unique-substrings-problem}{
+    name={minimum unique substrings problem},
+    description={Gegeben $s$: Finde alle eindeutigen Teilwörter von $s$ minimaler Länge; Anwendung z.\,B. Primerdesign.},
+    type=defi
+}
+
+% --- 11.3 Maximal Repeat-Pairs ------------------------------
+
+\newglossaryentry{repeat}{
+    name={repeat (informal)},
+    description={Ein Teilwort, das mindestens zweimal vorkommt.},
+    type=defi
+}
+
+\newglossaryentry{repeat-pair}{
+    name={repeat-pair},
+    description={Ein Paar von Teilwörtern $(i,j)$ und $(i',j')$ mit $i < i'$ und $s[i \ldots j] = s[i' \ldots j']$; Länge $\ell = j - i + 1$. Die Instanzen dürfen überlappen.},
+    type=defi
+}
+
+\newglossaryentry{left-right-instance}{
+    name={left and right instance},
+    description={Beim Repeat-Paar ist $(i,j)$ die linke und $(i',j')$ die rechte Instanz.},
+    type=defi
+}
+
+\newglossaryentry{left-maximal}{
+    name={left-maximal repeat-pair},
+    description={$i = 1$ oder $s[i-1] \ne s[i'-1]$: Das Repeat lässt sich nicht gemeinsam nach links verlängern.},
+    type=defi
+}
+
+\newglossaryentry{right-maximal}{
+    name={right-maximal repeat-pair},
+    description={$j' = |s|$ oder $s[j+1] \ne s[j'+1]$: Das Repeat lässt sich nicht gemeinsam nach rechts verlängern.},
+    type=defi
+}
+
+\newglossaryentry{maximal-repeat-pair}{
+    name={maximal repeat-pair},
+    description={Ein Repeat-Paar, das links- und rechtsmaximal ist.},
+    type=defi
+}
+
+\newglossaryentry{maximal-repeat-pair-problem}{
+    name={maximal repeat-pair discovery problem},
+    description={Gegeben $s$ (und evtl. eine Mindestlänge $\ell$): Finde alle maximalen Repeat-Paare von $s$.},
+    type=defi
+}
+
+\newglossaryentry{leaf-annotation}{
+    name={leaf annotation $(a; i)$},
+    description={Blatt mit Suffix $s[i \ldots n]$ wird mit Startposition $i$ und Linkszeichen $a = s[i-1]$ annotiert: $A(v, s[i-1]) = \{i\}$, sonst $A(v,c) = \emptyset$.},
+    type=defi
+}
+
+\newglossaryentry{node-annotation}{
+    name={node annotation $A(v, c)$},
+    description={Die Menge der Positionen, an denen $\mathrm{string}(v)$ vorkommt und das Zeichen $c$ links davon steht; entsteht durch Vereinigung der Annotationen der Kinder.},
+    type=defi
+}
+
+% --- 11.4 Maximal Unique Matches ----------------------------
+
+\newglossaryentry{mum}{
+    name={maximal unique match (MUM)},
+    description={Für $s$, $t$ und Mindestlänge $\ell$ ein Tripel $(i, j, L)$ mit $u = s[i \ldots i+L-1] = t[j \ldots j+L-1]$, $L \ge \ell$, $u$ kommt in $s$ und $t$ je genau einmal vor, und weder $au$ noch $ua$ kommt in beiden vor.},
+    type=defi
+}
+
+\newglossaryentry{mum-problem}{
+    name={maximal unique matches problem},
+    description={Gegeben $s, t \in \Sigma^*$ und $\ell \ge 1$: Finde alle MUMs von $s$ und $t$.},
+    type=defi
+}
+
+\newglossaryentry{mum-uses}{
+    name={MUM-based genome alignment},
+    description={MUMs sind fast sicher Teil jedes guten Alignments zweier ähnlicher Genome; sie werden als feste Anker gesetzt und nur die Bereiche dazwischen mit DP aligniert.},
+    type=defi
+}
