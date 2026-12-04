@@ -154,6 +154,11 @@ def main():
         default="anki_csv",
         help="Ausgabeverzeichnis"
     )
+    parser.add_argument(
+        "-n",
+        "--output-name",
+        help="Ausgabename"
+    )
 
     args = parser.parse_args()
 
@@ -204,26 +209,49 @@ def main():
 
     total = 0
 
-    for typ, items in sorted(groups.items()):
-        filename = filename_map.get(typ, f"{typ}.csv")
-
+    if args.output_name:
+        output_name = Path(args.output_name)
+        filename = f"{output_name}.csv"
         with open(output_dir / filename,
                   "w",
                   newline="",
-                  encoding="utf-8") as f:
+                  encoding="utf-8") as ff:
 
-            writer = csv.writer(f)
+            for typ, items in sorted(groups.items()):
 
-            for item in items:
-                writer.writerow([
-                    item["name"],
-                    item["description"]
-                ])
+                writer = csv.writer(ff)
 
-        print(f"{filename:<20} {len(items):>4} Einträge")
-        total += len(items)
+                for item in items:
+                    writer.writerow([
+                        item["name"],
+                        item["description"]
+                    ])
 
-    print(f"\nInsgesamt exportiert: {total} Einträge")
+                print(f"{filename:<20} {len(items):>4} Einträge")
+                total += len(items)
+
+            print(f"\nInsgesamt exportiert: {total} Einträge")
+    else:
+        for typ, items in sorted(groups.items()):
+            filename = filename_map.get(typ, f"{typ}.csv")
+
+            with open(output_dir / filename,
+                      "w",
+                      newline="",
+                      encoding="utf-8") as f:
+
+                writer = csv.writer(f)
+
+                for item in items:
+                    writer.writerow([
+                        item["name"],
+                        item["description"]
+                    ])
+
+            print(f"{filename:<20} {len(items):>4} Einträge")
+            total += len(items)
+
+        print(f"\nInsgesamt exportiert: {total} Einträge")
 
 
 if __name__ == "__main__":
