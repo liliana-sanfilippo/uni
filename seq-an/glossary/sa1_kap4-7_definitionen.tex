@@ -376,93 +376,8 @@
     type=defi
 }
 
-% --- 6.3 Statistik ------------------------------------------
 
-\newglossaryentry{null-model}{
-    name={null model},
-    description={Ein Zufallsmodell für die betrachteten Objekte ohne Signal; es legt eine Wahrscheinlichkeitsverteilung auf der Objektmenge fest.},
-    type=defi
-}
-
-\newglossaryentry{null-model-alignment}{
-    name={null model for pairwise alignment},
-    description={Gibt für feste Längen $m$ und $n$ jedem Sequenzpaar $(x, y) \in \Sigma^m \times \Sigma^n$ eine Wahrscheinlichkeit.},
-    type=defi
-}
-
-\newglossaryentry{iid-model}{
-    name={i.i.d. model},
-    description={Jede Sequenz entsteht durch unabhängiges Ziehen jedes Zeichens mit gegebenen Häufigkeiten $f_c$; $P(X = x) = \prod_i f_{x[i]}$ und $P((X,Y) = (x,y)) = P(X = x) \cdot P(Y = y)$.},
-    type=defi
-}
-
-\newglossaryentry{p-value}{
-    name={p-value},
-    description={Die Wahrscheinlichkeit, im Nullmodell das beobachtete oder ein noch extremeres Ereignis zu sehen.},
-    type=defi
-}
-
-\newglossaryentry{e-value}{
-    name={e-value},
-    description={Die erwartete Anzahl von Ereignissen im Nullmodell, die gleich oder extremer sind als das beobachtete.},
-    type=defi
-}
-
-\newglossaryentry{bit-score}{
-    name={bit score},
-    description={$B := -\log_2(p)$ für einen p-Wert $p$; ein Bitscore $B \ge b$ hat im Nullmodell Wahrscheinlichkeit $2^{-b}$.},
-    type=defi
-}
-
-\newglossaryentry{char-match-probability}{
-    name={character match probability $p$},
-    description={$p = P(X[i] = Y[j]) = \sum_{c \in \Sigma} f_c^2$; bei Gleichverteilung $1/|\Sigma|$.},
-    type=defi
-}
-
-\newglossaryentry{p0q}{
-    name={$p_0(q)$},
-    description={Wahrscheinlichkeit eines exakten $q$-Gramm-Matches an fester Position: $p_0(q) = p^q$.},
-    type=defi
-}
-
-\newglossaryentry{p1q}{
-    name={$p_1(q)$},
-    description={Wahrscheinlichkeit eines $q$-Gramm-Matches mit höchstens einem Mismatch: $p_1(q) = [p + q(1-p)] \cdot p^{q-1}$.},
-    type=defi
-}
-
-\newglossaryentry{multiple-testing}{
-    name={multiple testing problem},
-    description={An jeder einzelnen Position ist ein zufälliger Treffer unwahrscheinlich, über sehr viele Positionen kann die Wahrscheinlichkeit für mindestens einen Treffer aber groß werden.},
-    type=defi
-}
-
-\newglossaryentry{mu-q}{
-    name={$\mu(q)$},
-    description={Erwartete Anzahl exakter $q$-Gramm-Treffer: $\mu(q) = (m - q + 1)(n - q + 1) \cdot p^q$.},
-    type=defi
-}
-
-\newglossaryentry{pstar-q}{
-    name={$p^*(q)$},
-    description={Wahrscheinlichkeit für mindestens einen $q$-Gramm-Treffer; unter Poisson-Annahme $p^*(q) = 1 - e^{-\mu(q)}$.},
-    type=defi
-}
-
-\newglossaryentry{longest-match}{
-    name={longest exact match $L(x,y)$},
-    description={Die Länge des längsten exakten gemeinsamen Teilworts; $P(L \ge \ell) \approx 1 - e^{-mnp^\ell} \approx mnp^\ell$ für $mnp^\ell \ll 1$.},
-    type=defi
-}
-
-\newglossaryentry{gumbel-distribution}{
-    name={extreme value (Gumbel) distribution},
-    description={Verteilung des lokalen Alignmentscores zufälliger Sequenzen: $P(S \ge t) \approx 1 - e^{-Cmne^{-\lambda t}} \approx Cmne^{-\lambda t}$ mit Konstanten $C, \lambda > 0$, die vom Scoring abhängen.},
-    type=defi
-}
-
-% --- 6.4 BLAST / 6.5 DIAMOND --------------------------------
+% --- 6.4 BLAST --------------------------------------------
 
 \newglossaryentry{blast}{
     name={BLAST},
@@ -518,21 +433,10 @@
     type=defi
 }
 
-\newglossaryentry{diamond}{
-    name={DIAMOND},
-    description={Modernes Programm zum Alignieren von DNA- oder Proteinsequenzen gegen eine Proteindatenbank: Seed-and-Extend mit doppelter Indizierung von Anfrage und Datenbank, speichereffizient.},
-    type=defi
-}
 
 \newglossaryentry{seed-and-extend}{
     name={seed and extend},
     description={Paradigma: zuerst kurze, exakte oder fast exakte Treffer (Seeds) finden, dann zu längeren Alignments erweitern.},
-    type=defi
-}
-
-\newglossaryentry{double-indexing}{
-    name={double indexing},
-    description={Sowohl die Anfrage als auch die Datenbank werden indiziert (Strategie von DIAMOND).},
     type=defi
 }
 

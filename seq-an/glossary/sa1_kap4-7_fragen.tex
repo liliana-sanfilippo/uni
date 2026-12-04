@@ -692,93 +692,8 @@
     type=frage
 }
 
-% --- 6.3 Statistik ------------------------------------------
 
-\newglossaryentry{frage-why-statistics}{
-    name={Warum kann man rohe Alignmentscores nicht direkt vergleichen?},
-    description={Verschiedene Scoring-Schemata sind unterschiedlich skaliert; 67 und 670 sagen nichts darüber, welches Alignment besser ist.},
-    type=frage
-}
-
-\newglossaryentry{frage-central-question}{
-    name={Was ist die zentrale Frage der Signifikanzberechnung?},
-    description={Wie wahrscheinlich ist das beobachtete (oder ein extremeres) Ereignis im Nullmodell?},
-    type=frage
-}
-
-\newglossaryentry{frage-pvalue-vs-evalue}{
-    name={Was ist der Unterschied zwischen p-Wert und e-Wert?},
-    description={Der p-Wert ist eine Wahrscheinlichkeit (mindestens ein solches Ereignis), der e-Wert eine erwartete Anzahl solcher Ereignisse.},
-    type=frage
-}
-
-\newglossaryentry{frage-small-pvalue}{
-    name={Was bedeutet ein kleiner p- oder e-Wert?},
-    description={Die beobachtete Ähnlichkeit ist wahrscheinlich nicht zufällig; der Score ist signifikant.},
-    type=frage
-}
-
-\newglossaryentry{frage-good-pvalues}{
-    name={Welche p-Werte gelten im Skript als gut?},
-    description={Zum Beispiel $10^{-10}$ oder $10^{-20}$.},
-    type=frage
-}
-
-\newglossaryentry{frage-null-no-similarity}{
-    name={Warum zeigt ein hoher Score im Nullmodell keine Homologie an?},
-    description={Die Sequenzen werden unabhängig gezogen; jede gemessene Ähnlichkeit ist Zufall.},
-    type=frage
-}
-
-\newglossaryentry{frage-match-prob-derivation}{
-    name={Warum gilt $p = \sum_c f_c^2$ für die Wahrscheinlichkeit $X[i] = Y[j]$?},
-    description={Beide Zeichen sind mit Wahrscheinlichkeit $f_c \cdot f_c$ gleich $c$, summiert über alle $c \in \Sigma$.},
-    type=frage
-}
-
-\newglossaryentry{frage-hamming1-prob}{
-    name={Wie groß ist die Wahrscheinlichkeit, dass zwei $q$-Gramme genau einen Mismatch haben?},
-    description={$q \cdot (1 - p) \cdot p^{q-1}$: $q$ mögliche Positionen für den Mismatch.},
-    type=frage
-}
-
-\newglossaryentry{frage-mu-derivation}{
-    name={Warum gilt $\mu(q) = (m-q+1)(n-q+1) \cdot p^q$?},
-    description={So viele Positionspaare gibt es für ein $q$-Gramm, und jedes ist mit Wahrscheinlichkeit $p^q$ ein Treffer.},
-    type=frage
-}
-
-\newglossaryentry{frage-pstar-poisson}{
-    name={Wie kommt man auf $p^*(q) = 1 - e^{-\mu(q)}$?},
-    description={Annahme: Die Trefferzahl ist Poisson-verteilt mit Erwartung $\mu(q)$. Dann ist $P(N = 0) \approx e^{-\mu(q)}$ und $p^* = 1 - P(N = 0)$.},
-    type=frage
-}
-
-\newglossaryentry{frage-pstar-problem}{
-    name={Warum ist die Poisson-Annahme für $q$-Gramm-Treffer nicht exakt?},
-    description={Viele mögliche $q$-Gramme überlappen sich und sind daher nicht unabhängig.},
-    type=frage
-}
-
-\newglossaryentry{frage-longest-match-takehome}{
-    name={Wie hängt die Wahrscheinlichkeit für einen exakten Match der Länge $\ell$ von $mn$ und $\ell$ ab?},
-    description={Sie wächst linear mit der Suchraumgröße $mn$ und fällt exponentiell mit der Matchlänge $\ell$.},
-    type=frage
-}
-
-\newglossaryentry{frage-gumbel-conditions}{
-    name={Unter welchen Bedingungen gilt die Gumbel-Formel auch für lokale Alignments mit Gaps?},
-    description={Die Gapkosten müssen ausreichend hoch sein, und der erwartete Score zweier zufälliger Zeichen muss negativ sein.},
-    type=frage
-}
-
-\newglossaryentry{frage-gumbel-constants}{
-    name={Wovon hängen die Konstanten $C$ und $\lambda$ der Gumbel-Verteilung ab?},
-    description={Vom Scoring-Schema (Scorematrix und Gapkosten).},
-    type=frage
-}
-
-% --- 6.4 BLAST / 6.5 DIAMOND --------------------------------
+% --- 6.4 BLAST --------------------------------------------
 
 \newglossaryentry{frage-blast-main-idea}{
     name={Was ist die Hauptidee von (Protein-)BLAST?},
@@ -843,18 +758,6 @@
 \newglossaryentry{frage-blast2-why-faster}{
     name={Warum ist BLAST 2.0 schneller?},
     description={Nur wenige Regionen werden erweitert, die Sensitivität bleibt aber ähnlich.},
-    type=frage
-}
-
-\newglossaryentry{frage-diamond-why}{
-    name={Warum ist DIAMOND so viel schneller als BLAST?},
-    description={Seed-and-Extend mit doppelter Indizierung von Anfrage und Datenbank und speichereffizient ohne Cache-Misses; bis zu mehrere tausend Mal schneller.},
-    type=frage
-}
-
-\newglossaryentry{frage-diamond-when}{
-    name={Wann lohnt sich DIAMOND besonders?},
-    description={Wenn viele Anfragen gesucht werden, z.\,B. in Metagenomstudien oder All-gegen-all-Proteinvergleichen.},
     type=frage
 }
 
