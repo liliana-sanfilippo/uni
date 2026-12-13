@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Needleman-Wunsch vs. Semi-global vs. Free End Gaps vs. Smith-Waterman</title>
+    <style>
+        :root {
+            --kap: #950E4F;
+            --kom: #14060D;
+            --sec: #BF1266;
+            --defi: #EF58A0;
+            --bsp: #F49EC4;
+            --kmt: #8A7B84;
+            --bd: #E3CBD6;
+            --hl: #F8CFE1;
+            --ring: #FCE1EE;
+            --grn: #1E9E6A;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #fff;
+            color: var(--kom);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            padding: 20px;
+        }
+
+        h1 { color: var(--kap); font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+
+        .sub { color: var(--kmt); font-size: 14px; margin: 0 0 16px; max-width: 900px; }
+
+        .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+
+        label { font-size: 13px; color: var(--sec); font-weight: 500; }
+
+        input[type=text] {
+            padding: 6px 8px;
+            border: 1px solid var(--bd);
+            border-radius: 6px;
+            font-family: monospace;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 14px;
+        }
+
+        input#x { width: 120px; }
+        input#y { width: 180px; }
+        input.num { width: 46px; text-transform: none; letter-spacing: 0; }
+
+        button {
+            padding: 6px 12px;
+            border: 1px solid var(--kap);
+            background: #fff;
+            color: var(--kap);
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        button:hover { background: var(--ring); }
+        button.primary { background: var(--kap); color: #fff; }
+
+        #status { font-size: 13px; color: var(--kom); margin: 6px 0 4px; min-height: 20px; }
+        #status b { color: var(--kap); }
+
+        #diff { font-size: 13px; color: var(--defi); font-weight: 600; min-height: 18px; margin-bottom: 8px; }
+
+        .svgwrap { overflow-x: auto; border: 1px solid var(--bd); border-radius: 10px; padding: 8px; }
+
+        table.cmp { border-collapse: collapse; margin-top: 16px; font-size: 13px; }
+        table.cmp th, table.cmp td { border: 1px solid var(--bd); padding: 6px 10px; text-align: left; vertical-align: top; }
+        table.cmp th { background: var(--ring); color: var(--kap); font-weight: 600; }
+        table.cmp td:first-child { font-weight: 600; color: var(--sec); white-space: nowrap; }
+        code { font-family: monospace; font-size: 12.5px; }
+    </style>
+</head>
+<body>
+<h1>Needleman-Wunsch · Semi-global · Free End Gaps · Smith-Waterman</h1>
+<p class="sub">Alle vier Varianten nutzen dieselbe Rekursion (Universal Alignment Algorithm, Score maximieren, lineare Gapkosten δ).
+    Sie unterscheiden sich nur in Initialisierung, Ende und – bei Smith-Waterman – im zusätzlichen Neustart mit 0.
+    x läuft in den Zeilen (i), y in den Spalten (j).</p>
+
+<div class="controls">
+    <label>x</label><input id="x" type="text" value="ACGT">
+    <label>y</label><input id="y" type="text" value="AGTCACGTGC">
+    <label>Match</label><input id="ma" class="num" type="text" value="1">
+    <label>Mismatch</label><input id="mi" class="num" type="text" value="-1">
+    <label>Gapkosten δ</label><input id="g" class="num" type="text" value="2">
+    <button class="primary" id="load">Berechnen</button>
+    <span style="flex:1"></span>
+    <button id="reset">Zurück</button>
+    <button id="step">Schritt</button>
+    <button id="fill">Alles</button>
+    <button id="play">▶ Abspielen</button>
+    <button id="dl">Als SVG ⬇</button>
+    <button id="dlpng">Als PNG ⬇</button>
+</div>
+
+<div id="status"></div>
+<div id="diff"></div>
+<div class="svgwrap">
+    <div id="stage"></div>
+</div>
+
+<table class="cmp">
+    <tr><th></th><th>Initialisierung</th><th>Rekursion für (i, j), i, j ≥ 1</th><th>Ende (v<sub>E</sub>)</th><th>Traceback stoppt</th></tr>
+    <tr><td>Needleman-Wunsch</td><td><code>S(i,0) = −i·δ</code>, <code>S(0,j) = −j·δ</code></td><td><code>max(diag + score, oben − δ, links − δ)</code></td><td><code>S(m,n)</code></td><td>bei (0,0)</td></tr>
+    <tr><td>Semi-global</td><td><code>S(i,0) = −i·δ</code>, <code>S(0,j) = 0</code></td><td>wie NW</td><td><code>max<sub>j</sub> S(m,j)</code> (letzte Zeile)</td><td>in Zeile 0</td></tr>
+    <tr><td>Free End Gaps</td><td><code>S(i,0) = 0</code>, <code>S(0,j) = 0</code></td><td>wie NW</td><td><code>max(max<sub>i</sub> S(i,n), max<sub>j</sub> S(m,j))</code></td><td>in Zeile 0 oder Spalte 0</td></tr>
+    <tr><td>Smith-Waterman</td><td><code>S(i,0) = 0</code>, <code>S(0,j) = 0</code></td><td><code>max(0, diag + score, oben − δ, links − δ)</code></td><td><code>max<sub>i,j</sub> S(i,j)</code> (überall)</td><td>bei einer 0</td></tr>
+</table>
+
+<script>
+    const COL = {
+        kap: '#950E4F', kom: '#14060D', sec: '#BF1266', defi: '#EF58A0', bsp: '#F49EC4',
+        kmt: '#8A7B84', bd: '#E3CBD6', hl: '#F8CFE1', ring: '#FCE1EE', grn: '#1E9E6A'
+    };
+    const C_PEN = '#F1EAEE', C_ZERO = '#FBD9EA';
+
+    // rowFree: Zeile 0 (S(0,j)) kostenlos · colFree: Spalte 0 (S(i,0)) kostenlos
+    const ALGOS = [
+        {
+            id: 'nw', short: 'NW', title: 'Needleman-Wunsch (global)', rowFree: false, colFree: false, local: false,
+            sub: 'Init: S(i,0)=−i·δ, S(0,j)=−j·δ · Ende: S(m,n)',
+            isEnd: (i, j, m, n) => i === m && j === n, showEnd: true
+        },
+        {
+            id: 'sg', short: 'SG', title: 'Semi-global (x ganz, y beliebig)', rowFree: true, colFree: false, local: false,
+            sub: 'Init: S(i,0)=−i·δ, S(0,j)=0 · Ende: max über letzte Zeile',
+            isEnd: (i, j, m, n) => i === m, showEnd: true
+        },
+        {
+            id: 'feg', short: 'FEG', title: 'Free End Gaps', rowFree: true, colFree: true, local: false,
+            sub: 'Init: S(i,0)=0, S(0,j)=0 · Ende: max über letzte Zeile + Spalte',
+            isEnd: (i, j, m, n) => i === m || j === n, showEnd: true
+        },
+        {
+            id: 'sw', short: 'SW', title: 'Smith-Waterman (lokal)', rowFree: true, colFree: true, local: true,
+            sub: 'Init: 0 · Rekursion mit max(0, …) · Ende: max über alle Zellen',
+            isEnd: () => true, showEnd: false
+        }
+    ];
+
+    let X, Y, MA, MI, G, RES, reveal, total, timer = null;
+    let sts = '', dfs = '';
+
+    const sc = (a, b) => a === b ? MA : MI;
+
+    function align(a) {
+        const m = X.length, n = Y.length, S = [], B = [], Z = [], why = [];
+        for (let i = 0; i <= m; i++) { S[i] = []; B[i] = []; Z[i] = []; why[i] = []; }
+        S[0][0] = 0; B[0][0] = 0; Z[0][0] = false; why[0][0] = 'Start';
+        for (let i = 1; i <= m; i++) {
+            S[i][0] = a.colFree ? 0 : -i * G; B[i][0] = a.colFree ? 0 : 2; Z[i][0] = false;
+            why[i][0] = a.colFree ? 'Init frei' : 'Init −' + i + '·δ';
+        }
+        for (let j = 1; j <= n; j++) {
+            S[0][j] = a.rowFree ? 0 : -j * G; B[0][j] = a.rowFree ? 0 : 4; Z[0][j] = false;
+            why[0][j] = a.rowFree ? 'Init frei' : 'Init −' + j + '·δ';
+        }
+        for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) {
+            const d = S[i - 1][j - 1] + sc(X[i - 1], Y[j - 1]), u = S[i - 1][j] - G, l = S[i][j - 1] - G;
+            let best = Math.max(d, u, l), b = 0;
+            if (d === best) b |= 1;
+            if (u === best) b |= 2;
+            if (l === best) b |= 4;
+            Z[i][j] = false;
+            if (a.local && best < 0) { best = 0; b = 0; Z[i][j] = true; }
+            S[i][j] = best; B[i][j] = b;
+            why[i][j] = Z[i][j] ? 'auf 0 gesetzt' : (b & 1 ? 'diag' : b & 2 ? 'oben' : 'links');
+        }
+        // Endzelle wählen
+        let ei = -1, ej = -1, bestV = -Infinity;
+        for (let i = 0; i <= m; i++) for (let j = 0; j <= n; j++) {
+            if (a.isEnd(i, j, m, n) && S[i][j] > bestV) { bestV = S[i][j]; ei = i; ej = j; }
+        }
+        // Traceback (bevorzugt diag > oben > links)
+        let i = ei, j = ej;
+        const path = [[i, j]];
+        while (true) {
+            const b = B[i][j];
+            if (b === 0 || (a.local && S[i][j] === 0)) break;
+            if (b & 1) { i--; j--; } else if (b & 2) { i--; } else { j--; }
+            path.push([i, j]);
+        }
+        path.reverse();
+        const [i0, j0] = path[0];
+        const cols = [];
+        if (!a.local) {
+            for (let k = 0; k < i0; k++) cols.push([X[k], '-', true]);
+            for (let k = 0; k < j0; k++) cols.push(['-', Y[k], true]);
+        }
+        for (let k = 1; k < path.length; k++) {
+            const [pi, pj] = path[k - 1], [ci, cj] = path[k];
+            if (ci > pi && cj > pj) cols.push([X[ci - 1], Y[cj - 1], false]);
+            else if (ci > pi) cols.push([X[ci - 1], '-', false]);
+            else cols.push(['-', Y[cj - 1], false]);
+        }
+        if (!a.local) {
+            for (let k = ei; k < m; k++) cols.push([X[k], '-', true]);
+            for (let k = ej; k < n; k++) cols.push(['-', Y[k], true]);
+        }
+        const pathSet = new Set(path.map(p => p[0] + ',' + p[1]));
+        return {S, B, Z, why, ei, ej, score: S[ei][ej], path, pathSet, cols, i0, j0};
+    }
+
+    /* ---------- SVG ---------- */
+    const CW = 28, CH = 26, RHW = 26, TH = 40, CHH = 22, ALH = 82, GAP = 44;
+
+    function dims() {
+        const m = X.length, n = Y.length;
+        return {pw: RHW + (n + 1) * CW, ph: TH + CHH + (m + 1) * CH + ALH};
+    }
+
+    function initFree(a, i, j) {
+        if (i === 0 && j === 0) return true;
+        if (i === 0) return a.rowFree;
+        return a.colFree;
+    }
+
+    function cellDiffers(i, j) {
+        const v = RES.map(r => r.S[i][j]);
+        return v.some(x => x !== v[0]);
+    }
+
+    function panel(a, R) {
+        const m = X.length, n = Y.length, gx = 0, gy = TH + CHH, done = reveal >= total;
+        const n1 = n + 1, cur = reveal - 1, ci = Math.floor(cur / n1), cj = cur % n1;
+        let s = `<text x="0" y="15" font-size="14" font-weight="700" fill="${COL.kap}">${a.title}</text>`;
+        s += `<text x="0" y="31" font-size="11" fill="${COL.kmt}">${a.sub}</text>`;
+        // Kopfzeilen
+        s += `<text x="${RHW - 13}" y="${TH + 14}" text-anchor="middle" font-size="9" fill="${COL.kmt}">x\\y</text>`;
+        s += `<text x="${RHW + CW / 2}" y="${TH + 14}" text-anchor="middle" font-size="11" fill="${COL.kmt}">ε</text>`;
+        for (let j = 0; j < n; j++) s += `<text x="${RHW + (j + 1) * CW + CW / 2}" y="${TH + 14}" text-anchor="middle" font-size="12" font-family="monospace" fill="${COL.kmt}">${Y[j]}</text>`;
+        s += `<text x="${RHW - 13}" y="${gy + CH / 2 + 4}" text-anchor="middle" font-size="11" fill="${COL.kmt}">ε</text>`;
+        for (let i = 0; i < m; i++) s += `<text x="${RHW - 13}" y="${gy + (i + 1) * CH + CH / 2 + 4}" text-anchor="middle" font-size="12" font-family="monospace" fill="${COL.kmt}">${X[i]}</text>`;
+
+        // Pass 1: Hintergründe
+        for (let i = 0; i <= m; i++) for (let j = 0; j <= n; j++) {
+            const x = gx + RHW + j * CW, y = gy + i * CH, rv = i * n1 + j < reveal;
+            let fill = '#fff';
+            if (rv) {
+                if (done && R.pathSet.has(i + ',' + j)) fill = COL.hl;
+                else if (R.Z[i][j]) fill = C_ZERO;
+                else if (i === 0 || j === 0) fill = initFree(a, i, j) ? COL.ring : C_PEN;
+            }
+            s += `<rect x="${x}" y="${y}" width="${CW}" height="${CH}" fill="${fill}" stroke="${COL.bd}" stroke-width="0.7"/>`;
+        }
+        // Traceback-Linie
+        if (done && R.path.length > 1) {
+            const pts = R.path.map(([i, j]) => `${gx + RHW + j * CW + CW / 2},${gy + i * CH + CH / 2}`).join(' ');
+            s += `<polyline points="${pts}" fill="none" stroke="${COL.bsp}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>`;
+        }
+        // Pass 2: Werte und Markierungen
+        for (let i = 0; i <= m; i++) for (let j = 0; j <= n; j++) {
+            const x = gx + RHW + j * CW, y = gy + i * CH, rv = i * n1 + j < reveal;
+            if (!rv) continue;
+            const onPath = done && R.pathSet.has(i + ',' + j);
+            const tc = onPath ? COL.kap : (R.Z[i][j] ? COL.kmt : COL.kom);
+            s += `<text x="${x + CW / 2}" y="${y + CH / 2 + 4}" text-anchor="middle" font-size="12" font-family="monospace" fill="${tc}"${onPath ? ' font-weight="700"' : ''}>${R.S[i][j]}</text>`;
+            const chosen = done && i === R.ei && j === R.ej;
+            if (chosen)
+                s += `<rect x="${x + 2}" y="${y + 2}" width="${CW - 4}" height="${CH - 4}" rx="4" fill="none" stroke="${COL.grn}" stroke-width="1.8"/>`;
+            else if (a.showEnd && a.isEnd(i, j, m, n))
+                s += `<rect x="${x + 2.5}" y="${y + 2.5}" width="${CW - 5}" height="${CH - 5}" rx="3" fill="none" stroke="${COL.defi}" stroke-width="1" stroke-dasharray="2,2"/>`;
+            // Zelle unterscheidet sich zwischen den Varianten
+            if (cellDiffers(i, j))
+                s += `<circle cx="${x + CW - 4.5}" cy="${y + 4.5}" r="2" fill="${COL.defi}"/>`;
+        }
+        // aktuelle Zelle
+        if (cur >= 0 && !done) {
+            const x = gx + RHW + cj * CW, y = gy + ci * CH;
+            s += `<rect x="${x + 1}" y="${y + 1}" width="${CW - 2}" height="${CH - 2}" fill="none" stroke="${cellDiffers(ci, cj) ? COL.defi : COL.kap}" stroke-width="2.4"/>`;
+        }
+        // Alignment
+        const ay = gy + (m + 1) * CH + 20;
+        if (!done) {
+            s += `<text x="0" y="${ay}" font-size="11" fill="${COL.kmt}">Score und Alignment erscheinen nach dem letzten Schritt.</text>`;
+        } else {
+            let head = `Score = ${R.score}  ·  Endzelle (${R.ei}, ${R.ej})`;
+            if (a.local) head += R.cols.length ? `  ·  x[${R.i0 + 1}..${R.ei}], y[${R.j0 + 1}..${R.ej}]` : '  ·  leeres Alignment';
+            s += `<text x="0" y="${ay}" font-size="12" font-weight="700" fill="${COL.kap}">${head}</text>`;
+            const step = 10, ax = 22;
+            s += `<text x="0" y="${ay + 20}" font-size="11" fill="${COL.kmt}">x</text>`;
+            s += `<text x="0" y="${ay + 48}" font-size="11" fill="${COL.kmt}">y</text>`;
+            R.cols.forEach((c, k) => {
+                const cx = ax + k * step, col = c[2] ? '#BBAEB5' : COL.kom;
+                const mark = c[2] ? '' : (c[0] === c[1] ? '|' : (c[0] !== '-' && c[1] !== '-' ? '·' : ''));
+                s += `<text x="${cx}" y="${ay + 20}" text-anchor="middle" font-size="13" font-family="monospace" fill="${col}">${c[0]}</text>`;
+                if (mark) s += `<text x="${cx}" y="${ay + 34}" text-anchor="middle" font-size="12" font-family="monospace" fill="${COL.kap}">${mark}</text>`;
+                s += `<text x="${cx}" y="${ay + 48}" text-anchor="middle" font-size="13" font-family="monospace" fill="${col}">${c[1]}</text>`;
+            });
+        }
+        return s;
+    }
+
+    function buildSVG() {
+        const {pw, ph} = dims();
+        const W = Math.max(2 * pw + GAP + 20, 760);
+        let inner = '';
+        ALGOS.forEach((a, k) => {
+            const ox = 10 + (k % 2) * (pw + GAP), oy = 8 + Math.floor(k / 2) * (ph + 16);
+            inner += `<g transform="translate(${ox},${oy})">${panel(a, RES[k])}</g>`;
+        });
+        // Legende
+        let ly = 8 + 2 * ph + 16 + 14, lx = 12, cx = lx, lg = '';
+        const items = [
+            ['Optimum / Endzelle', 'ring', COL.grn], ['mögliche Endzelle', 'dash', COL.defi],
+            ['Traceback-Pfad', 'box', COL.hl], ['freie Init. (0)', 'box', COL.ring],
+            ['bestrafte Init. (−k·δ)', 'box', C_PEN], ['SW: auf 0 gesetzt', 'box', C_ZERO],
+            ['Wert unterscheidet sich', 'dot', COL.defi]
+        ];
+        items.forEach(it => {
+            const w = it[0].length * 6.2 + 40;
+            if (cx + w > W - 10) { cx = lx; ly += 22; }
+            if (it[1] === 'ring') lg += `<rect x="${cx}" y="${ly - 9}" width="14" height="14" rx="3" fill="none" stroke="${it[2]}" stroke-width="1.8"/>`;
+            else if (it[1] === 'dash') lg += `<rect x="${cx}" y="${ly - 9}" width="14" height="14" rx="3" fill="none" stroke="${it[2]}" stroke-dasharray="2,2"/>`;
+            else if (it[1] === 'dot') lg += `<circle cx="${cx + 7}" cy="${ly - 2}" r="3" fill="${it[2]}"/>`;
+            else lg += `<rect x="${cx}" y="${ly - 9}" width="14" height="14" fill="${it[2]}" stroke="${COL.bd}"/>`;
+            lg += `<text x="${cx + 19}" y="${ly + 2}" font-size="11" fill="${COL.kmt}">${it[0]}</text>`;
+            cx += w;
+        });
+        inner += lg;
+        inner += `<text x="${lx}" y="${ly + 28}" font-size="13" fill="black">${sts}</text>`;
+        inner += `<text x="${lx}" y="${ly + 48}" font-size="13" font-weight="600" fill="${COL.defi}">${dfs}</text>`;
+        const H = ly + 64;
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>${inner}</svg>`;
+    }
+
+    /* ---------- Steuerung ---------- */
+    function status() {
+        const st = document.getElementById('status'), df = document.getElementById('diff');
+        const params = `Match ${MA}, Mismatch ${MI}, δ = ${G}`;
+        if (reveal === 0) {
+            st.innerHTML = `Drücke <b>Schritt</b> oder <b>Abspielen</b>. (${params})`;
+            df.textContent = '';
+            sts = `x = ${X}, y = ${Y} · ${params}`; dfs = '';
+            return;
+        }
+        if (reveal >= total) {
+            const sc = ALGOS.map((a, k) => `${a.short} = ${RES[k].score}`).join(' · ');
+            st.innerHTML = `Fertig – optimale Scores: <b>${sc}</b> (${params})`;
+            sts = `Optimale Scores: ${sc} · ${params}`;
+            df.textContent = 'Traceback: grüner Rahmen = Endzelle, rosa Pfad = optimales Alignment; graue Spalten im Alignment sind kostenlose Endlücken.';
+            dfs = 'Traceback: rosa Pfad · graue Spalten = kostenlose Endlücken';
+            return;
+        }
+        const n1 = Y.length + 1, cur = reveal - 1, i = Math.floor(cur / n1), j = cur % n1;
+        let nd = 0;
+        for (let k = 0; k < reveal; k++) if (cellDiffers(Math.floor(k / n1), k % n1)) nd++;
+        const vals = ALGOS.map((a, k) => `${a.short}=${RES[k].S[i][j]}`).join(', ');
+        st.innerHTML = `Zelle (i=${i}, j=${j}) · ${vals} · Zellen mit unterschiedlichen Werten bisher: <b>${nd}</b>`;
+        sts = `Zelle (i=${i}, j=${j}) · ${vals} · unterschiedliche Zellen bisher: ${nd}`;
+        if (cellDiffers(i, j)) {
+            df.textContent = 'Unterschied: ' + ALGOS.map((a, k) => `${a.short} ${RES[k].S[i][j]} (${RES[k].why[i][j]})`).join(' · ');
+        } else df.textContent = '';
+        dfs = df.textContent;
+    }
+
+    function render() {
+        status();
+        window.curSVG = buildSVG();
+        document.getElementById('stage').innerHTML = window.curSVG;
+    }
+
+    function stepOnce() {
+        if (reveal < total) { reveal++; render(); } else stop();
+    }
+
+    function stop() {
+        if (timer) { clearInterval(timer); timer = null; }
+        document.getElementById('play').textContent = '▶ Abspielen';
+    }
+
+    function play() {
+        if (timer) { stop(); return; }
+        if (reveal >= total) { reveal = 0; }
+        document.getElementById('play').textContent = '⏸ Pause';
+        timer = setInterval(() => { if (reveal >= total) stop(); else stepOnce(); }, 180);
+    }
+
+    function num(id, def, lo, hi) {
+        const v = parseInt(document.getElementById(id).value);
+        const r = isNaN(v) ? def : Math.max(lo, Math.min(hi, v));
+        document.getElementById(id).value = r;
+        return r;
+    }
+
+    function compute() {
+        X = document.getElementById('x').value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 10) || 'ACGT';
+        Y = document.getElementById('y').value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 16) || 'AGTCACGTGC';
+        document.getElementById('x').value = X;
+        document.getElementById('y').value = Y;
+        MA = num('ma', 1, -10, 10);
+        MI = num('mi', -1, -10, 10);
+        G = num('g', 2, 0, 10);
+        RES = ALGOS.map(align);
+        total = (X.length + 1) * (Y.length + 1) + 1; // letzter Schritt: Traceback
+        reveal = 0;
+        stop();
+        render();
+    }
+
+    function download(name, svg) {
+        const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + svg], {type: 'image/svg+xml;charset=utf-8'});
+        const u = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = u; a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(u), 1500);
+    }
+
+    function downloadPng(filename, svgString, scale = 2) {
+        const doc = new DOMParser().parseFromString(svgString, 'image/svg+xml');
+        if (doc.querySelector('parsererror')) { console.error('SVG ist ungültig.'); return; }
+        const svg = doc.documentElement;
+        const vb = (svg.getAttribute('viewBox') || '').trim().split(/\s+/).map(Number);
+        const width = vb[2], height = vb[3];
+        svg.setAttribute('width', width);
+        svg.setAttribute('height', height);
+        svg.removeAttribute('style');
+        const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], {type: 'image/svg+xml;charset=utf-8'}));
+        const img = new Image();
+        img.onload = function () {
+            const canvas = document.createElement('canvas');
+            canvas.width = width * scale; canvas.height = height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(scale, scale);
+            ctx.drawImage(img, 0, 0, width, height);
+            URL.revokeObjectURL(url);
+            canvas.toBlob(function (png) {
+                if (!png) { console.error('PNG konnte nicht erzeugt werden.'); return; }
+                const pu = URL.createObjectURL(png), a = document.createElement('a');
+                a.href = pu; a.download = filename;
+                document.body.appendChild(a); a.click(); a.remove();
+                setTimeout(() => URL.revokeObjectURL(pu), 1000);
+            }, 'image/png');
+        };
+        img.onerror = () => { console.error('SVG konnte nicht als Bild geladen werden.'); URL.revokeObjectURL(url); };
+        img.src = url;
+    }
+
+    document.getElementById('load').onclick = compute;
+    document.getElementById('reset').onclick = () => { reveal = 0; stop(); render(); };
+    document.getElementById('step').onclick = stepOnce;
+    document.getElementById('fill').onclick = () => { stop(); reveal = total; render(); };
+    document.getElementById('play').onclick = play;
+    document.getElementById('dl').onclick = () => download('alignment_vergleich.svg', window.curSVG || buildSVG());
+    document.getElementById('dlpng').onclick = () => downloadPng('alignment_vergleich.png', window.curSVG || buildSVG());
+    compute();
+
+    // Beispiele:
+    // ACGT / AGTCACGTGC  (Semi-global findet ACGT in y)
+    // GATTACA / GCATGCU
+    // ACGTTT / TTTGCA     (Überlappung → Free End Gaps)
+</script>
+</body>
+</html>
