@@ -136,7 +136,7 @@ pred(i,j) =
         Global (Needleman-Wunsch) & beides & Einheitskosten (Edit-Distanz) oder Score mit Substitutionsmatrix & linear, allgemein, affin (Gotoh) \\
         Semiglobal, freie Endlücken & beides; im Skript Score & Match positiv, Mismatch und Indel negativ & linear, allgemein, affin \\
         Lokal (Smith-Waterman) & \textbf{nur Score} & Log-Odds-Matrizen (PAM, BLOSUM); bei Transmembranproteinen bipartit mit SLIM & linear oder affin \\
-        Waterman-Eggert & nur Score & wie Smith-Waterman & \textbf{nur Score} & Log-Odds-Matrizen (PAM, BLOSUM); bei Transmembranproteinen bipartit mit SLIM & linear oder affin \\
+        Waterman-Eggert & nur Score & wie Smith-Waterman  & wie Smith-Waterman   \\
         BLAST & Score und Statistik & BLOSUM bzw.\ PAM für Seeds und Erweiterung; Signifikanz über p- und E-Wert &
         keine Gaps (MSPs) oder affin \\
         Approximative Suche (Sellers, Ukkonen) & Kosten & Einheitskosten, Schwelle $k$ & linear \\
