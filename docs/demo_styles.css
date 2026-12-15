@@ -50,7 +50,6 @@
     --void-bg: #F7F3F5;      /* Fenster passt nicht */
     --count: #CDBEC6;        /* Anzahl in Zellen ohne Punkt */
 
-
 }
 
 * {
@@ -123,6 +122,9 @@ label {
     color: var(--sec);
     font-weight: 500;
     margin-right: 5px;
+    .short {
+        width: 46px;
+    }
 }
 
 .btns {
@@ -167,6 +169,7 @@ label {
 
 #err { color: #B00020; font-size: 13px; font-weight: 600; min-height: 0; }
 
+input:disabled { background: #f6f2f4; color: var(--kmt); }
 
 input[type=text], input[type=number], select, option {
     padding: 6px 8px;
