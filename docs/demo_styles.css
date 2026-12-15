@@ -9,6 +9,12 @@
     --hl: #F8CFE1;
     --ring: #FCE1EE;
     --grn: #1E9E6A;
+    --prev: #2F6FB0;     /* Pfad zum Vorgänger */
+    --prev-bg: #E6EEF8;  /* Zeile/Zelle des Vorgängers */
+    --prev-hl: #CFE0F2;  /* gemeinsames Präfix beim Vorgänger */
+    --cur-bg: #FDE7F1;   /* Zeile/Zelle des aktuellen Blatts */
+    --edge: #B9A9B1;     /* inaktive Kanten */
+    --grid: #F4ECF0;     /* Gitterlinien */
 }
 
 * {
@@ -69,6 +75,12 @@ button.primary {
     color: #fff;
 }
 
+label {
+    font-size: 13px;
+    color: var(--sec);
+    font-weight: 500;
+}
+
 .btns {
     display: flex;
     flex-direction: column;
@@ -91,7 +103,38 @@ button.primary {
     color: var(--kap);
 }
 
+
 .svgwrap {
     overflow-x: auto;
+    border: 1px solid var(--bd);
+    border-radius: 10px;
     padding: 8px;
 }
+
+#diff {
+    font-size: 13px;
+    color: var(--defi);
+    font-weight: 600;
+    min-height: 18px;
+    margin-bottom: 8px;
+    font-family: monospace;
+}
+
+
+input[type=text] {
+    padding: 6px 8px;
+    border: 1px solid var(--bd);
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: monospace;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    width: 220px;
+}
+
+
+table.cmp { border-collapse: collapse; margin-top: 16px; font-size: 13px; max-width: 1100px; }
+table.cmp th, table.cmp td { border: 1px solid var(--bd); padding: 6px 10px; text-align: left; vertical-align: top; }
+table.cmp th { background: var(--ring); color: var(--kap); font-weight: 600; }
+table.cmp td:first-child { font-weight: 600; color: var(--sec); white-space: nowrap; }
+code { font-family: monospace; font-size: 12.5px; }
