@@ -4,75 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>LCP-Array aus dem Suffixbaum ablesen</title>
-    <style>
-        :root {
-            --kap: #950E4F;
-            --kom: #14060D;
-            --sec: #BF1266;
-            --defi: #EF58A0;
-            --bsp: #F49EC4;
-            --kmt: #8A7B84;
-            --bd: #E3CBD6;
-            --hl: #F8CFE1;
-            --ring: #FCE1EE;
-            --grn: #1E9E6A;
-        }
-
-        * { box-sizing: border-box; }
-
-        body {
-            margin: 0;
-            background: #fff;
-            color: var(--kom);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-            padding: 20px;
-        }
-
-        h1 { color: var(--kap); font-size: 22px; font-weight: 600; margin: 0 0 4px; }
-
-        .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
-
-        label { font-size: 13px; color: var(--sec); font-weight: 500; }
-
-        input[type=text] {
-            padding: 6px 8px;
-            border: 1px solid var(--bd);
-            border-radius: 6px;
-            font-size: 14px;
-            font-family: monospace;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            width: 220px;
-        }
-
-        button {
-            padding: 6px 12px;
-            border: 1px solid var(--kap);
-            background: #fff;
-            color: var(--kap);
-            border-radius: 6px;
-            font-size: 13px;
-            cursor: pointer;
-        }
-
-
-
-        button:hover { background: var(--ring); }
-        button.primary { background: var(--kap); color: #fff; }
-
-        #status { font-size: 13px; color: var(--kom); margin: 6px 0 4px; min-height: 20px; }
-        #status b { color: var(--kap); }
-
-        #diff { font-size: 13px; color: var(--defi); font-weight: 600; min-height: 18px; margin-bottom: 8px; font-family: monospace; }
-
-        .svgwrap { overflow-x: auto; border: 1px solid var(--bd); border-radius: 10px; padding: 8px; }
-
-        table.cmp { border-collapse: collapse; margin-top: 16px; font-size: 13px; max-width: 1100px; }
-        table.cmp th, table.cmp td { border: 1px solid var(--bd); padding: 6px 10px; text-align: left; vertical-align: top; }
-        table.cmp th { background: var(--ring); color: var(--kap); font-weight: 600; }
-        table.cmp td:first-child { font-weight: 600; color: var(--sec); white-space: nowrap; }
-        code { font-family: monospace; font-size: 12.5px; }
-    </style>
+    <link href="https://liliana-sanfilippo.github.io/uni/demo_styles.css"/>
 </head>
 <body>
 <h1>LCP-Array aus dem Suffixbaum ablesen</h1>
@@ -95,12 +27,11 @@
 </div>
 
 <script>
-    const COL = {
+    let COL = {
         kap: '#950E4F', kom: '#14060D', sec: '#BF1266', defi: '#EF58A0', bsp: '#F49EC4',
         kmt: '#14060D', bd: '#E3CBD6', hl: '#F8CFE1', ring: '#FCE1EE', grn: '#1E9E6A'
     };
-    const K_PREV = '#2F6FB0';
-
+    let K_PREV = '#2F6FB0';
     let T, N, ROOT, NODES, LEAVES, SA, LCP, EV, reveal, total, timer = null;
     let sts = '', dfs = '';
 
