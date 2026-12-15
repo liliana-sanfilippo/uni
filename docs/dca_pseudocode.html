@@ -17,15 +17,15 @@
             AGGTACT
             ACGTTACG
         </textarea></div>
-        <div class="row"><label>L</label><input id="L" type="text" value="3"></div>
-        <button class="primary" id="load">Berechnen</button>
+    <div class="row"><label>L</label><input id="L" type="text" value="3"></div>
+    <button class="primary" id="load">Berechnen</button>
     <span style="flex:1"></span>
-        <div class="row">
-            <button id="prev">‹ Zeile</button>
-            <button id="next">Zeile ›</button>
-            <button id="play">▶</button>
-        </div>
-        <button id="dl">Als SVG ⬇</button>
+    <div class="row">
+        <button id="prev">‹ Zeile</button>
+        <button id="next">Zeile ›</button>
+        <button id="play">▶</button>
+    </div>
+    <button id="dl">Als SVG ⬇</button>
 </div>
 
 <div id="status"></div>
@@ -34,11 +34,8 @@
 </div>
 
 <script>
-    const COL = {
-        kap: '#950E4F', kom: '#14060D', sec: '#BF1266', defi: '#EF58A0', bsp: '#F49EC4',
-        kmt: '#8A7B84', bd: '#E3CBD6', hl: '#F8CFE1', ring: '#FCE1EE', grn: '#1E9E6A'
-    };
-    const DC = ['#950E4F', '#BF1266', '#EF58A0', '#C77BA8', '#8A7B84'];
+    // Schnittfarben nach Rekursionstiefe
+    const DC = ['var(--kap)', 'var(--sec)', 'var(--defi)', 'var(--cut-4)', 'var(--kmt)'];
     let S, K, L, EV, step, timer = null;
     // let NP = {};
 
@@ -130,13 +127,13 @@
         ['L10', 'return', 22, '  ++ DCA(s₁[ĉ₁+1..n₁], s₂[c₂+1..n₂], …; L)', '++ DCA( …[ĉ₁+1..] ; L )   ← rechte Hälfte'],
         ['L11', 'end', 0, 'end if', null],
     ];
-    const CLSCOL = {loop: COL.sec, 'if': COL.sec, 'else': COL.sec, code: COL.kom, 'return': COL.kap, end: COL.kmt};
+    const CLSCOL = {loop: 'var(--sec)', 'if': 'var(--sec)', 'else': 'var(--sec)', code: 'var(--kom)', 'return': 'var(--kap)', end: 'var(--kmt)'};
 
     function fillVals(tpl, V) {
         return tpl.replace(/\{(\w+)\}/g, (_, n) => {
             let v = V[n];
             if (v === undefined) v = '·';
-            return `<tspan fill="${COL.kap}" font-weight="700">${v}</tspan>`;
+            return `<tspan fill="var(--kap)" font-weight="700">${v}</tspan>`;
         });
     }
 
@@ -154,15 +151,15 @@
     function pseudoG(cur) {
         const lh = 27, x0 = 12;
         let s = '';
-        s += `<text x="0" y="14" font-size="13" font-weight="700" fill="${COL.sec}">Aktueller Aufruf:</text>`;
-        s += `<text x="0" y="32" font-size="13" font-family="monospace" fill="${COL.kap}">${cur ? callText(cur.V.ranges) : '—'}</text>`;
+        s += `<text x="0" y="14" font-size="13" font-weight="700" fill="var(--sec)">Aktueller Aufruf:</text>`;
+        s += `<text x="0" y="32" font-size="13" font-family="monospace" fill="var(--kap)">${cur ? callText(cur.V.ranges) : '—'}</text>`;
         const oy = 52, ctx = cur ? ctxOf(cur.line) : [];
         LINES.forEach((Ln, idx) => {
             const [id, cls, ind, sym, val] = Ln, y = oy + 18 + idx * lh;
             const isCur = cur && cur.line === id, isCtx = ctx.includes(id), active = isCur || isCtx;
-            if (active) s += `<rect x="4" y="${y - 18}" width="470" height="24" rx="4" fill="${isCur ? COL.hl : COL.ring}"/>`;
+            if (active) s += `<rect x="4" y="${y - 18}" width="470" height="24" rx="4" fill="${isCur ? 'var(--hl)' : 'var(--ring)'}"/>`;
             const txt = (isCur && val) ? fillVals(val, cur.V) : sym;
-            const col = isCur ? COL.kap : CLSCOL[cls];
+            const col = isCur ? 'var(--kap)' : CLSCOL[cls];
             const fw = (cls === 'loop' || cls === 'if' || cls === 'else' || isCur) ? '600' : '400';
             s += `<text x="${x0 + ind}" y="${y}" font-family="monospace" font-size="14" font-weight="${fw}" fill="${col}">${txt}</text>`;
         });
@@ -189,7 +186,7 @@
         st.leaves.forEach(rr => {
             for (let p = 0; p < K; p++) {
                 const a = rr[p][0], b = rr[p][1];
-                s += `<rect x="${x0 + a * cw}" y="${rowY(p)}" width="${(b - a) * cw}" height="${cellH}" fill="#E6F6EE"/>`;
+                s += `<rect x="${x0 + a * cw}" y="${rowY(p)}" width="${(b - a) * cw}" height="${cellH}" fill="var(--base-bg)"/>`;
             }
         });
         // aktueller Block-Rahmen
@@ -197,19 +194,19 @@
         if (cur && cur.V.ranges) {
             for (let p = 0; p < K; p++) {
                 const r = cur.V.ranges[p];
-                s += `<rect x="${x0 + r[0] * cw}" y="${rowY(p) - 2}" width="${(r[1] - r[0]) * cw}" height="${cellH + 4}" fill="${COL.bsp}" fill-opacity="0.20" stroke="${COL.sec}" stroke-width="1"/>`;
+                s += `<rect x="${x0 + r[0] * cw}" y="${rowY(p) - 2}" width="${(r[1] - r[0]) * cw}" height="${cellH + 4}" fill="var(--bsp)" fill-opacity="0.20" stroke="var(--sec)" stroke-width="1"/>`;
             }
         }
         // Sequenzen
         for (let p = 0; p < K; p++) {
             const y = rowY(p);
-            s += `<text x="${x0 - 8}" y="${y + cellH / 2 + 5}" text-anchor="end" font-size="12" fill="${COL.kmt}">s${p + 1}</text>`;
+            s += `<text x="${x0 - 8}" y="${y + cellH / 2 + 5}" text-anchor="end" font-size="12" fill="var(--kmt)">s${p + 1}</text>`;
             for (let i = 0; i < S[p].length; i++) {
                 const x = x0 + i * cw;
-                s += `<rect x="${x}" y="${y}" width="${cw}" height="${cellH}" fill="none" stroke="${COL.bd}" stroke-width="0.7"/>`;
-                s += `<text x="${x + cw / 2}" y="${y + cellH / 2 + 5}" text-anchor="middle" font-size="13" font-family="monospace" fill="${COL.kom}">${S[p][i]}</text>`;
+                s += `<rect x="${x}" y="${y}" width="${cw}" height="${cellH}" fill="none" stroke="var(--bd)" stroke-width="0.7"/>`;
+                s += `<text x="${x + cw / 2}" y="${y + cellH / 2 + 5}" text-anchor="middle" font-size="13" font-family="monospace" fill="var(--kom)">${S[p][i]}</text>`;
             }
-           // s += `<text x="${x0 + maxN * cw + cw}" y="${y + cellH / 2 + 5}"  font-size="13" font-family="monospace" fill="${COL.kom}"> n${p+1} = ${NP[`${p}`]} </text>`;
+            // s += `<text x="${x0 + maxN * cw + cw}" y="${y + cellH / 2 + 5}"  font-size="13" font-family="monospace" fill="var(--kom)"> n${p+1} = ${NP[`${p}`]} </text>`;
         }
         // finalisierte Schnitte
         st.finalCuts.forEach(fc => {
@@ -240,19 +237,19 @@
             const r = cur.V.ranges, p = cur.profP, prof = cur.prof, chat = cur.pchat, lo = r[p][0];
             const py = rowY(K) + 14;
             s +=
-                `<text x="0" y="${py - 6}" font-size="12" fill="${COL.sec}" font-weight="600">Zusatzkosten aus additional cost matrix:</text>`;
+                `<text x="0" y="${py - 6}" font-size="12" fill="var(--sec)" font-weight="600">Zusatzkosten aus additional cost matrix:</text>`;
             const mn = argmin(prof);
             for (let j = 0; j < prof.length; j++) {
                 const x = x0 + (lo + j) * cw, hot = j === mn;
-                s += `<rect x="${x - cw / 2 + 2}" y="${py}" width="${cw - 4}" height="20" rx="3" fill="${hot ? COL.hl : '#F7F3F5'}" stroke="${hot ? COL.kap : 'none'}" stroke-width="${hot ? 1.4 : 0}"/>`;
-                s += `<text x="${x}" y="${py + 14}" text-anchor="middle" font-size="11" font-family="monospace" fill="${hot ? COL.kap : COL.kom}" font-weight="${hot ? '700' : '400'}">${prof[j]}</text>`;
+                s += `<rect x="${x - cw / 2 + 2}" y="${py}" width="${cw - 4}" height="20" rx="3" fill="${hot ? 'var(--hl)' : 'var(--cost-bg)'}" stroke="${hot ? 'var(--kap)' : 'none'}" stroke-width="${hot ? 1.4 : 0}"/>`;
+                s += `<text x="${x}" y="${py + 14}" text-anchor="middle" font-size="11" font-family="monospace" fill="${hot ? 'var(--kap)' : 'var(--kom)'}" font-weight="${hot ? '700' : '400'}">${prof[j]}</text>`;
             }
             extraH = 44;
         }
         const done = step >= EV.length;
         const capY = rowY(K) + (cur && cur.line === 'L8' ? extraH + 18 : 14);
         if (done) {
-            s += `<text x="0" y="${rowY(K) + 14}" font-size="13" fill="${COL.kom}">Alle Blöcke (grün) sind ≤ L=${L}: sie werden per MSA aligniert und mit ++ konkateniert.</text>`;
+            s += `<text x="0" y="${rowY(K) + 14}" font-size="13" fill="var(--kom)">Alle Blöcke (grün) sind ≤ L=${L}: sie werden per MSA aligniert und mit ++ konkateniert.</text>`;
         }
         const w = Math.max(x0 + maxN * cw + 16, 300),
             h = capY + (cur && cur.line === 'L8' ? 4 : 0) + (done ? 4 : 0) + 8;
@@ -264,7 +261,7 @@
         const mx = ps.w + 24, W = Math.max(mx + rt.w + 20, 520), H = Math.max(ps.h + 20, rt.h + 30) + 8;
         let inner = `<g transform="translate(10,8)">${ps.s}</g>`;
         inner += `<g transform="translate(${mx},14)">${rt.s}</g>`;
-        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>${inner}</svg>`;
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W}" height="${H}" fill="white"/>${inner}</svg>`;
     }
 
     function status() {
@@ -309,6 +306,12 @@
         }, 650);
     }
 
+    // Exportierte Dateien kennen das Stylesheet nicht: var(--x) durch den aktuellen Farbwert ersetzen
+    function resolveVars(svg) {
+        const cs = getComputedStyle(document.documentElement);
+        return svg.replace(/var\((--[\w-]+)\)/g, (m, name) => cs.getPropertyValue(name).trim() || m);
+    }
+
     function download(name, svg) {
         const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + svg], {type: 'image/svg+xml;charset=utf-8'});
         const u = URL.createObjectURL(blob), a = document.createElement('a');
@@ -349,7 +352,7 @@
         }
     };
     document.getElementById('play').onclick = play;
-    document.getElementById('dl').onclick = () => download('dca_detail.svg', window.curSVG || buildSVG());
+    document.getElementById('dl').onclick = () => download('dca_detail.svg', resolveVars(window.curSVG || buildSVG()));
     build();
     render();
 </script>
