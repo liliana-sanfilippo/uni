@@ -9,6 +9,8 @@
     --hl: #F8CFE1;
     --ring: #FCE1EE;
     --grn: #1E9E6A;
+    --gray: #F1EAEE;
+
     /* suffixbaum_lcp */
     --prev: #2F6FB0;     /* Pfad zum Vorgänger */
     --prev-bg: #E6EEF8;  /* Zeile/Zelle des Vorgängers */
@@ -16,23 +18,28 @@
     --cur-bg: #FDE7F1;   /* Zeile/Zelle des aktuellen Blatts */
     --edge: #B9A9B1;     /* inaktive Kanten */
     --grid: #F4ECF0;     /* Gitterlinien */
+
     /* center star */
     --new-bg: #FFF3F8;
+
     /* dcl */
     --cut-4: #C77BA8;    /* Schnitte der 4. Rekursionsebene */
     --base-bg: #E6F6EE;  /* Basisblöcke (grün) */
     --cost-bg: #F7F3F5;  /* Zellen im Kostenprofil */
-    /*hirschberg & pairwise_alignment_vergleich & sellers_ukkonen*/
-    --gray: #F1EAEE;     /* nicht benötigte Zeilen */
+
     /*mmd*/
     --link: #A22F69;
+
     /*pairwise_alignment_vergleich*/
     --zero: #FBD9EA;     /* Smith-Waterman: auf 0 gesetzt */
     --end-gap: #BBAEB5;  /* kostenlose Endlücken im Alignment */
+
     /* sellers_ukkonen */
     --skip: #FBD9EA;     /* von Ukkonen übersprungen */
+
     /* bwt */
     --dim: #D5C6CE;      /* abgeblendete (unbekannte) Zeichen */
+
     /* bwt_suche */
     --faint: #DDD1D7;  /* nicht benutzte Zeichen zwischen F und L */
 }

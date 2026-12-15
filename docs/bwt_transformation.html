@@ -30,12 +30,6 @@
 </div>
 
 <script>
-    const COL = {
-        kap: '#950E4F', kom: '#14060D', sec: '#BF1266', defi: '#EF58A0', bsp: '#F49EC4',
-        kmt: '#8A7B84', bd: '#E3CBD6', hl: '#F8CFE1', ring: '#FCE1EE', grn: '#1E9E6A'
-    };
-    const C_GRAY = '#F1EAEE', C_FAINT = '#D9CCD3';
-
     let T, N, ROT, POS, F, L, RF, RL, EV, reveal, total, timer = null;
     let sts = '', dfs = '';
 
@@ -130,21 +124,21 @@
     const CW = 20, RH = 22;
 
     function t(x, y, s, o = {}) {
-        return `<text x="${x}" y="${y}" text-anchor="${o.anchor || 'middle'}" font-size="${o.size || 13}" fill="${o.fill || COL.kom}"` +
+        return `<text x="${x}" y="${y}" text-anchor="${o.anchor || 'middle'}" font-size="${o.size || 13}" fill="${o.fill || 'var(--kom)'}"` +
             `${o.mono === false ? '' : ' font-family="monospace"'}${o.bold ? ' font-weight="700"' : ''}>${s}</text>`;
     }
 
     function unsortedPanel(v) {
         const x0 = 28, gy = 44;
-        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="${COL.kap}">Zyklische Rotationen von t</text>`;
-        s += t(10, gy - 6, 'k', {size: 11, fill: COL.kmt, mono: false});
+        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="var(--kap)">Zyklische Rotationen von t</text>`;
+        s += t(10, gy - 6, 'k', {size: 11, fill: 'var(--kmt)', mono: false});
         const taken = new Set(POS.slice(0, v.taken)), curRot = v.taken > 0 && v.cur != null && v.unsorted === N ? POS[v.cur] : null;
         for (let k = 0; k < v.unsorted; k++) {
             const y = gy + k * RH, tk = taken.has(k), isCur = k === curRot || (v.taken === 0 && k === v.cur);
-            s += `<rect x="${x0 - 3}" y="${y}" width="${N * CW + 6}" height="${RH}" fill="${isCur ? COL.hl : (tk ? C_GRAY : '#fff')}" stroke="${COL.bd}" stroke-width="0.7"/>`;
-            if (isCur) s += `<rect x="${x0 - 2}" y="${y + 1}" width="${N * CW + 4}" height="${RH - 2}" fill="none" stroke="${COL.kap}" stroke-width="2"/>`;
-            s += t(10, y + 15, k, {size: 11, fill: COL.kmt});
-            for (let c = 0; c < N; c++) s += t(x0 + c * CW + CW / 2, y + 15, ROT[k][c], {fill: tk && !isCur ? COL.kmt : COL.kom});
+            s += `<rect x="${x0 - 3}" y="${y}" width="${N * CW + 6}" height="${RH}" fill="${isCur ? 'var(--hl)' : (tk ? 'var(--gray)' : 'white')}" stroke="var(--bd)" stroke-width="0.7"/>`;
+            if (isCur) s += `<rect x="${x0 - 2}" y="${y + 1}" width="${N * CW + 4}" height="${RH - 2}" fill="none" stroke="var(--kap)" stroke-width="2"/>`;
+            s += t(10, y + 15, k, {size: 11, fill: 'var(--kmt)'});
+            for (let c = 0; c < N; c++) s += t(x0 + c * CW + CW / 2, y + 15, ROT[k][c], {fill: tk && !isCur ? 'var(--kmt)' : 'var(--kom)'});
         }
         return {s, w: x0 + N * CW + 10, h: gy + N * RH};
     }
@@ -153,36 +147,36 @@
         // Spalten: i | (pos) | M | (pos dec)
         const xi = 12, xp = 40, x0 = v.pos ? 66 : 32, gy = 44;
         const fx = x0, lx = x0 + (N - 1) * CW, xd = lx + CW + 30;
-        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="${COL.kap}">Matrix M (sortiert)</text>`;
-        s += t(xi, gy - 6, 'i', {size: 11, fill: COL.kmt, mono: false});
+        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="var(--kap)">Matrix M (sortiert)</text>`;
+        s += t(xi, gy - 6, 'i', {size: 11, fill: 'var(--kmt)', mono: false});
         if (v.pos) {
-            s += t(xp, gy - 6, 'pos', {size: 11, fill: COL.sec, mono: false});
-            s += t(xd, gy - 6, 'pos dec', {size: 11, fill: COL.sec, mono: false});
-            s += t(xd + 50, gy - 6, 't[·]', {size: 11, fill: COL.sec, mono: false});
+            s += t(xp, gy - 6, 'pos', {size: 11, fill: 'var(--sec)', mono: false});
+            s += t(xd, gy - 6, 'pos dec', {size: 11, fill: 'var(--sec)', mono: false});
+            s += t(xd + 50, gy - 6, 't[·]', {size: 11, fill: 'var(--sec)', mono: false});
         }
         if (v.FL) {
-            s += t(fx + CW / 2, gy - 6, 'F', {fill: COL.kap, bold: true, mono: false});
-            s += t(lx + CW / 2, gy - 6, 'L', {fill: COL.kap, bold: true, mono: false});
+            s += t(fx + CW / 2, gy - 6, 'F', {fill: 'var(--kap)', bold: true, mono: false});
+            s += t(lx + CW / 2, gy - 6, 'L', {fill: 'var(--kap)', bold: true, mono: false});
         }
         for (let r = 0; r < v.taken; r++) {
             const y = gy + r * RH, row = ROT[POS[r]], isCur = r === v.cur && !v.FL;
-            s += `<rect x="${x0 - 3}" y="${y}" width="${N * CW + 6}" height="${RH}" fill="${isCur ? COL.hl : '#fff'}" stroke="${COL.bd}" stroke-width="0.7"/>`;
+            s += `<rect x="${x0 - 3}" y="${y}" width="${N * CW + 6}" height="${RH}" fill="${isCur ? 'var(--hl)' : 'white'}" stroke="var(--bd)" stroke-width="0.7"/>`;
             if (v.FL) {
-                s += `<rect x="${fx}" y="${y + 1}" width="${CW}" height="${RH - 2}" fill="${COL.ring}"/>`;
-                s += `<rect x="${lx}" y="${y + 1}" width="${CW}" height="${RH - 2}" fill="${COL.ring}"/>`;
-                s += `<line x1="${fx + CW}" y1="${y}" x2="${fx + CW}" y2="${y + RH}" stroke="${COL.bd}"/><line x1="${lx}" y1="${y}" x2="${lx}" y2="${y + RH}" stroke="${COL.bd}"/>`;
+                s += `<rect x="${fx}" y="${y + 1}" width="${CW}" height="${RH - 2}" fill="var(--ring)"/>`;
+                s += `<rect x="${lx}" y="${y + 1}" width="${CW}" height="${RH - 2}" fill="var(--ring)"/>`;
+                s += `<line x1="${fx + CW}" y1="${y}" x2="${fx + CW}" y2="${y + RH}" stroke="var(--bd)"/><line x1="${lx}" y1="${y}" x2="${lx}" y2="${y + RH}" stroke="var(--bd)"/>`;
             }
-            if (isCur) s += `<rect x="${x0 - 2}" y="${y + 1}" width="${N * CW + 4}" height="${RH - 2}" fill="none" stroke="${COL.kap}" stroke-width="2"/>`;
-            s += t(xi, y + 15, r, {size: 11, fill: COL.kmt});
+            if (isCur) s += `<rect x="${x0 - 2}" y="${y + 1}" width="${N * CW + 4}" height="${RH - 2}" fill="none" stroke="var(--kap)" stroke-width="2"/>`;
+            s += t(xi, y + 15, r, {size: 11, fill: 'var(--kmt)'});
             for (let c = 0; c < N; c++) {
                 const edge = v.FL && (c === 0 || c === N - 1);
-                s += t(x0 + c * CW + CW / 2, y + 15, row[c], {fill: edge ? COL.kap : COL.kom, bold: edge});
+                s += t(x0 + c * CW + CW / 2, y + 15, row[c], {fill: edge ? 'var(--kap)' : 'var(--kom)', bold: edge});
             }
             if (v.pos) {
                 const d = (POS[r] - 1 + N) % N;
-                s += t(xp, y + 15, POS[r], {size: 12, fill: COL.sec});
-                s += t(xd, y + 15, d, {size: 12, fill: COL.sec});
-                s += t(xd + 50, y + 15, T[d], {size: 13, fill: COL.kap, bold: true});
+                s += t(xp, y + 15, POS[r], {size: 12, fill: 'var(--sec)'});
+                s += t(xd, y + 15, d, {size: 12, fill: 'var(--sec)'});
+                s += t(xd + 50, y + 15, T[d], {size: 13, fill: 'var(--kap)', bold: true});
             }
         }
         return {s, w: (v.pos ? xd + 70 : lx + CW + 10), h: gy + N * RH};
@@ -191,51 +185,51 @@
     // Retransformation wie Abb. 9.2: F | (unbekannt) | L, Pfad durch die Matrix
     function retransPanel(v) {
         const x0 = 32, gy = 44, fx = x0, lx = x0 + (N - 1) * CW;
-        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="${COL.kap}">Retransformation (LF-Mapping)</text>`;
-        s += t(12, gy - 6, 'i', {size: 11, fill: COL.kmt, mono: false});
-        if (v.showF) s += t(fx + CW / 2, gy - 6, 'F', {fill: COL.kap, bold: true, mono: false});
-        s += t(lx + CW / 2, gy - 6, 'L', {fill: COL.kap, bold: true, mono: false});
+        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="var(--kap)">Retransformation (LF-Mapping)</text>`;
+        s += t(12, gy - 6, 'i', {size: 11, fill: 'var(--kmt)', mono: false});
+        if (v.showF) s += t(fx + CW / 2, gy - 6, 'F', {fill: 'var(--kap)', bold: true, mono: false});
+        s += t(lx + CW / 2, gy - 6, 'L', {fill: 'var(--kap)', bold: true, mono: false});
         for (let r = 0; r < N; r++) {
             const y = gy + r * RH, row = ROT[POS[r]];
-            s += `<rect x="${x0 - 3}" y="${y}" width="${N * CW + 6}" height="${RH}" fill="#fff" stroke="${COL.bd}" stroke-width="0.7"/>`;
-            s += `<rect x="${fx}" y="${y + 1}" width="${CW}" height="${RH - 2}" fill="${v.curF === r ? COL.hl : COL.ring}"/>`;
-            s += `<rect x="${lx}" y="${y + 1}" width="${CW}" height="${RH - 2}" fill="${v.curL === r ? COL.hl : COL.ring}"/>`;
-            s += t(12, y + 15, r, {size: 11, fill: COL.kmt});
-            for (let c = 1; c < N - 1; c++) s += t(x0 + c * CW + CW / 2, y + 15, row[c], {fill: C_FAINT});
-            if (v.showF) s += t(fx + CW / 2 - (v.ranks ? 2 : 0), y + 15, F[r], {fill: COL.kap, bold: true});
-            s += t(lx + CW / 2 - (v.ranks ? 2 : 0), y + 15, L[r], {fill: COL.kap, bold: true});
+            s += `<rect x="${x0 - 3}" y="${y}" width="${N * CW + 6}" height="${RH}" fill="white" stroke="var(--bd)" stroke-width="0.7"/>`;
+            s += `<rect x="${fx}" y="${y + 1}" width="${CW}" height="${RH - 2}" fill="${v.curF === r ? 'var(--hl)' : 'var(--ring)'}"/>`;
+            s += `<rect x="${lx}" y="${y + 1}" width="${CW}" height="${RH - 2}" fill="${v.curL === r ? 'var(--hl)' : 'var(--ring)'}"/>`;
+            s += t(12, y + 15, r, {size: 11, fill: 'var(--kmt)'});
+            for (let c = 1; c < N - 1; c++) s += t(x0 + c * CW + CW / 2, y + 15, row[c], {fill: 'var(--faint)'});
+            if (v.showF) s += t(fx + CW / 2 - (v.ranks ? 2 : 0), y + 15, F[r], {fill: 'var(--kap)', bold: true});
+            s += t(lx + CW / 2 - (v.ranks ? 2 : 0), y + 15, L[r], {fill: 'var(--kap)', bold: true});
             if (v.ranks) {
-                s += t(fx + CW - 3, y + 19, RF[r], {size: 8, fill: COL.sec});
-                s += t(lx + CW - 3, y + 19, RL[r], {size: 8, fill: COL.sec});
+                s += t(fx + CW - 3, y + 19, RF[r], {size: 8, fill: 'var(--sec)'});
+                s += t(lx + CW - 3, y + 19, RL[r], {size: 8, fill: 'var(--sec)'});
             }
         }
         // Pfad: L[r] → F[r'] (diagonal) und F[r'] → L[r'] (Vorgänger in derselben Zeile)
         const cy = r => gy + r * RH + RH / 2;
         v.path.forEach((p, k) => {
             const last = k === v.path.length - 1, op = last ? 1 : 0.45, w = last ? 2 : 1.3;
-            s += `<line x1="${lx + 2}" y1="${cy(p.from)}" x2="${fx + CW - 2}" y2="${cy(p.to)}" stroke="${COL.kap}" stroke-width="${w}" opacity="${op}" marker-end="url(#arK)"/>`;
-            s += `<line x1="${fx + CW + 2}" y1="${cy(p.to)}" x2="${lx - 2}" y2="${cy(p.to)}" stroke="${COL.defi}" stroke-width="${w}" opacity="${op}" stroke-dasharray="4,3" marker-end="url(#arD)"/>`;
+            s += `<line x1="${lx + 2}" y1="${cy(p.from)}" x2="${fx + CW - 2}" y2="${cy(p.to)}" stroke="var(--kap)" stroke-width="${w}" opacity="${op}" marker-end="url(#arK)"/>`;
+            s += `<line x1="${fx + CW + 2}" y1="${cy(p.to)}" x2="${lx - 2}" y2="${cy(p.to)}" stroke="var(--defi)" stroke-width="${w}" opacity="${op}" stroke-dasharray="4,3" marker-end="url(#arD)"/>`;
         });
-        if (v.curL != null) s += `<rect x="${lx + 1}" y="${gy + v.curL * RH + 1}" width="${CW - 2}" height="${RH - 2}" fill="none" stroke="${COL.grn}" stroke-width="2.2"/>`;
-        if (v.curF != null) s += `<rect x="${fx + 1}" y="${gy + v.curF * RH + 1}" width="${CW - 2}" height="${RH - 2}" fill="none" stroke="${COL.grn}" stroke-width="2.2"/>`;
+        if (v.curL != null) s += `<rect x="${lx + 1}" y="${gy + v.curL * RH + 1}" width="${CW - 2}" height="${RH - 2}" fill="none" stroke="var(--grn)" stroke-width="2.2"/>`;
+        if (v.curF != null) s += `<rect x="${fx + 1}" y="${gy + v.curF * RH + 1}" width="${CW - 2}" height="${RH - 2}" fill="none" stroke="var(--grn)" stroke-width="2.2"/>`;
         return {s, w: lx + CW + 20, h: gy + N * RH};
     }
 
     function rlePanel(v) {
-        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="${COL.kap}">Lauflängenkodierung (Schwelle 3)</text>`;
+        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="var(--kap)">Lauflängenkodierung (Schwelle 3)</text>`;
         const row = (y, label, str, show) => {
-            let out = t(0, y, label, {size: 12, fill: COL.kmt, anchor: 'start', mono: false});
+            let out = t(0, y, label, {size: 12, fill: 'var(--kmt)', anchor: 'start', mono: false});
             let k = 0, x = 90;
             while (k < str.length) {
                 let e = k;
                 while (e < str.length && str[e] === str[k]) e++;
                 const run = e - k >= 3;
-                if (run) out += `<rect x="${x - 2}" y="${y - 15}" width="${(e - k) * 16 + 4}" height="21" fill="${COL.hl}" stroke="${COL.defi}" rx="3"/>`;
-                for (let q = k; q < e; q++) { out += t(x + 8, y, str[q], {size: 15, bold: run, fill: run ? COL.kap : COL.kom}); x += 16; }
+                if (run) out += `<rect x="${x - 2}" y="${y - 15}" width="${(e - k) * 16 + 4}" height="21" fill="var(--hl)" stroke="var(--defi)" rx="3"/>`;
+                for (let q = k; q < e; q++) { out += t(x + 8, y, str[q], {size: 15, bold: run, fill: run ? 'var(--kap)' : 'var(--kom)'}); x += 16; }
                 x += 6;
                 k = e;
             }
-            if (show) out += t(x + 20, y, '→  ' + rle(str), {size: 15, anchor: 'start', fill: COL.kap, bold: true});
+            if (show) out += t(x + 20, y, '→  ' + rle(str), {size: 15, anchor: 'start', fill: 'var(--kap)', bold: true});
             return out;
         };
         s += row(50, 't', T, v.rle >= 1);
@@ -244,10 +238,10 @@
     }
 
     function seqLine(y, label, str, hlFrom) {
-        let s = t(14, y, label, {size: 12, fill: COL.kmt, anchor: 'start', mono: false});
+        let s = t(14, y, label, {size: 12, fill: 'var(--kmt)', anchor: 'start', mono: false});
         [...str].forEach((c, k) => {
             const on = hlFrom != null && k >= hlFrom;
-            s += t(110 + k * 15, y, c, {size: 14, fill: on ? COL.kap : COL.kom, bold: on});
+            s += t(110 + k * 15, y, c, {size: 14, fill: on ? 'var(--kap)' : 'var(--kom)', bold: on});
         });
         return s;
     }
@@ -266,8 +260,8 @@
     function buildSVG() {
         const v = reveal > 0 ? EV[reveal - 1] : {lay: 'T', unsorted: 0, taken: 0, FL: false, pos: false, path: []};
         let inner = `<defs>
-            <marker id="arK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="${COL.kap}"/></marker>
-            <marker id="arD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="${COL.defi}"/></marker></defs>`;
+            <marker id="arK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--kap)"/></marker>
+            <marker id="arD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--defi)"/></marker></defs>`;
         let W, y;
         if (v.lay === 'T') {
             const U = unsortedPanel(v), M = matrixPanel(v);
@@ -294,20 +288,20 @@
             inner += seqLine(y, 'rekonstruiert', pad, N - v.rec.length); y += 24;
         }
         if (v.lay === 'R') {
-            const items = [['L[r] → F: gleiches Vorkommen (Beob. 9.4)', COL.kap, ''], ['F → L: Vorgänger in derselben Zeile', COL.defi, '4,3']];
+            const items = [['L[r] → F: gleiches Vorkommen (Beob. 9.4)', 'var(--kap)', ''], ['F → L: Vorgänger in derselben Zeile', 'var(--defi)', '4,3']];
             let cx = 14;
             items.forEach(it => {
                 inner += `<line x1="${cx}" y1="${y - 4}" x2="${cx + 22}" y2="${y - 4}" stroke="${it[1]}" stroke-width="2"${it[2] ? ` stroke-dasharray="${it[2]}"` : ''}/>`;
-                inner += t(cx + 28, y, it[0], {size: 11, fill: COL.kmt, anchor: 'start', mono: false});
+                inner += t(cx + 28, y, it[0], {size: 11, fill: 'var(--kmt)', anchor: 'start', mono: false});
                 cx += it[0].length * 6.2 + 60;
             });
             y += 24;
         }
         y += 8;
         wrap(sts, Math.floor((W - 30) / 6.8)).forEach(l => { inner += t(14, y, l, {size: 13, fill: 'black', anchor: 'start', mono: false}); y += 18; });
-        wrap(dfs, Math.floor((W - 30) / 7.4)).forEach(l => { inner += t(14, y, l, {size: 12, fill: COL.defi, anchor: 'start', bold: true}); y += 17; });
+        wrap(dfs, Math.floor((W - 30) / 7.4)).forEach(l => { inner += t(14, y, l, {size: 12, fill: 'var(--defi)', anchor: 'start', bold: true}); y += 17; });
         const H = y + 6;
-        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>${inner}</svg>`;
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W}" height="${H}" fill="white"/>${inner}</svg>`;
     }
 
     /* ---------- Steuerung ---------- */
@@ -354,8 +348,14 @@
         timer = setInterval(() => { if (reveal >= total) stop(); else stepOnce(); }, 700);
     }
 
+    // Exportierte Dateien kennen das Stylesheet nicht: var(--x) durch den aktuellen Farbwert ersetzen
+    function resolveVars(svg) {
+        const cs = getComputedStyle(document.documentElement);
+        return svg.replace(/var\((--[\w-]+)\)/g, (m, name) => cs.getPropertyValue(name).trim() || m);
+    }
+
     function download(name, svg) {
-        const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + svg], {type: 'image/svg+xml;charset=utf-8'});
+        const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + resolveVars(svg)], {type: 'image/svg+xml;charset=utf-8'});
         const u = URL.createObjectURL(blob), a = document.createElement('a');
         a.href = u; a.download = name;
         document.body.appendChild(a); a.click(); a.remove();
@@ -363,7 +363,7 @@
     }
 
     function downloadPng(filename, svgString, scale = 2) {
-        const doc = new DOMParser().parseFromString(svgString, 'image/svg+xml');
+        const doc = new DOMParser().parseFromString(resolveVars(svgString), 'image/svg+xml');
         if (doc.querySelector('parsererror')) { console.error('SVG ist ungültig.'); return; }
         const svg = doc.documentElement;
         const vb = (svg.getAttribute('viewBox') || '').trim().split(/\s+/).map(Number);
