@@ -38,11 +38,6 @@
 
 
 <script>
-    const COL = {
-        kap: '#950E4F', kom: '#14060D', sec: '#BF1266', defi: '#EF58A0', bsp: '#F49EC4',
-        kmt: '#8A7B84', bd: '#E3CBD6', hl: '#F8CFE1', ring: '#FCE1EE', grn: '#1E9E6A'
-    };
-
     let X, Y, M, N, W, ST, MODE, OFF, EV, CNT, DOT, reveal, total, timer = null;
     let sts = '', dfs = '';
 
@@ -114,24 +109,24 @@
     const C = 24, HW = 24;
 
     function t(x, y, s, o = {}) {
-        return `<text x="${x}" y="${y}" text-anchor="${o.anchor || 'middle'}" font-size="${o.size || 13}" fill="${o.fill || COL.kom}"` +
+        return `<text x="${x}" y="${y}" text-anchor="${o.anchor || 'middle'}" font-size="${o.size || 13}" fill="${o.fill || 'var(--kom)'}"` +
             `${o.mono === false ? '' : ' font-family="monospace"'}${o.bold ? ' font-weight="700"' : ''}>${s}</text>`;
     }
 
     function gridBase(title, sub) {
         const ox = HW + 18, oy = 60;
-        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="${COL.kap}">${title}</text>`;
-        s += t(0, 34, sub, {size: 11, fill: COL.kmt, anchor: 'start', mono: false});
+        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="var(--kap)">${title}</text>`;
+        s += t(0, 34, sub, {size: 11, fill: 'var(--kmt)', anchor: 'start', mono: false});
         for (let j = 1; j <= N; j++) {
-            s += t(ox + (j - 1) * C + C / 2, oy - 14, j, {size: 8, fill: COL.kmt});
-            s += t(ox + (j - 1) * C + C / 2, oy - 3, Y[j - 1], {size: 12, fill: COL.kmt, bold: true});
+            s += t(ox + (j - 1) * C + C / 2, oy - 14, j, {size: 8, fill: 'var(--kmt)'});
+            s += t(ox + (j - 1) * C + C / 2, oy - 3, Y[j - 1], {size: 12, fill: 'var(--kmt)', bold: true});
         }
         for (let i = 1; i <= M; i++) {
-            s += t(ox - 20, oy + (i - 1) * C + C / 2 + 4, i, {size: 8, fill: COL.kmt});
-            s += t(ox - 7, oy + (i - 1) * C + C / 2 + 4, X[i - 1], {size: 12, fill: COL.kmt, bold: true});
+            s += t(ox - 20, oy + (i - 1) * C + C / 2 + 4, i, {size: 8, fill: 'var(--kmt)'});
+            s += t(ox - 7, oy + (i - 1) * C + C / 2 + 4, X[i - 1], {size: 12, fill: 'var(--kmt)', bold: true});
         }
-        s += t(ox + N * C + 6, oy - 3, 'y →', {size: 11, fill: COL.kmt, mono: false, anchor: 'start', bold: true});
-        s += t(ox - 7, oy + M * C + 16, 'x ↓', {size: 11, fill: COL.kmt, mono: false, bold: true});
+        s += t(ox + N * C + 6, oy - 3, 'y →', {size: 11, fill: 'var(--kmt)', mono: false, anchor: 'start', bold: true});
+        s += t(ox - 7, oy + M * C + 16, 'x ↓', {size: 11, fill: 'var(--kmt)', mono: false, bold: true});
         return {s, ox, oy};
     }
 
@@ -139,27 +134,27 @@
         let {s, ox, oy} = gridBase('Einfacher Dot-Plot', 'Punkt bei x[i] = y[j]');
         const cx = j => ox + (j - 1) * C, cy = i => oy + (i - 1) * C;
         for (let i = 1; i <= M; i++) for (let j = 1; j <= N; j++) {
-            s += `<rect x="${cx(j)}" y="${cy(i)}" width="${C}" height="${C}" fill="#fff" stroke="#F1E8EC" stroke-width="0.8"/>`;
-            if (eq(i, j)) s += `<circle cx="${cx(j) + C / 2}" cy="${cy(i) + C / 2}" r="4.5" fill="${COL.kmt}"/>`;
+            s += `<rect x="${cx(j)}" y="${cy(i)}" width="${C}" height="${C}" fill="white" stroke="var(--grid)" stroke-width="0.8"/>`;
+            if (eq(i, j)) s += `<circle cx="${cx(j) + C / 2}" cy="${cy(i) + C / 2}" r="4.5" fill="var(--kmt)"/>`;
         }
         // aktuelles Fenster
         if (v && v.valid) {
             for (let t2 = 0; t2 < W; t2++) {
                 const ii = v.a + t2, jj = v.b + t2, m = eq(ii, jj);
-                s += `<rect x="${cx(jj) + 2}" y="${cy(ii) + 2}" width="${C - 4}" height="${C - 4}" rx="4" fill="${m ? '#DDF2E8' : '#FBD9EA'}" stroke="${m ? COL.grn : COL.defi}" stroke-width="1.5"/>`;
-                if (m) s += `<circle cx="${cx(jj) + C / 2}" cy="${cy(ii) + C / 2}" r="4.5" fill="${COL.grn}"/>`;
-                else s += t(cx(jj) + C / 2, cy(ii) + C / 2 + 4, '×', {size: 12, fill: COL.defi, bold: true});
+                s += `<rect x="${cx(jj) + 2}" y="${cy(ii) + 2}" width="${C - 4}" height="${C - 4}" rx="4" fill="${m ? 'var(--match-bg)' : 'var(--mismatch-bg)'}" stroke="${m ? 'var(--grn)' : 'var(--defi)'}" stroke-width="1.5"/>`;
+                if (m) s += `<circle cx="${cx(jj) + C / 2}" cy="${cy(ii) + C / 2}" r="4.5" fill="var(--grn)"/>`;
+                else s += t(cx(jj) + C / 2, cy(ii) + C / 2 + 4, '×', {size: 12, fill: 'var(--defi)', bold: true});
             }
             // herausgefallenes Paar
             if (v.how === 'gleitend') {
                 const ii = v.a - 1, jj = v.b - 1;
-                s += `<rect x="${cx(jj) + 2}" y="${cy(ii) + 2}" width="${C - 4}" height="${C - 4}" rx="4" fill="none" stroke="${COL.kmt}" stroke-width="1.2" stroke-dasharray="3,2"/>`;
+                s += `<rect x="${cx(jj) + 2}" y="${cy(ii) + 2}" width="${C - 4}" height="${C - 4}" rx="4" fill="none" stroke="var(--kmt)" stroke-width="1.2" stroke-dasharray="3,2"/>`;
             }
             // Fensterrahmen entlang der Diagonalen
             const x1 = cx(v.b) + 1, y1 = cy(v.a) + 1, x2 = cx(v.b + W - 1) + C - 1, y2 = cy(v.a + W - 1) + C - 1;
-            s += `<path d="M ${x1} ${y1 + 6} L ${x1 + 6} ${y1} L ${x2} ${y2 - 6} L ${x2 - 6} ${y2} Z" fill="none" stroke="${COL.kap}" stroke-width="1.6"/>`;
+            s += `<path d="M ${x1} ${y1 + 6} L ${x1 + 6} ${y1} L ${x2} ${y2 - 6} L ${x2 - 6} ${y2} Z" fill="none" stroke="var(--kap)" stroke-width="1.6"/>`;
         }
-        if (v && v.i != null) s += `<rect x="${cx(v.j) + 0.5}" y="${cy(v.i) + 0.5}" width="${C - 1}" height="${C - 1}" fill="none" stroke="${COL.kap}" stroke-width="2.4"/>`;
+        if (v && v.i != null) s += `<rect x="${cx(v.j) + 0.5}" y="${cy(v.i) + 0.5}" width="${C - 1}" height="${C - 1}" fill="none" stroke="var(--kap)" stroke-width="2.4"/>`;
         return {s, w: ox + N * C + 34, h: oy + M * C + 22};
     }
 
@@ -171,13 +166,13 @@
         if (v && v.final) for (let i = 1; i <= M; i++) for (let j = 1; j <= N; j++) done.add(i + ',' + j);
         for (let i = 1; i <= M; i++) for (let j = 1; j <= N; j++) {
             const key = i + ',' + j, isDone = done.has(key), valid = key in CNT;
-            s += `<rect x="${cx(j)}" y="${cy(i)}" width="${C}" height="${C}" fill="${isDone && !valid ? '#F7F3F5' : '#fff'}" stroke="#F1E8EC" stroke-width="0.8"/>`;
+            s += `<rect x="${cx(j)}" y="${cy(i)}" width="${C}" height="${C}" fill="${isDone && !valid ? 'var(--void-bg)' : 'white'}" stroke="var(--grid)" stroke-width="0.8"/>`;
             if (isDone && valid) {
-                if (DOT[key]) s += `<circle cx="${cx(j) + C / 2}" cy="${cy(i) + C / 2}" r="6.5" fill="${COL.kap}"/>`;
-                s += t(cx(j) + C / 2, cy(i) + C / 2 + 4, CNT[key], {size: 9, fill: DOT[key] ? '#fff' : '#CDBEC6', bold: DOT[key]});
+                if (DOT[key]) s += `<circle cx="${cx(j) + C / 2}" cy="${cy(i) + C / 2}" r="6.5" fill="var(--kap)"/>`;
+                s += t(cx(j) + C / 2, cy(i) + C / 2 + 4, CNT[key], {size: 9, fill: DOT[key] ? 'white' : 'var(--count)', bold: DOT[key]});
             }
         }
-        if (v && v.i != null) s += `<rect x="${cx(v.j) + 0.5}" y="${cy(v.i) + 0.5}" width="${C - 1}" height="${C - 1}" fill="none" stroke="${COL.kap}" stroke-width="2.4"/>`;
+        if (v && v.i != null) s += `<rect x="${cx(v.j) + 0.5}" y="${cy(v.i) + 0.5}" width="${C - 1}" height="${C - 1}" fill="none" stroke="var(--kap)" stroke-width="2.4"/>`;
         return {s, w: ox + N * C + 34, h: oy + M * C + 22};
     }
 
@@ -203,19 +198,19 @@
         items.forEach(it => {
             const iw = it[0].length * 6.2 + 44;
             if (cx > 14 && cx + iw > W2 - 10) { cx = 14; y += 22; }
-            if (it[1] === 'm') inner += `<rect x="${cx}" y="${y - 12}" width="16" height="16" rx="3" fill="#DDF2E8" stroke="${COL.grn}"/><circle cx="${cx + 8}" cy="${y - 4}" r="3.5" fill="${COL.grn}"/>`;
-            else if (it[1] === 'x') inner += `<rect x="${cx}" y="${y - 12}" width="16" height="16" rx="3" fill="#FBD9EA" stroke="${COL.defi}"/>` + t(cx + 8, y, '×', {size: 11, fill: COL.defi, bold: true});
-            else if (it[1] === 'o') inner += `<rect x="${cx}" y="${y - 12}" width="16" height="16" rx="3" fill="none" stroke="${COL.kmt}" stroke-dasharray="3,2"/>`;
-            else if (it[1] === 'd') inner += `<circle cx="${cx + 8}" cy="${y - 4}" r="6.5" fill="${COL.kap}"/>`;
-            else inner += `<rect x="${cx}" y="${y - 12}" width="16" height="16" fill="#F7F3F5" stroke="${COL.bd}"/>`;
-            inner += t(cx + 22, y, it[0], {size: 11, fill: COL.kmt, anchor: 'start', mono: false});
+            if (it[1] === 'm') inner += `<rect x="${cx}" y="${y - 12}" width="16" height="16" rx="3" fill="var(--match-bg)" stroke="var(--grn)"/><circle cx="${cx + 8}" cy="${y - 4}" r="3.5" fill="var(--grn)"/>`;
+            else if (it[1] === 'x') inner += `<rect x="${cx}" y="${y - 12}" width="16" height="16" rx="3" fill="var(--mismatch-bg)" stroke="var(--defi)"/>` + t(cx + 8, y, '×', {size: 11, fill: 'var(--defi)', bold: true});
+            else if (it[1] === 'o') inner += `<rect x="${cx}" y="${y - 12}" width="16" height="16" rx="3" fill="none" stroke="var(--kmt)" stroke-dasharray="3,2"/>`;
+            else if (it[1] === 'd') inner += `<circle cx="${cx + 8}" cy="${y - 4}" r="6.5" fill="var(--kap)"/>`;
+            else inner += `<rect x="${cx}" y="${y - 12}" width="16" height="16" fill="var(--void-bg)" stroke="var(--bd)"/>`;
+            inner += t(cx + 22, y, it[0], {size: 11, fill: 'var(--kmt)', anchor: 'start', mono: false});
             cx += iw;
         });
         y += 26;
         wrap(sts, Math.floor((W2 - 30) / 6.8)).forEach(l => { inner += t(14, y, l, {size: 13, fill: 'black', anchor: 'start', mono: false}); y += 18; });
-        wrap(dfs, Math.floor((W2 - 30) / 7.4)).forEach(l => { inner += t(14, y, l, {size: 12, fill: COL.defi, anchor: 'start', bold: true}); y += 17; });
+        wrap(dfs, Math.floor((W2 - 30) / 7.4)).forEach(l => { inner += t(14, y, l, {size: 12, fill: 'var(--defi)', anchor: 'start', bold: true}); y += 17; });
         const H = y + 6;
-        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W2}" height="${H}" viewBox="0 0 ${W2} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W2}" height="${H}" fill="#fff"/>${inner}</svg>`;
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W2}" height="${H}" viewBox="0 0 ${W2} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W2}" height="${H}" fill="white"/>${inner}</svg>`;
     }
 
     /* ---------- Steuerung ---------- */
@@ -263,8 +258,14 @@
         timer = setInterval(() => { if (reveal >= total) stop(); else stepOnce(); }, 350);
     }
 
+    // Exportierte Dateien kennen das Stylesheet nicht: var(--x) durch den aktuellen Farbwert ersetzen
+    function resolveVars(svg) {
+        const cs = getComputedStyle(document.documentElement);
+        return svg.replace(/var\((--[\w-]+)\)/g, (m, name) => cs.getPropertyValue(name).trim() || m);
+    }
+
     function download(name, svg) {
-        const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + svg], {type: 'image/svg+xml;charset=utf-8'});
+        const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + resolveVars(svg)], {type: 'image/svg+xml;charset=utf-8'});
         const u = URL.createObjectURL(blob), a = document.createElement('a');
         a.href = u; a.download = name;
         document.body.appendChild(a); a.click(); a.remove();
@@ -272,7 +273,7 @@
     }
 
     function downloadPng(filename, svgString, scale = 2) {
-        const doc = new DOMParser().parseFromString(svgString, 'image/svg+xml');
+        const doc = new DOMParser().parseFromString(resolveVars(svgString), 'image/svg+xml');
         if (doc.querySelector('parsererror')) { console.error('SVG ist ungültig.'); return; }
         const svg = doc.documentElement;
         const vb = (svg.getAttribute('viewBox') || '').trim().split(/\s+/).map(Number);

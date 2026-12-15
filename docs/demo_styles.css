@@ -42,6 +42,15 @@
 
     /* bwt_suche */
     --faint: #DDD1D7;  /* nicht benutzte Zeichen zwischen F und L */
+
+
+   /* dotplot */
+    --match-bg: #DDF2E8;     /* Übereinstimmung im Fenster */
+    --mismatch-bg: #FBD9EA;  /* Mismatch im Fenster */
+    --void-bg: #F7F3F5;      /* Fenster passt nicht */
+    --count: #CDBEC6;        /* Anzahl in Zellen ohne Punkt */
+
+
 }
 
 * {
@@ -163,9 +172,12 @@ input[type=text], input[type=number], select {
     border-radius: 6px;
     font-size: 14px;
     font-family: monospace;
+    width: 220px;
+}
+
+input[type=text], input[type=number] {
     text-transform: uppercase;
     letter-spacing: 1px;
-    width: 220px;
 }
 
 input.num { width: 46px; text-transform: none; letter-spacing: 0; }
