@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BWT – Transformation und Retransformation</title>
+    <link rel="stylesheet" href="https://liliana-sanfilippo.github.io/uni/demo_styles.css"/>
+</head>
+<body>
+<h1>Burrows-Wheeler-Transformation – Transformation und Retransformation</h1>
+
+<div class="controls">
+    <label>s</label><input id="s" type="text" value="STETSTESTE">
+    <button class="primary" id="load">Berechnen</button>
+    <button id="ex">Beispiel 9.5</button>
+    <span style="flex:1"></span>
+    <button id="reset">Zurück</button>
+    <button id="step">Schritt</button>
+    <button id="phase">Phase ⏭</button>
+    <button id="fill">Alles</button>
+    <button id="play">▶ Abspielen</button>
+    <button id="dl">Als SVG ⬇</button>
+    <button id="dlpng">Als PNG ⬇</button>
+</div>
+
+<div id="status"></div>
+<div id="diff"></div>
+<div class="svgwrap">
+    <div id="stage"></div>
+</div>
+
+<script>
+    const COL = {
+        kap: '#950E4F', kom: '#14060D', sec: '#BF1266', defi: '#EF58A0', bsp: '#F49EC4',
+        kmt: '#8A7B84', bd: '#E3CBD6', hl: '#F8CFE1', ring: '#FCE1EE', grn: '#1E9E6A'
+    };
+    const C_GRAY = '#F1EAEE', C_FAINT = '#D9CCD3';
+
+    let T, N, ROT, POS, F, L, RF, RL, EV, reveal, total, timer = null;
+    let sts = '', dfs = '';
+
+    const rankOf = (arr, r) => arr.slice(0, r + 1).filter(c => c === arr[r]).length;   // Vorkommensnummer (1-basiert)
+    const ord = k => k + '.';
+
+    function rle(s) {
+        let out = '', k = 0;
+        while (k < s.length) {
+            let e = k;
+            while (e < s.length && s[e] === s[k]) e++;
+            out += e - k >= 3 ? (e - k) + s[k] : s.slice(k, e);
+            k = e;
+        }
+        return out;
+    }
+
+    /* ---------- Berechnung ---------- */
+    function compute() {
+        const s = document.getElementById('s').value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 16) || 'STETSTESTE';
+        document.getElementById('s').value = s;
+        T = s + '$';
+        N = T.length;                                   // = n + 1
+        ROT = [];
+        for (let k = 0; k < N; k++) ROT.push(T.slice(k) + T.slice(0, k));
+        POS = [...Array(N).keys()].sort((a, b) => ROT[a] < ROT[b] ? -1 : 1);
+        F = POS.map(k => ROT[k][0]);
+        L = POS.map(k => ROT[k][N - 1]);
+        RF = F.map((c, r) => rankOf(F, r));
+        RL = L.map((c, r) => rankOf(L, r));
+        const n = N - 1, bwt = L.join('');
+
+        EV = [];
+        let v = {ph: '', lay: 'T', unsorted: 0, taken: 0, FL: false, pos: false, showF: false, ranks: false, rec: null, path: [], curF: null, curL: null, cur: null};
+        const add = ch => { v = Object.assign({}, v, {cur: null, curF: null, curL: null}, ch); EV.push(v); };
+
+        // Transformation
+        for (let k = 0; k < N; k++)
+            add({ph: 'Transformation', unsorted: k + 1, cur: k,
+                note: k === 0 ? 'Rotation 0: t selbst' : `Rotation ${k}: t[${k}..${n}] + t[0..${k - 1}]`, text: ROT[k]});
+        for (let r = 0; r < N; r++)
+            add({ph: 'Transformation', taken: r + 1, cur: r,
+                note: `Zeile ${r} von M: lexikografisch nächste Rotation (Rotation ${POS[r]})`, text: ROT[POS[r]]});
+        add({ph: 'Transformation', FL: true,
+            note: 'F = erste Spalte, L = letzte Spalte: bwt(t)[i] := M(i, n)', text: `L = bwt(t) = ${bwt}`});
+        add({ph: 'Transformation', pos: true,
+            note: `Alternative über das Suffix-Array: bwt(t)[i] = t[pos[i] dec ${N}]`,
+            text: `pos = [${POS.join(',')}] · z. B. i = 0: pos[0] = ${POS[0]}, (${POS[0]} − 1) mod ${N} = ${(POS[0] - 1 + N) % N}, t[${(POS[0] - 1 + N) % N}] = ${L[0]}`});
+
+        // Retransformation
+        add({ph: 'Retransformation', lay: 'R', FL: false, pos: false,
+            note: 'Gegeben ist nur L = bwt(t). Die übrigen Spalten sind unbekannt (hell dargestellt).', text: `L = ${bwt}`});
+        add({ph: 'Retransformation', showF: true,
+            note: 'F durch lexikografisches Sortieren von L', text: `F = ${F.join('')}`});
+        add({ph: 'Retransformation', ranks: true,
+            note: 'Beobachtung 9.4: das i-te Vorkommen von x in L ↔ das i-te Vorkommen von x in F',
+            text: 'Die kleinen Zahlen an F und L sind die Vorkommensnummern'});
+        let r = L.indexOf('$'), rec = '$';
+        const path = [];
+        add({ph: 'Retransformation', curL: r, rec, path: [],
+            note: `(1) Beginne beim Wächter $ in L: Zeile ${r}`, text: `t = ${rec}`});
+        let guard = 0;
+        while (guard++ < 100) {
+            const c = L[r], k = RL[r], r2 = F.indexOf(c) + k - 1, pre = L[r2];
+            path.push({from: r, to: r2});
+            if (pre === '$') {
+                add({ph: 'Retransformation', curF: r2, curL: r2, rec, path: path.slice(),
+                    note: `(2) Das ${ord(k)} ${c} in L ↔ das ${ord(k)} ${c} in F: Zeile ${r2}. (3) Vorgänger L[${r2}] = $ → Wächter wieder erreicht`,
+                    text: `Fertig: t = ${rec}`});
+                break;
+            }
+            rec = pre + rec;
+            add({ph: 'Retransformation', curF: r2, curL: r2, rec, path: path.slice(),
+                note: `(2) Das ${ord(k)} ${c} in L ↔ das ${ord(k)} ${c} in F: Zeile ${r2}. (3) Vorgänger: L[${r2}] = ${pre} (das ${ord(RL[r2])} ${pre} in L)`,
+                text: `t = ${rec}`});
+            r = r2;
+        }
+
+        // Kompression
+        add({ph: 'Kompression', lay: 'C', rle: 1,
+            note: 'Lauflängenkodierung (Schwelle 3) des Originaltexts', text: `rle(t) = ${rle(T)} (${rle(T).length} statt ${N} Zeichen)`});
+        add({ph: 'Kompression', lay: 'C', rle: 2,
+            note: 'Lauflängenkodierung von bwt(t): gleiche Zeichen stehen oft beieinander (left context)',
+            text: `rle(bwt(t)) = ${rle(bwt)} (${rle(bwt).length} statt ${N} Zeichen)`});
+        total = EV.length;
+        reveal = 0;
+        stop();
+        render();
+    }
+
+    /* ---------- SVG ---------- */
+    const CW = 20, RH = 22;
+
+    function t(x, y, s, o = {}) {
+        return `<text x="${x}" y="${y}" text-anchor="${o.anchor || 'middle'}" font-size="${o.size || 13}" fill="${o.fill || COL.kom}"` +
+            `${o.mono === false ? '' : ' font-family="monospace"'}${o.bold ? ' font-weight="700"' : ''}>${s}</text>`;
+    }
+
+    function unsortedPanel(v) {
+        const x0 = 28, gy = 44;
+        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="${COL.kap}">Zyklische Rotationen von t</text>`;
+        s += t(10, gy - 6, 'k', {size: 11, fill: COL.kmt, mono: false});
+        const taken = new Set(POS.slice(0, v.taken)), curRot = v.taken > 0 && v.cur != null && v.unsorted === N ? POS[v.cur] : null;
+        for (let k = 0; k < v.unsorted; k++) {
+            const y = gy + k * RH, tk = taken.has(k), isCur = k === curRot || (v.taken === 0 && k === v.cur);
+            s += `<rect x="${x0 - 3}" y="${y}" width="${N * CW + 6}" height="${RH}" fill="${isCur ? COL.hl : (tk ? C_GRAY : '#fff')}" stroke="${COL.bd}" stroke-width="0.7"/>`;
+            if (isCur) s += `<rect x="${x0 - 2}" y="${y + 1}" width="${N * CW + 4}" height="${RH - 2}" fill="none" stroke="${COL.kap}" stroke-width="2"/>`;
+            s += t(10, y + 15, k, {size: 11, fill: COL.kmt});
+            for (let c = 0; c < N; c++) s += t(x0 + c * CW + CW / 2, y + 15, ROT[k][c], {fill: tk && !isCur ? COL.kmt : COL.kom});
+        }
+        return {s, w: x0 + N * CW + 10, h: gy + N * RH};
+    }
+
+    function matrixPanel(v) {
+        // Spalten: i | (pos) | M | (pos dec)
+        const xi = 12, xp = 40, x0 = v.pos ? 66 : 32, gy = 44;
+        const fx = x0, lx = x0 + (N - 1) * CW, xd = lx + CW + 30;
+        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="${COL.kap}">Matrix M (sortiert)</text>`;
+        s += t(xi, gy - 6, 'i', {size: 11, fill: COL.kmt, mono: false});
+        if (v.pos) {
+            s += t(xp, gy - 6, 'pos', {size: 11, fill: COL.sec, mono: false});
+            s += t(xd, gy - 6, 'pos dec', {size: 11, fill: COL.sec, mono: false});
+            s += t(xd + 50, gy - 6, 't[·]', {size: 11, fill: COL.sec, mono: false});
+        }
+        if (v.FL) {
+            s += t(fx + CW / 2, gy - 6, 'F', {fill: COL.kap, bold: true, mono: false});
+            s += t(lx + CW / 2, gy - 6, 'L', {fill: COL.kap, bold: true, mono: false});
+        }
+        for (let r = 0; r < v.taken; r++) {
+            const y = gy + r * RH, row = ROT[POS[r]], isCur = r === v.cur && !v.FL;
+            s += `<rect x="${x0 - 3}" y="${y}" width="${N * CW + 6}" height="${RH}" fill="${isCur ? COL.hl : '#fff'}" stroke="${COL.bd}" stroke-width="0.7"/>`;
+            if (v.FL) {
+                s += `<rect x="${fx}" y="${y + 1}" width="${CW}" height="${RH - 2}" fill="${COL.ring}"/>`;
+                s += `<rect x="${lx}" y="${y + 1}" width="${CW}" height="${RH - 2}" fill="${COL.ring}"/>`;
+                s += `<line x1="${fx + CW}" y1="${y}" x2="${fx + CW}" y2="${y + RH}" stroke="${COL.bd}"/><line x1="${lx}" y1="${y}" x2="${lx}" y2="${y + RH}" stroke="${COL.bd}"/>`;
+            }
+            if (isCur) s += `<rect x="${x0 - 2}" y="${y + 1}" width="${N * CW + 4}" height="${RH - 2}" fill="none" stroke="${COL.kap}" stroke-width="2"/>`;
+            s += t(xi, y + 15, r, {size: 11, fill: COL.kmt});
+            for (let c = 0; c < N; c++) {
+                const edge = v.FL && (c === 0 || c === N - 1);
+                s += t(x0 + c * CW + CW / 2, y + 15, row[c], {fill: edge ? COL.kap : COL.kom, bold: edge});
+            }
+            if (v.pos) {
+                const d = (POS[r] - 1 + N) % N;
+                s += t(xp, y + 15, POS[r], {size: 12, fill: COL.sec});
+                s += t(xd, y + 15, d, {size: 12, fill: COL.sec});
+                s += t(xd + 50, y + 15, T[d], {size: 13, fill: COL.kap, bold: true});
+            }
+        }
+        return {s, w: (v.pos ? xd + 70 : lx + CW + 10), h: gy + N * RH};
+    }
+
+    // Retransformation wie Abb. 9.2: F | (unbekannt) | L, Pfad durch die Matrix
+    function retransPanel(v) {
+        const x0 = 32, gy = 44, fx = x0, lx = x0 + (N - 1) * CW;
+        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="${COL.kap}">Retransformation (LF-Mapping)</text>`;
+        s += t(12, gy - 6, 'i', {size: 11, fill: COL.kmt, mono: false});
+        if (v.showF) s += t(fx + CW / 2, gy - 6, 'F', {fill: COL.kap, bold: true, mono: false});
+        s += t(lx + CW / 2, gy - 6, 'L', {fill: COL.kap, bold: true, mono: false});
+        for (let r = 0; r < N; r++) {
+            const y = gy + r * RH, row = ROT[POS[r]];
+            s += `<rect x="${x0 - 3}" y="${y}" width="${N * CW + 6}" height="${RH}" fill="#fff" stroke="${COL.bd}" stroke-width="0.7"/>`;
+            s += `<rect x="${fx}" y="${y + 1}" width="${CW}" height="${RH - 2}" fill="${v.curF === r ? COL.hl : COL.ring}"/>`;
+            s += `<rect x="${lx}" y="${y + 1}" width="${CW}" height="${RH - 2}" fill="${v.curL === r ? COL.hl : COL.ring}"/>`;
+            s += t(12, y + 15, r, {size: 11, fill: COL.kmt});
+            for (let c = 1; c < N - 1; c++) s += t(x0 + c * CW + CW / 2, y + 15, row[c], {fill: C_FAINT});
+            if (v.showF) s += t(fx + CW / 2 - (v.ranks ? 2 : 0), y + 15, F[r], {fill: COL.kap, bold: true});
+            s += t(lx + CW / 2 - (v.ranks ? 2 : 0), y + 15, L[r], {fill: COL.kap, bold: true});
+            if (v.ranks) {
+                s += t(fx + CW - 3, y + 19, RF[r], {size: 8, fill: COL.sec});
+                s += t(lx + CW - 3, y + 19, RL[r], {size: 8, fill: COL.sec});
+            }
+        }
+        // Pfad: L[r] → F[r'] (diagonal) und F[r'] → L[r'] (Vorgänger in derselben Zeile)
+        const cy = r => gy + r * RH + RH / 2;
+        v.path.forEach((p, k) => {
+            const last = k === v.path.length - 1, op = last ? 1 : 0.45, w = last ? 2 : 1.3;
+            s += `<line x1="${lx + 2}" y1="${cy(p.from)}" x2="${fx + CW - 2}" y2="${cy(p.to)}" stroke="${COL.kap}" stroke-width="${w}" opacity="${op}" marker-end="url(#arK)"/>`;
+            s += `<line x1="${fx + CW + 2}" y1="${cy(p.to)}" x2="${lx - 2}" y2="${cy(p.to)}" stroke="${COL.defi}" stroke-width="${w}" opacity="${op}" stroke-dasharray="4,3" marker-end="url(#arD)"/>`;
+        });
+        if (v.curL != null) s += `<rect x="${lx + 1}" y="${gy + v.curL * RH + 1}" width="${CW - 2}" height="${RH - 2}" fill="none" stroke="${COL.grn}" stroke-width="2.2"/>`;
+        if (v.curF != null) s += `<rect x="${fx + 1}" y="${gy + v.curF * RH + 1}" width="${CW - 2}" height="${RH - 2}" fill="none" stroke="${COL.grn}" stroke-width="2.2"/>`;
+        return {s, w: lx + CW + 20, h: gy + N * RH};
+    }
+
+    function rlePanel(v) {
+        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="${COL.kap}">Lauflängenkodierung (Schwelle 3)</text>`;
+        const row = (y, label, str, show) => {
+            let out = t(0, y, label, {size: 12, fill: COL.kmt, anchor: 'start', mono: false});
+            let k = 0, x = 90;
+            while (k < str.length) {
+                let e = k;
+                while (e < str.length && str[e] === str[k]) e++;
+                const run = e - k >= 3;
+                if (run) out += `<rect x="${x - 2}" y="${y - 15}" width="${(e - k) * 16 + 4}" height="21" fill="${COL.hl}" stroke="${COL.defi}" rx="3"/>`;
+                for (let q = k; q < e; q++) { out += t(x + 8, y, str[q], {size: 15, bold: run, fill: run ? COL.kap : COL.kom}); x += 16; }
+                x += 6;
+                k = e;
+            }
+            if (show) out += t(x + 20, y, '→  ' + rle(str), {size: 15, anchor: 'start', fill: COL.kap, bold: true});
+            return out;
+        };
+        s += row(50, 't', T, v.rle >= 1);
+        s += row(90, 'bwt(t)', L.join(''), v.rle >= 2);
+        return {s, w: 90 + N * 22 + 200, h: 110};
+    }
+
+    function seqLine(y, label, str, hlFrom) {
+        let s = t(14, y, label, {size: 12, fill: COL.kmt, anchor: 'start', mono: false});
+        [...str].forEach((c, k) => {
+            const on = hlFrom != null && k >= hlFrom;
+            s += t(110 + k * 15, y, c, {size: 14, fill: on ? COL.kap : COL.kom, bold: on});
+        });
+        return s;
+    }
+
+    function wrap(text, maxChars) {
+        const out = [];
+        let line = '';
+        text.split(' ').forEach(w => {
+            if ((line + ' ' + w).trim().length > maxChars && line) { out.push(line); line = w; }
+            else line = (line + ' ' + w).trim();
+        });
+        if (line) out.push(line);
+        return out;
+    }
+
+    function buildSVG() {
+        const v = reveal > 0 ? EV[reveal - 1] : {lay: 'T', unsorted: 0, taken: 0, FL: false, pos: false, path: []};
+        let inner = `<defs>
+            <marker id="arK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="${COL.kap}"/></marker>
+            <marker id="arD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="${COL.defi}"/></marker></defs>`;
+        let W, y;
+        if (v.lay === 'T') {
+            const U = unsortedPanel(v), M = matrixPanel(v);
+            W = Math.max(10 + U.w + 40 + M.w + 20, 760);
+            inner += `<g transform="translate(10,8)">${U.s}</g><g transform="translate(${10 + U.w + 40},8)">${M.s}</g>`;
+            y = 8 + Math.max(U.h, M.h) + 30;
+        } else if (v.lay === 'R') {
+            const R = retransPanel(v);
+            W = Math.max(R.w + 40, 760);
+            inner += `<g transform="translate(10,8)">${R.s}</g>`;
+            y = 8 + R.h + 30;
+        } else {
+            const C = rlePanel(v);
+            W = Math.max(C.w + 40, 760);
+            inner += `<g transform="translate(10,8)">${C.s}</g>`;
+            y = 8 + C.h + 20;
+        }
+        // Zeilen unten
+        inner += seqLine(y, 't = s$', T); y += 24;
+        if (v.FL || v.lay !== 'T') { inner += seqLine(y, 'bwt(t) = L', L.join('')); y += 24; }
+        if (v.lay === 'R' && v.showF) { inner += seqLine(y, 'F', F.join('')); y += 24; }
+        if (v.rec) {
+            const pad = '·'.repeat(N - v.rec.length) + v.rec;
+            inner += seqLine(y, 'rekonstruiert', pad, N - v.rec.length); y += 24;
+        }
+        if (v.lay === 'R') {
+            const items = [['L[r] → F: gleiches Vorkommen (Beob. 9.4)', COL.kap, ''], ['F → L: Vorgänger in derselben Zeile', COL.defi, '4,3']];
+            let cx = 14;
+            items.forEach(it => {
+                inner += `<line x1="${cx}" y1="${y - 4}" x2="${cx + 22}" y2="${y - 4}" stroke="${it[1]}" stroke-width="2"${it[2] ? ` stroke-dasharray="${it[2]}"` : ''}/>`;
+                inner += t(cx + 28, y, it[0], {size: 11, fill: COL.kmt, anchor: 'start', mono: false});
+                cx += it[0].length * 6.2 + 60;
+            });
+            y += 24;
+        }
+        y += 8;
+        wrap(sts, Math.floor((W - 30) / 6.8)).forEach(l => { inner += t(14, y, l, {size: 13, fill: 'black', anchor: 'start', mono: false}); y += 18; });
+        wrap(dfs, Math.floor((W - 30) / 7.4)).forEach(l => { inner += t(14, y, l, {size: 12, fill: COL.defi, anchor: 'start', bold: true}); y += 17; });
+        const H = y + 6;
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>${inner}</svg>`;
+    }
+
+    /* ---------- Steuerung ---------- */
+    function status() {
+        const st = document.getElementById('status'), df = document.getElementById('diff');
+        if (reveal === 0) {
+            st.innerHTML = 'Drücke <b>Schritt</b>, <b>Phase</b> oder <b>Abspielen</b>.';
+            df.textContent = '';
+            sts = `t = s$ = ${T}, n = ${N - 1}`; dfs = '';
+            return;
+        }
+        const e = EV[reveal - 1];
+        st.innerHTML = `<b>${e.ph}</b> · Schritt ${reveal} / ${total} · ${e.note}`;
+        sts = `${e.ph} · ${e.note}`;
+        df.textContent = e.text;
+        dfs = e.text;
+    }
+
+    function render() {
+        status();
+        window.curSVG = buildSVG();
+        document.getElementById('stage').innerHTML = window.curSVG;
+    }
+
+    function stepOnce() { if (reveal < total) { reveal++; render(); } else stop(); }
+
+    function phaseStep() {
+        stop();
+        if (reveal >= total) return;
+        const p = EV[reveal].ph;
+        while (reveal < total && EV[reveal].ph === p) reveal++;
+        render();
+    }
+
+    function stop() {
+        if (timer) { clearInterval(timer); timer = null; }
+        document.getElementById('play').textContent = '▶ Abspielen';
+    }
+
+    function play() {
+        if (timer) { stop(); return; }
+        if (reveal >= total) reveal = 0;
+        document.getElementById('play').textContent = '⏸ Pause';
+        timer = setInterval(() => { if (reveal >= total) stop(); else stepOnce(); }, 700);
+    }
+
+    function download(name, svg) {
+        const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + svg], {type: 'image/svg+xml;charset=utf-8'});
+        const u = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = u; a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(u), 1500);
+    }
+
+    function downloadPng(filename, svgString, scale = 2) {
+        const doc = new DOMParser().parseFromString(svgString, 'image/svg+xml');
+        if (doc.querySelector('parsererror')) { console.error('SVG ist ungültig.'); return; }
+        const svg = doc.documentElement;
+        const vb = (svg.getAttribute('viewBox') || '').trim().split(/\s+/).map(Number);
+        const width = vb[2], height = vb[3];
+        svg.setAttribute('width', width);
+        svg.setAttribute('height', height);
+        svg.removeAttribute('style');
+        const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], {type: 'image/svg+xml;charset=utf-8'}));
+        const img = new Image();
+        img.onload = function () {
+            const canvas = document.createElement('canvas');
+            canvas.width = width * scale; canvas.height = height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(scale, scale);
+            ctx.drawImage(img, 0, 0, width, height);
+            URL.revokeObjectURL(url);
+            canvas.toBlob(function (png) {
+                if (!png) { console.error('PNG konnte nicht erzeugt werden.'); return; }
+                const pu = URL.createObjectURL(png), a = document.createElement('a');
+                a.href = pu; a.download = filename;
+                document.body.appendChild(a); a.click(); a.remove();
+                setTimeout(() => URL.revokeObjectURL(pu), 1000);
+            }, 'image/png');
+        };
+        img.onerror = () => { console.error('SVG konnte nicht als Bild geladen werden.'); URL.revokeObjectURL(url); };
+        img.src = url;
+    }
+
+    document.getElementById('load').onclick = compute;
+    document.getElementById('ex').onclick = () => { document.getElementById('s').value = 'STETSTESTE'; compute(); };
+    document.getElementById('reset').onclick = () => { reveal = 0; stop(); render(); };
+    document.getElementById('step').onclick = stepOnce;
+    document.getElementById('phase').onclick = phaseStep;
+    document.getElementById('fill').onclick = () => { stop(); reveal = total; render(); };
+    document.getElementById('play').onclick = play;
+    document.getElementById('dl').onclick = () => download('bwt_transformation.svg', window.curSVG || buildSVG());
+    document.getElementById('dlpng').onclick = () => downloadPng('bwt_transformation.png', window.curSVG || buildSVG());
+    compute();
+</script>
+</body>
+</html>
