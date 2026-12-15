@@ -40,11 +40,7 @@
 
 
 <script>
-    const COL = {
-        kap: '#950E4F', kom: '#14060D', sec: '#BF1266', defi: '#EF58A0', bsp: '#F49EC4',
-        kmt: '#8A7B84', bd: '#E3CBD6', hl: '#F8CFE1', ring: '#FCE1EE', grn: '#1E9E6A'
-    };
-    const C_INF = '#F1EAEE', NEG = -Infinity;
+    const NEG = -Infinity;
 
     /* BLOSUM62 */
     const AA = 'ARNDCQEGHILKMFPSTWYV';
@@ -248,51 +244,51 @@
         const visited = new Set(tbNodes.filter(t => t.mat === mat).map(t => t.i + ',' + t.j));
         const cx = j => RHW + j * CW, cy = i => gy + i * CH;
 
-        let s = `<text x="0" y="15" font-size="14" font-weight="700" fill="${COL.kap}">${P.title}</text>`;
-        s += `<text x="0" y="32" font-size="11" fill="${COL.kmt}">${mat}(i,j) = ${P.sub}</text>`;
-        s += `<text x="${RHW - 13}" y="${TH + 14}" text-anchor="middle" font-size="9" fill="${COL.kmt}">x\\y</text>`;
-        s += `<text x="${RHW + CW / 2}" y="${TH + 14}" text-anchor="middle" font-size="11" fill="${COL.kmt}">ε</text>`;
-        for (let j = 0; j < n; j++) s += `<text x="${cx(j + 1) + CW / 2}" y="${TH + 14}" text-anchor="middle" font-size="12" font-family="monospace" fill="${COL.kmt}">${Y[j]}</text>`;
-        s += `<text x="${RHW - 13}" y="${gy + CH / 2 + 4}" text-anchor="middle" font-size="11" fill="${COL.kmt}">ε</text>`;
-        for (let i = 0; i < m; i++) s += `<text x="${RHW - 13}" y="${cy(i + 1) + CH / 2 + 4}" text-anchor="middle" font-size="12" font-family="monospace" fill="${COL.kmt}">${X[i]}</text>`;
+        let s = `<text x="0" y="15" font-size="14" font-weight="700" fill="var(--kap)">${P.title}</text>`;
+        s += `<text x="0" y="32" font-size="11" fill="var(--kmt)">${mat}(i,j) = ${P.sub}</text>`;
+        s += `<text x="${RHW - 13}" y="${TH + 14}" text-anchor="middle" font-size="9" fill="var(--kmt)">x\\y</text>`;
+        s += `<text x="${RHW + CW / 2}" y="${TH + 14}" text-anchor="middle" font-size="11" fill="var(--kmt)">ε</text>`;
+        for (let j = 0; j < n; j++) s += `<text x="${cx(j + 1) + CW / 2}" y="${TH + 14}" text-anchor="middle" font-size="12" font-family="monospace" fill="var(--kmt)">${Y[j]}</text>`;
+        s += `<text x="${RHW - 13}" y="${gy + CH / 2 + 4}" text-anchor="middle" font-size="11" fill="var(--kmt)">ε</text>`;
+        for (let i = 0; i < m; i++) s += `<text x="${RHW - 13}" y="${cy(i + 1) + CH / 2 + 4}" text-anchor="middle" font-size="12" font-family="monospace" fill="var(--kmt)">${X[i]}</text>`;
 
         // Hintergründe
         for (let i = 0; i <= m; i++) for (let j = 0; j <= n; j++) {
             const rv = SI[mat][i][j] < reveal;
-            let fill = '#fff';
+            let fill = 'white';
             if (rv) {
-                if (visited.has(i + ',' + j)) fill = COL.hl;
-                else if (A[i][j] === NEG) fill = C_INF;
-                else if (i === 0 || j === 0) fill = COL.ring;
+                if (visited.has(i + ',' + j)) fill = 'var(--hl)';
+                else if (A[i][j] === NEG) fill = 'var(--gray)';
+                else if (i === 0 || j === 0) fill = 'var(--ring)';
             }
-            s += `<rect x="${cx(j)}" y="${cy(i)}" width="${CW}" height="${CH}" fill="${fill}" stroke="${COL.bd}" stroke-width="0.7"/>`;
+            s += `<rect x="${cx(j)}" y="${cy(i)}" width="${CW}" height="${CH}" fill="${fill}" stroke="var(--bd)" stroke-width="0.7"/>`;
         }
         // Traceback-Linien innerhalb dieser Matrix
         for (let k = 1; k < tbNodes.length; k++) {
             const a = tbNodes[k - 1], b = tbNodes[k];
             if (a.mat === mat && b.mat === mat && (a.i !== b.i || a.j !== b.j))
-                s += `<line x1="${cx(a.j) + CW / 2}" y1="${cy(a.i) + CH / 2}" x2="${cx(b.j) + CW / 2}" y2="${cy(b.i) + CH / 2}" stroke="${COL.bsp}" stroke-width="5" stroke-linecap="round" opacity="0.6"/>`;
+                s += `<line x1="${cx(a.j) + CW / 2}" y1="${cy(a.i) + CH / 2}" x2="${cx(b.j) + CW / 2}" y2="${cy(b.i) + CH / 2}" stroke="var(--bsp)" stroke-width="5" stroke-linecap="round" opacity="0.6"/>`;
         }
         // Werte
         for (let i = 0; i <= m; i++) for (let j = 0; j <= n; j++) {
             if (SI[mat][i][j] >= reveal) continue;
             const v = A[i][j], vis = visited.has(i + ',' + j);
-            const tc = v === NEG ? COL.kmt : (vis ? COL.kap : COL.kom);
+            const tc = v === NEG ? 'var(--kmt)' : (vis ? 'var(--kap)' : 'var(--kom)');
             s += `<text x="${cx(j) + CW / 2}" y="${cy(i) + CH / 2 + 4}" text-anchor="middle" font-size="12" font-family="monospace" fill="${tc}"${vis ? ' font-weight="700"' : ''}>${f(v)}</text>`;
         }
         // Quellen der aktuellen Berechnung
         if (cur) {
             cur.srcs.filter(q => q.mat === mat).forEach(q => {
-                s += `<rect x="${cx(q.j) + 2}" y="${cy(q.i) + 2}" width="${CW - 4}" height="${CH - 4}" rx="3" fill="none" stroke="${COL.defi}" stroke-width="${q.win ? 2 : 1.2}"${q.win ? '' : ' stroke-dasharray="3,2"'}/>`;
+                s += `<rect x="${cx(q.j) + 2}" y="${cy(q.i) + 2}" width="${CW - 4}" height="${CH - 4}" rx="3" fill="none" stroke="var(--defi)" stroke-width="${q.win ? 2 : 1.2}"${q.win ? '' : ' stroke-dasharray="3,2"'}/>`;
             });
             if (cur.mat === mat)
-                s += `<rect x="${cx(cur.j) + 1}" y="${cy(cur.i) + 1}" width="${CW - 2}" height="${CH - 2}" fill="none" stroke="${COL.kap}" stroke-width="2.4"/>`;
+                s += `<rect x="${cx(cur.j) + 1}" y="${cy(cur.i) + 1}" width="${CW - 2}" height="${CH - 2}" fill="none" stroke="var(--kap)" stroke-width="2.4"/>`;
         }
         // Endzelle / aktueller Traceback-Knoten
         if (mat === 'S' && reveal >= STEPS.length)
-            s += `<rect x="${cx(n) + 2}" y="${cy(m) + 2}" width="${CW - 4}" height="${CH - 4}" rx="4" fill="none" stroke="${COL.grn}" stroke-width="1.8"/>`;
+            s += `<rect x="${cx(n) + 2}" y="${cy(m) + 2}" width="${CW - 4}" height="${CH - 4}" rx="4" fill="none" stroke="var(--grn)" stroke-width="1.8"/>`;
         if (tbCur && tbCur.mat === mat)
-            s += `<rect x="${cx(tbCur.j) + 1}" y="${cy(tbCur.i) + 1}" width="${CW - 2}" height="${CH - 2}" fill="none" stroke="${COL.grn}" stroke-width="2.6"/>`;
+            s += `<rect x="${cx(tbCur.j) + 1}" y="${cy(tbCur.i) + 1}" width="${CW - 2}" height="${CH - 2}" fill="none" stroke="var(--grn)" stroke-width="2.6"/>`;
         return s;
     }
 
@@ -316,19 +312,19 @@
         // Legende
         let ly = 8 + ph + 24, lx = 12, cx = lx;
         const items = [
-            ['Initialisierung', 'box', COL.ring], ['−∞', 'box', C_INF], ['aktuelle Zelle', 'cur', COL.kap],
-            ['Quelle (Maximum)', 'src', COL.defi], ['Quelle (verworfen)', 'srcd', COL.defi],
-            ['Traceback-Pfad', 'box', COL.hl], ['Endzelle / Traceback-Position', 'ring', COL.grn]
+            ['Initialisierung', 'box', 'var(--ring)'], ['−∞', 'box', 'var(--gray)'], ['aktuelle Zelle', 'cur', 'var(--kap)'],
+            ['Quelle (Maximum)', 'src', 'var(--defi)'], ['Quelle (verworfen)', 'srcd', 'var(--defi)'],
+            ['Traceback-Pfad', 'box', 'var(--hl)'], ['Endzelle / Traceback-Position', 'ring', 'var(--grn)']
         ];
         items.forEach(it => {
             const w = it[0].length * 6.2 + 40;
             if (cx + w > W - 10) { cx = lx; ly += 22; }
-            if (it[1] === 'box') s2 = `<rect x="${cx}" y="${ly - 9}" width="14" height="14" fill="${it[2]}" stroke="${COL.bd}"/>`;
+            if (it[1] === 'box') s2 = `<rect x="${cx}" y="${ly - 9}" width="14" height="14" fill="${it[2]}" stroke="var(--bd)"/>`;
             else if (it[1] === 'cur') s2 = `<rect x="${cx}" y="${ly - 9}" width="14" height="14" fill="none" stroke="${it[2]}" stroke-width="2.2"/>`;
             else if (it[1] === 'src') s2 = `<rect x="${cx}" y="${ly - 9}" width="14" height="14" rx="3" fill="none" stroke="${it[2]}" stroke-width="2"/>`;
             else if (it[1] === 'srcd') s2 = `<rect x="${cx}" y="${ly - 9}" width="14" height="14" rx="3" fill="none" stroke="${it[2]}" stroke-dasharray="3,2"/>`;
             else s2 = `<rect x="${cx}" y="${ly - 9}" width="14" height="14" rx="3" fill="none" stroke="${it[2]}" stroke-width="1.8"/>`;
-            inner += s2 + `<text x="${cx + 19}" y="${ly + 2}" font-size="11" fill="${COL.kmt}">${it[0]}</text>`;
+            inner += s2 + `<text x="${cx + 19}" y="${ly + 2}" font-size="11" fill="var(--kmt)">${it[0]}</text>`;
             cx += w;
         });
 
@@ -336,22 +332,22 @@
         let ay = ly + 32;
         const done = reveal >= total;
         if (!done) {
-            inner += `<text x="${lx}" y="${ay}" font-size="11" fill="${COL.kmt}">Alignment und Score-Aufschlüsselung erscheinen nach dem Traceback.</text>`;
+            inner += `<text x="${lx}" y="${ay}" font-size="11" fill="var(--kmt)">Alignment und Score-Aufschlüsselung erscheinen nach dem Traceback.</text>`;
             ay += 10;
         } else {
             const bd = breakdown();
-            inner += `<text x="${lx}" y="${ay}" font-size="12" font-weight="700" fill="${COL.kap}">Optimales globales Alignment · Score = S(${m},${n}) = ${M.S[m][n]}</text>`;
+            inner += `<text x="${lx}" y="${ay}" font-size="12" font-weight="700" fill="var(--kap)">Optimales globales Alignment · Score = S(${m},${n}) = ${M.S[m][n]}</text>`;
             const ax = lx + 22, step = 11;
-            inner += `<text x="${lx}" y="${ay + 22}" font-size="11" fill="${COL.kmt}">x</text><text x="${lx}" y="${ay + 50}" font-size="11" fill="${COL.kmt}">y</text>`;
+            inner += `<text x="${lx}" y="${ay + 22}" font-size="11" fill="var(--kmt)">x</text><text x="${lx}" y="${ay + 50}" font-size="11" fill="var(--kmt)">y</text>`;
             COLS.forEach((c, k) => {
                 const x = ax + k * step, mark = c[0] === c[1] ? '|' : (c[0] !== '-' && c[1] !== '-' ? '·' : '');
-                inner += `<text x="${x}" y="${ay + 22}" text-anchor="middle" font-size="14" font-family="monospace" fill="${COL.kom}">${c[0]}</text>`;
-                if (mark) inner += `<text x="${x}" y="${ay + 36}" text-anchor="middle" font-size="12" font-family="monospace" fill="${COL.kap}">${mark}</text>`;
-                inner += `<text x="${x}" y="${ay + 50}" text-anchor="middle" font-size="14" font-family="monospace" fill="${COL.kom}">${c[1]}</text>`;
+                inner += `<text x="${x}" y="${ay + 22}" text-anchor="middle" font-size="14" font-family="monospace" fill="var(--kom)">${c[0]}</text>`;
+                if (mark) inner += `<text x="${x}" y="${ay + 36}" text-anchor="middle" font-size="12" font-family="monospace" fill="var(--kap)">${mark}</text>`;
+                inner += `<text x="${x}" y="${ay + 50}" text-anchor="middle" font-size="14" font-family="monospace" fill="var(--kom)">${c[1]}</text>`;
             });
             ay += 70;
             wrap(bd.text + `  =  ${bd.sum}`, Math.floor((W - 30) / 6.6)).forEach(l => {
-                inner += `<text x="${lx}" y="${ay}" font-size="12" font-family="monospace" fill="${COL.kom}">${l}</text>`;
+                inner += `<text x="${lx}" y="${ay}" font-size="12" font-family="monospace" fill="var(--kom)">${l}</text>`;
                 ay += 17;
             });
         }
@@ -359,9 +355,9 @@
         ay += 14;
         const maxC = Math.floor((W - 30) / 6.8);
         wrap(sts, maxC).forEach(l => { inner += `<text x="${lx}" y="${ay}" font-size="13" fill="black">${l}</text>`; ay += 18; });
-        wrap(dfs, Math.floor((W - 30) / 7.4)).forEach(l => { inner += `<text x="${lx}" y="${ay}" font-size="12" font-family="monospace" font-weight="600" fill="${COL.defi}">${l}</text>`; ay += 17; });
+        wrap(dfs, Math.floor((W - 30) / 7.4)).forEach(l => { inner += `<text x="${lx}" y="${ay}" font-size="12" font-family="monospace" font-weight="600" fill="var(--defi)">${l}</text>`; ay += 17; });
         const H = ay + 8;
-        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>${inner}</svg>`;
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W}" height="${H}" fill="white"/>${inner}</svg>`;
     }
     let s2 = '';
 
@@ -449,8 +445,14 @@
         render();
     }
 
+    // Exportierte Dateien kennen das Stylesheet nicht: var(--x) durch den aktuellen Farbwert ersetzen
+    function resolveVars(svg) {
+        const cs = getComputedStyle(document.documentElement);
+        return svg.replace(/var\((--[\w-]+)\)/g, (m, name) => cs.getPropertyValue(name).trim() || m);
+    }
+
     function download(name, svg) {
-        const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + svg], {type: 'image/svg+xml;charset=utf-8'});
+        const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + resolveVars(svg)], {type: 'image/svg+xml;charset=utf-8'});
         const u = URL.createObjectURL(blob), a = document.createElement('a');
         a.href = u; a.download = name;
         document.body.appendChild(a); a.click(); a.remove();
@@ -458,7 +460,7 @@
     }
 
     function downloadPng(filename, svgString, scale = 2) {
-        const doc = new DOMParser().parseFromString(svgString, 'image/svg+xml');
+        const doc = new DOMParser().parseFromString(resolveVars(svgString), 'image/svg+xml');
         if (doc.querySelector('parsererror')) { console.error('SVG ist ungültig.'); return; }
         const svg = doc.documentElement;
         const vb = (svg.getAttribute('viewBox') || '').trim().split(/\s+/).map(Number);
