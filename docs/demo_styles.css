@@ -145,3 +145,65 @@ table.cmp th, table.cmp td { border: 1px solid var(--bd); padding: 6px 10px; tex
 table.cmp th { background: var(--ring); color: var(--kap); font-weight: 600; }
 table.cmp td:first-child { font-weight: 600; color: var(--sec); white-space: nowrap; }
 code { font-family: monospace; font-size: 12.5px; }
+
+
+/*Hirschberg*/
+
+.panel {
+    border: 1px solid var(--bd);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin: 14px 0;
+}
+
+.panel.cur {
+    border-color: var(--kap);
+    box-shadow: 0 0 0 2px var(--ring);
+}
+
+.panelhead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.panelhead h2, .panelhead h3 {
+    margin: 0;
+    color: var(--kap);
+}
+
+.panelhead h3 {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.panelhead h2 {
+    font-size: 18px;
+}
+
+.depthbadge {
+    display: inline-block;
+    background: var(--sec);
+    color: #fff;
+    border-radius: 10px;
+    font-size: 11px;
+    padding: 1px 8px;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+.final {
+    border: 2px solid var(--kap);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin: 8px 0 22px;
+    background: #FFF7FB;
+}
+
+.legend {
+    font-size: 12px;
+    color: var(--kmt);
+    margin: 6px 0 0;
+}
