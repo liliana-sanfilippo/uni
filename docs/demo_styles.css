@@ -62,6 +62,19 @@
     /* linearer_speicher */
     --gone: #F3EEF1;       /* verworfene Zellen */
     --gone-line: #CDBEC6;  /* Strich in verworfenen Zellen */
+
+    /* mauve */
+    /* weitere Farben für die LCBs */
+    --blue: #2F6FB0;
+    --orange: #C77A00;
+    --violet: #7A3FB0;
+    --teal: #0E8C95;
+    --ochre: #8A6D1F;
+    /* Filtern */
+    --removed: #CFC3C9;       /* entfernter Anker */
+    --removed-line: #B9AAB2;  /* Verbindungslinie des LCB, der entfernt wird */
+    --removed-bg: #EDE6E9;    /* Fläche des LCB, der entfernt wird */
+    --removed-row: #FBD9EA;   /* Tabellenzeile des LCB, der entfernt wird */
 }
 
 * {
@@ -189,6 +202,8 @@ input[type=text], input[type=number], select, option {
     width: 220px;
     background-color: white;
 }
+
+.inputs > div { display: flex; flex-direction: column; gap: 4px; }
 
 .short {
     width: 60px;

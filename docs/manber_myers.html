@@ -30,11 +30,7 @@
 
 
 <script>
-    const COL = {
-        kap: '#950E4F', kom: '#14060D', sec: '#BF1266', defi: '#EF58A0', bsp: '#F49EC4',
-        kmt: '#8A7B84', bd: '#E3CBD6', hl: '#F8CFE1', ring: '#FCE1EE', grn: '#1E9E6A'
-    };
-    const BAND = ['#FCE1EE', '#FFFFFF'];
+    const BAND = ['var(--ring)', 'white'];
 
     let T, N, EV, reveal, total, timer = null;
     let sts = '', dfs = '';
@@ -120,72 +116,72 @@
     const RH = 22, CWS = 12;
 
     function t(x, y, s, o = {}) {
-        return `<text x="${x}" y="${y}" text-anchor="${o.anchor || 'middle'}" font-size="${o.size || 13}" fill="${o.fill || COL.kom}"` +
-            `${o.mono === false ? '' : ' font-family="monospace"'}${o.bold ? ' font-weight="700"' : ''}>${s}</text>`;
+        return `<text x="${x}" y="${y}" text-anchor="${o.anchor || 'middle'}" font-size="${o.size || 13}" fill="${o.fill || 'var(--kom)'}"` +
+            `${o.mono === false ? '' : ' font-family="monospace"'}${o.bold ? ' font-weight="700"' : ''}>${String(s).replace(/</g, '&lt;')}</text>`;
     }
 
     // Tabelle eines Suffix-Arrays mit Buckets
     function saTable(arr, title, v, isRight) {
         const xr = 14, xb = 44, xs = 74, xsuf = 104, gy = 40, h = arr.h;
         const sufW = N * CWS, keyX = xsuf + sufW + 12;
-        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="${COL.kap}">${title}</text>`;
-        s += t(xr, gy - 6, 'r', {size: 11, fill: COL.kmt, mono: false});
-        s += t(xs, gy - 6, 'SA[r]', {size: 11, fill: COL.sec, mono: false});
-        s += t(xsuf, gy - 6, 'Suffix', {size: 11, fill: COL.kmt, mono: false, anchor: 'start'});
-        if (arr.B) s += t(xb, gy - 6, 'B', {size: 11, fill: COL.kmt, mono: false});
+        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="var(--kap)">${title}</text>`;
+        s += t(xr, gy - 6, 'r', {size: 11, fill: 'var(--kmt)', mono: false});
+        s += t(xs, gy - 6, 'SA[r]', {size: 11, fill: 'var(--sec)', mono: false});
+        s += t(xsuf, gy - 6, 'Suffix', {size: 11, fill: 'var(--kmt)', mono: false, anchor: 'start'});
+        if (arr.B) s += t(xb, gy - 6, 'B', {size: 11, fill: 'var(--kmt)', mono: false});
         const showKey = isRight && v.right && v.right.B;
-        if (showKey) s += t(keyX, gy - 6, `(B[j], B[j+${v.h}])`, {size: 10, fill: COL.kmt, mono: false, anchor: 'start'});
+        if (showKey) s += t(keyX, gy - 6, `(B[j], B[j+${v.h}])`, {size: 10, fill: 'var(--kmt)', mono: false, anchor: 'start'});
         const R = arr.B ? ranges(arr.sa, arr.B) : null;
         // Bänder je Bucket
         if (R) R.forEach(([a, b], k) => {
-            s += `<rect x="0" y="${gy + a * RH}" width="${(showKey ? keyX + 70 : xsuf + sufW + 6)}" height="${(b - a + 1) * RH}" fill="${BAND[k % 2]}" stroke="${COL.bd}" stroke-width="0.8"/>`;
-            if (b > a) s += `<path d="M ${-4} ${gy + a * RH + 3} h -5 V ${gy + (b + 1) * RH - 3} h 5" fill="none" stroke="${COL.kap}" stroke-width="1.5"/>`;
+            s += `<rect x="0" y="${gy + a * RH}" width="${(showKey ? keyX + 70 : xsuf + sufW + 6)}" height="${(b - a + 1) * RH}" fill="${BAND[k % 2]}" stroke="var(--bd)" stroke-width="0.8"/>`;
+            if (b > a) s += `<path d="M ${-4} ${gy + a * RH + 3} h -5 V ${gy + (b + 1) * RH - 3} h 5" fill="none" stroke="var(--kap)" stroke-width="1.5"/>`;
         });
         for (let r = 0; r < N; r++) {
             const y = gy + r * RH, x = arr.sa[r];
-            if (!R) s += `<rect x="0" y="${y}" width="${xsuf + sufW + 6}" height="${RH}" fill="#fff" stroke="${COL.bd}" stroke-width="0.6"/>`;
+            if (!R) s += `<rect x="0" y="${y}" width="${xsuf + sufW + 6}" height="${RH}" fill="white" stroke="var(--bd)" stroke-width="0.6"/>`;
             // Hervorhebungen
             const scanRow = !isRight && v.scan === r, newSlot = isRight && v.k === r;
             const bucketSlot = isRight && v.bucket && r >= v.bucket[0] && r <= v.bucket[1];
-            if (bucketSlot && !newSlot) s += `<rect x="1" y="${y + 1}" width="${xsuf + sufW + 4}" height="${RH - 2}" fill="none" stroke="${COL.grn}" stroke-width="1" stroke-dasharray="3,2"/>`;
-            if (scanRow) s += `<rect x="1" y="${y + 1}" width="${xsuf + sufW + 4}" height="${RH - 2}" fill="${COL.hl}" stroke="${COL.kap}" stroke-width="2"/>`;
-            if (newSlot) s += `<rect x="1" y="${y + 1}" width="${xsuf + sufW + 4}" height="${RH - 2}" fill="#DDF2E8" stroke="${COL.grn}" stroke-width="2"/>`;
-            s += t(xr, y + 15, r, {size: 11, fill: COL.kmt});
+            if (bucketSlot && !newSlot) s += `<rect x="1" y="${y + 1}" width="${xsuf + sufW + 4}" height="${RH - 2}" fill="none" stroke="var(--grn)" stroke-width="1" stroke-dasharray="3,2"/>`;
+            if (scanRow) s += `<rect x="1" y="${y + 1}" width="${xsuf + sufW + 4}" height="${RH - 2}" fill="var(--hl)" stroke="var(--kap)" stroke-width="2"/>`;
+            if (newSlot) s += `<rect x="1" y="${y + 1}" width="${xsuf + sufW + 4}" height="${RH - 2}" fill="var(--match-bg)" stroke="var(--grn)" stroke-width="2"/>`;
+            s += t(xr, y + 15, r, {size: 11, fill: 'var(--kmt)'});
             if (x == null) continue;
             const fixed = isRight && v.fixedSet && v.fixedSet.includes(x);
-            s += t(xs, y + 15, x, {size: 13, fill: COL.sec, bold: true});
-            if (arr.B) s += t(xb, y + 15, arr.B[x], {size: 11, fill: COL.kmt});
+            s += t(xs, y + 15, x, {size: 13, fill: 'var(--sec)', bold: true});
+            if (arr.B) s += t(xb, y + 15, arr.B[x], {size: 11, fill: 'var(--kmt)'});
             const suf = T.slice(x);
             [...suf].forEach((c, q) => {
-                let fill = '#C9BCC3', bold = false;
-                if (q < h) { fill = COL.kap; bold = true; }
-                else if (isRight && q < 2 * v.h && !arr.B) { fill = COL.grn; }
+                let fill = 'var(--empty)', bold = false;
+                if (q < h) { fill = 'var(--kap)'; bold = true; }
+                else if (isRight && q < 2 * v.h && !arr.B) { fill = 'var(--grn)'; }
                 s += t(xsuf + q * CWS + CWS / 2, y + 15, c, {size: 13, fill, bold});
             });
-            if (fixed) s += t(xsuf + sufW + 6, y + 15, '(fest)', {size: 10, fill: COL.kmt, anchor: 'start', mono: false});
+            if (fixed) s += t(xsuf + sufW + 6, y + 15, '(fest)', {size: 10, fill: 'var(--kmt)', anchor: 'start', mono: false});
             if (showKey) {
                 const k2 = x + v.h < N ? v.left.B[x + v.h] : '–';
-                s += t(keyX, y + 15, `(${v.left.B[x]}, ${k2})`, {size: 12, fill: COL.kom, anchor: 'start'});
+                s += t(keyX, y + 15, `(${v.left.B[x]}, ${k2})`, {size: 12, fill: 'var(--kom)', anchor: 'start'});
             }
         }
         return {s, w: (showKey ? keyX + 80 : xsuf + sufW + 50), h: gy + N * RH, gy, rowY: r => gy + r * RH + RH / 2};
     }
 
     function textLine(v) {
-        let s = t(0, 30, 't', {size: 12, fill: COL.kmt, anchor: 'start', mono: false});
+        let s = t(0, 30, 't', {size: 12, fill: 'var(--kmt)', anchor: 'start', mono: false});
         [...T].forEach((c, k) => {
             const x = 30 + k * 20;
-            let fill = COL.kom, bg = null;
-            if (v.j != null && k >= v.j && k < v.j + v.h) { fill = COL.grn; bg = '#DDF2E8'; }
-            if (v.i != null && k >= v.i && k < v.i + v.h) { fill = COL.kap; bg = COL.hl; }
-            s += t(x, 12, k, {size: 9, fill: COL.kmt});
+            let fill = 'var(--kom)', bg = null;
+            if (v.j != null && k >= v.j && k < v.j + v.h) { fill = 'var(--grn)'; bg = 'var(--match-bg)'; }
+            if (v.i != null && k >= v.i && k < v.i + v.h) { fill = 'var(--kap)'; bg = 'var(--hl)'; }
+            s += t(x, 12, k, {size: 9, fill: 'var(--kmt)'});
             if (bg) s += `<rect x="${x - 10}" y="16" width="20" height="20" fill="${bg}"/>`;
             s += t(x, 31, c, {size: 15, fill, bold: !!bg});
         });
         if (v.j != null) {
             const x1 = 30 + v.j * 20, x2 = 30 + v.i * 20;
-            s += `<path d="M ${x1} 40 v 6 H ${x2} v -6" fill="none" stroke="${COL.kmt}" stroke-width="1"/>`;
-            s += t((x1 + x2) / 2, 58, `h = ${v.h}`, {size: 10, fill: COL.kmt, mono: false});
+            s += `<path d="M ${x1} 40 v 6 H ${x2} v -6" fill="none" stroke="var(--kmt)" stroke-width="1"/>`;
+            s += t((x1 + x2) / 2, 58, `h = ${v.h}`, {size: 10, fill: 'var(--kmt)', mono: false});
         }
         return {s, h: 64};
     }
@@ -203,7 +199,7 @@
 
     function buildSVG() {
         const v = reveal > 0 ? EV[reveal - 1] : null;
-        let inner = `<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="${COL.grn}"/></marker></defs>`;
+        let inner = `<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--grn)"/></marker></defs>`;
         let W = 820, y = 8;
         if (!v) {
             inner += t(14, 30, `t = ${T} · Drücke Schritt`, {size: 13, anchor: 'start', mono: false});
@@ -223,8 +219,8 @@
                 rightW = rx + Rt.w;
                 if (v.j != null) {
                     const y1 = y + L.rowY(v.scan), y2 = y + Rt.rowY(v.k);
-                    inner += `<path d="M ${lx + L.w - 40} ${y1} C ${lx + L.w + 20} ${y1}, ${rx - 40} ${y2}, ${rx - 12} ${y2}" fill="none" stroke="${COL.grn}" stroke-width="2" marker-end="url(#ar)"/>`;
-                    inner += t((lx + L.w + rx) / 2 - 10, (y1 + y2) / 2 - 6, `${v.i} − ${v.h} = ${v.j}`, {size: 11, fill: COL.grn, bold: true});
+                    inner += `<path d="M ${lx + L.w - 40} ${y1} C ${lx + L.w + 20} ${y1}, ${rx - 40} ${y2}, ${rx - 12} ${y2}" fill="none" stroke="var(--grn)" stroke-width="2" marker-end="url(#ar)"/>`;
+                    inner += t((lx + L.w + rx) / 2 - 10, (y1 + y2) / 2 - 6, `${v.i} − ${v.h} = ${v.j}`, {size: 11, fill: 'var(--grn)', bold: true});
                 }
             }
             W = Math.max(W, lx + L.w + 20, rightW + 20);
@@ -235,19 +231,19 @@
         items.forEach(it => {
             const iw = it[0].length * 6.2 + 44;
             if (cx > 14 && cx + iw > W - 10) { cx = 14; y += 22; }
-            if (it[1] === 'band') inner += `<rect x="${cx}" y="${y - 11}" width="14" height="14" fill="${COL.ring}" stroke="${COL.bd}"/>`;
-            else if (it[1] === 'kap') inner += t(cx + 7, y + 1, 'A', {size: 13, fill: COL.kap, bold: true});
-            else if (it[1] === 'scan') inner += `<rect x="${cx}" y="${y - 11}" width="14" height="14" fill="${COL.hl}" stroke="${COL.kap}" stroke-width="2"/>`;
-            else if (it[1] === 'new') inner += `<rect x="${cx}" y="${y - 11}" width="14" height="14" fill="#DDF2E8" stroke="${COL.grn}" stroke-width="2"/>`;
-            else inner += `<rect x="${cx}" y="${y - 11}" width="14" height="14" fill="none" stroke="${COL.grn}" stroke-dasharray="3,2"/>`;
-            inner += t(cx + 20, y, it[0], {size: 11, fill: COL.kmt, anchor: 'start', mono: false});
+            if (it[1] === 'band') inner += `<rect x="${cx}" y="${y - 11}" width="14" height="14" fill="var(--ring)" stroke="var(--bd)"/>`;
+            else if (it[1] === 'kap') inner += t(cx + 7, y + 1, 'A', {size: 13, fill: 'var(--kap)', bold: true});
+            else if (it[1] === 'scan') inner += `<rect x="${cx}" y="${y - 11}" width="14" height="14" fill="var(--hl)" stroke="var(--kap)" stroke-width="2"/>`;
+            else if (it[1] === 'new') inner += `<rect x="${cx}" y="${y - 11}" width="14" height="14" fill="var(--match-bg)" stroke="var(--grn)" stroke-width="2"/>`;
+            else inner += `<rect x="${cx}" y="${y - 11}" width="14" height="14" fill="none" stroke="var(--grn)" stroke-dasharray="3,2"/>`;
+            inner += t(cx + 20, y, it[0], {size: 11, fill: 'var(--kmt)', anchor: 'start', mono: false});
             cx += it[0].length * 6.2 + 44;
         });
         y += 26;
         wrap(sts, Math.floor((W - 30) / 6.8)).forEach(l => { inner += t(14, y, l, {size: 13, fill: 'black', anchor: 'start', mono: false}); y += 18; });
-        wrap(dfs, Math.floor((W - 30) / 7.4)).forEach(l => { inner += t(14, y, l, {size: 12, fill: COL.defi, anchor: 'start', bold: true}); y += 17; });
+        wrap(dfs, Math.floor((W - 30) / 7.4)).forEach(l => { inner += t(14, y, l, {size: 12, fill: 'var(--defi)', anchor: 'start', bold: true}); y += 17; });
         const H = y + 6;
-        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>${inner}</svg>`;
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W}" height="${H}" fill="white"/>${inner}</svg>`;
     }
 
     /* ---------- Steuerung ---------- */
@@ -294,8 +290,14 @@
         timer = setInterval(() => { if (reveal >= total) stop(); else stepOnce(); }, 800);
     }
 
+    // Exportierte Dateien kennen das Stylesheet nicht: var(--x) durch den aktuellen Farbwert ersetzen
+    function resolveVars(svg) {
+        const cs = getComputedStyle(document.documentElement);
+        return svg.replace(/var\((--[\w-]+)\)/g, (m, name) => cs.getPropertyValue(name).trim() || m);
+    }
+
     function download(name, svg) {
-        const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + svg], {type: 'image/svg+xml;charset=utf-8'});
+        const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + resolveVars(svg)], {type: 'image/svg+xml;charset=utf-8'});
         const u = URL.createObjectURL(blob), a = document.createElement('a');
         a.href = u; a.download = name;
         document.body.appendChild(a); a.click(); a.remove();
@@ -303,7 +305,7 @@
     }
 
     function downloadPng(filename, svgString, scale = 2) {
-        const doc = new DOMParser().parseFromString(svgString, 'image/svg+xml');
+        const doc = new DOMParser().parseFromString(resolveVars(svgString), 'image/svg+xml');
         if (doc.querySelector('parsererror')) { console.error('SVG ist ungültig.'); return; }
         const svg = doc.documentElement;
         const vb = (svg.getAttribute('viewBox') || '').trim().split(/\s+/).map(Number);
