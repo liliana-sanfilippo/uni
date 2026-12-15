@@ -4,85 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Needleman-Wunsch vs. Semi-global vs. Free End Gaps vs. Smith-Waterman</title>
-    <style>
-        :root {
-            --kap: #950E4F;
-            --kom: #14060D;
-            --sec: #BF1266;
-            --defi: #EF58A0;
-            --bsp: #F49EC4;
-            --kmt: #8A7B84;
-            --bd: #E3CBD6;
-            --hl: #F8CFE1;
-            --ring: #FCE1EE;
-            --grn: #1E9E6A;
-        }
-
-        * { box-sizing: border-box; }
-
-        body {
-            margin: 0;
-            background: #fff;
-            color: var(--kom);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-            padding: 20px;
-        }
-
-        h1 { color: var(--kap); font-size: 22px; font-weight: 600; margin: 0 0 4px; }
-
-        .sub { color: var(--kmt); font-size: 14px; margin: 0 0 16px; max-width: 900px; }
-
-        .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
-
-        label { font-size: 13px; color: var(--sec); font-weight: 500; }
-
-        input[type=text] {
-            padding: 6px 8px;
-            border: 1px solid var(--bd);
-            border-radius: 6px;
-            font-family: monospace;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-size: 14px;
-        }
-
-        input#x { width: 120px; }
-        input#y { width: 180px; }
-        input.num { width: 46px; text-transform: none; letter-spacing: 0; }
-
-        button {
-            padding: 6px 12px;
-            border: 1px solid var(--kap);
-            background: #fff;
-            color: var(--kap);
-            border-radius: 6px;
-            font-size: 13px;
-            cursor: pointer;
-        }
-
-        button:hover { background: var(--ring); }
-        button.primary { background: var(--kap); color: #fff; }
-
-        #status { font-size: 13px; color: var(--kom); margin: 6px 0 4px; min-height: 20px; }
-        #status b { color: var(--kap); }
-
-        #diff { font-size: 13px; color: var(--defi); font-weight: 600; min-height: 18px; margin-bottom: 8px; }
-
-        .svgwrap { overflow-x: auto; border: 1px solid var(--bd); border-radius: 10px; padding: 8px; }
-
-        table.cmp { border-collapse: collapse; margin-top: 16px; font-size: 13px; }
-        table.cmp th, table.cmp td { border: 1px solid var(--bd); padding: 6px 10px; text-align: left; vertical-align: top; }
-        table.cmp th { background: var(--ring); color: var(--kap); font-weight: 600; }
-        table.cmp td:first-child { font-weight: 600; color: var(--sec); white-space: nowrap; }
-        code { font-family: monospace; font-size: 12.5px; }
-    </style>
+    <link rel="stylesheet" href="https://liliana-sanfilippo.github.io/uni/demo_styles.css"/>
 </head>
 <body>
-<h1>Needleman-Wunsch · Semi-global · Free End Gaps · Smith-Waterman</h1>
-<p class="sub">Alle vier Varianten nutzen dieselbe Rekursion (Universal Alignment Algorithm, Score maximieren, lineare Gapkosten δ).
-    Sie unterscheiden sich nur in Initialisierung, Ende und – bei Smith-Waterman – im zusätzlichen Neustart mit 0.
-    x läuft in den Zeilen (i), y in den Spalten (j).</p>
-
+<h1>Needleman-Wunsch vs. Semi-global vs. Free End Gaps vs. Smith-Waterman</h1>
 <div class="controls">
     <label>x</label><input id="x" type="text" value="ACGT">
     <label>y</label><input id="y" type="text" value="AGTCACGTGC">
@@ -104,14 +29,6 @@
 <div class="svgwrap">
     <div id="stage"></div>
 </div>
-
-<table class="cmp">
-    <tr><th></th><th>Initialisierung</th><th>Rekursion für (i, j), i, j ≥ 1</th><th>Ende (v<sub>E</sub>)</th><th>Traceback stoppt</th></tr>
-    <tr><td>Needleman-Wunsch</td><td><code>S(i,0) = −i·δ</code>, <code>S(0,j) = −j·δ</code></td><td><code>max(diag + score, oben − δ, links − δ)</code></td><td><code>S(m,n)</code></td><td>bei (0,0)</td></tr>
-    <tr><td>Semi-global</td><td><code>S(i,0) = −i·δ</code>, <code>S(0,j) = 0</code></td><td>wie NW</td><td><code>max<sub>j</sub> S(m,j)</code> (letzte Zeile)</td><td>in Zeile 0</td></tr>
-    <tr><td>Free End Gaps</td><td><code>S(i,0) = 0</code>, <code>S(0,j) = 0</code></td><td>wie NW</td><td><code>max(max<sub>i</sub> S(i,n), max<sub>j</sub> S(m,j))</code></td><td>in Zeile 0 oder Spalte 0</td></tr>
-    <tr><td>Smith-Waterman</td><td><code>S(i,0) = 0</code>, <code>S(0,j) = 0</code></td><td><code>max(0, diag + score, oben − δ, links − δ)</code></td><td><code>max<sub>i,j</sub> S(i,j)</code> (überall)</td><td>bei einer 0</td></tr>
-</table>
 
 <script>
     const COL = {

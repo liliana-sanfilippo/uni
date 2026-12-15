@@ -24,6 +24,9 @@
     --cost-bg: #F7F3F5;  /* Zellen im Kostenprofil */
     /*hirschberg*/
     --gray: #F1EAEE;     /* nicht benötigte Zeilen */
+    /*mmd*/
+    --link: #A22F69;
+
 }
 
 * {
@@ -149,11 +152,16 @@ input[type=text] {
     width: 220px;
 }
 
+input.num { width: 46px; text-transform: none; letter-spacing: 0; }
+
+
 
 table.cmp { border-collapse: collapse; margin-top: 16px; font-size: 13px; max-width: 1100px; }
 table.cmp th, table.cmp td { border: 1px solid var(--bd); padding: 6px 10px; text-align: left; vertical-align: top; }
 table.cmp th { background: var(--ring); color: var(--kap); font-weight: 600; }
 table.cmp td:first-child { font-weight: 600; color: var(--sec); white-space: nowrap; }
+
+
 code { font-family: monospace; font-size: 12.5px; }
 
 
