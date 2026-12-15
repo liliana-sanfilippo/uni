@@ -22,14 +22,15 @@
     --cut-4: #C77BA8;    /* Schnitte der 4. Rekursionsebene */
     --base-bg: #E6F6EE;  /* Basisblöcke (grün) */
     --cost-bg: #F7F3F5;  /* Zellen im Kostenprofil */
-    /*hirschberg & pairwise_alignment_vergleich */
+    /*hirschberg & pairwise_alignment_vergleich & sellers_ukkonen*/
     --gray: #F1EAEE;     /* nicht benötigte Zeilen */
     /*mmd*/
     --link: #A22F69;
     /*pairwise_alignment_vergleich*/
     --zero: #FBD9EA;     /* Smith-Waterman: auf 0 gesetzt */
     --end-gap: #BBAEB5;  /* kostenlose Endlücken im Alignment */
-
+    /* sellers_ukkonen */
+    --skip: #FBD9EA;     /* von Ukkonen übersprungen */
 }
 
 * {
