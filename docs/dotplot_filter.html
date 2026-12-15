@@ -22,6 +22,7 @@
     </select>
     <button class="primary" id="load">Berechnen</button>
     <button id="ex">Beispiel 6.1</button>
+    <button id="üb23">ÜB 6.1 (2023)</button>
     <span style="flex:1"></span>
     <button id="reset">Zurück</button>
     <button id="step">Schritt</button>
@@ -42,8 +43,9 @@
 <script>
     let X, Y, M, N, Q1, Q2, HIDE, EV, LEN, SEEN, CLOSED, reveal, total, timer = null;
     let sts = '', dfs = '';
-
-    const EX_X = 'FLUORESCENCEISESSENTIAL', EX_Y = 'REMINISCENCE', MAXLEN = 24;
+    const MAXLEN = 24;
+    const EX_X = 'FLUORESCENCEISESSENTIAL', EX_Y = 'REMINISCENCE';
+    const ÜB23_X = 'AGGACTTGGATGCCTT', ÜB23_Y = 'GATGCCTGGACTTGCC';
 
     // x waagerecht (Index i), y senkrecht (Index j), beide 1-basiert
     const eq = (i, j) => X[i - 1] === Y[j - 1];
@@ -311,6 +313,13 @@
         document.getElementById('y').value = EX_Y;
         document.getElementById('q1').value = 2;
         document.getElementById('q2').value = 3;
+        compute();
+    };
+    document.getElementById('üb23').onclick = () => {
+        document.getElementById('x').value = ÜB23_X;
+        document.getElementById('y').value = ÜB23_Y;
+        document.getElementById('q1').value = 3;
+        document.getElementById('q2').value = 6;
         compute();
     };
     document.getElementById('reset').onclick = () => { reveal = 0; stop(); render(); };
