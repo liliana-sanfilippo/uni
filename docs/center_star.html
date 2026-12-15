@@ -4,112 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Center-Star-Alignment</title>
-    <style>
-        :root {
-            --kap: #950E4F;
-            --kom: #14060D;
-            --sec: #BF1266;
-            --defi: #EF58A0;
-            --bsp: #F49EC4;
-            --kmt: #8A7B84;
-            --bd: #E3CBD6;
-            --hl: #F8CFE1;
-            --ring: #FCE1EE;
-            --grn: #1E9E6A;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            background: #fff;
-            color: var(--kom);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-            padding: 18px;
-        }
-
-        h1 {
-            color: var(--kap);
-            font-size: 21px;
-            font-weight: 600;
-            margin: 0 0 4px;
-        }
-
-        .sub {
-            color: var(--kmt);
-            font-size: 13px;
-            margin: 0 0 14px;
-            max-width: 820px;
-        }
-
-        .controls {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 9px;
-            align-items: flex-start;
-            margin-bottom: 12px;
-        }
-
-        textarea {
-            width: 180px;
-            height: 96px;
-            padding: 6px 8px;
-            border: 1px solid var(--bd);
-            border-radius: 6px;
-            font-family: monospace;
-            text-transform: uppercase;
-            font-size: 14px;
-            resize: vertical;
-        }
-
-        button {
-            padding: 6px 12px;
-            border: 1px solid var(--kap);
-            background: #fff;
-            color: var(--kap);
-            border-radius: 6px;
-            font-size: 13px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: var(--ring);
-        }
-
-        button.primary {
-            background: var(--kap);
-            color: #fff;
-        }
-
-        .btns {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .row {
-            display: flex;
-            gap: 8px;
-        }
-
-        #status {
-            font-size: 13px;
-            color: var(--kom);
-            margin: 4px 0 10px;
-            min-height: 18px;
-        }
-
-        #status b {
-            color: var(--kap);
-        }
-
-        .svgwrap {
-            overflow-x: auto;
-            padding: 8px;
-        }
-    </style>
+    <link rel="stylesheet" href="https://liliana-sanfilippo.github.io/uni/demo_styles.css"/>
 </head>
 <body>
 <h1>Center-Star-Alignment</h1>
@@ -117,19 +12,21 @@
 <div class="controls">
     <div>
         <div style="font-size:13px;color:var(--sec);font-weight:500;margin-bottom:3px;">Sequenzen (eine pro Zeile)</div>
-        <textarea id="seqs">GCTAC
-GCAC
-GCTTAC
-GTAC</textarea></div>
-    <div class="btns">
-        <button class="primary" id="load">Berechnen</button>
-        <div class="row">
-            <button id="prev">‹</button>
-            <button id="next">›</button>
-        </div>
-        <button id="play">▶ Abspielen</button>
-        <button id="dl">Als SVG ⬇</button>
+        <textarea id="seqs">
+            GCTAC
+            GCAC
+            GCTTAC
+            GTAC
+        </textarea>
     </div>
+    <button class="primary" id="load">Berechnen</button>
+    <span style="flex:1"></span>
+    <div class="row">
+        <button id="prev">‹</button>
+        <button id="next">›</button>
+    </div>
+    <button id="play">▶ Abspielen</button>
+    <button id="dl">Als SVG ⬇</button>
 </div>
 
 <div id="status"></div>
