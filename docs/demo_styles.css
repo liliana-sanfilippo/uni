@@ -165,14 +165,17 @@ label {
     font-family: monospace;
 }
 
+#err { color: #B00020; font-size: 13px; font-weight: 600; min-height: 0; }
 
-input[type=text], input[type=number], select {
+
+input[type=text], input[type=number], select, option {
     padding: 6px 8px;
     border: 1px solid var(--bd);
     border-radius: 6px;
     font-size: 14px;
     font-family: monospace;
     width: 220px;
+    background-color: white;
 }
 
 input[type=text], input[type=number] {
