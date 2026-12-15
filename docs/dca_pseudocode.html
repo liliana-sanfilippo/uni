@@ -4,127 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>DCA – Pseudocode-Ausführung</title>
-    <style>
-        :root {
-            --kap: #950E4F;
-            --kom: #14060D;
-            --sec: #BF1266;
-            --defi: #EF58A0;
-            --bsp: #F49EC4;
-            --kmt: #8A7B84;
-            --bd: #E3CBD6;
-            --hl: #F8CFE1;
-            --ring: #FCE1EE;
-            --grn: #1E9E6A;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            background: #fff;
-            color: var(--kom);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-            padding: 18px;
-        }
-
-        h1 {
-            color: var(--kap);
-            font-size: 21px;
-            font-weight: 600;
-            margin: 0 0 4px;
-        }
-
-        .sub {
-            color: var(--kmt);
-            font-size: 13px;
-            margin: 0 0 14px;
-            max-width: 840px;
-        }
-
-        .controls {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 9px;
-            align-items: flex-start;
-            margin-bottom: 12px;
-        }
-
-        textarea {
-            width: 170px;
-            height: 88px;
-            padding: 6px 8px;
-            border: 1px solid var(--bd);
-            border-radius: 6px;
-            font-family: monospace;
-            text-transform: uppercase;
-            font-size: 14px;
-            resize: vertical;
-        }
-
-        input#L {
-            width: 50px;
-            padding: 6px 8px;
-            border: 1px solid var(--bd);
-            border-radius: 6px;
-            font-size: 14px;
-        }
-
-        label {
-            font-size: 13px;
-            color: var(--sec);
-            font-weight: 500;
-        }
-
-        button {
-            padding: 6px 12px;
-            border: 1px solid var(--kap);
-            background: #fff;
-            color: var(--kap);
-            border-radius: 6px;
-            font-size: 13px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: var(--ring);
-        }
-
-        button.primary {
-            background: var(--kap);
-            color: #fff;
-        }
-
-        .btns {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .row {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
-
-        #status {
-            font-size: 13px;
-            color: var(--kom);
-            margin: 4px 0 10px;
-            min-height: 18px;
-        }
-
-        #status b {
-            color: var(--kap);
-        }
-
-        .svgwrap {
-            overflow-x: auto;
-            padding: 8px;
-        }
-    </style>
+    <link rel="stylesheet" href="https://liliana-sanfilippo.github.io/uni/demo_styles.css"/>
 </head>
 <body>
 <h1>DCA (mit Pseudocode)</h1>
@@ -132,19 +12,20 @@
 <div class="controls">
     <div>
         <div style="font-size:13px;color:var(--sec);font-weight:500;margin-bottom:3px;">Sequenzen</div>
-        <textarea id="seqs">ACGTACGT
-AGGTACT
-ACGTTACG</textarea></div>
-    <div class="btns">
+        <textarea id="seqs">
+            ACGTACGT
+            AGGTACT
+            ACGTTACG
+        </textarea></div>
         <div class="row"><label>L</label><input id="L" type="text" value="3"></div>
         <button class="primary" id="load">Berechnen</button>
+    <span style="flex:1"></span>
         <div class="row">
             <button id="prev">‹ Zeile</button>
             <button id="next">Zeile ›</button>
             <button id="play">▶</button>
         </div>
         <button id="dl">Als SVG ⬇</button>
-    </div>
 </div>
 
 <div id="status"></div>

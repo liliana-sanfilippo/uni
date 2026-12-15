@@ -9,12 +9,15 @@
     --hl: #F8CFE1;
     --ring: #FCE1EE;
     --grn: #1E9E6A;
+    /* suffixbaum_lcp */
     --prev: #2F6FB0;     /* Pfad zum Vorgänger */
     --prev-bg: #E6EEF8;  /* Zeile/Zelle des Vorgängers */
     --prev-hl: #CFE0F2;  /* gemeinsames Präfix beim Vorgänger */
     --cur-bg: #FDE7F1;   /* Zeile/Zelle des aktuellen Blatts */
     --edge: #B9A9B1;     /* inaktive Kanten */
     --grid: #F4ECF0;     /* Gitterlinien */
+    /* center star */
+    --new-bg: #FFF3F8;
 }
 
 * {
@@ -40,7 +43,7 @@ h1 {
     display: flex;
     flex-wrap: wrap;
     gap: 9px;
-    align-items: flex-start;
+    align-items: center;
     margin-bottom: 12px;
 }
 
@@ -76,7 +79,6 @@ button.primary {
 }
 
 label {
-    font-size: 13px;
     color: var(--sec);
     font-weight: 500;
 }
@@ -90,6 +92,7 @@ label {
 .row {
     display: flex;
     gap: 8px;
+    align-items: center;
 }
 
 #status {
