@@ -147,7 +147,8 @@
 
     /* ---------- Ereignisse ---------- */
     function compute() {
-        const s = document.getElementById('s').value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 15) || 'IETENIETETEN';
+        const s = document.getElementById('s').value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 25) ||
+            'IETENIETETEN';
         document.getElementById('s').value = s;
         T = s + '$';
         N = T.length;
