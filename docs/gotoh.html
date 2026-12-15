@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gotoh – globales Alignment mit affinen Gapkosten</title>
+    <link rel="stylesheet" href="https://liliana-sanfilippo.github.io/uni/demo_styles.css"/>
+</head>
+<body>
+<h1>Gotoh – globales Alignment mit affinen Gapkosten</h1>
+<div class="controls">
+    <label>x</label><input id="x" class="medium" type="text" value="WW">
+    <label>y</label><input id="y" class="medium" type="text" value="WNDW">
+    <label>Scoring</label>
+    <select class="medium" id="mode">
+        <option value="blosum">BLOSUM62</option>
+        <option value="mm">Match / Mismatch</option>
+    </select>
+    <label>Match</label><input id="ma" class="num" type="text" value="2">
+    <label>Mismatch</label><input id="mi" class="num" type="text" value="-1">
+    <label>d</label><input id="d" class="num" type="text" value="11">
+    <label>e</label><input id="e" class="num" type="text" value="1">
+    <button class="primary" id="load">Berechnen</button>
+    <button id="ex">Beispiel 4.16</button>
+    <span style="flex:1"></span>
+    <button id="reset">Zurück</button>
+    <button id="step">Schritt</button>
+    <button id="cell">Zelle ⏭</button>
+    <button id="fill">Alles</button>
+    <button id="play">▶ Abspielen</button>
+    <button id="dl">Als SVG ⬇</button>
+    <button id="dlpng">Als PNG ⬇</button>
+</div>
+
+<div id="status"></div>
+<div id="diff"></div>
+<div class="svgwrap">
+    <div id="stage"></div>
+</div>
+
+
+<script>
+    const COL = {
+        kap: '#950E4F', kom: '#14060D', sec: '#BF1266', defi: '#EF58A0', bsp: '#F49EC4',
+        kmt: '#8A7B84', bd: '#E3CBD6', hl: '#F8CFE1', ring: '#FCE1EE', grn: '#1E9E6A'
+    };
+    const C_INF = '#F1EAEE', NEG = -Infinity;
+
+    /* BLOSUM62 */
+    const AA = 'ARNDCQEGHILKMFPSTWYV';
+    const B62_ROWS = [
+        [4, -1, -2, -2, 0, -1, -1, 0, -2, -1, -1, -1, -1, -2, -1, 1, 0, -3, -2, 0],
+        [-1, 5, 0, -2, -3, 1, 0, -2, 0, -3, -2, 2, -1, -3, -2, -1, -1, -3, -2, -3],
+        [-2, 0, 6, 1, -3, 0, 0, 0, 1, -3, -3, 0, -2, -3, -2, 1, 0, -4, -2, -3],
+        [-2, -2, 1, 6, -3, 0, 2, -1, -1, -3, -4, -1, -3, -3, -1, 0, -1, -4, -3, -3],
+        [0, -3, -3, -3, 9, -3, -4, -3, -3, -1, -1, -3, -1, -2, -3, -1, -1, -2, -2, -1],
+        [-1, 1, 0, 0, -3, 5, 2, -2, 0, -3, -2, 1, 0, -3, -1, 0, -1, -2, -1, -2],
+        [-1, 0, 0, 2, -4, 2, 5, -2, 0, -3, -3, 1, -2, -3, -1, 0, -1, -3, -2, -2],
+        [0, -2, 0, -1, -3, -2, -2, 6, -2, -4, -4, -2, -3, -3, -2, 0, -2, -2, -3, -3],
+        [-2, 0, 1, -1, -3, 0, 0, -2, 8, -3, -3, -1, -2, -1, -2, -1, -2, -2, 2, -3],
+        [-1, -3, -3, -3, -1, -3, -3, -4, -3, 4, 2, -3, 1, 0, -3, -2, -1, -3, -1, 3],
+        [-1, -2, -3, -4, -1, -2, -3, -4, -3, 2, 4, -2, 2, 0, -3, -2, -1, -2, -1, 1],
+        [-1, 2, 0, -1, -3, 1, 1, -2, -1, -3, -2, 5, -1, -3, -1, 0, -1, -3, -2, -2],
+        [-1, -1, -2, -3, -1, 0, -2, -3, -2, 1, 2, -1, 5, 0, -2, -1, -1, -1, -1, 1],
+        [-2, -3, -3, -3, -2, -3, -3, -3, -1, 0, 0, -3, 0, 6, -4, -2, -2, 1, 3, -1],
+        [-1, -2, -2, -1, -3, -1, -1, -2, -2, -3, -3, -1, -2, -4, 7, -1, -1, -4, -3, -2],
+        [1, -1, 1, 0, -1, 0, 0, 0, -1, -2, -2, 0, -1, -2, -1, 4, 1, -3, -2, -2],
+        [0, -1, 0, -1, -1, -1, -1, -2, -2, -1, -1, -1, -1, -2, -1, 1, 5, -2, -2, 0],
+        [-3, -3, -4, -4, -2, -2, -3, -2, -2, -3, -2, -3, -1, 1, -4, -3, -2, 11, 2, -3],
+        [-2, -2, -2, -3, -2, -1, -2, -3, 2, -1, -1, -2, -1, 3, -3, -2, -2, 2, 7, -1],
+        [0, -3, -3, -3, -1, -2, -2, -3, -3, 3, 1, -2, 1, -1, -2, -2, 0, -3, -1, 4]
+    ];
+
+    let X, Y, MODE, MA, MI, D, E, M, STEPS, SI, TB, COLS, total, reveal, timer = null;
+    let sts = '', dfs = '';
+
+    function score(a, b) {
+        if (MODE === 'blosum') return B62_ROWS[AA.indexOf(a)][AA.indexOf(b)];
+        return a === b ? MA : MI;
+    }
+
+    const f = v => v === NEG ? '−∞' : String(v);
+    const fs = v => v === NEG ? '−∞' : (v < 0 ? '(' + v + ')' : String(v));
+
+    /* ---------- Berechnung ---------- */
+    function gotoh() {
+        const m = X.length, n = Y.length, S = [], V = [], H = [];
+        SI = {S: [], V: [], H: []};
+        for (let i = 0; i <= m; i++) { S[i] = []; V[i] = []; H[i] = []; SI.S[i] = []; SI.V[i] = []; SI.H[i] = []; }
+        STEPS = [];
+        const push = st => { STEPS.push(st); SI[st.mat][st.i][st.j] = STEPS.length - 1; };
+
+        for (let i = 0; i <= m; i++) for (let j = 0; j <= n; j++) {
+            // V
+            if (i === 0) {
+                V[i][j] = NEG;
+                push({mat: 'V', i, j, srcs: [], text: `V(0,${j}) = −∞`, note: 'Initialisierung: in Zeile 0 kann keine Lücke in y enden'});
+            } else {
+                const o = S[i - 1][j] - D, x = V[i - 1][j] - E;
+                V[i][j] = Math.max(o, x);
+                const open = o >= x;
+                push({
+                    mat: 'V', i, j,
+                    srcs: [{mat: 'S', i: i - 1, j, win: open}, {mat: 'V', i: i - 1, j, win: !open}],
+                    text: `V(${i},${j}) = max( S(${i - 1},${j}) − d = ${f(S[i - 1][j])} − ${D} = ${f(o)} ,  V(${i - 1},${j}) − e = ${f(V[i - 1][j])} − ${E} = ${f(x)} ) = ${f(V[i][j])}`,
+                    note: open ? 'Maximum: Lücke in y neu öffnen (aus S)' : 'Maximum: bestehende Lücke in y verlängern (aus V)'
+                });
+            }
+            // H
+            if (j === 0) {
+                H[i][j] = NEG;
+                push({mat: 'H', i, j, srcs: [], text: `H(${i},0) = −∞`, note: 'Initialisierung: in Spalte 0 kann keine Lücke in x enden'});
+            } else {
+                const o = S[i][j - 1] - D, x = H[i][j - 1] - E;
+                H[i][j] = Math.max(o, x);
+                const open = o >= x;
+                push({
+                    mat: 'H', i, j,
+                    srcs: [{mat: 'S', i, j: j - 1, win: open}, {mat: 'H', i, j: j - 1, win: !open}],
+                    text: `H(${i},${j}) = max( S(${i},${j - 1}) − d = ${f(S[i][j - 1])} − ${D} = ${f(o)} ,  H(${i},${j - 1}) − e = ${f(H[i][j - 1])} − ${E} = ${f(x)} ) = ${f(H[i][j])}`,
+                    note: open ? 'Maximum: Lücke in x neu öffnen (aus S)' : 'Maximum: bestehende Lücke in x verlängern (aus H)'
+                });
+            }
+            // S
+            if (i === 0 && j === 0) {
+                S[i][j] = 0;
+                push({mat: 'S', i, j, srcs: [], text: 'S(0,0) = 0', note: 'Initialisierung'});
+            } else if (i === 0) {
+                S[i][j] = H[i][j];
+                push({mat: 'S', i, j, srcs: [{mat: 'H', i, j, win: true}], text: `S(0,${j}) = H(0,${j}) = ${f(S[i][j])}`, note: `Erste Zeile: eine Lücke der Länge ${j} kostet d + ${j - 1}·e`});
+            } else if (j === 0) {
+                S[i][j] = V[i][j];
+                push({mat: 'S', i, j, srcs: [{mat: 'V', i, j, win: true}], text: `S(${i},0) = V(${i},0) = ${f(S[i][j])}`, note: `Erste Spalte: eine Lücke der Länge ${i} kostet d + ${i - 1}·e`});
+            } else {
+                const sc = score(X[i - 1], Y[j - 1]), dg = S[i - 1][j - 1] + sc;
+                const best = Math.max(dg, V[i][j], H[i][j]);
+                S[i][j] = best;
+                const w = dg === best ? 0 : (V[i][j] === best ? 1 : 2);
+                push({
+                    mat: 'S', i, j,
+                    srcs: [{mat: 'S', i: i - 1, j: j - 1, win: w === 0}, {mat: 'V', i, j, win: w === 1}, {mat: 'H', i, j, win: w === 2}],
+                    text: `S(${i},${j}) = max( S(${i - 1},${j - 1}) + score(${X[i - 1]},${Y[j - 1]}) = ${f(S[i - 1][j - 1])} + ${fs(sc)} = ${dg} ,  V(${i},${j}) = ${f(V[i][j])} ,  H(${i},${j}) = ${f(H[i][j])} ) = ${best}`,
+                    note: ['Maximum: Diagonale (Match/Mismatch)', 'Maximum: Alignment endet mit Lücke in y (aus V)', 'Maximum: Alignment endet mit Lücke in x (aus H)'][w]
+                });
+            }
+        }
+        M = {S, V, H};
+
+        // Traceback über die drei Zustände
+        TB = [];
+        COLS = [];
+        let st = 'S', i = m, j = n;
+        TB.push({mat: 'S', i, j, text: `Start in S(${m},${n}) = ${S[m][n]}`, note: 'optimaler globaler Score'});
+        let guard = 0;
+        while (!(st === 'S' && i === 0 && j === 0) && guard++ < 1000) {
+            let text, note;
+            if (st === 'S') {
+                if (i > 0 && j > 0 && S[i][j] === S[i - 1][j - 1] + score(X[i - 1], Y[j - 1])) {
+                    COLS.push([X[i - 1], Y[j - 1]]);
+                    text = `S(${i},${j}) = S(${i - 1},${j - 1}) + score(${X[i - 1]},${Y[j - 1]}) → S(${i - 1},${j - 1})`;
+                    note = `Spalte ${X[i - 1]}/${Y[j - 1]} (Diagonale)`;
+                    i--; j--;
+                } else if (i > 0 && S[i][j] === V[i][j]) {
+                    st = 'V';
+                    text = `S(${i},${j}) = V(${i},${j}) → Wechsel nach V(${i},${j})`;
+                    note = 'Zustandswechsel: hier endet eine Lücke in y';
+                } else {
+                    st = 'H';
+                    text = `S(${i},${j}) = H(${i},${j}) → Wechsel nach H(${i},${j})`;
+                    note = 'Zustandswechsel: hier endet eine Lücke in x';
+                }
+            } else if (st === 'V') {
+                const open = S[i - 1][j] - D === V[i][j];
+                COLS.push([X[i - 1], '-']);
+                if (open) {
+                    text = `V(${i},${j}) = S(${i - 1},${j}) − d → S(${i - 1},${j})`;
+                    note = `Spalte ${X[i - 1]}/– · Lücke wird hier geöffnet (kostet d), zurück nach S`;
+                    st = 'S';
+                } else {
+                    text = `V(${i},${j}) = V(${i - 1},${j}) − e → V(${i - 1},${j})`;
+                    note = `Spalte ${X[i - 1]}/– · Lücke wird verlängert (kostet e), bleibe in V`;
+                }
+                i--;
+            } else {
+                const open = S[i][j - 1] - D === H[i][j];
+                COLS.push(['-', Y[j - 1]]);
+                if (open) {
+                    text = `H(${i},${j}) = S(${i},${j - 1}) − d → S(${i},${j - 1})`;
+                    note = `Spalte –/${Y[j - 1]} · Lücke wird hier geöffnet (kostet d), zurück nach S`;
+                    st = 'S';
+                } else {
+                    text = `H(${i},${j}) = H(${i},${j - 1}) − e → H(${i},${j - 1})`;
+                    note = `Spalte –/${Y[j - 1]} · Lücke wird verlängert (kostet e), bleibe in H`;
+                }
+                j--;
+            }
+            TB.push({mat: st, i, j, text, note});
+        }
+        TB[TB.length - 1].note += ' · Traceback fertig';
+        COLS.reverse();
+    }
+
+    // Score-Aufschlüsselung des Alignments
+    function breakdown() {
+        const parts = [];
+        let sum = 0, k = 0;
+        while (k < COLS.length) {
+            const [a, b] = COLS[k];
+            if (a !== '-' && b !== '-') {
+                const s = score(a, b);
+                parts.push(`${a}/${b} ${s >= 0 ? '+' : '−'}${Math.abs(s)}`);
+                sum += s; k++;
+            } else {
+                const inY = b === '-';
+                let l = 0;
+                while (k < COLS.length && ((inY && COLS[k][1] === '-') || (!inY && COLS[k][0] === '-'))) { l++; k++; }
+                const g = D + (l - 1) * E;
+                parts.push(`Lücke in ${inY ? 'y' : 'x'} (ℓ=${l}) −(${D}+${l - 1}·${E})=−${g}`);
+                sum -= g;
+            }
+        }
+        return {text: parts.join('  ·  '), sum};
+    }
+
+    /* ---------- SVG ---------- */
+    const CW = 32, CH = 26, RHW = 26, TH = 44, CHH = 22, GAP = 36, MINPW = 310;
+    const PANELS = [
+        {mat: 'S', title: 'S – Gesamtscore', sub: 'max(S(i−1,j−1)+score, V(i,j), H(i,j))'},
+        {mat: 'V', title: 'V – endet mit Lücke in y (vertikal ↓)', sub: 'max(S(i−1,j) − d, V(i−1,j) − e)'},
+        {mat: 'H', title: 'H – endet mit Lücke in x (horizontal →)', sub: 'max(S(i,j−1) − d, H(i,j−1) − e)'}
+    ];
+
+    function dims() {
+        const m = X.length, n = Y.length;
+        return {pw: Math.max(RHW + (n + 1) * CW, MINPW), ph: TH + CHH + (m + 1) * CH};
+    }
+
+    function phase() {
+        const nf = STEPS.length;
+        if (reveal <= nf) return {fill: reveal, tb: 0};
+        return {fill: nf, tb: reveal - nf};
+    }
+
+    function panel(P) {
+        const m = X.length, n = Y.length, gy = TH + CHH, mat = P.mat, A = M[mat];
+        const ph = phase(), cur = ph.tb === 0 && reveal > 0 ? STEPS[reveal - 1] : null;
+        const tbNodes = TB.slice(0, ph.tb), tbCur = ph.tb > 0 ? TB[ph.tb - 1] : null;
+        const visited = new Set(tbNodes.filter(t => t.mat === mat).map(t => t.i + ',' + t.j));
+        const cx = j => RHW + j * CW, cy = i => gy + i * CH;
+
+        let s = `<text x="0" y="15" font-size="14" font-weight="700" fill="${COL.kap}">${P.title}</text>`;
+        s += `<text x="0" y="32" font-size="11" fill="${COL.kmt}">${mat}(i,j) = ${P.sub}</text>`;
+        s += `<text x="${RHW - 13}" y="${TH + 14}" text-anchor="middle" font-size="9" fill="${COL.kmt}">x\\y</text>`;
+        s += `<text x="${RHW + CW / 2}" y="${TH + 14}" text-anchor="middle" font-size="11" fill="${COL.kmt}">ε</text>`;
+        for (let j = 0; j < n; j++) s += `<text x="${cx(j + 1) + CW / 2}" y="${TH + 14}" text-anchor="middle" font-size="12" font-family="monospace" fill="${COL.kmt}">${Y[j]}</text>`;
+        s += `<text x="${RHW - 13}" y="${gy + CH / 2 + 4}" text-anchor="middle" font-size="11" fill="${COL.kmt}">ε</text>`;
+        for (let i = 0; i < m; i++) s += `<text x="${RHW - 13}" y="${cy(i + 1) + CH / 2 + 4}" text-anchor="middle" font-size="12" font-family="monospace" fill="${COL.kmt}">${X[i]}</text>`;
+
+        // Hintergründe
+        for (let i = 0; i <= m; i++) for (let j = 0; j <= n; j++) {
+            const rv = SI[mat][i][j] < reveal;
+            let fill = '#fff';
+            if (rv) {
+                if (visited.has(i + ',' + j)) fill = COL.hl;
+                else if (A[i][j] === NEG) fill = C_INF;
+                else if (i === 0 || j === 0) fill = COL.ring;
+            }
+            s += `<rect x="${cx(j)}" y="${cy(i)}" width="${CW}" height="${CH}" fill="${fill}" stroke="${COL.bd}" stroke-width="0.7"/>`;
+        }
+        // Traceback-Linien innerhalb dieser Matrix
+        for (let k = 1; k < tbNodes.length; k++) {
+            const a = tbNodes[k - 1], b = tbNodes[k];
+            if (a.mat === mat && b.mat === mat && (a.i !== b.i || a.j !== b.j))
+                s += `<line x1="${cx(a.j) + CW / 2}" y1="${cy(a.i) + CH / 2}" x2="${cx(b.j) + CW / 2}" y2="${cy(b.i) + CH / 2}" stroke="${COL.bsp}" stroke-width="5" stroke-linecap="round" opacity="0.6"/>`;
+        }
+        // Werte
+        for (let i = 0; i <= m; i++) for (let j = 0; j <= n; j++) {
+            if (SI[mat][i][j] >= reveal) continue;
+            const v = A[i][j], vis = visited.has(i + ',' + j);
+            const tc = v === NEG ? COL.kmt : (vis ? COL.kap : COL.kom);
+            s += `<text x="${cx(j) + CW / 2}" y="${cy(i) + CH / 2 + 4}" text-anchor="middle" font-size="12" font-family="monospace" fill="${tc}"${vis ? ' font-weight="700"' : ''}>${f(v)}</text>`;
+        }
+        // Quellen der aktuellen Berechnung
+        if (cur) {
+            cur.srcs.filter(q => q.mat === mat).forEach(q => {
+                s += `<rect x="${cx(q.j) + 2}" y="${cy(q.i) + 2}" width="${CW - 4}" height="${CH - 4}" rx="3" fill="none" stroke="${COL.defi}" stroke-width="${q.win ? 2 : 1.2}"${q.win ? '' : ' stroke-dasharray="3,2"'}/>`;
+            });
+            if (cur.mat === mat)
+                s += `<rect x="${cx(cur.j) + 1}" y="${cy(cur.i) + 1}" width="${CW - 2}" height="${CH - 2}" fill="none" stroke="${COL.kap}" stroke-width="2.4"/>`;
+        }
+        // Endzelle / aktueller Traceback-Knoten
+        if (mat === 'S' && reveal >= STEPS.length)
+            s += `<rect x="${cx(n) + 2}" y="${cy(m) + 2}" width="${CW - 4}" height="${CH - 4}" rx="4" fill="none" stroke="${COL.grn}" stroke-width="1.8"/>`;
+        if (tbCur && tbCur.mat === mat)
+            s += `<rect x="${cx(tbCur.j) + 1}" y="${cy(tbCur.i) + 1}" width="${CW - 2}" height="${CH - 2}" fill="none" stroke="${COL.grn}" stroke-width="2.6"/>`;
+        return s;
+    }
+
+    function wrap(text, maxChars) {
+        const out = [];
+        let line = '';
+        text.split(' ').forEach(w => {
+            if ((line + ' ' + w).trim().length > maxChars && line) { out.push(line); line = w; }
+            else line = (line + ' ' + w).trim();
+        });
+        if (line) out.push(line);
+        return out;
+    }
+
+    function buildSVG() {
+        const {pw, ph} = dims(), m = X.length, n = Y.length;
+        const W = 3 * pw + 2 * GAP + 20;
+        let inner = '';
+        PANELS.forEach((P, k) => inner += `<g transform="translate(${10 + k * (pw + GAP)},8)">${panel(P)}</g>`);
+
+        // Legende
+        let ly = 8 + ph + 24, lx = 12, cx = lx;
+        const items = [
+            ['Initialisierung', 'box', COL.ring], ['−∞', 'box', C_INF], ['aktuelle Zelle', 'cur', COL.kap],
+            ['Quelle (Maximum)', 'src', COL.defi], ['Quelle (verworfen)', 'srcd', COL.defi],
+            ['Traceback-Pfad', 'box', COL.hl], ['Endzelle / Traceback-Position', 'ring', COL.grn]
+        ];
+        items.forEach(it => {
+            const w = it[0].length * 6.2 + 40;
+            if (cx + w > W - 10) { cx = lx; ly += 22; }
+            if (it[1] === 'box') s2 = `<rect x="${cx}" y="${ly - 9}" width="14" height="14" fill="${it[2]}" stroke="${COL.bd}"/>`;
+            else if (it[1] === 'cur') s2 = `<rect x="${cx}" y="${ly - 9}" width="14" height="14" fill="none" stroke="${it[2]}" stroke-width="2.2"/>`;
+            else if (it[1] === 'src') s2 = `<rect x="${cx}" y="${ly - 9}" width="14" height="14" rx="3" fill="none" stroke="${it[2]}" stroke-width="2"/>`;
+            else if (it[1] === 'srcd') s2 = `<rect x="${cx}" y="${ly - 9}" width="14" height="14" rx="3" fill="none" stroke="${it[2]}" stroke-dasharray="3,2"/>`;
+            else s2 = `<rect x="${cx}" y="${ly - 9}" width="14" height="14" rx="3" fill="none" stroke="${it[2]}" stroke-width="1.8"/>`;
+            inner += s2 + `<text x="${cx + 19}" y="${ly + 2}" font-size="11" fill="${COL.kmt}">${it[0]}</text>`;
+            cx += w;
+        });
+
+        // Alignment
+        let ay = ly + 32;
+        const done = reveal >= total;
+        if (!done) {
+            inner += `<text x="${lx}" y="${ay}" font-size="11" fill="${COL.kmt}">Alignment und Score-Aufschlüsselung erscheinen nach dem Traceback.</text>`;
+            ay += 10;
+        } else {
+            const bd = breakdown();
+            inner += `<text x="${lx}" y="${ay}" font-size="12" font-weight="700" fill="${COL.kap}">Optimales globales Alignment · Score = S(${m},${n}) = ${M.S[m][n]}</text>`;
+            const ax = lx + 22, step = 11;
+            inner += `<text x="${lx}" y="${ay + 22}" font-size="11" fill="${COL.kmt}">x</text><text x="${lx}" y="${ay + 50}" font-size="11" fill="${COL.kmt}">y</text>`;
+            COLS.forEach((c, k) => {
+                const x = ax + k * step, mark = c[0] === c[1] ? '|' : (c[0] !== '-' && c[1] !== '-' ? '·' : '');
+                inner += `<text x="${x}" y="${ay + 22}" text-anchor="middle" font-size="14" font-family="monospace" fill="${COL.kom}">${c[0]}</text>`;
+                if (mark) inner += `<text x="${x}" y="${ay + 36}" text-anchor="middle" font-size="12" font-family="monospace" fill="${COL.kap}">${mark}</text>`;
+                inner += `<text x="${x}" y="${ay + 50}" text-anchor="middle" font-size="14" font-family="monospace" fill="${COL.kom}">${c[1]}</text>`;
+            });
+            ay += 70;
+            wrap(bd.text + `  =  ${bd.sum}`, Math.floor((W - 30) / 6.6)).forEach(l => {
+                inner += `<text x="${lx}" y="${ay}" font-size="12" font-family="monospace" fill="${COL.kom}">${l}</text>`;
+                ay += 17;
+            });
+        }
+        // Status
+        ay += 14;
+        const maxC = Math.floor((W - 30) / 6.8);
+        wrap(sts, maxC).forEach(l => { inner += `<text x="${lx}" y="${ay}" font-size="13" fill="black">${l}</text>`; ay += 18; });
+        wrap(dfs, Math.floor((W - 30) / 7.4)).forEach(l => { inner += `<text x="${lx}" y="${ay}" font-size="12" font-family="monospace" font-weight="600" fill="${COL.defi}">${l}</text>`; ay += 17; });
+        const H = ay + 8;
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>${inner}</svg>`;
+    }
+    let s2 = '';
+
+    /* ---------- Steuerung ---------- */
+    function status() {
+        const st = document.getElementById('status'), df = document.getElementById('diff');
+        const params = `${MODE === 'blosum' ? 'BLOSUM62' : `Match ${MA}, Mismatch ${MI}`}, d = ${D}, e = ${E}`;
+        if (reveal === 0) {
+            st.innerHTML = `Drücke <b>Schritt</b>, <b>Zelle</b> oder <b>Abspielen</b>. (${params})`;
+            df.textContent = '';
+            sts = `x = ${X}, y = ${Y} · ${params}`; dfs = '';
+            return;
+        }
+        const ph = phase();
+        if (ph.tb === 0) {
+            const c = STEPS[reveal - 1];
+            st.innerHTML = `Füllen: Schritt <b>${reveal}</b> / ${STEPS.length} · Zelle (i=${c.i}, j=${c.j}) · Matrix <b>${c.mat}</b> · ${c.note}`;
+            sts = `Füllen ${reveal}/${STEPS.length} · Zelle (${c.i},${c.j}) · Matrix ${c.mat} · ${c.note}`;
+            df.textContent = c.text;
+        } else {
+            const t = TB[ph.tb - 1];
+            st.innerHTML = `Traceback: Schritt <b>${ph.tb}</b> / ${TB.length} · Zustand <b>${t.mat}</b> bei (${t.i}, ${t.j}) · ${t.note}`;
+            sts = `Traceback ${ph.tb}/${TB.length} · Zustand ${t.mat} (${t.i},${t.j}) · ${t.note}`;
+            df.textContent = t.text;
+        }
+        dfs = df.textContent;
+    }
+
+    function render() {
+        status();
+        window.curSVG = buildSVG();
+        document.getElementById('stage').innerHTML = window.curSVG;
+    }
+
+    function stepOnce() { if (reveal < total) { reveal++; render(); } else stop(); }
+
+    function cellStep() {
+        stop();
+        if (reveal < STEPS.length) reveal = Math.min(STEPS.length, Math.floor(reveal / 3) * 3 + 3);
+        else reveal = Math.min(total, reveal + 1);
+        render();
+    }
+
+    function stop() {
+        if (timer) { clearInterval(timer); timer = null; }
+        document.getElementById('play').textContent = '▶ Abspielen';
+    }
+
+    function play() {
+        if (timer) { stop(); return; }
+        if (reveal >= total) reveal = 0;
+        document.getElementById('play').textContent = '⏸ Pause';
+        timer = setInterval(() => { if (reveal >= total) stop(); else stepOnce(); }, 350);
+    }
+
+    function num(id, def, lo, hi) {
+        const v = parseInt(document.getElementById(id).value);
+        const r = isNaN(v) ? def : Math.max(lo, Math.min(hi, v));
+        document.getElementById(id).value = r;
+        return r;
+    }
+
+    function syncMode() {
+        const b = document.getElementById('mode').value === 'blosum';
+        document.getElementById('ma').disabled = b;
+        document.getElementById('mi').disabled = b;
+    }
+
+    function compute() {
+        MODE = document.getElementById('mode').value;
+        syncMode();
+        const allowed = MODE === 'blosum' ? /[^ARNDCQEGHILKMFPSTWYV]/g : /[^A-Z]/g;
+        X = document.getElementById('x').value.toUpperCase().replace(allowed, '').slice(0, 8) || 'WW';
+        Y = document.getElementById('y').value.toUpperCase().replace(allowed, '').slice(0, 12) || 'WNDW';
+        document.getElementById('x').value = X;
+        document.getElementById('y').value = Y;
+        MA = num('ma', 2, -20, 20);
+        MI = num('mi', -1, -20, 20);
+        D = num('d', 11, 0, 50);
+        E = num('e', 1, 0, 50);
+        gotoh();
+        total = STEPS.length + TB.length;
+        reveal = 0;
+        stop();
+        render();
+    }
+
+    function download(name, svg) {
+        const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + svg], {type: 'image/svg+xml;charset=utf-8'});
+        const u = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = u; a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(u), 1500);
+    }
+
+    function downloadPng(filename, svgString, scale = 2) {
+        const doc = new DOMParser().parseFromString(svgString, 'image/svg+xml');
+        if (doc.querySelector('parsererror')) { console.error('SVG ist ungültig.'); return; }
+        const svg = doc.documentElement;
+        const vb = (svg.getAttribute('viewBox') || '').trim().split(/\s+/).map(Number);
+        const width = vb[2], height = vb[3];
+        svg.setAttribute('width', width);
+        svg.setAttribute('height', height);
+        svg.removeAttribute('style');
+        const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], {type: 'image/svg+xml;charset=utf-8'}));
+        const img = new Image();
+        img.onload = function () {
+            const canvas = document.createElement('canvas');
+            canvas.width = width * scale; canvas.height = height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(scale, scale);
+            ctx.drawImage(img, 0, 0, width, height);
+            URL.revokeObjectURL(url);
+            canvas.toBlob(function (png) {
+                if (!png) { console.error('PNG konnte nicht erzeugt werden.'); return; }
+                const pu = URL.createObjectURL(png), a = document.createElement('a');
+                a.href = pu; a.download = filename;
+                document.body.appendChild(a); a.click(); a.remove();
+                setTimeout(() => URL.revokeObjectURL(pu), 1000);
+            }, 'image/png');
+        };
+        img.onerror = () => { console.error('SVG konnte nicht als Bild geladen werden.'); URL.revokeObjectURL(url); };
+        img.src = url;
+    }
+
+    document.getElementById('load').onclick = compute;
+    document.getElementById('mode').onchange = syncMode;
+    document.getElementById('ex').onclick = () => {
+        document.getElementById('x').value = 'WW';
+        document.getElementById('y').value = 'WNDW';
+        document.getElementById('mode').value = 'blosum';
+        document.getElementById('d').value = 11;
+        document.getElementById('e').value = 1;
+        compute();
+    };
+    document.getElementById('reset').onclick = () => { reveal = 0; stop(); render(); };
+    document.getElementById('step').onclick = stepOnce;
+    document.getElementById('cell').onclick = cellStep;
+    document.getElementById('fill').onclick = () => { stop(); reveal = total; render(); };
+    document.getElementById('play').onclick = play;
+    document.getElementById('dl').onclick = () => download('gotoh.svg', window.curSVG || buildSVG());
+    document.getElementById('dlpng').onclick = () => downloadPng('gotoh.png', window.curSVG || buildSVG());
+    compute();
+
+    // Beispiele:
+    // WW / WNDW, BLOSUM62, d=11, e=1  (Beispiel 4.16 → W--W / WNDW, Score 10)
+    // ACGTACGT / ACGACGT, Match 2, Mismatch -1, d=4, e=1
+    // AAAGGG / AAATTTGGG, Match 2, Mismatch -1, d=5, e=1  (eine lange statt mehrerer kurzer Lücken)
+</script>
+</body>
+</html>
