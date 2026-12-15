@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Maximale Repeats im Suffixbaum (Skript 7.7.3)</title>
+    <link rel="stylesheet" href="https://liliana-sanfilippo.github.io/uni/demo_styles.css"/>
+</head>
+<body>
+<h1>Maximale Repeats (Skript 7.7.3)</h1>
+
+<div class="controls">
+    <label>s</label><input id="s" type="text" value="ggcgctgcgcc">
+    <label>min. Länge ℓ</label><input id="l" class="num" type="text" value="1">
+    <button class="primary" id="load">Berechnen</button>
+    <button id="ex">Beispiel 7.14</button>
+    <span style="flex:1"></span>
+    <button id="reset">Zurück</button>
+    <button id="step">Schritt</button>
+    <button id="node">Knoten ⏭</button>
+    <button id="fill">Alles</button>
+    <button id="play">▶ Abspielen</button>
+    <button id="dl">Als SVG ⬇</button>
+    <button id="dlpng">Als PNG ⬇</button>
+</div>
+
+<div id="status"></div>
+<div id="diff"></div>
+<div class="svgwrap">
+    <div id="stage"></div>
+</div>
+
+<script>
+    const COL = {
+        kap: '#950E4F', kom: '#14060D', sec: '#BF1266', defi: '#EF58A0', bsp: '#F49EC4',
+        kmt: '#8A7B84', bd: '#E3CBD6', hl: '#F8CFE1', ring: '#FCE1EE', grn: '#1E9E6A'
+    };
+    const K_BLU = '#2F6FB0', BOT = '⊥';
+
+    let S, T, N, ELL, ROOT, NODES, LEAVES, INNER, EV, REPEATS, reveal, total, timer = null;
+    let sts = '', dfs = '';
+
+    /* ---------- Suffixbaum (naiv), Blätter mit 1-basierter Startposition ---------- */
+    function buildTree() {
+        const trie = {ch: {}, d: 0};
+        for (let i = 0; i < N; i++) {
+            let n = trie;
+            for (let k = i; k < N; k++) {
+                const c = T[k];
+                if (!n.ch[c]) n.ch[c] = {ch: {}, d: n.d + 1};
+                n = n.ch[c];
+            }
+            n.leaf = i + 1;
+        }
+        NODES = [];
+        const keys = n => Object.keys(n.ch).sort();
+        function comp(tn, label, parent) {
+            let n = tn;
+            while (n.leaf == null && keys(n).length === 1) { const c = keys(n)[0]; label += c; n = n.ch[c]; }
+            const node = {label, depth: n.d, leaf: n.leaf, parent, children: [], id: NODES.length};
+            NODES.push(node);
+            keys(n).forEach(c => node.children.push(comp(n.ch[c], c, node)));
+            return node;
+        }
+        ROOT = {label: '', depth: 0, leaf: null, parent: null, children: [], id: 0};
+        NODES.push(ROOT);
+        keys(trie).forEach(c => ROOT.children.push(comp(trie.ch[c], c, ROOT)));
+        LEAVES = []; INNER = [];
+        const post = n => { n.children.forEach(post); if (n.leaf != null) LEAVES.push(n); else if (n !== ROOT) INNER.push(n); };
+        post(ROOT);
+    }
+
+    const pathOf = n => { const p = []; for (let x = n; x; x = x.parent) p.unshift(x); return p; };
+    const pathLabel = n => pathOf(n).map(x => x.label).join('');
+    const leftOf = i => i === 1 ? BOT : T[i - 2];
+    const ignored = n => n.leaf != null && n.parent === ROOT;
+
+    // Annotation: Liste von [σ, i] in Einfügereihenfolge
+    const fmtA = A => A.length ? A.map(([c, i]) => `(${c}, ${i})`).join(', ') : '∅';
+
+    /* ---------- Berechnung ---------- */
+    function compute() {
+        S = document.getElementById('s').value.toLowerCase().replace(/[^a-z]/g, '').slice(0, 15) || 'ggcgctgcgcc';
+        document.getElementById('s').value = S;
+        const lv = parseInt(document.getElementById('l').value);
+        ELL = isNaN(lv) ? 1 : Math.max(1, Math.min(15, lv));
+        document.getElementById('l').value = ELL;
+        T = S + '$';
+        N = T.length;
+        buildTree();
+
+        const A = new Map();          // Knoten-id -> [[σ, i], ...]
+        REPEATS = [];
+        EV = [];
+        EV.push({ph: 'Start', ann: new Map(), cur: null, reps: 0,
+            note: `Suffixbaum von ${T}. Blattkanten an der Wurzel werden ignoriert (gestrichelt)`,
+            text: `Verzweigungsknoten (ohne Wurzel), bottom-up: ` + INNER.map(n => `„${pathLabel(n)}“`).join(', ')});
+        // Phase 1
+        LEAVES.forEach(l => { if (!ignored(l)) A.set(l.id, [[leftOf(l.leaf), l.leaf]]); });
+        const snap = () => new Map([...A].map(([k, v]) => [k, v.slice()]));
+        EV.push({ph: 'Phase 1', ann: snap(), cur: null, reps: 0,
+            note: 'Phase 1: jedes Blatt i wird mit (s[i−1], i) annotiert',
+            text: LEAVES.filter(l => !ignored(l)).map(l => `${l.leaf}: (${leftOf(l.leaf)}, ${l.leaf})`).join('  ')});
+        // Phase 2
+        INNER.forEach(v => {
+            const q = v.depth, nu = pathLabel(v);
+            A.set(v.id, []);
+            v.children.forEach((w, k) => {
+                const Av = A.get(v.id).slice(), Aw = A.get(w.id).slice();
+                const out = [];
+                Av.forEach(([s1, i]) => Aw.forEach(([s2, j]) => {
+                    if (s1 !== s2) {
+                        const a = Math.min(i, j), b = Math.max(i, j);
+                        out.push({i: a, j: b, q, str: nu, from: [s1, i], to: [s2, j]});
+                    }
+                }));
+                const blocked = [];
+                Av.forEach(([s1, i]) => Aw.forEach(([s2, j]) => { if (s1 === s2) blocked.push([s1, i, j]); }));
+                const reported = q >= ELL ? out : [];
+                reported.forEach(r => REPEATS.push(r));
+                // Vererben
+                A.set(v.id, Av.concat(Aw));
+                const edgeLab = w.label;
+                let text;
+                if (!Av.length) text = `A(v) war leer → nichts auszugeben; A(v) ← ${fmtA(Aw)}`;
+                else {
+                    text = (out.length ? `Ausgabe: ` + out.map(r => `((${r.i}, ${r.i + q - 1}), (${r.j}, ${r.j + q - 1}))`).join(' ') : 'keine Paare mit verschiedenen linken Zeichen') +
+                        (blocked.length ? ` · nicht kombiniert (gleiches linkes Zeichen): ` + blocked.map(([c, i, j]) => `(${c}, ${i})/(${c}, ${j})`).join(' ') : '') +
+                        (q < ELL && out.length ? ` · nicht ausgegeben, da q = ${q} < ℓ = ${ELL}` : '');
+                }
+                EV.push({ph: 'Phase 2', ann: snap(), v: v.id, w: w.id, k, Av, Aw, out: reported, blocked, reps: REPEATS.length,
+                    note: `Knoten v = „${nu}“ (q = ${q}), Kante ${k + 1}/${v.children.length}: v → ${w.leaf != null ? 'Blatt ' + w.leaf : '„' + pathLabel(w) + '“'} (Kantenlabel beginnt mit ${edgeLab[0]})`,
+                    text});
+            });
+        });
+        // Wurzel wird nicht verarbeitet
+        const strs = [...new Set(REPEATS.map(r => r.str))];
+        EV.push({ph: 'Ergebnis', ann: snap(), reps: REPEATS.length, final: true,
+            note: `Fertig: ${REPEATS.length} maximale Repeat-Paare` + (ELL > 1 ? ` mit Länge ≥ ${ELL}` : '') + ` (die Wurzel wird nicht verarbeitet: Länge 0)`,
+            text: strs.map(x => `${x}: ${REPEATS.filter(r => r.str === x).length}×`).join(' · ')});
+        total = EV.length;
+        reveal = 0;
+        stop();
+        render();
+    }
+
+    /* ---------- SVG ---------- */
+    const LW = 54, DY = 24, AX = 46;
+
+    function t(x, y, s, o = {}) {
+        return `<text x="${x}" y="${y}" text-anchor="${o.anchor || 'middle'}" font-size="${o.size || 13}" fill="${o.fill || COL.kom}"` +
+            `${o.mono === false ? '' : ' font-family="monospace"'}${o.bold ? ' font-weight="700"' : ''}>${s}</text>`;
+    }
+
+    function treeG(v) {
+        const y0 = 34, yOf = d => y0 + d * DY;
+        LEAVES.forEach((l, k) => l.x = AX + 30 + k * LW);
+        const place = n => { if (n.leaf == null) { n.children.forEach(place); n.x = (n.children[0].x + n.children[n.children.length - 1].x) / 2; } };
+        place(ROOT);
+        const W = AX + 30 + (N - 1) * LW + 50;
+        let s = `<text x="0" y="14" font-size="14" font-weight="700" fill="${COL.kap}">Suffixbaum (y = Stringtiefe)</text>`;
+        for (let d = 0; d <= N; d++) {
+            s += `<line x1="${AX}" y1="${yOf(d)}" x2="${W - 10}" y2="${yOf(d)}" stroke="#F4ECF0" stroke-width="1"/>`;
+            s += t(AX - 8, yOf(d) + 4, d, {size: 10, fill: COL.kmt, anchor: 'end'});
+        }
+        s += t(AX - 8, yOf(N) + 34, 'Tiefe', {size: 10, fill: COL.kmt, anchor: 'end', mono: false});
+
+        const cv = v && v.v != null ? NODES[v.v] : null, cw = v && v.w != null ? NODES[v.w] : null;
+        const doneInner = new Set();
+        if (v && v.ph === 'Phase 2') { for (let e = 0; e < reveal; e++) if (EV[e].v != null && EV[e].k === NODES[EV[e].v].children.length - 1) doneInner.add(EV[e].v); }
+        if (v && v.final) INNER.forEach(n => doneInner.add(n.id));
+
+        NODES.forEach(n => {
+            if (!n.parent) return;
+            const p = n.parent, yp = yOf(p.depth), yc = yOf(n.depth), ign = ignored(n);
+            let color = ign ? '#DCD0D6' : '#B9A9B1', w = 1.3, dash = ign ? ' stroke-dasharray="4,3"' : '';
+            if (cw && n.id === cw.id) { color = COL.grn; w = 3; }
+            else if (cv && pathOf(cv).some(x => x.id === n.id)) { color = COL.kap; w = 3; }
+            s += `<path d="M ${p.x} ${yp} H ${n.x} V ${yc}" fill="none" stroke="${color}" stroke-width="${w}"${dash}/>`;
+            [...n.label].forEach((c, k) => {
+                const yy = yOf(p.depth + k) + DY / 2 + 4;
+                s += t(n.x + 7, yy, c, {size: 12, fill: ign ? '#CDBEC6' : (color === '#B9A9B1' ? COL.kom : color), anchor: 'start', bold: color === COL.kap || color === COL.grn});
+            });
+        });
+        NODES.forEach(n => {
+            const y = yOf(n.depth);
+            if (n.leaf != null) {
+                const ign = ignored(n), isW = cw && cw.id === n.id;
+                s += `<rect x="${n.x - 12}" y="${y}" width="24" height="18" rx="3" fill="${isW ? COL.grn : '#fff'}" stroke="${ign ? '#DCD0D6' : COL.sec}" stroke-width="1.5"/>`;
+                s += t(n.x, y + 13, n.leaf, {size: 11, fill: isW ? '#fff' : (ign ? '#CDBEC6' : COL.sec), bold: true});
+                if (v && v.ann.has(n.id)) {
+                    const [[c, i]] = v.ann.get(n.id);
+                    s += `<rect x="${n.x - 22}" y="${y + 21}" width="44" height="17" rx="8" fill="${isW ? '#DDF2E8' : '#E6EEF8'}"/>`;
+                    s += t(n.x, y + 34, `(${c},${i})`, {size: 10, fill: isW ? COL.grn : K_BLU, bold: true});
+                }
+            } else if (n !== ROOT) {
+                const isV = cv && cv.id === n.id, isW = cw && cw.id === n.id, done = doneInner.has(n.id);
+                s += `<circle cx="${n.x}" cy="${y}" r="${isV || isW ? 9 : 6}" fill="${isV ? COL.kap : (isW ? COL.grn : (done ? COL.hl : '#fff'))}" stroke="${isW ? COL.grn : COL.kap}" stroke-width="1.6"/>`;
+                if (isV || isW) {
+                    const lab = `${isV ? 'v' : 'w'} = ${pathLabel(n)}`, lw = lab.length * 7 + 8;
+                    s += `<rect x="${n.x - 13 - lw}" y="${y - 9}" width="${lw}" height="17" rx="3" fill="#fff" stroke="${isV ? COL.kap : COL.grn}" stroke-width="1"/>` +
+                        t(n.x - 17, y + 4, lab, {size: 12, fill: isV ? COL.kap : COL.grn, bold: true, anchor: 'end', mono: false});
+                }
+            } else {
+                s += `<circle cx="${n.x}" cy="${y}" r="6" fill="#fff" stroke="${COL.kmt}" stroke-width="1.4"/>`;
+            }
+        });
+        return {s, w: W, h: yOf(N) + 44};
+    }
+
+    // Annotation als Gruppen A(·, σ) darstellen
+    function annBlock(x, y, title, A, col, hiFn) {
+        let s = t(x, y, title, {size: 12, fill: col, bold: true, anchor: 'start', mono: false});
+        const groups = {};
+        A.forEach(([c, i]) => (groups[c] = groups[c] || []).push(i));
+        const keys = Object.keys(groups).sort();
+        if (!keys.length) { s += t(x + 8, y + 18, '∅', {size: 12, fill: COL.kmt, anchor: 'start'}); return {s, h: 26}; }
+        keys.forEach((c, k) => {
+            const yy = y + 18 + k * 18;
+            s += t(x + 8, yy, `${c}:`, {size: 12, fill: K_BLU, bold: true, anchor: 'start'});
+            groups[c].forEach((i, q) => {
+                const hi = hiFn && hiFn(c, i);
+                s += `<rect x="${x + 28 + q * 28}" y="${yy - 12}" width="24" height="16" rx="3" fill="${hi ? COL.hl : '#F6F2F4'}"/>`;
+                s += t(x + 40 + q * 28, yy, i, {size: 12, fill: hi ? COL.kap : COL.kom, bold: hi});
+            });
+        });
+        return {s, h: 18 + keys.length * 18 + 8};
+    }
+
+    function sideG(v) {
+        let s = `<text x="0" y="14" font-size="14" font-weight="700" fill="${COL.kap}">Annotationen und Ausgabe</text>`;
+        let y = 36;
+        if (v && v.ph === 'Phase 2') {
+            const used = new Set();
+            v.out.forEach(r => { used.add(r.from.join('|')); used.add(r.to.join('|')); });
+            const hi = (c, i) => used.has(c + '|' + i);
+            const B1 = annBlock(0, y, 'A(v) vor dieser Kante', v.Av, COL.kap, hi);
+            s += B1.s;
+            const B2 = annBlock(210, y, 'A(w)', v.Aw, COL.grn, hi);
+            s += B2.s;
+            y += Math.max(B1.h, B2.h) + 6;
+            s += t(0, y, `Ausgegebene Paare (q = ${NODES[v.v].depth}):`, {size: 12, fill: COL.kmt, bold: true, anchor: 'start', mono: false});
+            y += 18;
+            if (!v.out.length) { s += t(8, y, v.Av.length ? 'keine' : 'keine (A(v) war leer)', {size: 12, fill: COL.kmt, anchor: 'start', mono: false}); y += 18; }
+            v.out.forEach(r => {
+                const q = r.q;
+                s += t(8, y, `((${r.i}, ${r.i + q - 1}), (${r.j}, ${r.j + q - 1}))  ${r.str}`, {size: 12, fill: COL.kap, bold: true, anchor: 'start'});
+                s += t(300, y, `${r.from[0]} ≠ ${r.to[0]}`, {size: 11, fill: COL.kmt, anchor: 'start'});
+                y += 17;
+            });
+            if (v.blocked.length) {
+                s += t(8, y, 'nicht kombiniert (gleiches linkes Zeichen): ' + v.blocked.map(([c, i, j]) => `${c}:${i}/${j}`).join(', '), {size: 11, fill: COL.kmt, anchor: 'start', mono: false});
+                y += 17;
+            }
+            y += 6;
+            const after = annBlock(0, y, 'A(v) danach = A(v) ∪ A(w)', v.ann.get(v.v), COL.kap, null);
+            s += after.s;
+            y += after.h + 8;
+        }
+        // Gesamtliste
+        const reps = v ? REPEATS.slice(0, v.reps) : [];
+        s += t(0, y, `Maximale Repeats bisher: ${reps.length}`, {size: 13, fill: COL.kap, bold: true, anchor: 'start', mono: false});
+        y += 18;
+        const showN = 16, from = Math.max(0, reps.length - showN);
+        if (from > 0) { s += t(8, y, `… ${from} frühere`, {size: 11, fill: COL.kmt, anchor: 'start', mono: false}); y += 16; }
+        reps.slice(from).forEach(r => {
+            s += t(8, y, `((${r.i}, ${r.i + r.q - 1}), (${r.j}, ${r.j + r.q - 1}))`, {size: 12, anchor: 'start'});
+            s += t(220, y, r.str, {size: 12, fill: COL.sec, anchor: 'start'});
+            y += 16;
+        });
+        return {s, w: 400, h: y + 6};
+    }
+
+    function textLine(v) {
+        let s = t(0, 30, 's', {size: 12, fill: COL.kmt, anchor: 'start', mono: false});
+        const reps = v && v.out ? v.out : [];
+        const on = new Set();
+        reps.forEach(r => { for (let d = 0; d < r.q; d++) { on.add(r.i + d); on.add(r.j + d); } });
+        [...T].forEach((c, k) => {
+            const pos = k + 1, x = 30 + k * 22;
+            s += t(x, 12, pos, {size: 9, fill: COL.kmt});
+            if (on.has(pos)) s += `<rect x="${x - 11}" y="16" width="22" height="20" fill="${COL.hl}"/>`;
+            s += t(x, 31, c, {size: 15, fill: on.has(pos) ? COL.kap : COL.kom, bold: on.has(pos)});
+        });
+        // Klammern je ausgegebenem Paar (linke und rechte Instanz)
+        reps.slice(0, 6).forEach((r, k) => {
+            const y = 40 + k * 12;
+            [[r.i, COL.kap], [r.j, COL.defi]].forEach(([p, col]) => {
+                const x1 = 30 + (p - 1) * 22 - 9, x2 = 30 + (p + r.q - 2) * 22 + 9;
+                s += `<path d="M ${x1} ${y} v 5 H ${x2} v -5" fill="none" stroke="${col}" stroke-width="1.6"/>`;
+            });
+        });
+        return {s, h: 46 + Math.min(reps.length, 6) * 12};
+    }
+
+    function wrap(text, maxChars) {
+        const out = [];
+        let line = '';
+        text.split(' ').forEach(w => {
+            if ((line + ' ' + w).trim().length > maxChars && line) { out.push(line); line = w; }
+            else line = (line + ' ' + w).trim();
+        });
+        if (line) out.push(line);
+        return out;
+    }
+
+    function buildSVG() {
+        const v = reveal > 0 ? EV[reveal - 1] : null;
+        const Tx = textLine(v), Tr = treeG(v), Sd = sideG(v);
+        const W = Math.max(Tr.w + 30 + Sd.w + 20, 820);
+        let y = 8, inner = '';
+        inner += `<g transform="translate(14,${y})">${Tx.s}</g>`;
+        y += Tx.h + 8;
+        inner += `<g transform="translate(10,${y})">${Tr.s}</g><g transform="translate(${Tr.w + 30},${y})">${Sd.s}</g>`;
+        y += Math.max(Tr.h, Sd.h) + 12;
+        const items = [['Annotation (linkes Zeichen, Position)', 'ann'], ['aktueller Knoten v', 'v'], ['Kind w (Kante v → w)', 'w'], ['fertig verarbeitet', 'done'], ['ignoriert (Blatt an der Wurzel)', 'ign']];
+        let cx = 14;
+        items.forEach(it => {
+            const iw = it[0].length * 6.2 + 44;
+            if (cx > 14 && cx + iw > W - 10) { cx = 14; y += 22; }
+            if (it[1] === 'ann') inner += `<rect x="${cx}" y="${y - 12}" width="30" height="16" rx="8" fill="#E6EEF8"/>` + t(cx + 15, y, '(a,i)', {size: 9, fill: K_BLU, bold: true});
+            else if (it[1] === 'v') inner += `<circle cx="${cx + 8}" cy="${y - 4}" r="7" fill="${COL.kap}"/>`;
+            else if (it[1] === 'w') inner += `<circle cx="${cx + 8}" cy="${y - 4}" r="7" fill="${COL.grn}"/>`;
+            else if (it[1] === 'done') inner += `<circle cx="${cx + 8}" cy="${y - 4}" r="7" fill="${COL.hl}" stroke="${COL.kap}" stroke-width="1.6"/>`;
+            else inner += `<line x1="${cx}" y1="${y - 4}" x2="${cx + 16}" y2="${y - 4}" stroke="#DCD0D6" stroke-width="2" stroke-dasharray="4,3"/>`;
+            inner += t(cx + (it[1] === 'ann' ? 36 : 22), y, it[0], {size: 11, fill: COL.kmt, anchor: 'start', mono: false});
+            cx += iw + 10;
+        });
+        y += 26;
+        wrap(sts, Math.floor((W - 30) / 6.8)).forEach(l => { inner += t(14, y, l, {size: 13, fill: 'black', anchor: 'start', mono: false}); y += 18; });
+        wrap(dfs, Math.floor((W - 30) / 7.4)).forEach(l => { inner += t(14, y, l, {size: 12, fill: COL.defi, anchor: 'start', bold: true}); y += 17; });
+        const H = y + 6;
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>${inner}</svg>`;
+    }
+
+    /* ---------- Steuerung ---------- */
+    function status() {
+        const st = document.getElementById('status'), df = document.getElementById('diff');
+        if (reveal === 0) {
+            st.innerHTML = 'Drücke <b>Schritt</b>, <b>Knoten</b> oder <b>Abspielen</b>.';
+            df.textContent = '';
+            sts = `s = ${S}, |s| = ${S.length}`; dfs = '';
+            return;
+        }
+        const e = EV[reveal - 1];
+        st.innerHTML = `<b>${e.ph}</b> · Schritt ${reveal} / ${total} · ${e.note}`;
+        sts = `${e.ph} · ${e.note}`;
+        df.textContent = e.text;
+        dfs = e.text;
+    }
+
+    function render() {
+        status();
+        window.curSVG = buildSVG();
+        document.getElementById('stage').innerHTML = window.curSVG;
+    }
+
+    function stepOnce() { if (reveal < total) { reveal++; render(); } else stop(); }
+
+    function nodeStep() {
+        stop();
+        if (reveal >= total) return;
+        const key = e => e.v != null ? 'v' + e.v : e.ph + reveal;
+        const k = key(EV[reveal]);
+        while (reveal < total && key(EV[reveal]) === k) reveal++;
+        render();
+    }
+
+    function stop() {
+        if (timer) { clearInterval(timer); timer = null; }
+        document.getElementById('play').textContent = '▶ Abspielen';
+    }
+
+    function play() {
+        if (timer) { stop(); return; }
+        if (reveal >= total) reveal = 0;
+        document.getElementById('play').textContent = '⏸ Pause';
+        timer = setInterval(() => { if (reveal >= total) stop(); else stepOnce(); }, 1600);
+    }
+
+    function download(name, svg) {
+        const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + svg], {type: 'image/svg+xml;charset=utf-8'});
+        const u = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = u; a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(u), 1500);
+    }
+
+    function downloadPng(filename, svgString, scale = 2) {
+        const doc = new DOMParser().parseFromString(svgString, 'image/svg+xml');
+        if (doc.querySelector('parsererror')) { console.error('SVG ist ungültig.'); return; }
+        const svg = doc.documentElement;
+        const vb = (svg.getAttribute('viewBox') || '').trim().split(/\s+/).map(Number);
+        const width = vb[2], height = vb[3];
+        svg.setAttribute('width', width);
+        svg.setAttribute('height', height);
+        svg.removeAttribute('style');
+        const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], {type: 'image/svg+xml;charset=utf-8'}));
+        const img = new Image();
+        img.onload = function () {
+            const canvas = document.createElement('canvas');
+            canvas.width = width * scale; canvas.height = height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(scale, scale);
+            ctx.drawImage(img, 0, 0, width, height);
+            URL.revokeObjectURL(url);
+            canvas.toBlob(function (png) {
+                if (!png) { console.error('PNG konnte nicht erzeugt werden.'); return; }
+                const pu = URL.createObjectURL(png), a = document.createElement('a');
+                a.href = pu; a.download = filename;
+                document.body.appendChild(a); a.click(); a.remove();
+                setTimeout(() => URL.revokeObjectURL(pu), 1000);
+            }, 'image/png');
+        };
+        img.onerror = () => { console.error('SVG konnte nicht als Bild geladen werden.'); URL.revokeObjectURL(url); };
+        img.src = url;
+    }
+
+    document.getElementById('load').onclick = compute;
+    document.getElementById('ex').onclick = () => { document.getElementById('s').value = 'ggcgctgcgcc'; document.getElementById('l').value = 1; compute(); };
+    document.getElementById('reset').onclick = () => { reveal = 0; stop(); render(); };
+    document.getElementById('step').onclick = stepOnce;
+    document.getElementById('node').onclick = nodeStep;
+    document.getElementById('fill').onclick = () => { stop(); reveal = total; render(); };
+    document.getElementById('play').onclick = play;
+    document.getElementById('dl').onclick = () => download('maximale_repeats.svg', window.curSVG || buildSVG());
+    document.getElementById('dlpng').onclick = () => downloadPng('maximale_repeats.png', window.curSVG || buildSVG());
+    compute();
+</script>
+</body>
+</html>

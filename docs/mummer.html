@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MUMmer – MUMs, LIS-Kette, Lücken schließen</title>
+    <link rel="stylesheet" href="https://liliana-sanfilippo.github.io/uni/demo_styles.css"/>
+</head>
+<body>
+<h1>MUMmer – Genomvergleich mit MUMs</h1>
+
+<div class="row">
+    <label>A</label><input id="a" class="seq" type="text" value="GATTACAGCCTTGCAATACCGGAACGAAGTCATTGCCATGGTATGACGTCAT">
+</div>
+<div class="row">
+    <label>B</label><input id="b" class="seq" type="text" value="GATTACAGACTTGCAATGGGACCGGAACCCTAGTCATTGTGACGTCATCCATGGTA">
+</div>
+<div class="controls">
+    <label>min. Länge ℓ</label><input id="l" class="num" type="text" value="5">
+    <label>LIS gewichtet nach</label>
+    <select id="w">
+        <option value="len">Länge der MUMs</option>
+        <option value="cnt">Anzahl der MUMs</option>
+    </select>
+    <button class="primary" id="load">Berechnen</button>
+    <span style="flex:1"></span>
+    <button id="reset">Zurück</button>
+    <button id="step">Schritt</button>
+    <button id="phase">Phase ⏭</button>
+    <button id="fill">Alles</button>
+    <button id="play">▶ Abspielen</button>
+    <button id="dl">Als SVG ⬇</button>
+    <button id="dlpng">Als PNG ⬇</button>
+</div>
+
+<div id="err"></div>
+<div id="status"></div>
+<div id="diff"></div>
+<div class="svgwrap">
+    <div id="stage"></div>
+</div>
+
+
+<script>
+    const COL = {
+        kap: '#950E4F', kom: '#14060D', sec: '#BF1266', defi: '#EF58A0', bsp: '#F49EC4',
+        kmt: '#8A7B84', bd: '#E3CBD6', hl: '#F8CFE1', ring: '#FCE1EE', grn: '#1E9E6A'
+    };
+    const C_GAP = '#FFF1C9', C_GRAY = '#E4DCE0';
+
+    let A, B, ELL, WMODE, MEMS, MUMS, LV, PV, CHAIN, GAPS, ALN, EV, reveal, total, timer = null;
+    let sts = '', dfs = '';
+
+    function countOcc(s, t) {
+        let c = 0;
+        for (let p = s.indexOf(t); p !== -1; p = s.indexOf(t, p + 1)) c++;
+        return c;
+    }
+
+    function nwAlign(x, y) {
+        const m = x.length, n = y.length, D = [];
+        for (let i = 0; i <= m; i++) { D[i] = []; for (let j = 0; j <= n; j++) D[i][j] = i === 0 ? j : (j === 0 ? i : 0); }
+        for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++)
+            D[i][j] = Math.min(D[i - 1][j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1), D[i - 1][j] + 1, D[i][j - 1] + 1);
+        let i = m, j = n, ax = '', ay = '';
+        while (i > 0 || j > 0) {
+            if (i > 0 && j > 0 && D[i][j] === D[i - 1][j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1)) { ax = x[i - 1] + ax; ay = y[j - 1] + ay; i--; j--; }
+            else if (i > 0 && D[i][j] === D[i - 1][j] + 1) { ax = x[i - 1] + ax; ay = '-' + ay; i--; }
+            else { ax = '-' + ax; ay = y[j - 1] + ay; j--; }
+        }
+        return {ax, ay, d: D[m][n]};
+    }
+
+    const rng = (s, e) => e > s ? `[${s + 1}..${e}]` : '[ ]';
+    const seg = (nm, s, e, str) => e > s ? `${nm}[${s + 1}..${e}] = „${str}“` : `${nm}: leer`;
+
+    /* ---------- Berechnung ---------- */
+    function compute() {
+        const err = document.getElementById('err');
+        A = document.getElementById('a').value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 70);
+        B = document.getElementById('b').value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 70);
+        document.getElementById('a').value = A;
+        document.getElementById('b').value = B;
+        const lv = parseInt(document.getElementById('l').value);
+        ELL = isNaN(lv) ? 5 : Math.max(2, Math.min(20, lv));
+        document.getElementById('l').value = ELL;
+        WMODE = document.getElementById('w').value;
+        err.textContent = '';
+        if (A.length < ELL || B.length < ELL) { err.textContent = 'A und B müssen mindestens ℓ Zeichen lang sein.'; return; }
+
+        // MEMs: links-maximal starten, dann nach rechts maximal verlängern
+        MEMS = [];
+        for (let i = 0; i < A.length; i++) for (let j = 0; j < B.length; j++) {
+            if (A[i] !== B[j]) continue;
+            if (i > 0 && j > 0 && A[i - 1] === B[j - 1]) continue;
+            let k = 0;
+            while (i + k < A.length && j + k < B.length && A[i + k] === B[j + k]) k++;
+            if (k < ELL) continue;
+            const s = A.substr(i, k), ca = countOcc(A, s), cb = countOcc(B, s);
+            MEMS.push({i, j, k, s, ca, cb, unique: ca === 1 && cb === 1});
+        }
+        if (MEMS.length > 60) { err.textContent = `${MEMS.length} MEMs – bitte ℓ erhöhen (höchstens 60 für die Darstellung).`; return; }
+        MUMS = MEMS.filter(m => m.unique);
+        MUMS.forEach((m, k) => m.no = k + 1);
+
+        // LIS über die B-Positionen (MUMs sind nach A sortiert)
+        const n = MUMS.length, w = m => WMODE === 'len' ? m.k : 1;
+        LV = []; PV = [];
+        const lisText = [];
+        for (let i = 0; i < n; i++) {
+            let best = 0, arg = -1;
+            const cand = [];
+            for (let j = 0; j < i; j++) if (MUMS[j].j < MUMS[i].j) {
+                cand.push(`L[${j + 1}]=${LV[j]}`);
+                if (LV[j] > best) { best = LV[j]; arg = j; }
+            }
+            LV[i] = w(MUMS[i]) + best;
+            PV[i] = arg;
+            lisText.push(`L[${i + 1}] = w${i + 1} + max{${cand.join(', ') || '–'}} = ${w(MUMS[i])} + ${best} = ${LV[i]}` + (arg >= 0 ? `  (Vorgänger: MUM ${arg + 1})` : '  (kein Vorgänger)'));
+        }
+        CHAIN = [];
+        if (n) {
+            let e = 0;
+            for (let i = 1; i < n; i++) if (LV[i] > LV[e]) e = i;
+            for (let i = e; i >= 0; i = PV[i]) CHAIN.unshift(i);
+        }
+
+        // Lücken zwischen Ketten-MUMs, Alignment des verankerten Bereichs
+        GAPS = []; ALN = [];
+        let pA = null, pB = null;
+        CHAIN.forEach((ci, idx) => {
+            const m = MUMS[ci];
+            let si = m.i, sj = m.j, k = m.k;
+            if (idx > 0) {
+                const gA = si - pA, gB = sj - pB, t = Math.max(0, -gA, -gB);
+                si += t; sj += t; k -= t;
+                const ga = si - pA, gb = sj - pB, as = A.slice(pA, si), bs = B.slice(pB, sj);
+                let type, aln = null;
+                if (ga === 0 && gb === 0) type = 'direkt anschließend';
+                else if (ga === 1 && gb === 1) type = `SNP (${as} ↔ ${bs})`;
+                else if (ga === 0) type = `Insertion in B (${gb} Zeichen: ${bs})`;
+                else if (gb === 0) type = `Insertion in A (${ga} Zeichen: ${as})`;
+                else { aln = nwAlign(as, bs); type = `polymorphe Region (Editierdistanz ${aln.d})`; }
+                if (t > 0) type = `Überlappung um ${t} (Wiederholung) → MUM ${m.no} wird gekürzt; danach: ${type}`;
+                GAPS.push({from: MUMS[CHAIN[idx - 1]].no, to: m.no, aS: pA, aE: si, bS: pB, bE: sj, gA, gB, type, aln, as, bs});
+                if (aln) for (let q = 0; q < aln.ax.length; q++) ALN.push([aln.ax[q], aln.ay[q], 'gap']);
+                else {
+                    const L = Math.max(as.length, bs.length);
+                    for (let q = 0; q < L; q++) ALN.push([as[q] || '-', bs[q] || '-', 'gap']);
+                }
+            }
+            for (let q = 0; q < k; q++) ALN.push([A[si + q], B[sj + q], 'mum']);
+            pA = si + k; pB = sj + k;
+        });
+
+        // Ereignisse
+        EV = [];
+        let v = {ph: 'start', memShown: false, checked: 0, sorted: false, lis: 0, chain: false, gaps: 0, fin: false, cur: null};
+        const add = ch => { v = Object.assign({}, v, {cur: null}, ch); EV.push(v); };
+        add({ph: 'MUMs', memShown: true,
+            note: `${MEMS.length} maximale exakte Treffer (MEMs) mit Länge ≥ ${ELL}`,
+            text: 'Jetzt wird jeder MEM auf Eindeutigkeit in A und B geprüft'});
+        MEMS.forEach((m, k) => add({ph: 'MUMs', checked: k + 1, cur: {mem: k},
+            note: m.unique ? `MEM ${k + 1} ist eindeutig → MUM ${m.no}` : `MEM ${k + 1} verworfen: nicht eindeutig`,
+            text: `A${rng(m.i, m.i + m.k)} = B${rng(m.j, m.j + m.k)} = ${m.s} (Länge ${m.k}) · kommt in A ${m.ca}×, in B ${m.cb}× vor`}));
+        add({ph: 'Sortieren', sorted: true,
+            note: `${MUMS.length} MUMs, nach Position in A sortiert`,
+            text: `Folge der B-Positionen: ${MUMS.map(m => m.j + 1).join(', ')}`});
+        MUMS.forEach((m, i) => add({ph: 'LIS', lis: i + 1, cur: {mum: i},
+            note: `LIS: MUM ${i + 1} (B-Position ${m.j + 1}) – Vorgänger muss in A und B davor liegen`,
+            text: lisText[i]}));
+        if (MUMS.length) {
+            const out = MUMS.filter((m, i) => !CHAIN.includes(i)).map(m => m.no);
+            add({ph: 'Kette', chain: true,
+                note: `Traceback ab dem größten L-Wert: Kette = MUM ${CHAIN.map(i => i + 1).join(' → ')} (Gewicht ${LV[CHAIN[CHAIN.length - 1]]})`,
+                text: out.length ? `Nicht in der Kette (andere Reihenfolge, z. B. Umlagerung oder Wiederholung): MUM ${out.join(', ')}` : 'Alle MUMs liegen in der Kette'});
+        }
+        GAPS.forEach((g, k) => add({ph: 'Lücken', gaps: k + 1, cur: {gap: k},
+            note: `Lücke ${k + 1} zwischen MUM ${g.from} und MUM ${g.to}: ${g.type}`,
+            text: `${seg('A', g.aS, g.aE, g.as)} · ${seg('B', g.bS, g.bE, g.bs)}` + (g.aln ? ` → ${g.aln.ax} / ${g.aln.ay}` : '')}));
+        add({ph: 'Ergebnis', fin: true,
+            note: CHAIN.length ? `Fertig · ${CHAIN.length} Anker, ${GAPS.length} Lücken` : 'Keine MUMs gefunden – ℓ verkleinern',
+            text: CHAIN.length ? `Verankertes Alignment: A[${MUMS[CHAIN[0]].i + 1}..${MUMS[CHAIN[CHAIN.length - 1]].i + MUMS[CHAIN[CHAIN.length - 1]].k}] gegen B[${MUMS[CHAIN[0]].j + 1}..${MUMS[CHAIN[CHAIN.length - 1]].j + MUMS[CHAIN[CHAIN.length - 1]].k}], ${ALN.filter(c => c[0] !== c[1] && c[0] !== '-' && c[1] !== '-').length} Mismatches, ${ALN.filter(c => c[0] === '-' || c[1] === '-').length} Lückenspalten` : ''});
+        total = EV.length;
+        reveal = 0;
+        stop();
+        render();
+    }
+
+    /* ---------- SVG ---------- */
+    function dotplot(v) {
+        const n = A.length, m = B.length, c = Math.max(5, Math.min(11, Math.floor(400 / Math.max(n, m))));
+        const ox = 26, oy = 40, showLetters = c >= 7;
+        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="${COL.kap}">Dotplot (A → , B ↓)</text>`;
+        s += `<rect x="${ox}" y="${oy}" width="${n * c}" height="${m * c}" fill="#fff" stroke="${COL.bd}"/>`;
+        for (let i = 10; i < n; i += 10) s += `<line x1="${ox + i * c}" y1="${oy}" x2="${ox + i * c}" y2="${oy + m * c}" stroke="${COL.ring}"/>`;
+        for (let j = 10; j < m; j += 10) s += `<line x1="${ox}" y1="${oy + j * c}" x2="${ox + n * c}" y2="${oy + j * c}" stroke="${COL.ring}"/>`;
+        if (showLetters) {
+            for (let i = 0; i < n; i++) s += `<text x="${ox + i * c + c / 2}" y="${oy - 4}" text-anchor="middle" font-size="${c - 1}" font-family="monospace" fill="${COL.kmt}">${A[i]}</text>`;
+            for (let j = 0; j < m; j++) s += `<text x="${ox - 4}" y="${oy + j * c + c - 1}" text-anchor="end" font-size="${c - 1}" font-family="monospace" fill="${COL.kmt}">${B[j]}</text>`;
+        }
+        if (!v.memShown) return {s, w: ox + n * c + 10, h: oy + m * c + 10};
+        const curMem = v.cur && v.cur.mem != null ? v.cur.mem : null;
+        const curMum = v.cur && v.cur.mum != null ? v.cur.mum : null;
+        MEMS.forEach((e, k) => {
+            const checked = k < v.checked, mi = e.unique ? MUMS.indexOf(e) : -1;
+            let stroke = '#C9BCC3', sw = 2, dash = '';
+            if (checked && !e.unique) { stroke = '#C9BCC3'; dash = ' stroke-dasharray="3,2"'; sw = 1.5; }
+            if (checked && e.unique) { stroke = COL.defi; sw = 3; }
+            if (v.chain && e.unique) { stroke = CHAIN.includes(mi) ? COL.kap : COL.bsp; sw = CHAIN.includes(mi) ? 3.5 : 2.5; dash = CHAIN.includes(mi) ? '' : ' stroke-dasharray="4,2"'; }
+            const cur = k === curMem || (mi >= 0 && mi === curMum);
+            const x1 = ox + e.i * c, y1 = oy + e.j * c, x2 = x1 + e.k * c, y2 = y1 + e.k * c;
+            if (cur) s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${COL.grn}" stroke-width="${sw + 5}" stroke-linecap="round" opacity="0.35"/>`;
+            s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round"${dash}/>`;
+            if (checked && e.unique) s += `<text x="${x1 + 3}" y="${y1 - 3}" font-size="10" font-weight="700" fill="${v.chain && !CHAIN.includes(mi) ? COL.kmt : COL.kap}">${e.no}</text>`;
+        });
+        return {s, w: ox + n * c + 14, h: oy + m * c + 10};
+    }
+
+    function mumTable(v) {
+        const cols = [['Nr', 30], ['A', 44], ['B', 44], ['Länge', 46], ['Sequenz', 110], ['L', 34], ['Vorg.', 40]];
+        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="${COL.kap}">MUMs</text>`;
+        let x = 0, y = 34;
+        cols.forEach(([t, w]) => { s += `<text x="${x + 4}" y="${y}" font-size="11" fill="${COL.kmt}">${t}</text>`; x += w; });
+        y += 6;
+        const shown = MUMS.filter(m => MEMS.indexOf(m) < v.checked);
+        const curMum = v.cur && v.cur.mum != null ? v.cur.mum : (v.cur && v.cur.mem != null && MEMS[v.cur.mem].unique ? MUMS.indexOf(MEMS[v.cur.mem]) : null);
+        shown.forEach(m => {
+            const i = MUMS.indexOf(m), inChain = v.chain && CHAIN.includes(i);
+            const fill = i === curMum ? COL.hl : (inChain ? COL.ring : (v.chain ? '#F7F3F5' : '#fff'));
+            s += `<rect x="0" y="${y}" width="348" height="20" fill="${fill}" stroke="${COL.bd}" stroke-width="0.6"/>`;
+            const cells = [m.no, m.i + 1, m.j + 1, m.k, m.s.length > 13 ? m.s.slice(0, 12) + '…' : m.s,
+                i < v.lis ? LV[i] : '', i < v.lis ? (PV[i] >= 0 ? PV[i] + 1 : '–') : ''];
+            x = 0;
+            cells.forEach((t, q) => {
+                const col = q === 0 ? (v.chain && !inChain ? COL.kmt : COL.kap) : (v.chain && !inChain ? COL.kmt : COL.kom);
+                s += `<text x="${x + 4}" y="${y + 14}" font-size="12" ${q === 4 ? 'font-family="monospace"' : ''} fill="${col}"${q === 0 || (q === 5 && inChain) ? ' font-weight="700"' : ''}>${t}</text>`;
+                x += cols[q][1];
+            });
+            y += 20;
+        });
+        if (v.sorted) {
+            y += 18;
+            s += `<text x="0" y="${y}" font-size="12" fill="${COL.kmt}">B-Positionen in A-Reihenfolge:</text>`;
+            y += 18;
+            MUMS.forEach((m, i) => {
+                const inChain = v.chain && CHAIN.includes(i);
+                s += `<text x="${i * 34}" y="${y}" font-size="13" font-family="monospace" fill="${inChain ? COL.kap : (v.chain ? COL.kmt : COL.kom)}"${inChain ? ' font-weight="700" text-decoration="underline"' : ''}>${m.j + 1}</text>`;
+            });
+        }
+        return {s, w: 360, h: y + 10};
+    }
+
+    function seqView(v, W) {
+        const L = Math.max(A.length, B.length), cw = Math.min(11, Math.floor((W - 60) / L));
+        const x0 = 30, yA = 40, yB = 120;
+        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="${COL.kap}">Genome mit MUMs</text>`;
+        const curGap = v.cur && v.cur.gap != null ? GAPS[v.cur.gap] : null;
+        const curMum = v.cur && v.cur.mum != null ? v.cur.mum : (v.cur && v.cur.mem != null && MEMS[v.cur.mem].unique ? MUMS.indexOf(MEMS[v.cur.mem]) : null);
+        // Verbindungen zwischen den MUM-Kopien
+        MUMS.forEach((m, i) => {
+            if (MEMS.indexOf(m) >= v.checked) return;
+            const inChain = CHAIN.includes(i);
+            const fill = v.chain ? (inChain ? COL.hl : C_GRAY) : COL.ring;
+            const stroke = v.chain ? (inChain ? COL.kap : '#C9BCC3') : COL.defi;
+            const a1 = x0 + m.i * cw, a2 = a1 + m.k * cw, b1 = x0 + m.j * cw, b2 = b1 + m.k * cw;
+            s += `<polygon points="${a1},${yA + 6} ${a2},${yA + 6} ${b2},${yB - 16} ${b1},${yB - 16}" fill="${fill}" opacity="${i === curMum ? 0.95 : 0.55}" stroke="${i === curMum ? COL.grn : 'none'}"/>`;
+            s += `<rect x="${a1}" y="${yA - 14}" width="${m.k * cw}" height="20" fill="${fill}" stroke="${stroke}" rx="2"/>`;
+            s += `<rect x="${b1}" y="${yB - 16}" width="${m.k * cw}" height="20" fill="${fill}" stroke="${stroke}" rx="2"/>`;
+            s += `<text x="${(a1 + a2) / 2}" y="${yA - 18}" text-anchor="middle" font-size="10" font-weight="700" fill="${stroke}">${m.no}</text>`;
+        });
+        if (curGap) {
+            if (curGap.aE > curGap.aS) s += `<rect x="${x0 + curGap.aS * cw}" y="${yA - 14}" width="${(curGap.aE - curGap.aS) * cw}" height="20" fill="${C_GAP}" stroke="${COL.defi}" stroke-width="1.6"/>`;
+            if (curGap.bE > curGap.bS) s += `<rect x="${x0 + curGap.bS * cw}" y="${yB - 16}" width="${(curGap.bE - curGap.bS) * cw}" height="20" fill="${C_GAP}" stroke="${COL.defi}" stroke-width="1.6"/>`;
+        }
+        s += `<text x="0" y="${yA}" font-size="12" font-weight="700" fill="${COL.sec}">A</text><text x="0" y="${yB}" font-size="12" font-weight="700" fill="${COL.sec}">B</text>`;
+        [...A].forEach((ch, i) => s += `<text x="${x0 + i * cw + cw / 2}" y="${yA}" text-anchor="middle" font-size="${Math.min(13, cw + 2)}" font-family="monospace" fill="${COL.kom}">${ch}</text>`);
+        [...B].forEach((ch, i) => s += `<text x="${x0 + i * cw + cw / 2}" y="${yB}" text-anchor="middle" font-size="${Math.min(13, cw + 2)}" font-family="monospace" fill="${COL.kom}">${ch}</text>`);
+        let y = yB + 30;
+        // Lücken
+        if (v.gaps > 0) {
+            s += `<text x="0" y="${y}" font-size="14" font-weight="700" fill="${COL.kap}">Lücken zwischen den Ankern</text>`;
+            y += 20;
+            GAPS.slice(0, v.gaps).forEach((g, k) => {
+                const cur = v.cur && v.cur.gap === k;
+                s += `<text x="0" y="${y}" font-size="12" fill="${cur ? COL.kap : COL.kom}"${cur ? ' font-weight="700"' : ''}>${k + 1}. MUM ${g.from} → ${g.to}: ${seg('A', g.aS, g.aE, g.as)}, ${seg('B', g.bS, g.bE, g.bs)} – ${g.type}</text>`;
+                y += 17;
+                if (g.aln) {
+                    s += `<text x="24" y="${y}" font-size="12" font-family="monospace" fill="${COL.kom}" xml:space="preserve">${g.aln.ax}</text>`;
+                    s += `<text x="24" y="${y + 14}" font-size="12" font-family="monospace" fill="${COL.kom}" xml:space="preserve">${g.aln.ay}</text>`;
+                    y += 32;
+                }
+            });
+            y += 8;
+        }
+        // Endergebnis
+        if (v.fin && ALN.length) {
+            s += `<text x="0" y="${y}" font-size="14" font-weight="700" fill="${COL.kap}">Verankertes Alignment</text>`;
+            y += 22;
+            const step = Math.min(10, Math.floor((W - 40) / ALN.length));
+            ALN.forEach((c, q) => {
+                const x = 24 + q * step, diff = c[0] !== c[1];
+                if (c[2] === 'mum') s += `<rect x="${x - step / 2}" y="${y - 12}" width="${step}" height="44" fill="${COL.ring}"/>`;
+                s += `<text x="${x}" y="${y}" text-anchor="middle" font-size="12" font-family="monospace" fill="${diff ? COL.defi : COL.kom}"${diff ? ' font-weight="700"' : ''}>${c[0]}</text>`;
+                if (!diff) s += `<text x="${x}" y="${y + 13}" text-anchor="middle" font-size="10" font-family="monospace" fill="${COL.kap}">|</text>`;
+                s += `<text x="${x}" y="${y + 27}" text-anchor="middle" font-size="12" font-family="monospace" fill="${diff ? COL.defi : COL.kom}"${diff ? ' font-weight="700"' : ''}>${c[1]}</text>`;
+            });
+            s += `<text x="0" y="${y}" font-size="11" fill="${COL.kmt}">A</text><text x="0" y="${y + 27}" font-size="11" fill="${COL.kmt}">B</text>`;
+            y += 40;
+        }
+        return {s, h: y};
+    }
+
+    function wrap(text, maxChars) {
+        const out = [];
+        let line = '';
+        text.split(' ').forEach(w => {
+            if ((line + ' ' + w).trim().length > maxChars && line) { out.push(line); line = w; }
+            else line = (line + ' ' + w).trim();
+        });
+        if (line) out.push(line);
+        return out;
+    }
+
+    function buildSVG() {
+        const v = reveal > 0 ? EV[reveal - 1] : {memShown: false, checked: 0, sorted: false, lis: 0, chain: false, gaps: 0, fin: false, cur: null};
+        const D = dotplot(v), Tb = mumTable(v);
+        const W = Math.max(D.w + 40 + Tb.w + 20, 30 + Math.max(A.length, B.length) * 11 + 40, 820);
+        const Sq = seqView(v, W);
+        let inner = `<g transform="translate(10,8)">${D.s}</g><g transform="translate(${10 + D.w + 40},8)">${Tb.s}</g>`;
+        let y = 8 + Math.max(D.h, Tb.h) + 18;
+        inner += `<g transform="translate(10,${y})">${Sq.s}</g>`;
+        y += Sq.h + 8;
+        // Legende
+        let cx = 12;
+        const items = [['MUM', COL.defi, ''], ['MUM in der Kette', COL.kap, ''], ['MUM außerhalb der Kette', COL.bsp, '4,2'],
+            ['MEM, nicht eindeutig', '#C9BCC3', '3,2'], ['aktuelles Element', COL.grn, '']];
+        items.forEach(it => {
+            const w = it[0].length * 6.2 + 40;
+            if (cx + w > W - 10) { cx = 12; y += 22; }
+            inner += `<line x1="${cx}" y1="${y - 2}" x2="${cx + 16}" y2="${y - 2}" stroke="${it[1]}" stroke-width="3"${it[2] ? ` stroke-dasharray="${it[2]}"` : ''}/>`;
+            inner += `<text x="${cx + 21}" y="${y + 2}" font-size="11" fill="${COL.kmt}">${it[0]}</text>`;
+            cx += w;
+        });
+        y += 28;
+        wrap(sts, Math.floor((W - 30) / 6.8)).forEach(l => { inner += `<text x="12" y="${y}" font-size="13" fill="black">${l}</text>`; y += 18; });
+        wrap(dfs, Math.floor((W - 30) / 7.4)).forEach(l => { inner += `<text x="12" y="${y}" font-size="12" font-family="monospace" font-weight="600" fill="${COL.defi}">${l}</text>`; y += 17; });
+        const H = y + 6;
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>${inner}</svg>`;
+    }
+
+    /* ---------- Steuerung ---------- */
+    function status() {
+        const st = document.getElementById('status'), df = document.getElementById('diff');
+        if (reveal === 0) {
+            st.innerHTML = 'Drücke <b>Schritt</b>, <b>Phase</b> oder <b>Abspielen</b>.';
+            df.textContent = '';
+            sts = `|A| = ${A.length}, |B| = ${B.length}, ℓ = ${ELL}`; dfs = '';
+            return;
+        }
+        const e = EV[reveal - 1];
+        st.innerHTML = `<b>${e.ph}</b> · Schritt ${reveal} / ${total} · ${e.note}`;
+        sts = `${e.ph} · ${e.note}`;
+        df.textContent = e.text;
+        dfs = e.text;
+    }
+
+    function render() {
+        if (!EV) return;
+        status();
+        window.curSVG = buildSVG();
+        document.getElementById('stage').innerHTML = window.curSVG;
+    }
+
+    function stepOnce() { if (reveal < total) { reveal++; render(); } else stop(); }
+
+    function phaseStep() {
+        stop();
+        if (!EV || reveal >= total) return;
+        const p = EV[reveal].ph;
+        while (reveal < total && EV[reveal].ph === p) reveal++;
+        render();
+    }
+
+    function stop() {
+        if (timer) { clearInterval(timer); timer = null; }
+        document.getElementById('play').textContent = '▶ Abspielen';
+    }
+
+    function play() {
+        if (timer) { stop(); return; }
+        if (!EV) return;
+        if (reveal >= total) reveal = 0;
+        document.getElementById('play').textContent = '⏸ Pause';
+        timer = setInterval(() => { if (reveal >= total) stop(); else stepOnce(); }, 700);
+    }
+
+    function download(name, svg) {
+        const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + svg], {type: 'image/svg+xml;charset=utf-8'});
+        const u = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = u; a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(u), 1500);
+    }
+
+    function downloadPng(filename, svgString, scale = 2) {
+        const doc = new DOMParser().parseFromString(svgString, 'image/svg+xml');
+        if (doc.querySelector('parsererror')) { console.error('SVG ist ungültig.'); return; }
+        const svg = doc.documentElement;
+        const vb = (svg.getAttribute('viewBox') || '').trim().split(/\s+/).map(Number);
+        const width = vb[2], height = vb[3];
+        svg.setAttribute('width', width);
+        svg.setAttribute('height', height);
+        svg.removeAttribute('style');
+        const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], {type: 'image/svg+xml;charset=utf-8'}));
+        const img = new Image();
+        img.onload = function () {
+            const canvas = document.createElement('canvas');
+            canvas.width = width * scale; canvas.height = height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(scale, scale);
+            ctx.drawImage(img, 0, 0, width, height);
+            URL.revokeObjectURL(url);
+            canvas.toBlob(function (png) {
+                if (!png) { console.error('PNG konnte nicht erzeugt werden.'); return; }
+                const pu = URL.createObjectURL(png), a = document.createElement('a');
+                a.href = pu; a.download = filename;
+                document.body.appendChild(a); a.click(); a.remove();
+                setTimeout(() => URL.revokeObjectURL(pu), 1000);
+            }, 'image/png');
+        };
+        img.onerror = () => { console.error('SVG konnte nicht als Bild geladen werden.'); URL.revokeObjectURL(url); };
+        img.src = url;
+    }
+
+    document.getElementById('load').onclick = compute;
+    document.getElementById('reset').onclick = () => { reveal = 0; stop(); render(); };
+    document.getElementById('step').onclick = stepOnce;
+    document.getElementById('phase').onclick = phaseStep;
+    document.getElementById('fill').onclick = () => { stop(); reveal = total; render(); };
+    document.getElementById('play').onclick = play;
+    document.getElementById('dl').onclick = () => download('mummer.svg', window.curSVG || buildSVG());
+    document.getElementById('dlpng').onclick = () => downloadPng('mummer.png', window.curSVG || buildSVG());
+    compute();
+</script>
+</body>
+</html>

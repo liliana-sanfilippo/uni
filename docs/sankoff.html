@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sankoff-Algorithmus – gewichtete Parsimony</title>
+    <link rel="stylesheet" href="https://liliana-sanfilippo.github.io/uni/demo_styles.css"/>
+</head>
+<body>
+<h1>Sankoff-Algorithmus (gewichtete Parsimony)</h1>
+<div class="inputs">
+    <div>
+        <label>Baum (Newick, binär)</label>
+        <input id="tree" type="text" value="(((A,B),(C,D)),(E,F));">
+    </div>
+    <div>
+        <label>Sequenzen (Name Sequenz)</label>
+        <textarea id="seqs">A ACATAC
+B ACCTAT
+C GCATAC
+D GCCGAT
+E TCAGGT
+F TCCGAT</textarea>
+    </div>
+    <div>
+        <label>Kostenmatrix c(a,b)</label>
+        <textarea id="cost"></textarea>
+        <select id="preset">
+            <option value="tt">Transition 1 / Transversion 2</option>
+            <option value="unit">Einheitskosten (= Fitch)</option>
+        </select>
+    </div>
+</div>
+<div class="controls">
+    <button class="primary" id="load">Berechnen</button>
+    <span style="flex:1"></span>
+    <button id="reset">Zurück</button>
+    <button id="step">Schritt</button>
+    <button id="node">Knoten ⏭</button>
+    <button id="phase">Phase ⏭</button>
+    <button id="col">Spalte ⏭</button>
+    <button id="fill">Alles</button>
+    <button id="play">▶ Abspielen</button>
+    <button id="dl">Als SVG ⬇</button>
+    <button id="dlpng">Als PNG ⬇</button>
+</div>
+
+<div id="err"></div>
+<div id="status"></div>
+<div id="diff"></div>
+<div class="svgwrap">
+    <div id="stage"></div>
+</div>
+
+<script>
+    const COL = {
+        kap: '#950E4F', kom: '#14060D', sec: '#BF1266', defi: '#EF58A0', bsp: '#F49EC4',
+        kmt: '#8A7B84', bd: '#E3CBD6', hl: '#F8CFE1', ring: '#FCE1EE', grn: '#1E9E6A'
+    };
+    const INF = Infinity;
+    const PRESETS = {
+        tt: '  A C G T\nA 0 2 1 2\nC 2 0 2 1\nG 1 2 0 2\nT 2 1 2 0',
+        unit: '  A C G T\nA 0 1 1 1\nC 1 0 1 1\nG 1 1 0 1\nT 1 1 1 0'
+    };
+
+    let NODES, ROOT, LEAVES, INNER, POST, PRE, SEQ, M, SIGMA, CM, VEC, STATE, SCOST, EV, reveal, total, timer = null;
+    let sts = '', dfs = '';
+
+    const f = v => v === INF ? '∞' : String(v);
+
+    /* ---------- Einlesen ---------- */
+    function parseNewick(str) {
+        const s = str.replace(/\s+/g, '').replace(/;$/, '');
+        let i = 0;
+
+        function node() {
+            const n = {children: []};
+            if (s[i] === '(') {
+                i++;
+                n.children.push(node());
+                while (s[i] === ',') { i++; n.children.push(node()); }
+                if (s[i] !== ')') throw 'Newick: schließende Klammer fehlt';
+                i++;
+            }
+            let name = '';
+            while (i < s.length && !',():;'.includes(s[i])) name += s[i++];
+            if (s[i] === ':') { i++; while (i < s.length && !',()'.includes(s[i])) i++; }
+            n.name = name;
+            return n;
+        }
+
+        const root = node();
+        if (i !== s.length) throw 'Newick: unerwartetes Zeichen an Position ' + (i + 1);
+        return root;
+    }
+
+    function parseCost() {
+        const lines = document.getElementById('cost').value.split('\n').map(l => l.trim()).filter(Boolean);
+        if (lines.length < 2) throw 'Kostenmatrix: Kopfzeile und mindestens eine Zeile nötig.';
+        SIGMA = lines[0].split(/\s+/).map(x => x.toUpperCase());
+        CM = {};
+        lines.slice(1).forEach(l => {
+            const p = l.split(/\s+/), a = p[0].toUpperCase();
+            if (!SIGMA.includes(a)) throw `Kostenmatrix: Zeile „${a}“ steht nicht in der Kopfzeile.`;
+            if (p.length - 1 !== SIGMA.length) throw `Kostenmatrix: Zeile „${a}“ hat ${p.length - 1} statt ${SIGMA.length} Werte.`;
+            CM[a] = {};
+            SIGMA.forEach((b, k) => {
+                const v = Number(p[k + 1]);
+                if (isNaN(v)) throw `Kostenmatrix: „${p[k + 1]}“ ist keine Zahl.`;
+                CM[a][b] = v;
+            });
+        });
+        SIGMA.forEach(a => { if (!CM[a]) throw `Kostenmatrix: Zeile für „${a}“ fehlt.`; });
+        if (SIGMA.length > 6) throw 'Bitte höchstens 6 Zeichen im Alphabet.';
+    }
+
+    function setup() {
+        parseCost();
+        const root = parseNewick(document.getElementById('tree').value);
+        NODES = [];
+        const walk = (n, parent, depth) => {
+            n.parent = parent; n.depth = depth; n.leaf = n.children.length === 0; n.id = NODES.length;
+            NODES.push(n);
+            if (!n.leaf && n.children.length !== 2) throw 'Der Baum muss binär sein (jeder innere Knoten genau 2 Kinder).';
+            n.children.forEach(c => walk(c, n, depth + 1));
+        };
+        walk(root, null, 0);
+        ROOT = root;
+        LEAVES = NODES.filter(n => n.leaf);
+        if (LEAVES.length < 2) throw 'Der Baum braucht mindestens 2 Blätter.';
+        if (LEAVES.length > 8) throw 'Bitte höchstens 8 Blätter.';
+        POST = []; PRE = [];
+        const post = n => { n.children.forEach(post); POST.push(n); };
+        const pre = n => { PRE.push(n); n.children.forEach(pre); };
+        post(root); pre(root);
+        INNER = POST.filter(n => !n.leaf);
+        INNER.forEach((n, k) => { if (!n.name) n.name = 'v' + (k + 1); });
+
+        SEQ = {};
+        document.getElementById('seqs').value.split('\n').map(l => l.trim()).filter(Boolean).forEach(l => {
+            const parts = l.split(/[:\s]+/);
+            SEQ[parts[0]] = parts.slice(1).join('').toUpperCase();
+        });
+        LEAVES.forEach(n => {
+            if (!(n.name in SEQ)) {
+                const k = Object.keys(SEQ).find(x => x.toUpperCase() === n.name.toUpperCase());
+                if (k) SEQ[n.name] = SEQ[k]; else throw `Keine Sequenz für Blatt „${n.name}“.`;
+            }
+        });
+        const lens = LEAVES.map(n => SEQ[n.name].length);
+        if (lens.some(l => l !== lens[0]) || lens[0] === 0) throw 'Alle Blattsequenzen müssen gleich lang (und nicht leer) sein.';
+        M = Math.min(lens[0], 10);
+        LEAVES.forEach(n => {
+            SEQ[n.name] = SEQ[n.name].slice(0, M);
+            [...SEQ[n.name]].forEach(c => { if (!SIGMA.includes(c)) throw `Zeichen „${c}“ (Blatt ${n.name}) fehlt in der Kostenmatrix.`; });
+        });
+    }
+
+    /* ---------- Sankoff ---------- */
+    // min_b [c(a,b) + S(b)] mit allen Summanden und den Argmin-Zeichen
+    function minTerm(a, S) {
+        const terms = SIGMA.map(b => CM[a][b] + S[b]);
+        const mn = Math.min(...terms);
+        return {terms, mn, arg: SIGMA.filter((b, k) => terms[k] === mn && mn !== INF)};
+    }
+
+    function compute() {
+        const err = document.getElementById('err');
+        try { setup(); err.textContent = ''; }
+        catch (e) { err.textContent = String(e); EV = null; document.getElementById('stage').innerHTML = ''; return; }
+
+        VEC = []; STATE = []; SCOST = []; EV = [];
+        for (let s = 0; s < M; s++) {
+            const V = {}, Z = {};
+            LEAVES.forEach(n => {
+                V[n.id] = {};
+                SIGMA.forEach(a => V[n.id][a] = a === SEQ[n.name][s] ? 0 : INF);
+            });
+            EV.push({s, type: 'leaves', up: 0, down: 0,
+                note: `Spalte ${s + 1}: Blätter – 0 für das eigene Zeichen, sonst ∞`,
+                text: LEAVES.map(n => `${n.name}: ${SEQ[n.name][s]}`).join(' · ')});
+            let up = 0;
+            INNER.forEach(n => {
+                const [l, r] = n.children;
+                V[n.id] = {};
+                SIGMA.forEach(a => {
+                    const L = minTerm(a, V[l.id]), R = minTerm(a, V[r.id]);
+                    V[n.id][a] = L.mn + R.mn;
+                    up++;
+                    const show = (X, ch) => `min(${SIGMA.map((b, k) => `${CM[a][b]}+${f(V[ch.id][b])}`).join(', ')}) = ${f(X.mn)}`;
+                    EV.push({s, type: 'up', node: n.id, ch: a, up, down: 0, argL: L.arg, argR: R.arg,
+                        note: `Bottom-up: Knoten ${n.name}, Zeichen ${a} – günstigstes Zeichen in ${l.name}: ${L.arg.join('/') || '–'}, in ${r.name}: ${R.arg.join('/') || '–'}`,
+                        text: `S_${n.name}(${a}) = ${show(L, l)}  +  ${show(R, r)}  = ${f(V[n.id][a])}`});
+                });
+            });
+            const rootMin = Math.min(...SIGMA.map(a => V[ROOT.id][a]));
+            EV.push({s, type: 'score', up, down: 0, cost: rootMin,
+                note: `Bottom-up fertig: Score von Spalte ${s + 1} = min_a S_${ROOT.name}(a) = ${rootMin}`,
+                text: `S_${ROOT.name} = (${SIGMA.map(a => `${a}:${f(V[ROOT.id][a])}`).join(', ')})`});
+            let down = 0;
+            PRE.forEach(n => {
+                down++;
+                if (!n.parent) {
+                    Z[n.id] = SIGMA.find(a => V[n.id][a] === rootMin);
+                    EV.push({s, type: 'down', node: n.id, up, down, cost: rootMin, pick: [Z[n.id]],
+                        note: `Top-down: Wurzel bekommt ein Zeichen mit minimalem Eintrag`,
+                        text: `argmin_a S_${n.name}(a) → z(${n.name}) = ${Z[n.id]} (Kosten ${rootMin})`});
+                } else {
+                    const pz = Z[n.parent.id], T = minTerm(pz, V[n.id]);
+                    Z[n.id] = T.arg[0];
+                    const c = CM[pz][Z[n.id]];
+                    EV.push({s, type: 'down', node: n.id, up, down, cost: rootMin, pick: T.arg, edgeCost: c,
+                        note: c ? `Top-down: Mutation ${pz} → ${Z[n.id]} auf der Kante ${n.parent.name}–${n.name}, Kosten ${c}`
+                            : `Top-down: Zeichen ${pz} des Elternknotens bleibt erhalten`,
+                        text: `z(${n.parent.name}) = ${pz}: c(${pz},b) + S_${n.name}(b) = ${SIGMA.map((b, k) => `${b}:${CM[pz][b]}+${f(V[n.id][b])}=${f(T.terms[k])}`).join(', ')} → z(${n.name}) = ${Z[n.id]}`});
+                }
+            });
+            VEC.push(V); STATE.push(Z); SCOST.push(rootMin);
+            const tot = SCOST.reduce((a, b) => a + b, 0);
+            EV.push({s, type: 'siteEnd', up, down, cost: rootMin,
+                note: `Spalte ${s + 1} fertig: Kosten ${rootMin} · Gesamt bisher ${tot}`,
+                text: `Rekonstruiert in Spalte ${s + 1}: ` + INNER.map(n => `${n.name} = ${Z[n.id]}`).join(', ')});
+        }
+        const tot = SCOST.reduce((a, b) => a + b, 0);
+        EV.push({s: M - 1, type: 'end', up: INNER.length * SIGMA.length, down: PRE.length, cost: SCOST[M - 1],
+            note: `Fertig · gewichteter Parsimony-Score = ${SCOST.join(' + ')} = ${tot}`,
+            text: 'Innere Knoten: ' + INNER.map(n => `${n.name} = ${STATE.map(Z => Z[n.id]).join('')}`).join(' · ')});
+        total = EV.length;
+        reveal = 0;
+        stop();
+        render();
+    }
+
+    /* ---------- Zustand ---------- */
+    function view() {
+        const ev = reveal > 0 ? EV[reveal - 1] : null, s = ev ? ev.s : 0;
+        const doneSites = ev ? (ev.type === 'siteEnd' || ev.type === 'end' ? s + 1 : s) : 0;
+        const downSet = new Set(ev ? PRE.slice(0, ev.down).map(n => n.id) : []);
+        return {ev, s, doneSites, downSet, active: !!ev, up: ev ? ev.up : 0};
+    }
+
+    function entryShown(v, n, a) {
+        if (!v.active) return false;
+        if (n.leaf) return true;
+        const k = INNER.indexOf(n) * SIGMA.length + SIGMA.indexOf(a);
+        return k < v.up;
+    }
+
+    function stateAt(v, n, t) {
+        if (t < v.doneSites) return STATE[t][n.id];
+        if (t === v.s && v.downSet.has(n.id)) return STATE[t][n.id];
+        return null;
+    }
+
+    function edgeCostSum(v, n) {
+        let k = 0;
+        for (let t = 0; t <= v.s; t++) {
+            const a = stateAt(v, n, t), b = stateAt(v, n.parent, t);
+            if (a != null && b != null) k += CM[b][a];
+        }
+        return k;
+    }
+
+    /* ---------- SVG ---------- */
+    const CWV = 24, HDR = 12, CELLH = 22, DY = 92;
+
+    function treeG(v) {
+        const ev = v.ev, BW = SIGMA.length * CWV, BH = HDR + CELLH;
+        const maxD = Math.max(...LEAVES.map(n => n.depth));
+        const LS = Math.max(BW + 34, M * 11 + 26), y0 = 44;
+        LEAVES.forEach((n, k) => { n.x = 40 + BW / 2 + k * LS; });
+        POST.forEach(n => { if (!n.leaf) n.x = (n.children[0].x + n.children[1].x) / 2; n.y = y0 + (n.leaf ? maxD : n.depth) * DY; });
+        const w = 40 + BW + (LEAVES.length - 1) * LS + 40;
+        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="${COL.kap}">Baum · Spalte ${v.s + 1}</text>`;
+
+        // Kanten
+        NODES.filter(n => n.parent).forEach(n => {
+            const p = n.parent, x1 = p.x, y1 = p.y + BH + 19, x2 = n.x, y2 = n.y;
+            const a = stateAt(v, n, v.s), b = stateAt(v, p, v.s), ch = v.active && a != null && b != null && a !== b;
+            const cur = ev && ev.node === n.id && ev.type === 'down';
+            s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${ch ? COL.defi : (cur ? COL.grn : COL.kmt)}" stroke-width="${ch ? 3 : (cur ? 2.2 : 1.3)}"/>`;
+            const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, right = x2 > x1;
+            if (ch) s += `<text x="${mx + (right ? 8 : -8)}" y="${my}" text-anchor="${right ? 'start' : 'end'}" font-size="12" font-weight="700" fill="${COL.defi}" font-family="monospace">${b}→${a} (+${CM[b][a]})</text>`;
+            const k = v.active ? edgeCostSum(v, n) : 0;
+            if (k > 0) s += `<text x="${mx + (right ? -6 : 6)}" y="${my + 4}" text-anchor="${right ? 'end' : 'start'}" font-size="10" fill="${COL.kmt}">Σ${k}</text>`;
+        });
+
+        // Knoten mit Kostenvektor
+        NODES.forEach(n => {
+            const x = n.x - BW / 2, y = n.y, z = stateAt(v, n, v.s);
+            const isCur = ev && ev.node === n.id;
+            // Kinder des aktuellen Knotens: Argmin-Zellen markieren
+            let argSet = null;
+            if (ev && ev.type === 'up' && n.parent && n.parent.id === ev.node)
+                argSet = n === n.parent.children[0] ? ev.argL : ev.argR;
+            if (ev && ev.type === 'down' && ev.node === n.id) argSet = ev.pick;
+            SIGMA.forEach((a, k) => {
+                const cx = x + k * CWV;
+                s += `<text x="${cx + CWV / 2}" y="${y + 9}" text-anchor="middle" font-size="9" fill="${COL.kmt}" font-family="monospace">${a}</text>`;
+                const shown = entryShown(v, n, a), val = shown ? VEC[v.s][n.id][a] : null;
+                const chosen = z === a && v.active;
+                let fill = '#fff';
+                if (chosen) fill = COL.kap;
+                else if (shown && val !== INF && !n.leaf) fill = COL.ring;
+                s += `<rect x="${cx}" y="${y + HDR}" width="${CWV}" height="${CELLH}" fill="${fill}" stroke="${COL.bd}" stroke-width="0.8"/>`;
+                if (shown) s += `<text x="${cx + CWV / 2}" y="${y + HDR + 15}" text-anchor="middle" font-size="12" font-family="monospace" fill="${chosen ? '#fff' : (val === INF ? COL.kmt : COL.kom)}"${chosen ? ' font-weight="700"' : ''}>${f(val)}</text>`;
+                if (argSet && argSet.includes(a))
+                    s += `<rect x="${cx + 1.5}" y="${y + HDR + 1.5}" width="${CWV - 3}" height="${CELLH - 3}" fill="none" stroke="${ev.type === 'down' ? COL.grn : COL.defi}" stroke-width="2"/>`;
+                if (isCur && ev.type === 'up' && ev.ch === a)
+                    s += `<rect x="${cx + 1}" y="${y + HDR + 1}" width="${CWV - 2}" height="${CELLH - 2}" fill="none" stroke="${COL.kap}" stroke-width="2.4"/>`;
+            });
+            s += `<rect x="${x}" y="${y + HDR}" width="${BW}" height="${CELLH}" fill="none" stroke="${isCur ? (ev.type === 'down' ? COL.grn : COL.kap) : COL.bsp}" stroke-width="${isCur ? 1.8 : 1}" rx="2"/>`;
+            if (n.leaf) {
+                s += `<text x="${n.x}" y="${y + BH + 15}" text-anchor="middle" font-size="12" font-weight="700" fill="${COL.sec}">${n.name}</text>`;
+                s += seqG(n.x, y + BH + 32, [...SEQ[n.name]], v.active ? v.s : -1);
+            } else {
+                s += `<text x="${x - 5}" y="${y + HDR + 15}" text-anchor="end" font-size="11" fill="${COL.kmt}">${n.name}</text>`;
+                const chars = [];
+                for (let t = 0; t < M; t++) chars.push(stateAt(v, n, t) || '·');
+                s += seqG(n.x, y + BH + 14, chars, v.active ? v.s : -1, true);
+            }
+        });
+        return {s, w, h: y0 + maxD * DY + BH + 42};
+    }
+
+    function seqG(cx, y, chars, cur, small) {
+        const step = small ? 9 : 11, fs = small ? 11 : 13, x0 = cx - (chars.length - 1) * step / 2;
+        let s = '';
+        chars.forEach((c, k) => {
+            const x = x0 + k * step;
+            if (k === cur) s += `<rect x="${x - step / 2}" y="${y - fs + 1}" width="${step}" height="${fs + 3}" fill="${COL.hl}"/>`;
+            s += `<text x="${x}" y="${y}" text-anchor="middle" font-size="${fs}" font-family="monospace" fill="${c === '·' ? '#CDB9C3' : (k === cur ? COL.kap : COL.kom)}"${k === cur ? ' font-weight="700"' : ''}>${c}</text>`;
+        });
+        return s;
+    }
+
+    function sideG(v) {
+        const ev = v.ev, cw = 22, rh = 20;
+        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="${COL.kap}">Kostenmatrix c(a,b)</text>`;
+        let y = 28;
+        // aktive Zeile: Zeichen a (bottom-up) bzw. z(Elternknoten) (top-down)
+        let rowA = null;
+        if (ev && ev.type === 'up') rowA = ev.ch;
+        if (ev && ev.type === 'down' && NODES[ev.node].parent) rowA = STATE[ev.s][NODES[ev.node].parent.id];
+        const x0 = 22;
+        SIGMA.forEach((b, k) => s += `<text x="${x0 + k * cw + cw / 2}" y="${y + 12}" text-anchor="middle" font-size="11" fill="${COL.kmt}" font-family="monospace">${b}</text>`);
+        y += 16;
+        SIGMA.forEach(a => {
+            s += `<text x="8" y="${y + 14}" text-anchor="middle" font-size="11" fill="${a === rowA ? COL.kap : COL.kmt}" font-family="monospace" font-weight="${a === rowA ? 700 : 400}">${a}</text>`;
+            SIGMA.forEach((b, k) => {
+                s += `<rect x="${x0 + k * cw}" y="${y}" width="${cw}" height="${rh}" fill="${a === rowA ? COL.hl : '#fff'}" stroke="${COL.bd}" stroke-width="0.7"/>`;
+                s += `<text x="${x0 + k * cw + cw / 2}" y="${y + 14}" text-anchor="middle" font-size="12" font-family="monospace" fill="${CM[a][b] ? COL.kom : COL.kmt}">${CM[a][b]}</text>`;
+            });
+            y += rh;
+        });
+        y += 26;
+
+        // Alignment & Kosten
+        const nameW = 50, ac = 20;
+        s += `<text x="0" y="${y}" font-size="14" font-weight="700" fill="${COL.kap}">Alignment & Kosten</text>`;
+        y += 10;
+        for (let t = 0; t < M; t++) s += `<text x="${nameW + t * ac + ac / 2}" y="${y + 12}" text-anchor="middle" font-size="10" fill="${COL.kmt}">${t + 1}</text>`;
+        y += 18;
+        [...LEAVES, null, ...INNER].forEach(n => {
+            if (n === null) { y += 8; return; }
+            s += `<text x="0" y="${y + 14}" font-size="12" font-weight="${n.leaf ? 700 : 400}" fill="${n.leaf ? COL.sec : COL.kmt}">${n.name}</text>`;
+            for (let t = 0; t < M; t++) {
+                const c = n.leaf ? SEQ[n.name][t] : (v.active ? stateAt(v, n, t) : null);
+                const cur = v.active && t === v.s;
+                s += `<rect x="${nameW + t * ac}" y="${y}" width="${ac}" height="${rh}" fill="${cur ? COL.hl : '#fff'}" stroke="${COL.bd}" stroke-width="0.7"/>`;
+                s += `<text x="${nameW + t * ac + ac / 2}" y="${y + 14}" text-anchor="middle" font-size="12" font-family="monospace" fill="${c ? COL.kom : '#CDB9C3'}">${c || '·'}</text>`;
+            }
+            y += rh;
+        });
+        y += 8;
+        s += `<text x="0" y="${y + 14}" font-size="12" font-weight="700" fill="${COL.kap}">Kosten</text>`;
+        let tot = 0;
+        for (let t = 0; t < M; t++) {
+            let c = null;
+            if (v.active && t < v.doneSites) c = SCOST[t];
+            else if (v.active && t === v.s && ev.cost != null) c = ev.cost;
+            if (c != null) tot += c;
+            s += `<rect x="${nameW + t * ac}" y="${y}" width="${ac}" height="${rh}" fill="${c ? '#FBD9EA' : '#fff'}" stroke="${COL.bd}" stroke-width="0.7"/>`;
+            s += `<text x="${nameW + t * ac + ac / 2}" y="${y + 14}" text-anchor="middle" font-size="12" font-family="monospace" fill="${c == null ? '#CDB9C3' : COL.kap}">${c == null ? '·' : c}</text>`;
+        }
+        y += rh + 22;
+        s += `<text x="0" y="${y}" font-size="13" font-weight="700" fill="${COL.kap}">Σ Parsimony-Score = ${v.active ? tot : 0}</text>`;
+        return {s, w: Math.max(nameW + M * ac + 10, x0 + SIGMA.length * cw + 10, 190), h: y + 6};
+    }
+
+    function wrap(text, maxChars) {
+        const out = [];
+        let line = '';
+        text.split(' ').forEach(w => {
+            if ((line + ' ' + w).trim().length > maxChars && line) { out.push(line); line = w; }
+            else line = (line + ' ' + w).trim();
+        });
+        if (line) out.push(line);
+        return out;
+    }
+
+    function buildSVG() {
+        const v = view(), Tg = treeG(v), Sg = sideG(v);
+        const W = Math.max(Tg.w + 40 + Sg.w + 20, 760);
+        let inner = `<g transform="translate(10,8)">${Tg.s}</g><g transform="translate(${10 + Tg.w + 40},8)">${Sg.s}</g>`;
+        let ly = 8 + Math.max(Tg.h, Sg.h) + 20, lx = 12, cx = lx;
+        const items = [['aktueller Eintrag', 'cur', COL.kap], ['Minimum im Kind (bottom-up)', 'arg', COL.defi],
+            ['Argmin (top-down)', 'arg', COL.grn], ['zugewiesenes Zeichen', 'box', COL.kap],
+            ['Mutation (+Kosten)', 'line', COL.defi], ['Σk = Kantenkosten bisher', 'txt', COL.kmt]];
+        items.forEach(it => {
+            const w = it[0].length * 6.2 + 40;
+            if (cx + w > W - 10) { cx = lx; ly += 22; }
+            if (it[1] === 'cur') inner += `<rect x="${cx}" y="${ly - 9}" width="14" height="14" fill="none" stroke="${it[2]}" stroke-width="2.2"/>`;
+            else if (it[1] === 'arg') inner += `<rect x="${cx}" y="${ly - 9}" width="14" height="14" fill="none" stroke="${it[2]}" stroke-width="2"/>`;
+            else if (it[1] === 'box') inner += `<rect x="${cx}" y="${ly - 9}" width="14" height="14" fill="${it[2]}"/>`;
+            else if (it[1] === 'line') inner += `<line x1="${cx}" y1="${ly - 2}" x2="${cx + 14}" y2="${ly - 2}" stroke="${it[2]}" stroke-width="3"/>`;
+            inner += `<text x="${cx + (it[1] === 'txt' ? 0 : 19)}" y="${ly + 2}" font-size="11" fill="${COL.kmt}">${it[0]}</text>`;
+            cx += w;
+        });
+        ly += 28;
+        wrap(sts, Math.floor((W - 30) / 6.8)).forEach(l => { inner += `<text x="${lx}" y="${ly}" font-size="13" fill="black">${l}</text>`; ly += 18; });
+        wrap(dfs, Math.floor((W - 30) / 7.4)).forEach(l => { inner += `<text x="${lx}" y="${ly}" font-size="12" font-family="monospace" font-weight="600" fill="${COL.defi}">${l}</text>`; ly += 17; });
+        const H = ly + 6;
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>${inner}</svg>`;
+    }
+
+    /* ---------- Steuerung ---------- */
+    function status() {
+        const st = document.getElementById('status'), df = document.getElementById('diff');
+        if (reveal === 0) {
+            st.innerHTML = 'Drücke <b>Schritt</b>, <b>Knoten</b>, <b>Phase</b>, <b>Spalte</b> oder <b>Abspielen</b>.';
+            df.textContent = '';
+            sts = `${LEAVES.length} Blätter · ${M} Spalten · Alphabet ${SIGMA.join('')}`; dfs = '';
+            return;
+        }
+        const e = EV[reveal - 1];
+        const ph = e.type === 'end' ? 'Ergebnis' : (['leaves', 'up', 'score'].includes(e.type) ? 'Bottom-up' : 'Top-down');
+        st.innerHTML = `<b>Spalte ${e.s + 1} / ${M} · ${ph}</b> · ${e.note}`;
+        sts = `Spalte ${e.s + 1}/${M} · ${ph} · ${e.note}`;
+        df.textContent = e.text;
+        dfs = e.text;
+    }
+
+    function render() {
+        if (!EV) return;
+        status();
+        window.curSVG = buildSVG();
+        document.getElementById('stage').innerHTML = window.curSVG;
+    }
+
+    function stepOnce() { if (reveal < total) { reveal++; render(); } else stop(); }
+
+    const phaseKey = e => e.s + ':' + (['leaves', 'up', 'score'].includes(e.type) ? 'U' : (e.type === 'end' ? 'E' : 'D'));
+
+    function jump(keyFn) {
+        stop();
+        if (!EV || reveal >= total) return;
+        const k = keyFn(EV[reveal]);
+        while (reveal < total && keyFn(EV[reveal]) === k) reveal++;
+        render();
+    }
+
+    function stop() {
+        if (timer) { clearInterval(timer); timer = null; }
+        document.getElementById('play').textContent = '▶ Abspielen';
+    }
+
+    function play() {
+        if (timer) { stop(); return; }
+        if (!EV) return;
+        if (reveal >= total) reveal = 0;
+        document.getElementById('play').textContent = '⏸ Pause';
+        timer = setInterval(() => { if (reveal >= total) stop(); else stepOnce(); }, 450);
+    }
+
+    function download(name, svg) {
+        const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + svg], {type: 'image/svg+xml;charset=utf-8'});
+        const u = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = u; a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(u), 1500);
+    }
+
+    function downloadPng(filename, svgString, scale = 2) {
+        const doc = new DOMParser().parseFromString(svgString, 'image/svg+xml');
+        if (doc.querySelector('parsererror')) { console.error('SVG ist ungültig.'); return; }
+        const svg = doc.documentElement;
+        const vb = (svg.getAttribute('viewBox') || '').trim().split(/\s+/).map(Number);
+        const width = vb[2], height = vb[3];
+        svg.setAttribute('width', width);
+        svg.setAttribute('height', height);
+        svg.removeAttribute('style');
+        const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], {type: 'image/svg+xml;charset=utf-8'}));
+        const img = new Image();
+        img.onload = function () {
+            const canvas = document.createElement('canvas');
+            canvas.width = width * scale; canvas.height = height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(scale, scale);
+            ctx.drawImage(img, 0, 0, width, height);
+            URL.revokeObjectURL(url);
+            canvas.toBlob(function (png) {
+                if (!png) { console.error('PNG konnte nicht erzeugt werden.'); return; }
+                const pu = URL.createObjectURL(png), a = document.createElement('a');
+                a.href = pu; a.download = filename;
+                document.body.appendChild(a); a.click(); a.remove();
+                setTimeout(() => URL.revokeObjectURL(pu), 1000);
+            }, 'image/png');
+        };
+        img.onerror = () => { console.error('SVG konnte nicht als Bild geladen werden.'); URL.revokeObjectURL(url); };
+        img.src = url;
+    }
+
+    const costBox = document.getElementById('cost'), presetSel = document.getElementById('preset');
+    costBox.value = PRESETS.tt;
+    presetSel.onchange = () => { costBox.value = PRESETS[presetSel.value]; compute(); };
+    document.getElementById('load').onclick = compute;
+    document.getElementById('reset').onclick = () => { reveal = 0; stop(); render(); };
+    document.getElementById('step').onclick = stepOnce;
+    document.getElementById('node').onclick = () => jump(e => e.s + ':' + e.type + ':' + (e.type === 'up' ? e.node : reveal));
+    document.getElementById('phase').onclick = () => jump(phaseKey);
+    document.getElementById('col').onclick = () => jump(e => e.type === 'end' ? 'E' : e.s);
+    document.getElementById('fill').onclick = () => { stop(); reveal = total; render(); };
+    document.getElementById('play').onclick = play;
+    document.getElementById('dl').onclick = () => download('sankoff.svg', window.curSVG || buildSVG());
+    document.getElementById('dlpng').onclick = () => downloadPng('sankoff.png', window.curSVG || buildSVG());
+    compute();
+</script>
+</body>
+</html>
