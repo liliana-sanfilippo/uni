@@ -4,128 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Sellers vs. Ukkonen (Cutoff)</title>
-    <style>
-        :root {
-            --kap: #950E4F;
-            --kom: #14060D;
-            --sec: #BF1266;
-            --defi: #EF58A0;
-            --bsp: #F49EC4;
-            --kmt: #8A7B84;
-            --bd: #E3CBD6;
-            --hl: #F8CFE1;
-            --ring: #FCE1EE;
-            --grn: #1E9E6A;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            background: #fff;
-            color: var(--kom);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-            padding: 20px;
-        }
-
-        h1 {
-            color: var(--kap);
-            font-size: 22px;
-            font-weight: 600;
-            margin: 0 0 4px;
-        }
-
-        .sub {
-            color: var(--kmt);
-            font-size: 14px;
-            margin: 0 0 16px;
-            max-width: 760px;
-        }
-
-        .controls {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            align-items: center;
-            margin-bottom: 14px;
-        }
-
-        label {
-            font-size: 13px;
-            color: var(--sec);
-            font-weight: 500;
-        }
-
-        input[type=text] {
-            padding: 6px 8px;
-            border: 1px solid var(--bd);
-            border-radius: 6px;
-            font-family: monospace;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-size: 14px;
-        }
-
-        input#p {
-            width: 90px;
-        }
-
-        input#t {
-            width: 170px;
-        }
-
-        input#k {
-            width: 46px;
-            text-transform: none;
-        }
-
-        button {
-            padding: 6px 12px;
-            border: 1px solid var(--kap);
-            background: #fff;
-            color: var(--kap);
-            border-radius: 6px;
-            font-size: 13px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: var(--ring);
-        }
-
-        button.primary {
-            background: var(--kap);
-            color: #fff;
-        }
-
-        #status {
-            font-size: 13px;
-            color: var(--kom);
-            margin: 6px 0 4px;
-            min-height: 20px;
-        }
-
-        #status b {
-            color: var(--kap);
-        }
-
-        #diff {
-            font-size: 13px;
-            color: var(--defi);
-            font-weight: 600;
-            min-height: 18px;
-            margin-bottom: 8px;
-        }
-
-        .svgwrap {
-            overflow-x: auto;
-            border: 1px solid var(--bd);
-            border-radius: 10px;
-            padding: 8px;
-        }
-    </style>
+    <link rel="stylesheet" href="https://liliana-sanfilippo.github.io/uni/demo_styles.css"/>
 </head>
 <body>
 <h1>Sellers vs. Ukkonen-Cutoff</h1>
@@ -159,7 +38,38 @@
         kap: '#950E4F', kom: '#14060D', sec: '#BF1266', defi: '#EF58A0', bsp: '#F49EC4',
         kmt: '#8A7B84', bd: '#E3CBD6', hl: '#F8CFE1', ring: '#FCE1EE', grn: '#1E9E6A'
     };
-    let P, T, K, D, MASK, reveal, total, timer = null;
+    let P, T, K, D, MASK, RUNS, reveal, total, timer = null;
+
+    // Trefferblöcke: zusammenhängende Spalten j mit D[m][j] ≤ k.
+    // In jedem Block ist das lokale Minimum die Position(en) mit dem kleinsten Wert.
+    function matchRuns() {
+        const m = P.length, n = T.length, runs = [];
+        let r = null;
+        for (let j = 1; j <= n; j++) {
+            if (D[m][j] <= K) {
+                if (!r) r = {start: j, end: j};
+                else r.end = j;
+            } else if (r) { runs.push(r); r = null; }
+        }
+        if (r) runs.push(r);
+        runs.forEach(r => {
+            r.min = Infinity;
+            for (let j = r.start; j <= r.end; j++) r.min = Math.min(r.min, D[m][j]);
+            r.pos = [];
+            for (let j = r.start; j <= r.end; j++) if (D[m][j] === r.min) r.pos.push(j);
+        });
+        return runs;
+    }
+
+    // Ein Block ist erst abgeschlossen, wenn die nächste Zelle der letzten Zeile (> k) bzw. das Textende erreicht ist
+    function runDone(r) {
+        const m = P.length, n = T.length;
+        return idxOf(m, Math.min(r.end + 1, n), m) < reveal;
+    }
+
+    function isLocalMin(j) {
+        return RUNS.some(r => runDone(r) && r.pos.includes(j));
+    }
 
     function seller(P, T) {
         const m = P.length, n = T.length, D = [];
@@ -234,9 +144,12 @@
                 if (skip) {
                     s += `<line x1="${x + 3}" y1="${y + ch - 3}" x2="${x + cw - 3}" y2="${y + 3}" stroke="${COL.defi}" stroke-width="1"/>`;
                 } else {
-                    const tc = D[i][j] <= K ? COL.kap : COL.kom;
-                    s += `<text x="${x + cw / 2}" y="${y + ch / 2 + 4}" text-anchor="middle" font-size="13" fill="${tc}" font-family="monospace">${D[i][j]}</text>`;
-                    if (i === m && j >= 0 && D[m][j] <= K)
+                    const lm = i === m && j >= 1 && isLocalMin(j);
+                    if (lm) // lokales Minimum unter den Treffern: grün gefüllt
+                        s += `<rect x="${x + 2}" y="${y + 2}" width="${cw - 4}" height="${ch - 4}" rx="4" fill="${COL.grn}"/>`;
+                    const tc = lm ? '#fff' : (D[i][j] <= K ? COL.kap : COL.kom);
+                    s += `<text x="${x + cw / 2}" y="${y + ch / 2 + 4}" text-anchor="middle" font-size="13" fill="${tc}" font-family="monospace"${lm ? ' font-weight="700"' : ''}>${D[i][j]}</text>`;
+                    if (i === m && j >= 0 && D[m][j] <= K && !lm)
                         s += `<rect x="${x + 2}" y="${y + 2}" width="${cw - 4}" height="${ch - 4}" rx="4" fill="none" stroke="${COL.grn}" stroke-width="1.8"/>`;
                 }
                 if (!isU && skip === false && j >= 0 && i >= 1 && !MASK.comp[i][j]) {
@@ -272,25 +185,31 @@
     function buildSVG() {
         const m = P.length, n = T.length, cw = 26, rHW = 24, tH = 24, cHH = 22, ch = 26, gap = 46;
         const mw = rHW + (n + 1) * cw, mh = tH + cHH + (m + 1) * ch;
-        const legendY = mh + 16, W = mw * 2 + gap + 20, H = mh + 80;
+        const W = mw * 2 + gap + 20;
+        let legendY = mh + 16;
         let inner = `<g transform="translate(10,6)">${matrixG(0, 'Sellers – volle Matrix', false)}</g>`;
         inner += `<g transform="translate(${10 + mw + gap},6)">${matrixG(0, 'Ukkonen – Cutoff', true)}</g>`;
         // Legende
         const lx = 12;
         let lg = '';
-        const items = [['Treffer (≤k)', 'ring', COL.grn], ['aktiv ≤k', 'box', COL.hl], ['berechnet >k', 'box', '#F1EAEE'],
+        const items = [['Treffer (≤k)', 'ring', COL.grn], ['lokales Minimum der Treffer', 'fill', COL.grn],
+            ['aktiv ≤k', 'box', COL.hl], ['berechnet >k', 'box', '#F1EAEE'],
             ['von Ukkonen übersprungen', 'skip', COL.defi], ['Cutoff-Linie', 'line', COL.kap],
         ];
         let cx = lx;
         items.forEach(it => {
+            const w = it[0].length * 6.2 + 44;
+            if (cx > lx && cx + w - 30 > W - 20) { cx = lx; legendY += 22; } // Umbruch, falls zu breit
             if (it[1] === 'ring') lg += `<rect x="${cx}" y="${legendY - 9}" width="14" height="14" rx="3" fill="none" stroke="${it[2]}" stroke-width="1.8"/>`;
             else if (it[1] === 'skip') {
                 lg += `<rect x="${cx}" y="${legendY - 9}" width="14" height="14" fill="#FBD9EA" stroke="${COL.bd}"/><line x1="${cx + 2}" y1="${legendY + 3}" x2="${cx + 12}" y2="${legendY - 7}" stroke="${it[2]}"/>`;
             } else if (it[1] === 'line') lg += `<line x1="${cx}" y1="${legendY - 2}" x2="${cx + 14}" y2="${legendY - 2}" stroke="${it[2]}" stroke-width="2"/>`;
+            else if (it[1] === 'fill') lg += `<rect x="${cx}" y="${legendY - 9}" width="14" height="14" rx="3" fill="${it[2]}"/>`;
             else lg += `<rect x="${cx}" y="${legendY - 9}" width="14" height="14" fill="${it[2]}" stroke="${COL.bd}"/>`;
             lg += `<text x="${cx + 19}" y="${legendY + 2}" font-size="11" fill="${COL.kmt}">${it[0]}</text>`;
-            cx += it[0].length * 6.2 + 44;
+            cx += w;
         });
+        const H = legendY + 64;
         inner += `<g transform="translate(10,6)">${lg}</g>`;
 
         inner += `<g transform="translate(10,6)"><text  x="${lx}" y="${legendY + 30}" font-size="13" fill="black" id="status_svg"> ${sts} </text></g>`;
@@ -321,11 +240,17 @@
         for (let jj = 1; jj <= T.length; jj++) {
             if (idxOf(m, jj, m) < reveal && D[m][jj] <= K) matches++;
         }
-        st.innerHTML = `Zelle (i=${i}, j=${j}) · aktuelle Cutoff-Zeile in Spalte ${j}: lact=${MASK.lact[j]} · Ukkonen spart bisher <b>${skipped}</b> Zellen · Treffer bisher: <b>${matches}</b>`;
+        const lmCount = RUNS.filter(runDone).reduce((a, r) => a + r.pos.length, 0);
+        st.innerHTML = `Zelle (i=${i}, j=${j}) · aktuelle Cutoff-Zeile in Spalte ${j}: lact=${MASK.lact[j]} · Ukkonen spart bisher <b>${skipped}</b> Zellen · Treffer bisher: <b>${matches}</b> · lokale Minima: <b>${lmCount}</b>`;
         sts =
-            `Zelle (i=${i}, j=${j}) · Cutoff in Spalte ${j}: lact=${MASK.lact[j]} · Ukkonen spart bisher ${skipped} Zellen · Treffer bisher: ${matches}`;
+            `Zelle (i=${i}, j=${j}) · Cutoff in Spalte ${j}: lact=${MASK.lact[j]} · Ukkonen spart bisher ${skipped} Zellen · Treffer bisher: ${matches} · lokale Minima: ${lmCount}`;
         const isDiff = j >= 0 && i >= 1 && !MASK.comp[i][j];
-        df.textContent = isDiff ? `Unterschied: Sellers berechnet (${i},${j}) = ${D[i][j]} – Ukkonen überspringt diese Zelle (unter dem Cutoff).` : '';
+        const msgs = [];
+        if (isDiff) msgs.push(`Unterschied: Sellers berechnet (${i},${j}) = ${D[i][j]} – Ukkonen überspringt diese Zelle (unter dem Cutoff).`);
+        // Gerade abgeschlossener Trefferblock?
+        const closed = RUNS.find(r => i === m && j === Math.min(r.end + 1, T.length));
+        if (closed) msgs.push(`Trefferblock j=${closed.start}..${closed.end} abgeschlossen → lokales Minimum D=${closed.min} bei j=${closed.pos.join(', ')}.`);
+        df.textContent = msgs.join(' · ');
         dfs = df.textContent;
     }
 
@@ -381,6 +306,7 @@
         document.getElementById('k').value = K;
         D = seller(P, T);
         MASK = ukkonenMask(D, P, T, K);
+        RUNS = matchRuns();
         total = (P.length + 1) * (T.length + 1);
         reveal = 0;
         stop();
