@@ -43,7 +43,6 @@
     /* bwt_suche */
     --faint: #DDD1D7;  /* nicht benutzte Zeichen zwischen F und L */
 
-
    /* dotplot */
     --match-bg: #DDF2E8;     /* Übereinstimmung im Fenster */
     --mismatch-bg: #FBD9EA;  /* Mismatch im Fenster */
@@ -56,6 +55,9 @@
     --empty: #C9BCC3;     /* Anzahl 0 im Profil */
     --diff-bg: #FBD9EA;   /* Differenz ungleich 0 */
     --same-bg: #F6F2F4;   /* Differenz gleich 0 */
+
+    /* fitch */
+    --union: #FBD9EA;    /* Vereinigung (Kosten +1) */
 }
 
 * {
