@@ -50,6 +50,12 @@
     --void-bg: #F7F3F5;      /* Fenster passt nicht */
     --count: #CDBEC6;        /* Anzahl in Zellen ohne Punkt */
 
+    /* qgram_distanz */
+    --seq-y: #2F6FB0;     /* Sequenz y: Schrift und Rahmen */
+    --seq-y-bg: #E3F1F8;  /* Sequenz y: Hintergrund */
+    --empty: #C9BCC3;     /* Anzahl 0 im Profil */
+    --diff-bg: #FBD9EA;   /* Differenz ungleich 0 */
+    --same-bg: #F6F2F4;   /* Differenz gleich 0 */
 }
 
 * {
@@ -179,7 +185,11 @@ input[type=text], input[type=number], select, option {
 }
 
 .short {
-    width: 46px;
+    width: 60px;
+}
+
+.medium {
+    width: 100px;
 }
 
 input[type=text], input[type=number] {
@@ -187,7 +197,7 @@ input[type=text], input[type=number] {
     letter-spacing: 1px;
 }
 
-input.num { width: 46px; text-transform: none; letter-spacing: 0; }
+input.num { width: 60px; text-transform: none; letter-spacing: 0; }
 
 
 

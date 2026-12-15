@@ -38,12 +38,6 @@
 </div>
 
 <script>
-    const COL = {
-        kap: '#950E4F', kom: '#14060D', sec: '#BF1266', defi: '#EF58A0', bsp: '#F49EC4',
-        kmt: '#8A7B84', bd: '#E3CBD6', hl: '#F8CFE1', ring: '#FCE1EE', grn: '#1E9E6A'
-    };
-    const C_Y = '#E3F1F8', K_Y = '#2F6FB0';
-
     let X, Y, Q, SIG, SG, NCODE, SHOW, COLS, EV, reveal, total, timer = null;
     let sts = '', dfs = '';
 
@@ -107,7 +101,7 @@
 
     /* ---------- SVG ---------- */
     function t(x, y, s, o = {}) {
-        return `<text x="${x}" y="${y}" text-anchor="${o.anchor || 'middle'}" font-size="${o.size || 13}" fill="${o.fill || COL.kom}"` +
+        return `<text x="${x}" y="${y}" text-anchor="${o.anchor || 'middle'}" font-size="${o.size || 13}" fill="${o.fill || 'var(--kom)'}"` +
             `${o.mono === false ? '' : ' font-family="monospace"'}${o.bold ? ' font-weight="700"' : ''}>${s}</text>`;
     }
 
@@ -116,8 +110,8 @@
         let s = t(0, 30, label, {size: 13, fill: color, anchor: 'start', bold: true, mono: false});
         [...str].forEach((c, k) => {
             const x = x0 + k * cw;
-            s += t(x + cw / 2, 10, k, {size: 9, fill: COL.kmt});
-            s += `<rect x="${x}" y="15" width="${cw}" height="22" fill="#fff" stroke="${COL.bd}" stroke-width="0.7"/>`;
+            s += t(x + cw / 2, 10, k, {size: 9, fill: 'var(--kmt)'});
+            s += `<rect x="${x}" y="15" width="${cw}" height="22" fill="white" stroke="var(--bd)" stroke-width="0.7"/>`;
             s += t(x + cw / 2, 31, c, {size: 14});
         });
         if (v && v.who === who) {
@@ -129,28 +123,28 @@
 
     function profileG(v, W) {
         const cw = 40, lab = 96, per = Math.max(4, Math.min(COLS.length, Math.floor((W - lab - 30) / cw))), blockH = 112;
-        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="${COL.kap}">Profile${SHOW === 'occ' ? ' (nur vorkommende q-Gramme)' : ` (alle ${NCODE} q-Gramme aus Σ^${Q})`}</text>`;
+        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="var(--kap)">Profile${SHOW === 'occ' ? ' (nur vorkommende q-Gramme)' : ` (alle ${NCODE} q-Gramme aus Σ^${Q})`}</text>`;
         const blocks = Math.ceil(COLS.length / per);
         for (let b = 0; b < blocks; b++) {
             const y0 = 28 + b * blockH;
-            s += t(0, y0 + 22, 'q-Gramm', {size: 11, fill: COL.kmt, anchor: 'start', mono: false});
-            s += t(0, y0 + 45, 'N(x, z)', {size: 12, fill: COL.kap, anchor: 'start', bold: true, mono: false});
-            s += t(0, y0 + 69, 'N(y, z)', {size: 12, fill: K_Y, anchor: 'start', bold: true, mono: false});
-            s += t(0, y0 + 93, '|Differenz|', {size: 12, fill: COL.kom, anchor: 'start', bold: true, mono: false});
+            s += t(0, y0 + 22, 'q-Gramm', {size: 11, fill: 'var(--kmt)', anchor: 'start', mono: false});
+            s += t(0, y0 + 45, 'N(x, z)', {size: 12, fill: 'var(--kap)', anchor: 'start', bold: true, mono: false});
+            s += t(0, y0 + 69, 'N(y, z)', {size: 12, fill: 'var(--seq-y)', anchor: 'start', bold: true, mono: false});
+            s += t(0, y0 + 93, '|Differenz|', {size: 12, fill: 'var(--kom)', anchor: 'start', bold: true, mono: false});
             COLS.slice(b * per, (b + 1) * per).forEach((c, q) => {
                 const k = b * per + q, x = lab + q * cw, cur = v && v.cur === c;
                 const nx = v ? v.NX[c] : 0, ny = v ? v.NY[c] : 0, d = Math.abs(nx - ny);
                 const counted = v && k <= v.upto;
-                s += t(x + cw / 2, y0 + 10, c, {size: 9, fill: COL.kmt});
-                s += t(x + cw / 2, y0 + 23, gramOf(c), {size: 12, fill: COL.sec, bold: cur});
-                const fx = cur && v.who === 'x' ? COL.hl : '#fff', fy = cur && v.who === 'y' ? C_Y : '#fff';
-                s += `<rect x="${x}" y="${y0 + 28}" width="${cw}" height="24" fill="${fx}" stroke="${COL.bd}" stroke-width="0.7"/>`;
-                s += `<rect x="${x}" y="${y0 + 52}" width="${cw}" height="24" fill="${fy}" stroke="${COL.bd}" stroke-width="0.7"/>`;
-                s += t(x + cw / 2, y0 + 45, nx, {fill: nx ? COL.kap : '#C9BCC3', bold: cur && v.who === 'x'});
-                s += t(x + cw / 2, y0 + 69, ny, {fill: ny ? K_Y : '#C9BCC3', bold: cur && v.who === 'y'});
-                s += `<rect x="${x}" y="${y0 + 76}" width="${cw}" height="24" fill="${counted ? (d ? '#FBD9EA' : '#F6F2F4') : '#fff'}" stroke="${COL.bd}" stroke-width="0.7"/>`;
-                if (counted) s += t(x + cw / 2, y0 + 93, d, {fill: d ? COL.defi : COL.kmt, bold: d > 0});
-                if (cur) s += `<rect x="${x + 1}" y="${y0 + 1}" width="${cw - 2}" height="${v.who ? 99 : 99}" rx="3" fill="none" stroke="${v.who === 'y' ? K_Y : COL.kap}" stroke-width="2"/>`;
+                s += t(x + cw / 2, y0 + 10, c, {size: 9, fill: 'var(--kmt)'});
+                s += t(x + cw / 2, y0 + 23, gramOf(c), {size: 12, fill: 'var(--sec)', bold: cur});
+                const fx = cur && v.who === 'x' ? 'var(--hl)' : 'white', fy = cur && v.who === 'y' ? 'var(--seq-y-bg)' : 'white';
+                s += `<rect x="${x}" y="${y0 + 28}" width="${cw}" height="24" fill="${fx}" stroke="var(--bd)" stroke-width="0.7"/>`;
+                s += `<rect x="${x}" y="${y0 + 52}" width="${cw}" height="24" fill="${fy}" stroke="var(--bd)" stroke-width="0.7"/>`;
+                s += t(x + cw / 2, y0 + 45, nx, {fill: nx ? 'var(--kap)' : 'var(--empty)', bold: cur && v.who === 'x'});
+                s += t(x + cw / 2, y0 + 69, ny, {fill: ny ? 'var(--seq-y)' : 'var(--empty)', bold: cur && v.who === 'y'});
+                s += `<rect x="${x}" y="${y0 + 76}" width="${cw}" height="24" fill="${counted ? (d ? 'var(--diff-bg)' : 'var(--same-bg)') : 'white'}" stroke="var(--bd)" stroke-width="0.7"/>`;
+                if (counted) s += t(x + cw / 2, y0 + 93, d, {fill: d ? 'var(--defi)' : 'var(--kmt)', bold: d > 0});
+                if (cur) s += `<rect x="${x + 1}" y="${y0 + 1}" width="${cw - 2}" height="${v.who ? 99 : 99}" rx="3" fill="none" stroke="${v.who === 'y' ? 'var(--seq-y)' : 'var(--kap)'}" stroke-width="2"/>`;
             });
         }
         return {s, h: 28 + blocks * blockH, w: lab + Math.min(per, COLS.length) * cw};
@@ -169,7 +163,7 @@
 
     function buildSVG() {
         const v = reveal > 0 ? EV[reveal - 1] : null;
-        const Sx = seqG('x', X, v, 'x', COL.kap, COL.hl), Sy = seqG('y', Y, v, 'y', K_Y, C_Y);
+        const Sx = seqG('x', X, v, 'x', 'var(--kap)', 'var(--hl)'), Sy = seqG('y', Y, v, 'y', 'var(--seq-y)', 'var(--seq-y-bg)');
         const W = Math.max(Sx.w, Sy.w, 96 + Math.min(COLS.length, 20) * 40) + 40;
         const P = profileG(v, W);
         let y = 8, inner = '';
@@ -179,13 +173,13 @@
         // Summe
         const sum = v ? v.sum : 0;
         const fin = v && v.done;
-        inner += `<rect x="14" y="${y}" width="${fin ? 230 : 200}" height="30" rx="6" fill="${fin ? COL.hl : '#fff'}" stroke="${COL.defi}"/>`;
-        inner += t(26, y + 20, `${fin ? `d_${Q}(x, y)` : 'Summe'} = ${sum}`, {size: 15, fill: COL.kap, bold: true, anchor: 'start', mono: false});
+        inner += `<rect x="14" y="${y}" width="${fin ? 230 : 200}" height="30" rx="6" fill="${fin ? 'var(--hl)' : 'white'}" stroke="var(--defi)"/>`;
+        inner += t(26, y + 20, `${fin ? `d_${Q}(x, y)` : 'Summe'} = ${sum}`, {size: 15, fill: 'var(--kap)', bold: true, anchor: 'start', mono: false});
         y += 50;
         wrap(sts, Math.floor((W - 30) / 6.8)).forEach(l => { inner += t(14, y, l, {size: 13, fill: 'black', anchor: 'start', mono: false}); y += 18; });
-        wrap(dfs, Math.floor((W - 30) / 7.4)).forEach(l => { inner += t(14, y, l, {size: 12, fill: COL.defi, anchor: 'start', bold: true}); y += 17; });
+        wrap(dfs, Math.floor((W - 30) / 7.4)).forEach(l => { inner += t(14, y, l, {size: 12, fill: 'var(--defi)', anchor: 'start', bold: true}); y += 17; });
         const H = y + 6;
-        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>${inner}</svg>`;
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W}" height="${H}" fill="white"/>${inner}</svg>`;
     }
 
     /* ---------- Steuerung ---------- */
@@ -234,8 +228,14 @@
         timer = setInterval(() => { if (reveal >= total) stop(); else stepOnce(); }, 600);
     }
 
+    // Exportierte Dateien kennen das Stylesheet nicht: var(--x) durch den aktuellen Farbwert ersetzen
+    function resolveVars(svg) {
+        const cs = getComputedStyle(document.documentElement);
+        return svg.replace(/var\((--[\w-]+)\)/g, (m, name) => cs.getPropertyValue(name).trim() || m);
+    }
+
     function download(name, svg) {
-        const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + svg], {type: 'image/svg+xml;charset=utf-8'});
+        const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + resolveVars(svg)], {type: 'image/svg+xml;charset=utf-8'});
         const u = URL.createObjectURL(blob), a = document.createElement('a');
         a.href = u; a.download = name;
         document.body.appendChild(a); a.click(); a.remove();
@@ -243,7 +243,7 @@
     }
 
     function downloadPng(filename, svgString, scale = 2) {
-        const doc = new DOMParser().parseFromString(svgString, 'image/svg+xml');
+        const doc = new DOMParser().parseFromString(resolveVars(svgString), 'image/svg+xml');
         if (doc.querySelector('parsererror')) { console.error('SVG ist ungültig.'); return; }
         const svg = doc.documentElement;
         const vb = (svg.getAttribute('viewBox') || '').trim().split(/\s+/).map(Number);
