@@ -3,23 +3,25 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Gefilterter Dot-Plot (Fenster w, Stringenz s)</title>
+    <title>Dot-Plot – ungefiltert und gefiltert (q)</title>
     <link rel="stylesheet" href="https://liliana-sanfilippo.github.io/uni/demo_styles.css"/>
+
 </head>
 <body>
-<h1>Gefilterter Dot-Plot</h1>
+<h1>Dot-Plot – ungefiltert und gefiltert</h1>
 
 <div class="controls">
-    <label>x</label><input id="x" class="seq" type="text" value="GCTAGGATTACATCG">
-    <label>y</label><input id="y" class="seq" type="text" value="TCAGGATTGCATAGC">
-    <label>w</label><input id="w" class="num" type="text" value="4">
-    <label>s</label><input id="s" class="num" type="text" value="3">
-    <label>Fenster</label>
+    <label>x</label><input id="x" class="seq" type="text" value="FLUORESCENCEISESSENTIAL">
+    <label>y</label><input id="y" class="seq" type="text" value="REMINISCENCE">
+    <label>q₁</label><input id="q1" class="num" type="text" value="2">
+    <label>q₂ (optional)</label><input id="q2" class="num" type="text" value="3">
+    <label>Herausgefilterte Punkte</label>
     <select id="mode">
-        <option value="start">beginnt bei (i, j)</option>
-        <option value="center">zentriert um (i, j)</option>
+        <option value="show">klein anzeigen</option>
+        <option value="hide">entfernen</option>
     </select>
     <button class="primary" id="load">Berechnen</button>
+    <button id="ex">Beispiel 6.1</button>
     <span style="flex:1"></span>
     <button id="reset">Zurück</button>
     <button id="step">Schritt</button>
@@ -38,67 +40,73 @@
 
 
 <script>
-    let X, Y, M, N, W, ST, MODE, OFF, EV, CNT, DOT, reveal, total, timer = null;
+    let X, Y, M, N, Q1, Q2, HIDE, EV, LEN, SEEN, CLOSED, reveal, total, timer = null;
     let sts = '', dfs = '';
 
-    const eq = (i, j) => X[i - 1] === Y[j - 1] ? 1 : 0;     // 1-basiert
+    const EX_X = 'FLUORESCENCEISESSENTIAL', EX_Y = 'REMINISCENCE', MAXLEN = 24;
+
+    // x waagerecht (Index i), y senkrecht (Index j), beide 1-basiert
+    const eq = (i, j) => X[i - 1] === Y[j - 1];
+
+    // Was macht der Filter mit einem maximalen Lauf?
+    function verdict(str) {
+        const l = str.length, q = Q2 == null ? 'q' : 'q₁';
+        const head = `„${str}“ hat Länge ${l}`;
+        if (l < Q1) return `${head} < ${q} = ${Q1} → ${l === 1 ? 'Punkt wird' : 'Punkte werden'} herausgefiltert`;
+        if (Q2 == null) return `${head} ≥ ${q} = ${Q1} → ${l === 1 ? 'Punkt bleibt' : 'Punkte bleiben'}`;
+        if (l < Q2) return `${head} ≥ q₁ = ${Q1}, aber < q₂ = ${Q2} → bleibt nur beim Filter q₁`;
+        return `${head} ≥ q₂ = ${Q2} → bleibt bei beiden Filtern`;
+    }
 
     function compute() {
-        X = document.getElementById('x').value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 18);
-        Y = document.getElementById('y').value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 18);
+        const val = id => document.getElementById(id).value;
+        const seq = (id, def) => val(id).toUpperCase().replace(/[^A-Z]/g, '').slice(0, MAXLEN) || def;
+        X = seq('x', EX_X);
+        Y = seq('y', EX_Y);
+        M = X.length; N = Y.length;
+        const a = parseInt(val('q1')), b = parseInt(val('q2'));
+        Q1 = isNaN(a) ? 2 : Math.max(1, Math.min(MAXLEN, a));
+        Q2 = isNaN(b) ? null : Math.max(1, Math.min(MAXLEN, b));
+        if (Q2 != null && Q2 < Q1) [Q1, Q2] = [Q2, Q1];
+        if (Q2 === Q1) Q2 = null;
         document.getElementById('x').value = X;
         document.getElementById('y').value = Y;
-        M = X.length; N = Y.length;
-        const wv = parseInt(document.getElementById('w').value), sv = parseInt(document.getElementById('s').value);
-        W = isNaN(wv) ? 4 : Math.max(1, Math.min(Math.min(M, N) || 1, wv));
-        ST = isNaN(sv) ? 3 : Math.max(1, Math.min(W, sv));
-        document.getElementById('w').value = W;
-        document.getElementById('s').value = ST;
-        MODE = document.getElementById('mode').value;
-        OFF = MODE === 'start' ? 0 : Math.floor(W / 2);     // Fenster: t = −OFF … W−1−OFF
+        document.getElementById('q1').value = Q1;
+        document.getElementById('q2').value = Q2 == null ? '' : Q2;
+        HIDE = val('mode') === 'hide';
 
-        // Diagonalen d = j − i von −(M−1) bis N−1; Zellen entlang der Diagonalen
-        EV = []; CNT = {}; DOT = {};
-        for (let d = -(M - 1); d <= N - 1; d++) {
-            const cells = [];
-            for (let i = 1; i <= M; i++) { const j = i + d; if (j >= 1 && j <= N) cells.push([i, j]); }
-            let count = null, prevValid = false;
-            cells.forEach(([i, j], k) => {
-                const a = i - OFF, b = j - OFF;                  // Fensteranfang
-                const valid = a >= 1 && b >= 1 && a + W - 1 <= M && b + W - 1 <= N;
-                const key = i + ',' + j;
-                if (!valid) {
-                    EV.push({d, i, j, valid: false, note: `Diagonale j − i = ${d}: Zelle (${i}, ${j})`,
-                        text: `Fenster passt nicht in die Matrix → kein Punkt`});
-                    prevValid = false;
-                    return;
+        // Jede Diagonale i − j = d einmal ablaufen und dabei die Länge des aktuellen Laufs mitzählen.
+        // LEN: Länge des maximalen Laufs, zu dem ein Punkt gehört · SEEN / CLOSED: Schritt, in dem die
+        // Zelle besucht bzw. ihr Lauf abgeschlossen (und damit gefiltert) wird
+        EV = []; LEN = {}; SEEN = {}; CLOSED = {};
+        let longest = [];
+        for (let d = -(N - 1); d <= M - 1; d++) {
+            let run = [];
+            for (let i = Math.max(1, 1 + d); i <= M && i - d <= N; i++) {
+                const j = i - d, hit = eq(i, j), last = i === M || j === N;
+                const note = `Diagonale i − j = ${d}: Zelle (${i}, ${j})`;
+                let text;
+                SEEN[i + ',' + j] = EV.length;
+                if (hit) {
+                    run.push([i, j]);
+                    text = `x[${i}] = y[${j}] = ${X[i - 1]} → Punkt, Lauf hat jetzt Länge ${run.length}`;
+                } else text = `x[${i}] = ${X[i - 1]} ≠ y[${j}] = ${Y[j - 1]} → kein Punkt`;
+                const shown = run.slice(), ends = run.length > 0 && (!hit || last);
+                if (ends) {
+                    const str = run.map(c => X[c[0] - 1]).join('');
+                    run.forEach(c => { LEN[c] = run.length; CLOSED[c] = EV.length; });
+                    text += ` · ${hit ? 'Diagonale zu Ende' : 'Lauf zu Ende'}: ${verdict(str)}`;
+                    if (!longest.length || str.length > longest[0].length) longest = [str];
+                    else if (str.length === longest[0].length && !longest.includes(str)) longest.push(str);
+                    run = [];
                 }
-                let how, text;
-                if (!prevValid) {
-                    count = 0;
-                    const parts = [];
-                    for (let t = 0; t < W; t++) { count += eq(a + t, b + t); parts.push(eq(a + t, b + t)); }
-                    how = 'neu';
-                    text = `erstes Fenster dieser Diagonalen direkt gezählt: ${parts.join(' + ')} = ${count}`;
-                } else {
-                    const inn = eq(a + W - 1, b + W - 1), out = eq(a - 1, b - 1);
-                    const old = count;
-                    count = count + inn - out;
-                    how = 'gleitend';
-                    text = `gleitend: ${old} + ${inn} (neu: ${X[a + W - 2]}/${Y[b + W - 2]}) − ${out} (raus: ${X[a - 2]}/${Y[b - 2]}) = ${count}`;
-                }
-                prevValid = true;
-                CNT[key] = count;
-                DOT[key] = count >= ST;
-                EV.push({d, i, j, a, b, valid: true, count, how,
-                    note: `Diagonale j − i = ${d}: Zelle (${i}, ${j}), Fenster x[${a}..${a + W - 1}] / y[${b}..${b + W - 1}]`,
-                    text: text + `  →  ${count} ${count >= ST ? '≥' : '<'} s = ${ST}` + (count >= ST ? ' → Punkt' : ' → kein Punkt')});
-            });
+                EV.push({d, i, j, hit, run: shown, note, text});
+            }
         }
-        let raw = 0; for (let i = 1; i <= M; i++) for (let j = 1; j <= N; j++) raw += eq(i, j);
-        const filt = Object.values(DOT).filter(Boolean).length;
-        EV.push({final: true, note: `Fertig: ${raw} Punkte ungefiltert → ${filt} Punkte gefiltert (w = ${W}, s = ${ST})`,
-            text: `Alle ${M}·${N} Zellen in O(1) pro Zelle – Laufzeit O(mn) unabhängig von w`});
+        const lens = Object.values(LEN), cnt = q => lens.filter(l => l >= q).length;
+        EV.push({final: true,
+            note: `Fertig: ${lens.length} Punkte ungefiltert → ${cnt(Q1)} bei q = ${Q1}` + (Q2 == null ? '' : ` → ${cnt(Q2)} bei q = ${Q2}`),
+            text: longest.length ? `Längster gemeinsamer Teilstring: ${longest.join(', ')} (Länge ${longest[0].length})` : 'Keine gemeinsamen Zeichen'});
         total = EV.length;
         reveal = 0;
         stop();
@@ -106,7 +114,7 @@
     }
 
     /* ---------- SVG ---------- */
-    const C = 24, HW = 24;
+    const C = 20;
 
     function t(x, y, s, o = {}) {
         return `<text x="${x}" y="${y}" text-anchor="${o.anchor || 'middle'}" font-size="${o.size || 13}" fill="${o.fill || 'var(--kom)'}"` +
@@ -114,66 +122,65 @@
     }
 
     function gridBase(title, sub) {
-        const ox = HW + 18, oy = 60;
+        const ox = 36, oy = 64;
         let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="var(--kap)">${title}</text>`;
         s += t(0, 34, sub, {size: 11, fill: 'var(--kmt)', anchor: 'start', mono: false});
-        for (let j = 1; j <= N; j++) {
-            s += t(ox + (j - 1) * C + C / 2, oy - 14, j, {size: 8, fill: 'var(--kmt)'});
-            s += t(ox + (j - 1) * C + C / 2, oy - 3, Y[j - 1], {size: 12, fill: 'var(--kmt)', bold: true});
-        }
         for (let i = 1; i <= M; i++) {
-            s += t(ox - 20, oy + (i - 1) * C + C / 2 + 4, i, {size: 8, fill: 'var(--kmt)'});
-            s += t(ox - 7, oy + (i - 1) * C + C / 2 + 4, X[i - 1], {size: 12, fill: 'var(--kmt)', bold: true});
+            s += t(ox + (i - 1) * C + C / 2, oy - 15, i, {size: 8, fill: 'var(--kmt)'});
+            s += t(ox + (i - 1) * C + C / 2, oy - 4, X[i - 1], {size: 12, bold: true});
         }
-        s += t(ox + N * C + 6, oy - 3, 'y →', {size: 11, fill: 'var(--kmt)', mono: false, anchor: 'start', bold: true});
-        s += t(ox - 7, oy + M * C + 16, 'x ↓', {size: 11, fill: 'var(--kmt)', mono: false, bold: true});
-        return {s, ox, oy};
+        for (let j = 1; j <= N; j++) {
+            s += t(ox - 22, oy + (j - 1) * C + C / 2 + 3, j, {size: 8, fill: 'var(--kmt)'});
+            s += t(ox - 8, oy + (j - 1) * C + C / 2 + 4, Y[j - 1], {size: 12, bold: true});
+        }
+        for (let j = 1; j <= N; j++) for (let i = 1; i <= M; i++)
+            s += `<rect x="${ox + (i - 1) * C}" y="${oy + (j - 1) * C}" width="${C}" height="${C}" fill="white" stroke="var(--grid)" stroke-width="1"/>`;
+        s += t(ox + M * C + 6, oy - 4, 'x →', {size: 11, fill: 'var(--kmt)', mono: false, anchor: 'start', bold: true});
+        s += t(ox - 8, oy + N * C + 16, 'y ↓', {size: 11, fill: 'var(--kmt)', mono: false, bold: true});
+        return {s, ox, oy, w: ox + M * C + 30, h: oy + N * C + 22,
+            cx: i => ox + (i - 1) * C + C / 2, cy: j => oy + (j - 1) * C + C / 2};
     }
 
+    // Symbole: kleiner Punkt = ungefiltert, kleines Quadrat = Filter q₁, großes Quadrat = Filter q₂
+    const dot = (x, y) => `<circle cx="${x}" cy="${y}" r="2.8" fill="var(--kom)"/>`;
+    const openDot = (x, y) => `<circle cx="${x}" cy="${y}" r="3.4" fill="white" stroke="var(--grn)" stroke-width="1.6"/>`;
+    const square = (x, y, a, fill) => `<rect x="${x - a / 2}" y="${y - a / 2}" width="${a}" height="${a}" fill="${fill}"/>`;
+    const small = (x, y) => square(x, y, 9, 'var(--defi)');
+    const big = (x, y) => square(x, y, 18, 'var(--kap)');
+
+    const frame = (g, v) => v && v.i != null
+        ? `<rect x="${g.cx(v.i) - C / 2 + 0.5}" y="${g.cy(v.j) - C / 2 + 0.5}" width="${C - 1}" height="${C - 1}" fill="none" stroke="var(--sec)" stroke-width="2.2"/>` : '';
+
     function rawPlot(v) {
-        let {s, ox, oy} = gridBase('Einfacher Dot-Plot', 'Punkt bei x[i] = y[j]');
-        const cx = j => ox + (j - 1) * C, cy = i => oy + (i - 1) * C;
-        for (let i = 1; i <= M; i++) for (let j = 1; j <= N; j++) {
-            s += `<rect x="${cx(j)}" y="${cy(i)}" width="${C}" height="${C}" fill="white" stroke="var(--grid)" stroke-width="0.8"/>`;
-            if (eq(i, j)) s += `<circle cx="${cx(j) + C / 2}" cy="${cy(i) + C / 2}" r="4.5" fill="var(--kmt)"/>`;
+        const g = gridBase('Ungefilterter Dot-Plot', 'Punkt bei (i, j), wenn x[i] = y[j]');
+        let s = g.s;
+        const bg = (i, j, fill) => `<rect x="${g.cx(i) - C / 2 + 1}" y="${g.cy(j) - C / 2 + 1}" width="${C - 2}" height="${C - 2}" fill="${fill}"/>`;
+        if (v && v.run) {
+            v.run.forEach(([i, j]) => s += bg(i, j, 'var(--match-bg)'));
+            if (!v.hit) s += bg(v.i, v.j, 'var(--mismatch-bg)');
         }
-        // aktuelles Fenster
-        if (v && v.valid) {
-            for (let t2 = 0; t2 < W; t2++) {
-                const ii = v.a + t2, jj = v.b + t2, m = eq(ii, jj);
-                s += `<rect x="${cx(jj) + 2}" y="${cy(ii) + 2}" width="${C - 4}" height="${C - 4}" rx="4" fill="${m ? 'var(--match-bg)' : 'var(--mismatch-bg)'}" stroke="${m ? 'var(--grn)' : 'var(--defi)'}" stroke-width="1.5"/>`;
-                if (m) s += `<circle cx="${cx(jj) + C / 2}" cy="${cy(ii) + C / 2}" r="4.5" fill="var(--grn)"/>`;
-                else s += t(cx(jj) + C / 2, cy(ii) + C / 2 + 4, '×', {size: 12, fill: 'var(--defi)', bold: true});
-            }
-            // herausgefallenes Paar
-            if (v.how === 'gleitend') {
-                const ii = v.a - 1, jj = v.b - 1;
-                s += `<rect x="${cx(jj) + 2}" y="${cy(ii) + 2}" width="${C - 4}" height="${C - 4}" rx="4" fill="none" stroke="var(--kmt)" stroke-width="1.2" stroke-dasharray="3,2"/>`;
-            }
-            // Fensterrahmen entlang der Diagonalen
-            const x1 = cx(v.b) + 1, y1 = cy(v.a) + 1, x2 = cx(v.b + W - 1) + C - 1, y2 = cy(v.a + W - 1) + C - 1;
-            s += `<path d="M ${x1} ${y1 + 6} L ${x1 + 6} ${y1} L ${x2} ${y2 - 6} L ${x2 - 6} ${y2} Z" fill="none" stroke="var(--kap)" stroke-width="1.6"/>`;
+        for (let j = 1; j <= N; j++) for (let i = 1; i <= M; i++) if (eq(i, j)) s += dot(g.cx(i), g.cy(j));
+        // aktueller Lauf: Linie entlang der Diagonalen
+        if (v && v.run && v.run.length > 1) {
+            const a = v.run[0], b = v.run[v.run.length - 1];
+            s += `<line x1="${g.cx(a[0])}" y1="${g.cy(a[1])}" x2="${g.cx(b[0])}" y2="${g.cy(b[1])}" stroke="var(--grn)" stroke-width="2"/>`;
         }
-        if (v && v.i != null) s += `<rect x="${cx(v.j) + 0.5}" y="${cy(v.i) + 0.5}" width="${C - 1}" height="${C - 1}" fill="none" stroke="var(--kap)" stroke-width="2.4"/>`;
-        return {s, w: ox + N * C + 34, h: oy + M * C + 22};
+        return {s: s + frame(g, v), w: g.w, h: g.h};
     }
 
     function filtPlot(v) {
-        let {s, ox, oy} = gridBase(`Gefilterter Dot-Plot (w = ${W}, s = ${ST})`, `Punkt, wenn ≥ ${ST} Übereinstimmungen im Fenster; Zahl = Anzahl im Fenster`);
-        const cx = j => ox + (j - 1) * C, cy = i => oy + (i - 1) * C;
-        const done = new Set();
-        for (let e = 0; e < reveal; e++) if (EV[e].i != null) done.add(EV[e].i + ',' + EV[e].j);
-        if (v && v.final) for (let i = 1; i <= M; i++) for (let j = 1; j <= N; j++) done.add(i + ',' + j);
-        for (let i = 1; i <= M; i++) for (let j = 1; j <= N; j++) {
-            const key = i + ',' + j, isDone = done.has(key), valid = key in CNT;
-            s += `<rect x="${cx(j)}" y="${cy(i)}" width="${C}" height="${C}" fill="${isDone && !valid ? 'var(--void-bg)' : 'white'}" stroke="var(--grid)" stroke-width="0.8"/>`;
-            if (isDone && valid) {
-                if (DOT[key]) s += `<circle cx="${cx(j) + C / 2}" cy="${cy(i) + C / 2}" r="6.5" fill="var(--kap)"/>`;
-                s += t(cx(j) + C / 2, cy(i) + C / 2 + 4, CNT[key], {size: 9, fill: DOT[key] ? 'white' : 'var(--count)', bold: DOT[key]});
-            }
+        const g = gridBase(`Gefilterter Dot-Plot (${Q2 == null ? `q = ${Q1}` : `q₁ = ${Q1}, q₂ = ${Q2}`})`,
+            'Punkt bleibt, wenn er Teil eines gemeinsamen Teilstrings der Länge ≥ q ist');
+        let s = g.s;
+        for (let j = 1; j <= N; j++) for (let i = 1; i <= M; i++) {
+            const key = i + ',' + j, x = g.cx(i), y = g.cy(j);
+            if (!eq(i, j) || SEEN[key] >= reveal) continue;
+            if (CLOSED[key] >= reveal) s += openDot(x, y);
+            else if (Q2 != null && LEN[key] >= Q2) s += big(x, y);
+            else if (LEN[key] >= Q1) s += small(x, y);
+            else if (!HIDE) s += dot(x, y);
         }
-        if (v && v.i != null) s += `<rect x="${cx(v.j) + 0.5}" y="${cy(v.i) + 0.5}" width="${C - 1}" height="${C - 1}" fill="none" stroke="var(--kap)" stroke-width="2.4"/>`;
-        return {s, w: ox + N * C + 34, h: oy + M * C + 22};
+        return {s: s + frame(g, v), w: g.w, h: g.h};
     }
 
     function wrap(text, maxChars) {
@@ -190,21 +197,16 @@
     function buildSVG() {
         const v = reveal > 0 ? EV[reveal - 1] : null;
         const A = rawPlot(v), B = filtPlot(v);
-        const W2 = Math.max(A.w + 40 + B.w + 20, 820);
-        let inner = `<g transform="translate(10,8)">${A.s}</g><g transform="translate(${10 + A.w + 40},8)">${B.s}</g>`;
+        const W2 = Math.max(A.w + 30 + B.w + 20, 820);
+        let inner = `<g transform="translate(10,8)">${A.s}</g><g transform="translate(${10 + A.w + 30},8)">${B.s}</g>`;
         let y = 8 + Math.max(A.h, B.h) + 18;
-        const items = [['Übereinstimmung im Fenster', 'm'], ['Mismatch im Fenster', 'x'], ['herausgefallenes Paar', 'o'], ['Punkt im gefilterten Plot', 'd'], ['Fenster passt nicht', 'n']];
+        const items = [['ungefiltert', dot], [`gefiltert (q = ${Q1})`, small]];
+        if (Q2 != null) items.push([`gefiltert (q = ${Q2})`, big]);
+        items.push(['Lauf noch nicht zu Ende', openDot]);
         let cx = 14;
-        items.forEach(it => {
-            const iw = it[0].length * 6.2 + 44;
-            if (cx > 14 && cx + iw > W2 - 10) { cx = 14; y += 22; }
-            if (it[1] === 'm') inner += `<rect x="${cx}" y="${y - 12}" width="16" height="16" rx="3" fill="var(--match-bg)" stroke="var(--grn)"/><circle cx="${cx + 8}" cy="${y - 4}" r="3.5" fill="var(--grn)"/>`;
-            else if (it[1] === 'x') inner += `<rect x="${cx}" y="${y - 12}" width="16" height="16" rx="3" fill="var(--mismatch-bg)" stroke="var(--defi)"/>` + t(cx + 8, y, '×', {size: 11, fill: 'var(--defi)', bold: true});
-            else if (it[1] === 'o') inner += `<rect x="${cx}" y="${y - 12}" width="16" height="16" rx="3" fill="none" stroke="var(--kmt)" stroke-dasharray="3,2"/>`;
-            else if (it[1] === 'd') inner += `<circle cx="${cx + 8}" cy="${y - 4}" r="6.5" fill="var(--kap)"/>`;
-            else inner += `<rect x="${cx}" y="${y - 12}" width="16" height="16" fill="var(--void-bg)" stroke="var(--bd)"/>`;
-            inner += t(cx + 22, y, it[0], {size: 11, fill: 'var(--kmt)', anchor: 'start', mono: false});
-            cx += iw;
+        items.forEach(([label, sym]) => {
+            inner += sym(cx + 9, y - 4) + t(cx + 24, y, label, {size: 11, fill: 'var(--kmt)', anchor: 'start', mono: false});
+            cx += label.length * 6.2 + 46;
         });
         y += 26;
         wrap(sts, Math.floor((W2 - 30) / 6.8)).forEach(l => { inner += t(14, y, l, {size: 13, fill: 'black', anchor: 'start', mono: false}); y += 18; });
@@ -219,7 +221,7 @@
         if (reveal === 0) {
             st.innerHTML = 'Drücke <b>Schritt</b>, <b>Diagonale</b> oder <b>Abspielen</b>.';
             df.textContent = '';
-            sts = `|x| = ${M}, |y| = ${N}, w = ${W}, s = ${ST}, Fenster ${MODE === 'start' ? 'beginnt bei (i, j)' : 'zentriert'}`; dfs = '';
+            sts = `|x| = ${M}, |y| = ${N}, ` + (Q2 == null ? `q = ${Q1}` : `q₁ = ${Q1}, q₂ = ${Q2}`); dfs = '';
             return;
         }
         const e = EV[reveal - 1];
@@ -303,7 +305,14 @@
     }
 
     document.getElementById('load').onclick = compute;
-    document.getElementById('mode').onchange = compute;
+    document.getElementById('mode').onchange = () => { HIDE = document.getElementById('mode').value === 'hide'; render(); };
+    document.getElementById('ex').onclick = () => {
+        document.getElementById('x').value = EX_X;
+        document.getElementById('y').value = EX_Y;
+        document.getElementById('q1').value = 2;
+        document.getElementById('q2').value = 3;
+        compute();
+    };
     document.getElementById('reset').onclick = () => { reveal = 0; stop(); render(); };
     document.getElementById('step').onclick = stepOnce;
     document.getElementById('diag').onclick = diagStep;
