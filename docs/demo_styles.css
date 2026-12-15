@@ -122,9 +122,6 @@ label {
     color: var(--sec);
     font-weight: 500;
     margin-right: 5px;
-    .short {
-        width: 46px;
-    }
 }
 
 .btns {
@@ -179,6 +176,10 @@ input[type=text], input[type=number], select, option {
     font-family: monospace;
     width: 220px;
     background-color: white;
+}
+
+.short {
+    width: 46px;
 }
 
 input[type=text], input[type=number] {
