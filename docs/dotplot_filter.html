@@ -110,7 +110,7 @@
 
     function t(x, y, s, o = {}) {
         return `<text x="${x}" y="${y}" text-anchor="${o.anchor || 'middle'}" font-size="${o.size || 13}" fill="${o.fill || 'var(--kom)'}"` +
-            `${o.mono === false ? '' : ' font-family="monospace"'}${o.bold ? ' font-weight="700"' : ''}>${s}</text>`;
+            `${o.mono === false ? '' : ' font-family="monospace"'}${o.bold ? ' font-weight="700"' : ''}>${String(s).replace(/</g, '&lt;')}</text>`;
     }
 
     function gridBase(title, sub) {
