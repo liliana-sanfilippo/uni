@@ -52,53 +52,7 @@
 % QUOTES 
 \usepackage{epigraph}
 \usepackage{quoting, lipsum}
-% CODE
-\usepackage{soul} % Für das Highlighting
-\usepackage{listings} % Für verbatim Code mit Highlighting
-\lstdefinelanguage{TypeScript}{
-   keywords={any, boolean, number, string, void, null, undefined, never, object, if, else, switch, case, console, log, default, for, while, do, break, continue, function, PartsTable, className, constructor, public, private, protected, static, readonly, get, set, class, render, interface, Type, Array, extends, implements, enum, namespace, module, try, Part, catch, finally, key, map, throw, as, from, instanceof, in, typeof, let, const, async,TwoHorizontal, BasicParts, await, this, super, yield, with, HPLinktoOtherHPTab, OurLink},
-   keywordstyle=\color{colortwo}\bfseries,
-   ndkeywords={export, boolean, throw, implements, alert, Error, return, import, this},
-   ndkeywordstyle=\color{urgentlight}\bfseries,
-   identifierstyle=\color{white},
-   sensitive=true,
-   comment=[l]{//},
-   morecomment=[s]{/*}{*/},
-   commentstyle=\color{bckdarker}\ttfamily,
-   stringstyle=\color{acclight}\ttfamily,
-   morestring=[b]',
-   morestring=[b]"
-}
-\lstdefinelanguage{HTML}{
-   basicstyle=\ttfamily,
-   keywords={html, title, meta, head, body, script, canvas, mark, b, div, span, blockquote, em, i, p, strong, img, h1, h2, h3, h4, h5, h6, a, hr, br, q, sub, sup, details, summary, ul, ol, li},
-   keywordstyle=\color{accdarklight}\bfseries,
-   ndkeywords={href, src, target, cite, alt, style, class},
-   otherkeywords={<, >, \/}, 
-   ndkeywordstyle=\color{urgentlight}\bfseries,
-   identifierstyle=\color{black},
-   sensitive=true,
-   comment=[l]{//},
-   morecomment=[s]{/*}{*/},
-   commentstyle=\color{bckdarker}\ttfamily,
-   stringstyle=\color{colorthree}\ttfamily,
-   morestring=[b]',
-   morestring=[b]"
-}
-\lstset{
-   language=TypeScript,
-   extendedchars=true,
-   basicstyle=\color{white}\ttfamily,
-   showstringspaces=false,
-   showspaces=false,
-   numbers=none,
-   numberstyle=\footnotesize,
-   numbersep=9pt,
-   tabsize=2,
-   breaklines=true,
-   showtabs=false,
-   captionpos=b
-}
+
 % COMMANDS
 \let\oldtexttt\texttt
 \renewcommand{\texttt}[1]{\colorbox{lightgray}{\oldtexttt{#1}}}
@@ -112,9 +66,6 @@
 \newcommand{\niv}{\newline \newline \newline \newline}
 \newcommand{\angaben}[2]{M(#1) = #2 g/mol}
 \newcommand{\angabenH}[2]{H°(#1) = #2 kj/mol}
-
-
-\newcommand{\todo}[0]{\textbf{\textcolor{red}{TODO - hier muss noch etwas gemacht werden}}}
 
 
 \newcommand{\transposase}[0]{\index{Transposase}}
