@@ -1,28 +1,30 @@
 
-\section{Grundlagen}
-\subsection*{Karyotyp} \index{Karyotyp} 
+\section{Grundlagen}\label{sec:grundlagen}
+
+\subsection*{Karyotyp} \index{Karyotyp}
 Ein Karyotyp ist ein Präparat des vollständigen Metaphasensatzes der Chromosomen in den Zellen einer Art oder eines einzelnen Organismus, sortiert nach Länge, Centromerlage und anderen Merkmalen.
 
 \subsection*{Zellteilung}
 \textbf{Mitose}: 2n×2 = 4n -> 2 × 2n \\
 \textbf{Meiose}: 2n×2 = 4n -> × 1n
 
-\subsection{Genome exclusion} 
+\subsection{Genome exclusion}\label{subsec:genome-exclusion}
 % TODO
-\section{Organisation des Kerngenoms von eukaryontischen Zellen}
+\section{Organisation des Kerngenoms von eukaryontischen Zellen}\label{sec:organisation-des-kerngenoms-von-eukaryontischen-zellen}
 \index{Genom!Kern}
 \begin{itemize}
     \item Im Kern
     \item Kerngenome bestehen aus Chromosomen, die ein lineares DNA Molekül beinhalten 
 \end{itemize}
-\subsection{Nukleosomen} \index{Nukleosom}
+\subsection{Nukleosomen}\label{subsec:nukleosomen} \index{Nukleosom}
 \begin{mechanism}[title=Definition Nukleosom]
-Grundlegende Strukturelle Einheit der Eucaryotischen Chromosomen. Sie bestehen aus einem Komplex aus DNA und Histonen.
+Grundlegende Strukturelle Einheit der Eucaryotischen Chromosomen.
+Sie bestehen aus einem Komplex aus DNA und Histonen.
 \end{mechanism}
 \begin{multicols}{2}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=8cm]{images/chomatosom.jpg}
+    \includegraphics[width=8cm]{images/chomatosom}
     \caption{Chromatosom.}
     \label{fig:chomatosom}
 \end{figure} \index{Chromatosom}
@@ -41,7 +43,7 @@ Zusammen mit dem Linker Histon H1 bezeichnet man das Nukleosomen Core Partikel i
 \end{multicols}
 \subsubsection{Dynamische Bindung von H1 an Chromatin}
 \begin{enumerate}
-    \item \textbf{Schritt}: H1 "kommt an"
+    \item \textbf{Schritt}: H1 `kommt an`
     \item \textbf{Schritt}: Bindet unspezifisch an Linker DNA
     \item \textbf{Schritt}: Runde Domöne des H1 positioniert sich auf/an dem Nukleosom
     \item \textbf{Schritt}: Strukturelle Veränderungen des Chromatins
@@ -49,7 +51,7 @@ Zusammen mit dem Linker Histon H1 bezeichnet man das Nukleosomen Core Partikel i
 HMG = high mobility group.
 
 
-\section{Epigenetik}
+\section{Epigenetik}\label{sec:epigenetik}
 \begin{mechanism}[title=Definition Epigenetik]
 Epigenetik ist die Lehre von den \textbf{vererbbaren Veränderungen} des Phänotyps, die \textbf{nicht mit Veränderungen der DNA-Sequenz einhergehen}. 
 \end{mechanism} \index{Epigenetik}
@@ -66,7 +68,7 @@ Epigenetische Mechanismen:
     \item Histon-Varianten
 \end{itemize}
 
-\subsection{DNA-Methylierung} \index{Methylierung} \index{DNA!Methylierung}
+\subsection{DNA-Methylierung}\label{subsec:dna-methylierung} \index{Methylierung} \index{DNA!Methylierung}
 Takeaway: Nur Cytosin und Adenin, können methyliert werden! \\
 Cytosin-Methylierung ist in Eukaryoten und Prokaryoten weit verbreitet und der Grad der Methylierung kann sich zwischen Spezies stark unterscheiden. \\ \index{Methylierung!Cytosin}
 Funktionsweise: Übertragung von Methylgruppen durch Enzyme (DNA-Methyltransferasen) auf Nukleobasen \\
@@ -74,7 +76,8 @@ Methylierungsmuster werden während der Replikation durch die Erhaltungs-DNMT1 b
 Bei Säugetieren ist die DNA-Methylierung für eine normale Entwicklung unerlässlich und wird mit einer Reihe von Schlüsselprozessen in Verbindung gebracht einschließlich genomischer Prägung, Inaktivierung des X-Chromosoms, Unterdrückung von transponierbaren Elementen, Alterung und Karzinogenese.
 \begin{mybox}[title=Passive und aktive Demythilierung]
 Passive Demethylierung erfolgt während der DNA-Replikation und ist ein Prozess, bei dem Methylgruppen auf der DNA nicht aktiv entfernt werden, sondern durch die DNA-Replikation verloren gehen. \\
-Aktive Demethylierung ist ein biochemischer Prozess, bei dem Methylgruppen aktiv von der DNA entfernt werden. Dieser Prozess erfordert Enzyme und ist nicht von der DNA-Replikation abhängig. \index{Demythilierung} \index{Methylierung}
+Aktive Demethylierung ist ein biochemischer Prozess, bei dem Methylgruppen aktiv von der DNA entfernt werden.
+Dieser Prozess erfordert Enzyme und ist nicht von der DNA-Replikation abhängig. \index{Demythilierung} \index{Methylierung}
 \end{mybox}
 \begin{table}[H]
     \begin{tabular}{p{8cm}p{8cm}}
@@ -85,7 +88,7 @@ Aktive Demethylierung ist ein biochemischer Prozess, bei dem Methylgruppen aktiv
     \caption{Vergleich von DNA-Methylierungsmuster in normalen und Krebszellen}
     \label{tab:methylierungkrebs}
 \end{table} \index{CpG-Inseln} \index{Methylierungsmuster}
-\subsection{Histonmodifikation} \index{Histonmodifikation}
+\subsection{Histonmodifikation}\label{subsec:histonmodifikation} \index{Histonmodifikation}
 \begin{mechanism}[title=Beispiele von epigenetischen Modifikationen an Histonen]
 \begin{itemize}
     \item Acetylierung
@@ -95,7 +98,8 @@ Aktive Demethylierung ist ein biochemischer Prozess, bei dem Methylgruppen aktiv
 \end{itemize} \index{Histonmodifikation} \index{Phosphorylierung} \index{Ubiquitinierung} \index{Acetylierung} \index{Methylierung}
 \end{mechanism}
 
-In Krebszellen sind die Muster der Histonmodifikationen oft gestört. Es kann eine globale Hypoacetylierung oder Hypermethylierung bestimmter Gene auftreten, insbesondere von Tumorsuppressorgenen. \index{Acetylierung!Hypo} \index{Methylierung!Hyper}
+In Krebszellen sind die Muster der Histonmodifikationen oft gestört.
+Es kann eine globale Hypoacetylierung oder Hypermethylierung bestimmter Gene auftreten, insbesondere von Tumorsuppressorgenen. \index{Acetylierung!Hypo} \index{Methylierung!Hyper}
 \begin{table}[H]
     \begin{tabular}{p{4cm}p{6cm}p{6cm}}
         & \textbf{Heterochromatin} & \textbf{Euchromatin}  \\
@@ -106,34 +110,35 @@ In Krebszellen sind die Muster der Histonmodifikationen oft gestört. Es kann ei
     \label{tab:methylheteroeu}
 \end{table} \index{Heterochromatin} \index{Euchromatin}
 
-\section{Genomorganisation bei Eukaryoten}
+\section{Genomorganisation bei Eukaryoten}\label{sec:genomorganisation-bei-eukaryoten}
 \begin{mechanism}[title=Kodierendes Eukaryonten Gen beschriften]
 \begin{figure}[H]
     \centering
-    \includegraphics[width=12cm]{images/eukgenfilled.png}
+    \includegraphics[width=12cm]{images/eukgenfilled}\label{fig:figure5}
 \end{figure}
 \end{mechanism}
 Es gibt verschiedene Modelle der Chromatinorganisation! %Folie  24
 \begin{figure}[H]
     \centering
-    \includegraphics[width=8cm]{images/mosaikstruktur.jpg}
+    \includegraphics[width=8cm]{images/mosaikstruktur}
     \caption{Moasikstruktur.}
     \label{fig:mosaikstruktur}
 \end{figure} \index{Moasikstruktur}
 \noindent Takeaway: Eukaryotische Gene haben Introns und die unterbrechen die codierenden Regionen \index{Intron}
-\subsubsection{Genomgrößen}
+\subsection{Genomgrößen}\label{subsec:genomgroen}
 Takeaway: Die Größe eukaryontischer Genome und die evolutionäre Entwicklung korrelieren NICHT miteinander! \\
 Eukaryotische Genomgrößen und geschätzte Genzahlen korrelieren NICHT (\gls{C-Wert}-Paradoxon)! \\ \index{C-Wert-Paradoxon} % Protein coding capacity 
-\noindent Eukaryotische Genome enthalten einen geringen Anteil an Regionen, die für Proteine kodieren! -> Rest sind repetetitive ("Müll"-)Sequenzen 
+\noindent Eukaryotische Genome enthalten einen geringen Anteil an Regionen, die für Proteine kodieren!
+-> Rest sind repetetitive (`Müll`-)Sequenzen
 % Teils Rausgelassen was diese Repeats sein könenen (F34)
 U.a.: 
 \begin{itemize}
     \item \glspl{Transposon} \index{Transposon}
     \item Simple sequence repeats/microsatellites \index{Microsatellit}
-    \item ...
+    \item \ldots
 \end{itemize}
 \begin{mechanism}[title=Definition Transposon]
-Mobile genetische Elemente und können sich von einem Ort im Genom zu einem anderen bewegen, entweder durch einen "Kopieren-und-Einfügen"-Mechanismus oder durch einen "Ausschneiden-und-Einfügen"-Mechanismus.
+Mobile genetische Elemente und können sich von einem Ort im Genom zu einem anderen bewegen, entweder durch einen `Kopieren-und-Einfügen`-Mechanismus oder durch einen `Ausschneiden-und-Einfügen`-Mechanismus.
 \end{mechanism}
 \subsubsection{Unter-Genome}
 \begin{mechanism}[title=Bennen Sie die drei (Sub)Genome einer eukaryotischen Zelle]
@@ -151,32 +156,37 @@ Organellengenome weisen Merkmale auf, die an prokaryotische Genome erinnern (End
 Genomische Analysen zeigen, dass viele Gene in Mitochondrien und Chloroplasten eine enge Verwandtschaft mit Genen von bestimmten Gruppen von Bakterien aufweisen, wie Alphaproteobakterien im Fall von Mitochondrien und Cyanobakterien im Fall von Chloroplasten.
 \end{mechanism}
 
-\subsection{Retrotransposonen} \index{Retrotransposonen}
-Retroviren sind behüllte Viren. Anders als bei „normalen“ RNA-Viren aber muss die RNA von Retroviren zunächst einmal mittels reverser Transkription in ein DNA-Molekül umgeschrieben werden, bevor sie als solches in das Genom der Wirtszelle eingebaut und dort aktiv werden kann. 
+\subsection{Retrotransposonen}\label{subsec:retrotransposonen} \index{Retrotransposonen}
+Retroviren sind behüllte Viren.
+Anders als bei „normalen“ RNA-Viren aber muss die RNA von Retroviren zunächst einmal mittels reverser Transkription in ein DNA-Molekül umgeschrieben werden, bevor sie als solches in das Genom der Wirtszelle eingebaut und dort aktiv werden kann.
 \subsubsection{\gls{line}} \index{LINE} \index{Retrotransposon!Nicht-LTR}
-Gruppe von Nicht-LTR-Retrotransposonen, weit verbreitet im Genom vieler Eukaryoten - hat zwei seperate \glspl{orf} und ca. 6000bp. 
+Gruppe von Nicht-LTR-Retrotransposonen, weit verbreitet im Genom vieler Eukaryoten - hat zwei seperate \glspl{orf} und ca.
+6000bp.
 \subsubsection{\gls{sine}} \index{SINE}
-Revers-transkribierte RNA-Moleküle, die ursprünglich von der RNA-Polymerase III in tRNA, 5S ribosomale RNA und andere kleine Kern-RNAs umgeschrieben wurden. Kodieren nicht für ein funktionsfähiges Reverse-Transkriptase-Protein und sind <500 bp.
+Revers-transkribierte RNA-Moleküle, die ursprünglich von der RNA-Polymerase III in tRNA, 5S ribosomale RNA und andere kleine Kern-RNAs umgeschrieben wurden.
+Kodieren nicht für ein funktionsfähiges Reverse-Transkriptase-Protein und sind <500 bp.
 \subsubsection{Alu-Element} \index{Alu-Element}
 Sind die häufigsten SINEs bei Primaten. \index{SINE}
 
 
 
-\section{Replikation}
+\section{Replikation}\label{sec:replikation}
 Takeaway: Das letzte Okazaki-Fragment kann während der DNA-Replikation nicht geprimed werden -> \gls{Lagging Strand Copy} -> Geninformationen gehen verloren.  \index{Okazaki-Fragment} \index{Lagging Strand Copy}
 \begin{mybox}[title=Wieso kann das letzte Okazaki-Fragment nicht geprimed werden?]
-Um mit der Synthese eines Okazaki-Fragments zu beginnen, benötigt die DNA-Polymerase einen Primer, der von der Primase synthetisiert wird. edes Okazaki-Fragment wird also durch einen neuen RNA-Primer initiiert, der in der Nähe des vorherigen Okazaki-Fragments platziert wird. Wenn sich die Replikationsgabel dem Ende des DNA-Strangs nähert, bleibt möglicherweise nicht genügend Platz oder keine geeignete Vorlage für die Primase, um einen Primer für das letzte Okazaki-Fragment zu setzen.\\ In Eukaryoten wird das Problem in der Regel durch spezielle Enzyme gelöst, die die Lücken füllen, nachdem die RNA-Primer entfernt wurden.
+Um mit der Synthese eines Okazaki-Fragments zu beginnen, benötigt die DNA-Polymerase einen Primer, der von der Primase synthetisiert wird.
+edes Okazaki-Fragment wird also durch einen neuen RNA-Primer initiiert, der in der Nähe des vorherigen Okazaki-Fragments platziert wird.
+Wenn sich die Replikationsgabel dem Ende des DNA-Strangs nähert, bleibt möglicherweise nicht genügend Platz oder keine geeignete Vorlage für die Primase, um einen Primer für das letzte Okazaki-Fragment zu setzen.\\ In Eukaryoten wird das Problem in der Regel durch spezielle Enzyme gelöst, die die Lücken füllen, nachdem die RNA-Primer entfernt wurden.
 \end{mybox}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=8cm]{images/telomerase.jpg}
+    \includegraphics[width=8cm]{images/telomerase}
     \caption{Funktionsweise der Telomerase.}
     \label{fig:telomerase}
 \end{figure} \index{Telomerase}
 \noindent Takeaway: Die langfristige Aufrechterhaltung der telomeren DNA-Länge erfordert \gls{telomerase}! \\
 \gls{telomerase} erkennt das 3'-OH am Ende des \gls{G-Strang-Überhang}s \\
 TRF = telomere repeat binding factor 
-\section{Model-Pflanzen und ihre Relevanz}
+\section{Model-Pflanzen und ihre Relevanz}\label{sec:model-pflanzen-und-ihre-relevanz}
 Guter Model-Organismus: \index{Model-Organismus}
 \begin{itemize}
     \item kleines Genom 
@@ -186,22 +196,25 @@ Guter Model-Organismus: \index{Model-Organismus}
     \item nahe verwandt mit relevanten Organismen 
     \item Verfügbarkeit von Werkzeugen für genetische Manipulationen
 \end{itemize}
-\section{Kartierung} \index{Kartierung}
-\subsection{\gls{rflp}}
+\section{Kartierung}\label{sec:kartierung} \index{Kartierung}
+\subsection{\gls{rflp}}\label{subsec:gls{rflp}}
 Um genetische Variationen zwischen Individuen zu analysieren und zu kartieren. \\
-Die isolierte DNA wird mit Restriktionsenzymen behandelt. Die Längen der DNA-Fragmente, die bei verschiedenen Individuen oder Proben entstehen, werden verglichen. Unterschiede in der Fragmentlänge deuten auf Variationen in der DNA-Sequenz hin. \index{Restriktionsenzym}
-\subsection{Southern hybridization / Southern Blot} \index{Southern Blot}
+Die isolierte DNA wird mit Restriktionsenzymen behandelt.
+Die Längen der DNA-Fragmente, die bei verschiedenen Individuen oder Proben entstehen, werden verglichen.
+Unterschiede in der Fragmentlänge deuten auf Variationen in der DNA-Sequenz hin. \index{Restriktionsenzym}
+\subsection{Southern hybridization / Southern Blot}\label{subsec:southern-hybridization-/-southern-blot} \index{Southern Blot}
 Kann mophologische und molekulare Marker kartieren. \\
-Ermöglicht den Nachweis einer Gensequenz in einem komplexen DNA-Gemisch (z. B. dem gesamten Genom eines Organismus) innerhalb kurzer Zeit, ohne dass sämtliche Sequenzen des Gemisches entschlüsselt werden müssen.
+Ermöglicht den Nachweis einer Gensequenz in einem komplexen DNA-Gemisch (z.
+B. dem gesamten Genom eines Organismus) innerhalb kurzer Zeit, ohne dass sämtliche Sequenzen des Gemisches entschlüsselt werden müssen.
 \begin{figure}[H]
     \centering
     \begin{subfigure}[t]{12cm}
-        \includegraphics[width=\textwidth]{images/souther1.jpg}
+        \includegraphics[width=\textwidth]{images/souther1}
         \caption{Caption}
         \label{fig:souther1}
     \end{subfigure}
     \begin{subfigure}[t]{12cm}
-        \includegraphics[width=\textwidth]{images/souther2.jpg}
+        \includegraphics[width=\textwidth]{images/souther2}
         \caption{Caption}
         \label{fig:souther2}
     \end{subfigure}
@@ -225,12 +238,13 @@ Schneller Nachweis einer Gensequenz in einem Genom durch das Übertragen der dur
 Bestandteile: Papiertücher, Nylonmenbran, Gel Puffer, Support, Schnur, Kammer
 
 \end{mechanism}
-\subsection{Ökotypen (Ecotypes)} \index{Ökotyp}
-Untergruppen (Sippen) einer Art, die im Vergleich zu anderen Populationen der gleichen Art eigene genetisch fixierte ökologische Ansprüche an ihre Umwelt stellen. Die Ökotypen sind häufig auf ein Teilareal einer Art beschränkt und kommen nur bei bestimmten Umweltbedingungen vor. \\
+\subsection{Ökotypen (Ecotypes)}\label{subsec:okotypen-(ecotypes)} \index{Ökotyp}
+Untergruppen (Sippen) einer Art, die im Vergleich zu anderen Populationen der gleichen Art eigene genetisch fixierte ökologische Ansprüche an ihre Umwelt stellen.
+Die Ökotypen sind häufig auf ein Teilareal einer Art beschränkt und kommen nur bei bestimmten Umweltbedingungen vor. \\
 Weisen phänotypische und genetische Polymorphismen auf und diese Polymorphismen bilden die Grundlage für die genetische Kartierung.
 
 
-\subsection{SNP-Typisierung durch Oligonukleotid-Hybridisierungsanalyse} \index{SNP-Typisierung} \index{Oligonukleotid-Hybridisierungsanalyse}
+\subsection{SNP-Typisierung durch Oligonukleotid-Hybridisierungsanalyse}\label{subsec:snp-typisierung-durch-oligonukleotid-hybridisierungsanalyse} \index{SNP-Typisierung} \index{Oligonukleotid-Hybridisierungsanalyse}
 \subsubsection{\gls{sslp}}
 \glspl{sslp} sind Arrays von repetitiven Sequenzen, die Längenvariationen aufweisen, wobei die verschiedenen Allele eine unterschiedliche Anzahl von Wiederholungseinheiten enthalten.
 \begin{itemize}
@@ -245,13 +259,13 @@ Das überprüft man, indem man an das eine Ende Floreszenz packt und an das ande
 \begin{figure}[H]
     \centering
     \begin{subfigure}[t]{0.4\textwidth}
-    \includegraphics[width=\textwidth]{images/unhypridizedsnp.jpg}
+    \includegraphics[width=\textwidth]{images/unhypridizedsnp}
     \caption{Wenn es nicht hypridisiert ist, bleibt es in einer Struktur, in der die Fluoreszenz durch den Fluoreszenzlöscher gelöscht wird und nicht leuchtet.}
     \label{fig:unhypridizedsnp}
 \end{subfigure}
 \hfill
 \begin{subfigure}[t]{0.4\textwidth}
-    \includegraphics[width=\textwidth]{images/hybidizedsnp.jpg}
+    \includegraphics[width=\textwidth]{images/hybidizedsnp}
     \caption{Wenn es erfolgreich hybridisiert, werden Fluoreszenzpartikel und Fluoreszenzlöscher getrennt und es leuchtet.}
     \label{fig:hybidizedsnp}
     \end{subfigure}
@@ -261,19 +275,19 @@ Das überprüft man, indem man an das eine Ende Floreszenz packt und an das ande
 \begin{figure}[H]
     \centering
     \begin{subfigure}[t]{0.3\textwidth}
-    \includegraphics[width=\textwidth,height=6cm]{images/terminalmismatch.jpg}
+    \includegraphics[width=\textwidth,height=6cm]{images/terminalmismatch}
     \caption{Terminal Mismatch-Methode: Es wird ein Oligonukleotid verwendet, das spezifisch an eine Ziel-DNA-Sequenz bindet. Wenn es ein Mismatch (eine nicht komplementäre Base) am Ende des Oligonukleotids gibt, wird die Bindung des Oligonukleotids an die Ziel-DNA beeinträchtigt. Das beenfluddt die Effizienz der Amplifikation während der PCR oder anderen nachfolgenden Schritten, was zur Detektion des SNPs führt.}
     \label{fig:terminalmismatch}
 \end{subfigure}
 \hfill
 \begin{subfigure}[t]{0.3\textwidth}
-    \includegraphics[width=\textwidth,height=6cm]{images/litigationassay.jpg}
+    \includegraphics[width=\textwidth,height=6cm]{images/litigationassay}
     \caption{Oligonucleotide Ligation Assays (OLA): Die Oligonukleotide binden an die Ziel-DNA, die den SNP enthält. Wenn die Oligonukleotide korrekt an die Zielsequenz binden und der SNP an einer spezifischen Position liegt, können die Oligonukleotide miteinander verknüpft (ligiert) werden.}
     \label{fig:litigationassay}
     \end{subfigure}
     \hfill
     \begin{subfigure}[t]{0.3\textwidth}
-    \includegraphics[width=\textwidth,height=6cm]{images/armstest.jpg}
+    \includegraphics[width=\textwidth,height=6cm]{images/armstest}
     \caption{Amplification Refractory Mutation System (ARMS) Test: PCR-basierte Methode, die spezifische Primer verwendet, um zwischen zwei Allelen eines SNP zu unterscheiden. Es werden zwei verschiedene Primerpaare verwendet: eines für das Wildtyp-Allel und eines für das Mutations-Allel. Die Primer sind so gestaltet, dass sie nur an die Ziel-DNA binden, wenn die spezifische SNP-Variation vorhanden ist.}
     \label{fig:armstest} 
     \end{subfigure}
@@ -281,9 +295,13 @@ Das überprüft man, indem man an das eine Ende Floreszenz packt und an das ande
     \label{fig:OligonukleotidHybridisierungsanalyseMethoden}
 \end{figure} \index{Oligonukleotid-Hybridisierungsanalyse}
 
-\subsection{Zytogenetische Kartierung mittels FISH} \index{Kartierung!Zytogenetische}
+\subsection{Zytogenetische Kartierung mittels FISH}\label{subsec:zytogenetische-kartierung-mittels-fish} \index{Kartierung!Zytogenetische}
 FISH = Fluoreszenz-in-situ-Hybridisierung \\
 Wird zur Pränataldiagnostik verwendet \\
-"Diese Art von molekularem Test basiert auf der Verwendung von fluoreszierenden, sequenzspezifischen Sonden, die an Chromosomen hybridisieren. Diese chromosomale DNA muss hierzu in der Interphase oder der Metaphase vorliegen. Die Visualisierung erfolgt unter einem Fluoreszenzmikroskop. \\
+`Diese Art von molekularem Test basiert auf der Verwendung von fluoreszierenden, sequenzspezifischen Sonden, die an Chromosomen hybridisieren.
+Diese chromosomale DNA muss hierzu in der Interphase oder der Metaphase vorliegen.
+Die Visualisierung erfolgt unter einem Fluoreszenzmikroskop. \\
 
-Hiermit kann die Position der einzelnen Sequenzen der Sonden mittels Fluoreszenzmarkierung bestimmt werden, was einen Vorteil im Gegensatz zum herkömmlichen Karyogramm darstellt. Hiermit können Deletionen sowie Insertionen erkannt werden. "
+Hiermit kann die Position der einzelnen Sequenzen der Sonden mittels Fluoreszenzmarkierung bestimmt werden, was einen Vorteil im Gegensatz zum herkömmlichen Karyogramm darstellt.
+Hiermit können Deletionen sowie Insertionen erkannt werden.
+`

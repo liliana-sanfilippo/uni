@@ -1,6 +1,6 @@
 
 
-\section{Grundlagen}
+\section{Grundlagen}\label{sec:grundlagen2}
 \begin{itemize}
     \item \textbf{Transkriptom}: %K
     Summe der zu einem bestimmten Zeitpunkt in einer Zelle transkribierten, das heißt von der DNA in RNA umgeschriebenen Gene, also die Gesamtheit aller in einer Zelle hergestellten RNA-Moleküle \index{Transkriptom}
@@ -15,7 +15,7 @@
 \end{itemize}
 \begin{figure}[H]
 \centering
-    \includegraphics[width=12cm]{images/rnaspecies.png}
+    \includegraphics[width=12cm]{images/rnaspecies}
     \caption{Zusammenhang der verschiedenen RNA-Typen.}
     \label{fig:rnaspecies}
 \end{figure}
@@ -55,12 +55,14 @@ Werden teils synonym verwendet.
 \begin{mybox}[title=Was macht der Poly-A-Schwanz nochmal?]%K
 Gibt Stabilität, ist wichtig für den Export der mRNA aus dem Zellkern, erleichtert die Bindung von Proteinen, die die Initiation der Proteinsynthese unterstützen und fungiert als Signal für die Beendigung der Transkription. 
 \end{mybox} \index{Poly-A-Schwanz}
-\section{RNA-Verfahren}
-\subsection{Isolierung von RNA}
+\section{RNA-Verfahren}\label{sec:rna-verfahren}
+
+\subsection{Isolierung von RNA}\label{subsec:isolierung-von-rna}
+
 \subsubsection{single step - Methode} \index{RNA-Isolation}
 \begin{figure}[H]%K
 \centering
-    \includegraphics[width=12cm]{images/onestepRNAisolation.png}
+    \includegraphics[width=12cm]{images/onestepRNAisolation}
     \caption{\textbf{single step RNA-Isolation}: Zellen werden in \gls{gtc} lysiert (I), was die Proteine denaturiert. Durch die Zugabe von saurem \gls{Phenol} (II) und anschließender Zentrifugation (III) werden die DNA und Proteine entfernt. Das geschieht dadurch, dass sie sich sammeln und von der RNA in der wässrigen Phase abtrennen (IV). Man erhält die Gesamt-RNA.}
     \label{fig:onestepRNAisolation}
 \end{figure}
@@ -79,25 +81,25 @@ Gibt Stabilität, ist wichtig für den Export der mRNA aus dem Zellkern, erleich
 \subsubsection{mRNA isolieren} \index{RNA-Isolation!mRNA-Isolation}
 \begin{figure}[H]%K
 \centering
-    \includegraphics[width=\textwidth]{images/rnaoligoisolation.png}
+    \includegraphics[width=\textwidth]{images/rnaoligoisolation}
     \caption{\textbf{mRNA-Isolation}: Der isolierten Gesamt-RNA (I) werden \glspl{Oligo-dT-Sequenz} (grün) hinzugegeben (II). Die Poly-A-Schwänze der mRNA (rot) binden an die Oligo-dT-Sequenzen und können dadurch von dem Rest der RNA getrennt werden (III). Bspw. durch die Verwendung von Mikrokügelchen - es wird sozusagen alles weggewaschen, was nicht an den Oligo-dT-Sequenzen hängt. Anschließend wird die mRNA m.H.v. \gls{Elutionspuffer} von den Oligo-dT-Sequenzen gelöst (IV).} \index{Oligo-dT-Sequenz} \index{Poly-A-Schwanz} \index{Mikrokügelchen}
     \label{fig:rnaoligoisolation}
 \end{figure}
 \subsubsection{Magnetic Beads} 
 \begin{figure}[H]%K
 \centering
-    \includegraphics[width=\textwidth]{images/rnabeads.png}
+    \includegraphics[width=\textwidth]{images/rnabeads}
     \caption{\textbf{RNA-Isolation mit magnetischen Mikrokügelchen}: Den lysierten Zellen werden beschichtete magentische Mikrokügelchen hinzugegeben, an die die Ziel-RNA bindet. Es wird ein Magnetfeld erzeugt und alles ausgewaschen, was nicht durch die Mikrokügelchen gehalten wird. Anschließend wird die RNA mit Elutionspuffer von den Kügelchen gelöst.}\index{Oligo-dT-Sequenz} \index{Poly-A-Schwanz} \index{Mikrokügelchen}
     \label{fig:rnabeads}
 \end{figure}
-\subsection{Labeling Verfahren für RNA} %K
+\subsection{Labeling Verfahren für RNA}\label{subsec:labeling-verfahren-fur-rna} %K
 \begin{itemize}
     \item Priming mit \glspl{Oligo-dT-Sonde} (binden an die Poly-A-Schwänze von mRNA)
     \item Priming mit \glspl{Hexa-Nonanucleotid} (binden an zufällige Stellen der RNA)
     \item direktes Einfügen von Fluoreszenz markierten Nukleotiden
     \item Einfügen von modifizierten Nukleotiden (z.B. aa-UTP) und  nachträgliche Modifizierung mit fluoreszierenden Farbstoffen
 \end{itemize}
-\section{Methoden der Expressionsanalyse} \index{Expressionsanalyse}
+\section{Methoden der Expressionsanalyse}\label{sec:methoden-der-expressionsanalyse} \index{Expressionsanalyse}
 Wichtig: Die Expressionsanalyse dient der Quantifizierung der RNA
 \begin{mechanism}[title=3 Techniken\, um Genexpression zu messen/untersuchen + deren wesentliche Eigenschaften] \index{Genexpression} %K
 \begin{itemize}
@@ -107,10 +109,10 @@ Wichtig: Die Expressionsanalyse dient der Quantifizierung der RNA
     \item Nothern Blotting
 \end{itemize}
 \end{mechanism}
-\subsection{Der Northern-Blot} \index{Northern Blot}
+\subsection{Der Northern-Blot}\label{subsec:der-northern-blot} \index{Northern Blot}
 \begin{figure}[H] %K
 \centering
-    \includegraphics[width=\textwidth]{images/northernblot.png}
+    \includegraphics[width=\textwidth]{images/northernblot}
     \caption{\textbf{Ablauf eines Northern Blot}: Bei einem Northern Blot wird die durch eine Gelelektrophorese (I.) aufgetrennten RNA auf eine Membran übertragen (II.). Anschließend wird die RNA auf der Membran mit spezifischen und gelabelten Proben hybridisiert (III.) und kann so auf der Filtermembran nachgewiesen werden (IV). }
     \label{fig:northernblot}
 \end{figure}
@@ -132,11 +134,11 @@ PHGDH = Phosphoglycerat-Dehydrogenase
 \end{enumerate}
 Verwendung:  RNA-Moleküle innerhalb einer Probe zu detektieren und zu quantifizieren
 \end{mechanism}
-\subsection{Reverse Transkriptase PCR (RT-PCR)}
+\subsection{Reverse Transkriptase PCR (RT-PCR)}\label{subsec:reverse-transkriptase-pcr-(rt-pcr)}
 \index{Reverse Transkriptase PCR}
 \begin{figure}[H]%K
 \centering
-    \includegraphics[width=\textwidth]{images/rtpcr.png}
+    \includegraphics[width=\textwidth]{images/rtpcr}
     \caption{\textbf{RT-PCR}: Die extrahierte RNA wird unter der Verwendung von \glspl{dntp} durch \gls{Reverse Transkriptase} in komplementären c(opy)DNA umgeschrieben.  \\ Die RNA wird anschließend via \gls{RNA-Hydrolyse} durch \gls{RNase} H abgebaut. \gls{taq} synthetisiert den komplementären cDNA Strang und die PCR-Reaktion wird gestartet.} \index{RNA-Hydrolyse}
     \label{fig:rtpcr}
 \end{figure}
@@ -182,12 +184,12 @@ In einer qPCR-Analyse wird die mRNA mit dem niedrigsten Ct-Wert als die am meist
     \label{tab:pcrtypen}
 \end{table}
 % \subsubsection{PCR und Hybridisierung} TODO?
-\subsection{Serial analysis of gene expression} \index{Serial analysis of gene expression}
+\subsection{Serial analysis of gene expression}\label{subsec:serial-analysis-of-gene-expression} \index{Serial analysis of gene expression}
 -> Ziel: Momentaufnahme der mRNA in Form von \glspl{Tag} \\
 Ablauf: 
 \begin{figure}[H]
 \centering
-    \includegraphics[width=\textwidth]{images/sagepart.jpg}
+    \includegraphics[width=\textwidth]{images/sagepart}
     \caption{\textbf{SAGE}:}
     \label{fig:sagepart}
 \end{figure}
@@ -209,7 +211,7 @@ Ablauf:
 \begin{mybox}[title=Wie läuft eine Verdauung ab?]%K
 DNA- oder RNA-Moleküle werden mit Hilfe von Restriktionsenzymen in kleinere Fragmente geschnitten. 
 \end{mybox}
-\subsection{DNA-Chip Technologie} \index{DNA-Chip} %K
+\subsection{DNA-Chip Technologie}\label{subsec:dna-chip-technologie} \index{DNA-Chip} %K
 Basiert auf Hybridisierung und Fluoreszenzmarkierungen. \\
 Bestandteile: 
 \begin{itemize}
@@ -218,7 +220,7 @@ Bestandteile:
 \end{itemize}
 \begin{figure}[H] 
     \centering
-    \includegraphics[width=12cm]{images/arrayterms.png}
+    \includegraphics[width=12cm]{images/arrayterms}
     \caption{Terminologie des Layout von Arrays.}
     \label{fig:arrayterms}
 \end{figure}
@@ -287,14 +289,14 @@ Methoden:
 \subsubsection{Readout}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=12cm]{images/readout.png}
+    \includegraphics[width=12cm]{images/readout}
     \caption{Die eingebauten Fluoreszenzstoffe werden durch Laserlicht angeregt und die Emission mit Hilfe eines Konfokalen Laser Scanningmikroskops gemessen.}
     \label{fig:readout}
 \end{figure}
 
 
 
-\subsection{Transkriptomsequenzierung / RNAseq} \index{RNAseq}
+\subsection{Transkriptomsequenzierung / RNAseq}\label{subsec:transkriptomsequenzierung-/-rnaseq} \index{RNAseq}
 \begin{mechanism}[title=Was versteht man unter dem Begriff RNAseq?]
 RNA-Sequenzierung - quantitative Methode zur Analyse des Transkriptoms eines Organismus.
 \end{mechanism}
@@ -318,13 +320,13 @@ Ziel: Identifizierung \textbf{aller} Arten von Transkripten \\
 -> Alternative ist Bindung der rRNA an magnetische beads über dort immobilisierte anti-rRNA-Oligonukleotide (RiboZeroTM)
 \begin{figure}[H]
     \centering
-     \includegraphics[width=\textwidth]{images/rrnaabbau.png}
+     \includegraphics[width=\textwidth]{images/rrnaabbau}
     \caption{\textbf{Abbau der rRNA durch Hybridisierung}: Man kann komplementäre Sonden nutzen, um rRNA zu binden und und die doppelsträngigen Hybride abbauen lassen. Dadurch bleiben nur noch die nicht-rRNAs übrig und man kann diese analysieren.}
     \label{fig:rrnaabbau}
 \end{figure}
 \begin{figure}[H]
 \centering
-    \includegraphics[width=8cm]{images/rRNAextraction.png}
+    \includegraphics[width=8cm]{images/rRNAextraction}
     \caption{\textbf{Abbau der rRNA durch magnetische Beads}: rRNA wird über dort immobilisierte anti-rRNA-\glspl{Oligonukleotid} an magnetische Beads gebunden und somit vom Rest der Lösung getrennt. Die weiterhin freie mRNA kann isoliert werden.}
     \label{fig:rRNAextraction}
 \end{figure}
@@ -333,19 +335,19 @@ Ziel: Identifizierung \textbf{aller} Arten von Transkripten \\
 \begin{figure}[H]
     \centering
 \begin{subfigure}[t]{0.45\textwidth}
-    \includegraphics[width=\textwidth]{images/totalrna.png}
+    \includegraphics[width=\textwidth]{images/totalrna}
     \caption{\textbf{Alle RNA-Typen} identifizieren und Kartieren. Führt dazu, dass die rRNAs das Ergebnis deutlich dominieren.}
     \label{fig:totalrna}
 \end{subfigure}
 \hfill
 \begin{subfigure}[t]{0.45\textwidth}
-    \includegraphics[width=\textwidth]{images/rrna.png}
+    \includegraphics[width=\textwidth]{images/rrna}
     \caption{\textbf{Alle RNA-Typen} identifizieren und Kartieren, jedoch mit vor der Analyse deutlich reduzierter ANzahl der rRNA, damit der Fokus auf der mRNA liegt.}
     \label{fig:rrna}
 \end{subfigure}
 \hfill
 \begin{subfigure}[t]{0.45\textwidth}
-    \includegraphics[width=\textwidth]{images/polyarna.png}
+    \includegraphics[width=\textwidth]{images/polyarna}
     \caption{ \textbf{Genexpressionsanalyse} durch gezielte Analyse der mRNA, indem diese gezielt über ihren Poly-A-Schwanz isoliert wird.}
     \label{fig:polyarna}
 \end{subfigure}
@@ -359,15 +361,15 @@ Das kann man, wenn Quantitative Strategien die Anzahl von reads berechnen, norma
 \begin{mybox}[title=Warum Normalisierung?]
  Die Rohzählungen der Reads können von verschiedenen Faktoren beeinflusst werden, wie z.B. der Gesamtmenge an RNA in der Probe, der Effizienz der Sequenzierung und der Länge der Gene. Um die Daten vergleichbar zu machen, sind Normalisierungsverfahren erforderlich.
 \end{mybox}
-\section{Scatter plot} \index{Scatter plot}
+\section{Scatter plot}\label{sec:scatter-plot} \index{Scatter plot}
 Scatter plots werden verwendet, um die Beziehung zwischen zwei verschiedenen kontinuierlichen Variablen zu bewerten. In diesen Diagrammen werden Veränderungen bei zwei verschiedenen Variablen gleichzeitig verglichen (daher keine durchgehende Linie).  
 \begin{figure}[H]
     \centering
-    \includegraphics[width=12cm]{images/plotarten.png}
+    \includegraphics[width=12cm]{images/plotarten}
     \caption{Man kann visuell erkennen, ob ein positiver, negativer oder kein Zusammenhang zwischen den beiden Variablen besteht.}
     \label{fig:plotarten}
 \end{figure}
-\subsection{M/A-Plots} \index{M/A-Plots}
+\subsection{M/A-Plots}\label{subsec:m/a-plots} \index{M/A-Plots}
 -> Unterschiede in der Genexpression zwischen zwei Bedingungen oder Proben visuell darstellen
 \begin{itemize} 
     \item \textbf{M-Achse}: zeigt an, wie viel mehr oder weniger ein Gen in einer Bedingung im Vergleich zur anderen Bedingung exprimiert wird
@@ -385,6 +387,6 @@ Als quantitative Analyse führt man eine qPCR mit anschließender RNAseq durch. 
 Man kann auch direkt eine RT-qPCR durchführen und anschließend eine RNAseq. 
 \end{mechanism}
 
-\section{Räumliche Transkriptomik}%K
+\section{Räumliche Transkriptomik}\label{sec:raumliche-transkriptomik}%K
 Räumliche Transkriptomik (spatial transcriptomis) oder räumlich aufgelöste Transkriptomik ist eine Methode, die den Positionskontext der Transkriptionsaktivität in intaktem Gewebe erfasst. \\
 Es umfasst einen wichtigen Teil der räumlichen Verteilung von biologischen Molekülen in Geweben.

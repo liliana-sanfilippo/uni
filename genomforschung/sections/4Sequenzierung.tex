@@ -1,16 +1,18 @@
 
-\section{Übersicht}
-\subsection{DNA Sequenzierungen - Generelle Voraussetzungen}
+\section{Übersicht}\label{sec:ubersicht}
+
+\subsection{DNA Sequenzierungen - Generelle Voraussetzungen}\label{subsec:dna-sequenzierungen---generelle-voraussetzungen}
 
 Alle Sequenzierungsmethoden unterliegen folgenden 3 Voraussetzungen: 
 
 \begin{enumerate}
-    \item Die \gls{Leseweite} ist begrenzt. Somit kann es nicht auf beliebiger Länge angewandt werden.
+    \item Die \gls{Leseweite} ist begrenzt.
+    Somit kann es nicht auf beliebiger Länge angewandt werden.
     \item Die DNA muss in ausreichender Reinheit und Konzentration vorliegen.
     \item meist eine Art von Anreicherung identischer DNA-Moleküle notwendig.
 \end{enumerate}
 
-\subsection{Einordnung}
+\subsection{Einordnung}\label{subsec:einordnung}
 \begin{table}[H]
     \centering
     \begin{tabular}{p{4cm}|p{5cm}|p{5cm}}
@@ -27,10 +29,10 @@ Alle Sequenzierungsmethoden unterliegen folgenden 3 Voraussetzungen:
 TODO
 \end{mybox}
 
-\section{1st Genereation Sequenzierungen}
+\section{1st Genereation Sequenzierungen}\label{sec:1st-genereation-sequenzierungen}
 \index{Sequenzierung!1st Genereation}
 
-\subsection{Die Maxam-Gilbert-Methode (Chemische Spaltung)}\index{Maxam-Gilbert-Methode}
+\subsection{Die Maxam-Gilbert-Methode (Chemische Spaltung)}\label{subsec:die-maxam-gilbert-methode-(chemische-spaltung)}\index{Maxam-Gilbert-Methode}
 Die Methode braucht einsträngige DNA Fragmente, die an den 5'-Enden radioaktiv markiert sind.\\ 
 Die Methode funktioniert über Chemische Spaltung an Nukleotiden.
 Hierzu werden immer vier Proben mit den folgenden vier Spaltungen angefertigt:
@@ -40,19 +42,21 @@ Hierzu werden immer vier Proben mit den folgenden vier Spaltungen angefertigt:
     \item T + C
     \item C
 \end{itemize}
-D.h. es werden vier "verschiedene Versuche" durchgeführt, in einem wird immer an G gespalten, in der anderen an G und A usw. Die Produkte werden dann durch Elektrophorese größengetrennt und man man kann anhand der verschiedenen Banden ablesen, welche Base vorliegt. Ein Band entspricht einer der Spaltungsproben. 
+D.h.\ es werden vier `verschiedene Versuche` durchgeführt, in einem wird immer an G gespalten, in der anderen an G und A usw.
+Die Produkte werden dann durch Elektrophorese größengetrennt und man man kann anhand der verschiedenen Banden ablesen, welche Base vorliegt.
+Ein Band entspricht einer der Spaltungsproben.
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\linewidth]{images/Maxam-Gilbert.PNG}
-    \caption{Maxam-Gilbert Elektrophorese}
-    \label{fig:enter-label}
+    \includegraphics[width=0.8\linewidth]{images/Maxam-Gilbert}
+    \caption{Maxam-Gilbert Elektrophorese}\label{fig:figure14}
 \end{figure}
 \noindent Für ein G muss bei der Bande für G, als auch bei der Bande G + A eine Bande erkennbar sein.\\
 Für A nur bei G + A. \\
 Für T bei T + C. \\
-Für C bei T + C und C.
+Für C bei T + C und C\@.
 
-\subsection{Sanger-Sequenzierung (Didesoxymethode)}
+\subsection{Sanger-Sequenzierung (Didesoxymethode)}\label{subsec:sanger-sequenzierung-(didesoxymethode)}
+
 \subsubsection{Ablauf}
 \begin{enumerate}
     \item Der Primer bindet an das 5'-Ende eines komplementären Stranges (Matrize/Template-DNA) und wird vom 3'-OH-Ende aus mit einer DNA Polymerase verlängert.
@@ -63,11 +67,12 @@ Für C bei T + C und C.
     \end{itemize}
     \item Einbau von \gls{ddntp} führt zum Syntheseabbruch, da solches keine OH Gruppe am 3' Ende besitzt können keine weiteren Nukleotide angehängt werden. 
 \end{enumerate}
-Daraus resultieren verschieden lange Abschnitte, die aus der Template-DNA "kopiert" wurden und immer an der gleichen Stelle beginnen (wo der Primer war) und immer in einem markierbaren Nukleotid enden. Wann ein \gls{ddntp} eingebaut wird, ist Zufall.  \\ Die \glspl{ddntp} können durch radioaktive Isotope (früher) und Fluoreszenzfarbstoffe (heute) markiert werden. \newline
+Daraus resultieren verschieden lange Abschnitte, die aus der Template-DNA `kopiert` wurden und immer an der gleichen Stelle beginnen (wo der Primer war) und immer in einem markierbaren Nukleotid enden.
+Wann ein \gls{ddntp} eingebaut wird, ist Zufall.  \\ Die \glspl{ddntp} können durch radioaktive Isotope (früher) und Fluoreszenzfarbstoffe (heute) markiert werden. \newline
 Wenn man diese Stücke nun durch Gelelektrophorese ihrer Größe nach aufteilt und die Markierungen ausliest, kann man die Sequenz rekonstruieren (siehe Abb. \ref{fig:sanger}).
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\linewidth]{images/Sanger.PNG}
+    \includegraphics[width=0.8\linewidth]{images/Sanger}
     \caption{Ablauf der Sanger Sequenzierung. Bei der Abbildung ist zu beachten, dass vier verschiedene Absätze (einer für jede Base) erstellt werden und nicht alle \glspl{ddntp} zusammen gemischt werden.}
     \label{fig:sanger}
 \end{figure} \index{Sequenzierung!Sanger}
@@ -86,12 +91,15 @@ angehängt.
 dNTP’s sind: dATP, dCTP, dGTP, dTTP
 \item 3. Das letzte Nukleotid ist ein Didesoxnukleotid (ddNTP). Da solches keine
 OH Gruppe am 3’ Ende besitzt können keine weiteren Nukleotide ange-
-hangen werden. Somit ist dann die Sequenzierung zuende!
+hangen werden.
+Somit ist dann die Sequenzierung zuende!
 ddNTP’s sind: ddATP, ddCTP, ddGTP, ddTTP
 \end{enumerate}
 \end{mechanism}
 \begin{mechanism}[title=Prinzip der Sanger Sequenzierung und seiner Nachweis- u. Detektionsmethoden?]
-Kettenabbruchmethode: Während der DNA-Synthese durch die DNA-Polymerase werden die ddNTPs zufällig in die wachsende DNA-Kette eingebaut. Wenn ein ddNTP eingebaut wird, stoppt die Verlängerung der DNA-Kette, da keine weitere Bindung möglich ist. \\ Dieser Prozess führt zu einer Mischung von DNA-Fragmenten unterschiedlicher Länge, die jeweils mit einem ddNTP enden. Jedes ddNTP ist typischerweise mit einem einzigartigen Fluoreszenzfarbstoff markiert.
+Kettenabbruchmethode: Während der DNA-Synthese durch die DNA-Polymerase werden die ddNTPs zufällig in die wachsende DNA-Kette eingebaut.
+Wenn ein ddNTP eingebaut wird, stoppt die Verlängerung der DNA-Kette, da keine weitere Bindung möglich ist. \\ Dieser Prozess führt zu einer Mischung von DNA-Fragmenten unterschiedlicher Länge, die jeweils mit einem ddNTP enden.
+Jedes ddNTP ist typischerweise mit einem einzigartigen Fluoreszenzfarbstoff markiert.
 \end{mechanism}\index{Sequenzierung!Sanger}
 \begin{mechanism}[title=Wichtige Komponenten und Enzyme der Sanger-Sequenzierung]
 \begin{itemize}
@@ -105,19 +113,19 @@ Kettenabbruchmethode: Während der DNA-Synthese durch die DNA-Polymerase werden 
 
 \subsubsection{Weiterentwicklung}
 
-\paragraph{Nicht radioaktive Marker} zu verwenden ist eine der Weiterentwicklungen der Sanger-Sequenzierung. Heute werden Fluoreszenz-Farbstoffe benutzt, was das automatisierte Lesen von Sequenz-Daten erlaubt. Und durch die Verwendung von verschiedenen Farbstoffen kann man alle Nukleotide in einem Ansatz vermischen und braucht nicht einen Ansatz pro Base.  
+\paragraph{Nicht radioaktive Marker} zu verwenden ist eine der Weiterentwicklungen der Sanger-Sequenzierung.
+Heute werden Fluoreszenz-Farbstoffe benutzt, was das automatisierte Lesen von Sequenz-Daten erlaubt.
+Und durch die Verwendung von verschiedenen Farbstoffen kann man alle Nukleotide in einem Ansatz vermischen und braucht nicht einen Ansatz pro Base.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.7\linewidth]{images/Floreszenz Farbstoffe.PNG}
-    \caption{Unterschiedliche nicht radioaktive Fluoreszenzen, mit denen \glspl{ddntp} markiert werden können.}
-    \label{fig:enter-label}
+    \includegraphics[width=0.7\linewidth]{images/Floreszenz Farbstoffe}
+    \caption{Unterschiedliche nicht radioaktive Fluoreszenzen, mit denen \glspl{ddntp} markiert werden können.}\label{fig:figure13}
 \end{figure}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.6\linewidth]{images/ddNTP Marker.PNG}
-    \caption{ddNTP mit Markern}
-    \label{fig:enter-label}
+    \includegraphics[width=0.6\linewidth]{images/ddNTP Marker}
+    \caption{ddNTP mit Markern}\label{fig:figure12}
 \end{figure}
 \noindent \textbf{Ablauf des Einlesens:} Die markierte Proben werden mit einem Laser angeregt und Licht wird durch einzelne Banden emittiert und als Pixel-Grafik aufgezeichnet.
 Die Daten können mit spezieller Software gelesen werden (automatisierte Basecaller).\index{automatisiertes Basecalling}
@@ -126,20 +134,20 @@ Die Daten können mit spezieller Software gelesen werden (automatisierte Basecal
 Außerdem gibt es eine geringere Anforderungen an Template-DNA-Konzentration, da automatisierte Plasmid-DNA Isolation möglich ist. \\
 Die erhöhte Signalintensität (durch mehrere Zyklen) führt zu höheren Leseweiten. 
 \begin{mybox}[title=Wie unterscheiden sich PCR und Cycle Sequencing?]
-Bei der PCR werden zwei Primer verwendet und beim CS nur einer. Außerdem steigt bei der PCR die Produktkonzentration mit der Anzahl der Zyklen exponentiell an und beim CS nur linear. 
+Bei der PCR werden zwei Primer verwendet und beim CS nur einer.
+Außerdem steigt bei der PCR die Produktkonzentration mit der Anzahl der Zyklen exponentiell an und beim CS nur linear.
 \end{mybox}
 
 \paragraph{Automatisierung durch Kapillar Elektrophorese} \index{Kapillar Elektrophorese}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=1.0\linewidth]{images/Kapillar elektrophorese.PNG}
-    \caption{Ablauf der Kapillar Elektrophorese}
-    \label{fig:enter-label}
+    \includegraphics[width=1.0\linewidth]{images/Kapillar elektrophorese}
+    \caption{Ablauf der Kapillar Elektrophorese}\label{fig:figure11}
 \end{figure}
 
 
-\section{2nd Generation Sequenzierung} \index{Sequenzierung!2nd Generation}
-\subsection{454 Sequenzierung (Pyrosequenzierung)} \index{Sequenzierung!Pyro}
+\section{2nd Generation Sequenzierung}\label{sec:2nd-generation-sequenzierung} \index{Sequenzierung!2nd Generation}
+\subsection{454 Sequenzierung (Pyrosequenzierung)}\label{subsec:454-sequenzierung-(pyrosequenzierung)} \index{Sequenzierung!Pyro}
 \begin{enumerate}
     \item Bibliothek-Herstellung
     \begin{itemize}
@@ -156,7 +164,8 @@ Bei der PCR werden zwei Primer verwendet und beim CS nur einer. Außerdem steigt
     \end{itemize}
     \item Vorbereitung der Sequenzierung
     \begin{itemize}
-        \item Die Mikrokügelchen werden in eine Picotiterplatte verteilt (jeweis ein Beats in einen "Well". ein Well ist ein warbenförmiges Loch)
+        \item Die Mikrokügelchen werden in eine Picotiterplatte verteilt (jeweis ein Beats in einen `Well`.
+        ein Well ist ein warbenförmiges Loch)
         \item Enzyme zur Abdeckung der wells werden hinzugegeben
         \item Zentrifugation
     \end{itemize}
@@ -168,9 +177,8 @@ Bei der PCR werden zwei Primer verwendet und beim CS nur einer. Außerdem steigt
         \item Eine Kamera erfasst diese Lichtsignale und bestimmt die DNA-Sequenz. \\
         \begin{figure}[H]
             \centering
-            \includegraphics[width=0.8\linewidth]{images/Pyrosequenzierung.PNG}
-            \caption{Bild der Pyrosequenzierung mit Sulfurylase und Luciferase}
-            \label{fig:enter-label}
+            \includegraphics[width=0.8\linewidth]{images/Pyrosequenzierung}
+            \caption{Bild der Pyrosequenzierung mit Sulfurylase und Luciferase}\label{fig:figure10}
         \end{figure}
     \end{enumerate}
 \end{enumerate}
@@ -181,7 +189,7 @@ Das Detektieren passiert ganz am Ende, indem eine Kamera die Lichtsignale aufzei
 \end{mechanism}\index{Sequenzierung!Pyro}
 
 
-\subsection{Illumina Sequenzierung}\index{Sequenzierung!Illumina}
+\subsection{Illumina Sequenzierung}\label{subsec:illumina-sequenzierung}\index{Sequenzierung!Illumina}
 Detaillierter Ablauf:
 \begin{enumerate}
     \item \textbf{Library preparation (Whole Genome Shotgun)}
@@ -239,50 +247,51 @@ Detaillierter Ablauf:
 \end{itemize}
 \end{mechanism}
 \begin{mechanism}[title=Prinzip von Illumina Sequencing]
-Illumina ist eine synthetische basierte ”short read” Sequenzierung mit Clusterbildung ist. Es ermöglicht die parallele Sequenzierung von Millionen von DNA-Fragmenten.
+Illumina ist eine synthetische basierte ”short read” Sequenzierung mit Clusterbildung ist.
+Es ermöglicht die parallele Sequenzierung von Millionen von DNA-Fragmenten.
 \end{mechanism}
 
-\subsection{Ionen-Halbleiter-Sequenzierung}\index{Sequenzierung!Ionen-Halbleiter}
+\subsection{Ionen-Halbleiter-Sequenzierung}\label{subsec:ionen-halbleiter-sequenzierung}\index{Sequenzierung!Ionen-Halbleiter}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=1\linewidth]{images/ION1.PNG}
-    \caption{Prinzip der Freisetzung von Wasserstoff bei der Ionen-Halbleiter-Sequenzierung}
-    \label{fig:enter-label}
+    \includegraphics[width=1\linewidth]{images/ION1}
+    \caption{Prinzip der Freisetzung von Wasserstoff bei der Ionen-Halbleiter-Sequenzierung}\label{fig:figure9}
 \end{figure}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=1\linewidth]{images/Ion2.PNG}
-    \caption{Aufbau und prozessierung der Wasserstoff freisetzungen}
-    \label{fig:enter-label}
+    \includegraphics[width=1\linewidth]{images/Ion2}
+    \caption{Aufbau und prozessierung der Wasserstoff freisetzungen}\label{fig:figure8}
 \end{figure}
 
-\section{3rd Generation Sequenzierung}\index{Sequenzierung!3rd Generation}
-\subsection{PACBIO RS} \index{Sequenzierung!PACBIO RS}
+\section{3rd Generation Sequenzierung}\label{sec:3rd-generation-sequenzierung}\index{Sequenzierung!3rd Generation}
+\subsection{PACBIO RS}\label{subsec:pacbio-rs} \index{Sequenzierung!PACBIO RS}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.9\linewidth]{images/PacBio.PNG}
-    \caption{Funktion der DNA Polymerase und markierten Nukleotiden}
-    \label{fig:enter-label}
+    \includegraphics[width=0.9\linewidth]{images/PacBio}
+    \caption{Funktion der DNA Polymerase und markierten Nukleotiden}\label{fig:figure7}
 \end{figure}
 
 \begin{mechanism}[title=Was ist PACBIO-SMRT-Sequencing?]
 Eine Single-Molecule Sequencing-Methode, die Sequenzierung in Echtzeit und ohne vorherige Amplifikation ermöglicht.  \\
-Während die DNA-Polymerase die DNA repliziert, werden fluoreszenzmarkierte Nukleotide eingebaut. Die Fluoreszenzfarbstoffe befinden sich an den Phosphatgruppen der Nukleotide. Sobald ein Nukleotid eingebaut ist, wird der Farbstoff abgespalten und erzeugt ein Fluoreszenzsignal.
+Während die DNA-Polymerase die DNA repliziert, werden fluoreszenzmarkierte Nukleotide eingebaut.
+Die Fluoreszenzfarbstoffe befinden sich an den Phosphatgruppen der Nukleotide.
+Sobald ein Nukleotid eingebaut ist, wird der Farbstoff abgespalten und erzeugt ein Fluoreszenzsignal.
 \end{mechanism}
 
-\subsection{Nanopore}\index{Sequenzierung!Nanopore}
+\subsection{Nanopore}\label{subsec:nanopore}\index{Sequenzierung!Nanopore}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=1.2\linewidth]{images/Nanopore.PNG}
-    \caption{Nanopore Kanal mit Erläuterung des Aufbaus und Ablauf}
-    \label{fig:enter-label}
+    \includegraphics[width=1.2\linewidth]{images/Nanopore}
+    \caption{Nanopore Kanal mit Erläuterung des Aufbaus und Ablauf}\label{fig:figure6}
 \end{figure}
 
 \begin{mechanism}[title=Unterschied Illumina vs. Nanopore]
 Der signifikante Unterschied liegt hierbei darin, dass Illumina eine synthetisch
-basierte ”short read” Sequenzierung ist. Characteristisch für solche sind ihre
+basierte ”short read” Sequenzierung ist.
+Characteristisch für solche sind ihre
 Cluster an vielen kurzen Sequenzen.
-Nanopore hingegen ist eine ”long read” Sequenzierung. Dies wird ermöglicht
+Nanopore hingegen ist eine ”long read” Sequenzierung.
+Dies wird ermöglicht
 durch elektronische Spannungsunterschiede bei Nukleotiden in der Nanopore.
 \end{mechanism}
 
@@ -294,5 +303,7 @@ Direktes Lesen von epigenetischen Modifikationen und direkte Sequenzierung einze
 \end{mechanism}
 
 \begin{mechanism}[title=Durch einen Sequenzierfehler wurde eine zusätzliche Base in die Sequenz eingebaut. Welche späteren Folgen kann dies haben?]
-Durch die Insertion wurde das Leseraster der Basentrippletts verändert. Somit kann es zu missinterpretationen der Proteinsequenzen und oder zu falschen bzw. keinen Ergebnissen in dem Datenbank abgleich führen.
+Durch die Insertion wurde das Leseraster der Basentrippletts verändert.
+Somit kann es zu missinterpretationen der Proteinsequenzen und oder zu falschen bzw.
+keinen Ergebnissen in dem Datenbank abgleich führen.
 \end{mechanism}
