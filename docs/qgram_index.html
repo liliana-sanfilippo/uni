@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>q-Gramm-Index – Konstruktion</title>
     <link rel="stylesheet" href="https://liliana-sanfilippo.github.io/uni/demo_styles.css"/>
+    <style>
+        /* Ergänzung zu den Farben aus demo_styles.css */
+        :root {
+            --band-2: #E6F4EE;   /* jeder zweite Bereich in pos */
+            --done-bg: #F7F1F4;  /* bereits kumulierte Einträge in first */
+        }
+    </style>
 </head>
 <body>
 
@@ -32,11 +39,7 @@
 
 
 <script>
-    const COL = {
-        kap: '#950E4F', kom: '#14060D', sec: '#BF1266', defi: '#EF58A0', bsp: '#F49EC4',
-        kmt: '#8A7B84', bd: '#E3CBD6', hl: '#F8CFE1', ring: '#FCE1EE', grn: '#1E9E6A'
-    };
-    const BAND = ['#FCE1EE', '#E6F4EE'];
+    const BAND = ['var(--ring)', 'var(--band-2)'];
 
     let T, Q, SIG, SG, NQ, NCODE, CODES, EV, reveal, total, timer = null;
     let sts = '', dfs = '';
@@ -127,36 +130,36 @@
 
     /* ---------- SVG ---------- */
     function t(x, y, s, o = {}) {
-        return `<text x="${x}" y="${y}" text-anchor="${o.anchor || 'middle'}" font-size="${o.size || 13}" fill="${o.fill || COL.kom}"` +
+        return `<text x="${x}" y="${y}" text-anchor="${o.anchor || 'middle'}" font-size="${o.size || 13}" fill="${o.fill || 'var(--kom)'}"` +
             `${o.mono === false ? '' : ' font-family="monospace"'}${o.bold ? ' font-weight="700"' : ''}>${s}</text>`;
     }
 
     function textPanel(v) {
         const cw = 30, x0 = 60;
-        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="${COL.kap}">Text t (n = ${T.length}, q = ${Q})</text>`;
-        s += t(0, 38, 'i', {size: 11, fill: COL.kmt, anchor: 'start', mono: false});
-        s += t(0, 60, 't', {size: 12, fill: COL.kmt, anchor: 'start', mono: false});
-        s += t(0, 84, 'code', {size: 11, fill: COL.kmt, anchor: 'start', mono: false});
+        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="var(--kap)">Text t (n = ${T.length}, q = ${Q})</text>`;
+        s += t(0, 38, 'i', {size: 11, fill: 'var(--kmt)', anchor: 'start', mono: false});
+        s += t(0, 60, 't', {size: 12, fill: 'var(--kmt)', anchor: 'start', mono: false});
+        s += t(0, 84, 'code', {size: 11, fill: 'var(--kmt)', anchor: 'start', mono: false});
         [...T].forEach((c, k) => {
             const x = x0 + k * cw;
-            s += t(x + cw / 2, 38, k, {size: 10, fill: COL.kmt});
-            s += `<rect x="${x}" y="44" width="${cw}" height="24" fill="#fff" stroke="${COL.bd}" stroke-width="0.7"/>`;
+            s += t(x + cw / 2, 38, k, {size: 10, fill: 'var(--kmt)'});
+            s += `<rect x="${x}" y="44" width="${cw}" height="24" fill="white" stroke="var(--bd)" stroke-width="0.7"/>`;
             s += t(x + cw / 2, 61, c, {size: 15});
         });
-        if (v.i != null) s += `<rect x="${x0 + v.i * cw + 1}" y="45" width="${Q * cw - 2}" height="22" rx="3" fill="${COL.hl}" fill-opacity="0.6" stroke="${COL.kap}" stroke-width="2.2"/>`;
-        if (v.i != null) [...T.substr(v.i, Q)].forEach((c, k) => s += t(x0 + (v.i + k) * cw + cw / 2, 61, c, {size: 15, fill: COL.kap, bold: true}));
+        if (v.i != null) s += `<rect x="${x0 + v.i * cw + 1}" y="45" width="${Q * cw - 2}" height="22" rx="3" fill="var(--hl)" fill-opacity="0.6" stroke="var(--kap)" stroke-width="2.2"/>`;
+        if (v.i != null) [...T.substr(v.i, Q)].forEach((c, k) => s += t(x0 + (v.i + k) * cw + cw / 2, 61, c, {size: 15, fill: 'var(--kap)', bold: true}));
         for (let k = 0; k < v.codes; k++) {
             const x = x0 + k * cw, cur = k === v.i;
-            s += t(x + cw / 2, 84, CODES[k], {size: 12, fill: cur ? COL.kap : COL.sec, bold: cur});
+            s += t(x + cw / 2, 84, CODES[k], {size: 12, fill: cur ? 'var(--kap)' : 'var(--sec)', bold: cur});
         }
         return {s, h: 96, w: x0 + T.length * cw};
     }
 
     function firstPanel(v, W) {
         const cw = 44, per = Math.max(4, Math.min(16, Math.floor((W - 30) / cw))), rowH = 64;
-        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="${COL.kap}">first  (|Σ|^q + 1 = ${NCODE + 1} Einträge)</text>`;
+        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="var(--kap)">first  (|Σ|^q + 1 = ${NCODE + 1} Einträge)</text>`;
         if (!v.first) {
-            s += t(0, 42, 'wird in Phase 2 angelegt', {size: 11, fill: COL.kmt, anchor: 'start', mono: false});
+            s += t(0, 42, 'wird in Phase 2 angelegt', {size: 11, fill: 'var(--kmt)', anchor: 'start', mono: false});
             return {s, h: 56};
         }
         const rows = Math.ceil((NCODE + 1) / per);
@@ -164,20 +167,20 @@
             const x = (r % per) * cw, y = 28 + Math.floor(r / per) * rowH;
             const cur = r === v.curFirst, done = v.cumUpTo != null && r <= v.cumUpTo;
             const cnt = v.first[r];
-            s += t(x + cw / 2, y + 10, r, {size: 10, fill: COL.kmt});
-            s += t(x + cw / 2, y + 22, r === NCODE ? '(Ende)' : gramOf(r), {size: 10, fill: r === NCODE ? COL.kmt : COL.sec, mono: r !== NCODE});
-            const fill = cur ? COL.hl : (v.ph === 'Zählen' && cnt > 0 ? COL.ring : (done ? '#F7F1F4' : '#fff'));
-            s += `<rect x="${x}" y="${y + 27}" width="${cw}" height="24" fill="${fill}" stroke="${cur ? COL.kap : COL.bd}" stroke-width="${cur ? 2 : 0.7}"/>`;
-            s += t(x + cw / 2, y + 44, cnt, {size: 13, fill: cnt ? COL.kom : COL.kmt, bold: cur});
+            s += t(x + cw / 2, y + 10, r, {size: 10, fill: 'var(--kmt)'});
+            s += t(x + cw / 2, y + 22, r === NCODE ? '(Ende)' : gramOf(r), {size: 10, fill: r === NCODE ? 'var(--kmt)' : 'var(--sec)', mono: r !== NCODE});
+            const fill = cur ? 'var(--hl)' : (v.ph === 'Zählen' && cnt > 0 ? 'var(--ring)' : (done ? 'var(--done-bg)' : 'white'));
+            s += `<rect x="${x}" y="${y + 27}" width="${cw}" height="24" fill="${fill}" stroke="${cur ? 'var(--kap)' : 'var(--bd)'}" stroke-width="${cur ? 2 : 0.7}"/>`;
+            s += t(x + cw / 2, y + 44, cnt, {size: 13, fill: cnt ? 'var(--kom)' : 'var(--kmt)', bold: cur});
         }
         return {s, h: 28 + rows * rowH};
     }
 
     function posPanel(v) {
         const cw = 36;
-        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="${COL.kap}">pos  (n − q + 1 = ${NQ} Einträge)</text>`;
+        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="var(--kap)">pos  (n − q + 1 = ${NQ} Einträge)</text>`;
         if (!v.pos) {
-            s += t(0, 42, 'wird in Phase 4 angelegt', {size: 11, fill: COL.kmt, anchor: 'start', mono: false});
+            s += t(0, 42, 'wird in Phase 4 angelegt', {size: 11, fill: 'var(--kmt)', anchor: 'start', mono: false});
             return {s, h: 56};
         }
         // Bereiche (Buckets) aus dem fertigen first-Array: erst sichtbar, wenn gefüllt
@@ -188,34 +191,34 @@
             if (b <= a) continue;
             const filled = v.pos.slice(a, b).some(x => x != null);
             if (filled) {
-                s += `<rect x="${a * cw}" y="58" width="${(b - a) * cw}" height="18" fill="${BAND[band % 2]}" stroke="${COL.bd}" stroke-width="0.6"/>`;
-                s += t((a + b) / 2 * cw, 71, gramOf(r), {size: 11, fill: COL.sec, bold: true});
+                s += `<rect x="${a * cw}" y="58" width="${(b - a) * cw}" height="18" fill="${BAND[band % 2]}" stroke="var(--bd)" stroke-width="0.6"/>`;
+                s += t((a + b) / 2 * cw, 71, gramOf(r), {size: 11, fill: 'var(--sec)', bold: true});
             }
             band++;
         }
         for (let k = 0; k < NQ; k++) {
             const x = k * cw, cur = k === v.curPos, val = v.pos[k];
-            s += t(x + cw / 2, 30, k, {size: 10, fill: COL.kmt});
-            s += `<rect x="${x}" y="34" width="${cw}" height="24" fill="${cur ? COL.hl : '#fff'}" stroke="${cur ? COL.kap : COL.bd}" stroke-width="${cur ? 2 : 0.7}"/>`;
-            if (val != null) s += t(x + cw / 2, 51, val, {size: 13, bold: cur, fill: cur ? COL.kap : COL.kom});
+            s += t(x + cw / 2, 30, k, {size: 10, fill: 'var(--kmt)'});
+            s += `<rect x="${x}" y="34" width="${cw}" height="24" fill="${cur ? 'var(--hl)' : 'white'}" stroke="${cur ? 'var(--kap)' : 'var(--bd)'}" stroke-width="${cur ? 2 : 0.7}"/>`;
+            if (val != null) s += t(x + cw / 2, 51, val, {size: 13, bold: cur, fill: cur ? 'var(--kap)' : 'var(--kom)'});
         }
         return {s, h: 84, w: NQ * cw};
     }
 
     function resultPanel(v) {
         if (!v.result) return {s: '', h: 0};
-        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="${COL.kap}">Index als Tabelle (nur vorkommende q-Gramme)</text>`;
+        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="var(--kap)">Index als Tabelle (nur vorkommende q-Gramme)</text>`;
         const cols = [['q-Gramm', 70], ['Code', 50], ['Bereich in pos', 120], ['Positionen', 180], ['Anzahl', 60]];
         let x = 0, y = 38;
-        cols.forEach(([h, w]) => { s += t(x + 4, y, h, {size: 11, fill: COL.kmt, anchor: 'start', mono: false}); x += w; });
+        cols.forEach(([h, w]) => { s += t(x + 4, y, h, {size: 11, fill: 'var(--kmt)', anchor: 'start', mono: false}); x += w; });
         y += 6;
         for (let r = 0; r < NCODE; r++) {
             const a = v.first[r], b = v.first[r + 1];
             if (b <= a) continue;
             const cells = [gramOf(r), r, `[${a}..${b - 1}]`, v.pos.slice(a, b).join(', '), b - a];
-            s += `<rect x="0" y="${y}" width="480" height="20" fill="#fff" stroke="${COL.bd}" stroke-width="0.6"/>`;
+            s += `<rect x="0" y="${y}" width="480" height="20" fill="white" stroke="var(--bd)" stroke-width="0.6"/>`;
             x = 0;
-            cells.forEach((c, q) => { s += t(x + 4, y + 14, c, {size: 12, anchor: 'start', bold: q === 0, fill: q === 0 ? COL.kap : COL.kom}); x += cols[q][1]; });
+            cells.forEach((c, q) => { s += t(x + 4, y + 14, c, {size: 12, anchor: 'start', bold: q === 0, fill: q === 0 ? 'var(--kap)' : 'var(--kom)'}); x += cols[q][1]; });
             y += 20;
         }
         return {s, h: y + 8};
@@ -243,9 +246,9 @@
         if (Re.h) { inner += `<g transform="translate(14,${y})">${Re.s}</g>`; y += Re.h + 10; }
         y += 8;
         wrap(sts, Math.floor((W - 30) / 6.8)).forEach(l => { inner += t(14, y, l, {size: 13, fill: 'black', anchor: 'start', mono: false}); y += 18; });
-        wrap(dfs, Math.floor((W - 30) / 7.4)).forEach(l => { inner += t(14, y, l, {size: 12, fill: COL.defi, anchor: 'start', bold: true}); y += 17; });
+        wrap(dfs, Math.floor((W - 30) / 7.4)).forEach(l => { inner += t(14, y, l, {size: 12, fill: 'var(--defi)', anchor: 'start', bold: true}); y += 17; });
         const H = y + 6;
-        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>${inner}</svg>`;
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W}" height="${H}" fill="white"/>${inner}</svg>`;
     }
 
     /* ---------- Steuerung ---------- */
@@ -294,8 +297,14 @@
         timer = setInterval(() => { if (reveal >= total) stop(); else stepOnce(); }, 700);
     }
 
+    // Exportierte Dateien kennen das Stylesheet nicht: var(--x) durch den aktuellen Farbwert ersetzen
+    function resolveVars(svg) {
+        const cs = getComputedStyle(document.documentElement);
+        return svg.replace(/var\((--[\w-]+)\)/g, (m, name) => cs.getPropertyValue(name).trim() || m);
+    }
+
     function download(name, svg) {
-        const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + svg], {type: 'image/svg+xml;charset=utf-8'});
+        const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + resolveVars(svg)], {type: 'image/svg+xml;charset=utf-8'});
         const u = URL.createObjectURL(blob), a = document.createElement('a');
         a.href = u; a.download = name;
         document.body.appendChild(a); a.click(); a.remove();
@@ -303,7 +312,7 @@
     }
 
     function downloadPng(filename, svgString, scale = 2) {
-        const doc = new DOMParser().parseFromString(svgString, 'image/svg+xml');
+        const doc = new DOMParser().parseFromString(resolveVars(svgString), 'image/svg+xml');
         if (doc.querySelector('parsererror')) { console.error('SVG ist ungültig.'); return; }
         const svg = doc.documentElement;
         const vb = (svg.getAttribute('viewBox') || '').trim().split(/\s+/).map(Number);

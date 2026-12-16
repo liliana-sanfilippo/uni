@@ -75,6 +75,9 @@
     --removed-line: #B9AAB2;  /* Verbindungslinie des LCB, der entfernt wird */
     --removed-bg: #EDE6E9;    /* Fläche des LCB, der entfernt wird */
     --removed-row: #FBD9EA;   /* Tabellenzeile des LCB, der entfernt wird */
+
+    /* sankoff */
+    --cost-pos: #FBD9EA;  /* Spalten mit Kosten > 0 */
 }
 
 * {

@@ -53,10 +53,6 @@ F TCCGAT</textarea>
 </div>
 
 <script>
-    const COL = {
-        kap: '#950E4F', kom: '#14060D', sec: '#BF1266', defi: '#EF58A0', bsp: '#F49EC4',
-        kmt: '#8A7B84', bd: '#E3CBD6', hl: '#F8CFE1', ring: '#FCE1EE', grn: '#1E9E6A'
-    };
     const INF = Infinity;
     const PRESETS = {
         tt: '  A C G T\nA 0 2 1 2\nC 2 0 2 1\nG 1 2 0 2\nT 2 1 2 0',
@@ -271,18 +267,18 @@ F TCCGAT</textarea>
         LEAVES.forEach((n, k) => { n.x = 40 + BW / 2 + k * LS; });
         POST.forEach(n => { if (!n.leaf) n.x = (n.children[0].x + n.children[1].x) / 2; n.y = y0 + (n.leaf ? maxD : n.depth) * DY; });
         const w = 40 + BW + (LEAVES.length - 1) * LS + 40;
-        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="${COL.kap}">Baum · Spalte ${v.s + 1}</text>`;
+        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="var(--kap)">Baum · Spalte ${v.s + 1}</text>`;
 
         // Kanten
         NODES.filter(n => n.parent).forEach(n => {
             const p = n.parent, x1 = p.x, y1 = p.y + BH + 19, x2 = n.x, y2 = n.y;
             const a = stateAt(v, n, v.s), b = stateAt(v, p, v.s), ch = v.active && a != null && b != null && a !== b;
             const cur = ev && ev.node === n.id && ev.type === 'down';
-            s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${ch ? COL.defi : (cur ? COL.grn : COL.kmt)}" stroke-width="${ch ? 3 : (cur ? 2.2 : 1.3)}"/>`;
+            s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${ch ? 'var(--defi)' : (cur ? 'var(--grn)' : 'var(--kmt)')}" stroke-width="${ch ? 3 : (cur ? 2.2 : 1.3)}"/>`;
             const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, right = x2 > x1;
-            if (ch) s += `<text x="${mx + (right ? 8 : -8)}" y="${my}" text-anchor="${right ? 'start' : 'end'}" font-size="12" font-weight="700" fill="${COL.defi}" font-family="monospace">${b}→${a} (+${CM[b][a]})</text>`;
+            if (ch) s += `<text x="${mx + (right ? 8 : -8)}" y="${my}" text-anchor="${right ? 'start' : 'end'}" font-size="12" font-weight="700" fill="var(--defi)" font-family="monospace">${b}→${a} (+${CM[b][a]})</text>`;
             const k = v.active ? edgeCostSum(v, n) : 0;
-            if (k > 0) s += `<text x="${mx + (right ? -6 : 6)}" y="${my + 4}" text-anchor="${right ? 'end' : 'start'}" font-size="10" fill="${COL.kmt}">Σ${k}</text>`;
+            if (k > 0) s += `<text x="${mx + (right ? -6 : 6)}" y="${my + 4}" text-anchor="${right ? 'end' : 'start'}" font-size="10" fill="var(--kmt)">Σ${k}</text>`;
         });
 
         // Knoten mit Kostenvektor
@@ -296,25 +292,25 @@ F TCCGAT</textarea>
             if (ev && ev.type === 'down' && ev.node === n.id) argSet = ev.pick;
             SIGMA.forEach((a, k) => {
                 const cx = x + k * CWV;
-                s += `<text x="${cx + CWV / 2}" y="${y + 9}" text-anchor="middle" font-size="9" fill="${COL.kmt}" font-family="monospace">${a}</text>`;
+                s += `<text x="${cx + CWV / 2}" y="${y + 9}" text-anchor="middle" font-size="9" fill="var(--kmt)" font-family="monospace">${a}</text>`;
                 const shown = entryShown(v, n, a), val = shown ? VEC[v.s][n.id][a] : null;
                 const chosen = z === a && v.active;
-                let fill = '#fff';
-                if (chosen) fill = COL.kap;
-                else if (shown && val !== INF && !n.leaf) fill = COL.ring;
-                s += `<rect x="${cx}" y="${y + HDR}" width="${CWV}" height="${CELLH}" fill="${fill}" stroke="${COL.bd}" stroke-width="0.8"/>`;
-                if (shown) s += `<text x="${cx + CWV / 2}" y="${y + HDR + 15}" text-anchor="middle" font-size="12" font-family="monospace" fill="${chosen ? '#fff' : (val === INF ? COL.kmt : COL.kom)}"${chosen ? ' font-weight="700"' : ''}>${f(val)}</text>`;
+                let fill = 'white';
+                if (chosen) fill = 'var(--kap)';
+                else if (shown && val !== INF && !n.leaf) fill = 'var(--ring)';
+                s += `<rect x="${cx}" y="${y + HDR}" width="${CWV}" height="${CELLH}" fill="${fill}" stroke="var(--bd)" stroke-width="0.8"/>`;
+                if (shown) s += `<text x="${cx + CWV / 2}" y="${y + HDR + 15}" text-anchor="middle" font-size="12" font-family="monospace" fill="${chosen ? 'white' : (val === INF ? 'var(--kmt)' : 'var(--kom)')}"${chosen ? ' font-weight="700"' : ''}>${f(val)}</text>`;
                 if (argSet && argSet.includes(a))
-                    s += `<rect x="${cx + 1.5}" y="${y + HDR + 1.5}" width="${CWV - 3}" height="${CELLH - 3}" fill="none" stroke="${ev.type === 'down' ? COL.grn : COL.defi}" stroke-width="2"/>`;
+                    s += `<rect x="${cx + 1.5}" y="${y + HDR + 1.5}" width="${CWV - 3}" height="${CELLH - 3}" fill="none" stroke="${ev.type === 'down' ? 'var(--grn)' : 'var(--defi)'}" stroke-width="2"/>`;
                 if (isCur && ev.type === 'up' && ev.ch === a)
-                    s += `<rect x="${cx + 1}" y="${y + HDR + 1}" width="${CWV - 2}" height="${CELLH - 2}" fill="none" stroke="${COL.kap}" stroke-width="2.4"/>`;
+                    s += `<rect x="${cx + 1}" y="${y + HDR + 1}" width="${CWV - 2}" height="${CELLH - 2}" fill="none" stroke="var(--kap)" stroke-width="2.4"/>`;
             });
-            s += `<rect x="${x}" y="${y + HDR}" width="${BW}" height="${CELLH}" fill="none" stroke="${isCur ? (ev.type === 'down' ? COL.grn : COL.kap) : COL.bsp}" stroke-width="${isCur ? 1.8 : 1}" rx="2"/>`;
+            s += `<rect x="${x}" y="${y + HDR}" width="${BW}" height="${CELLH}" fill="none" stroke="${isCur ? (ev.type === 'down' ? 'var(--grn)' : 'var(--kap)') : 'var(--bsp)'}" stroke-width="${isCur ? 1.8 : 1}" rx="2"/>`;
             if (n.leaf) {
-                s += `<text x="${n.x}" y="${y + BH + 15}" text-anchor="middle" font-size="12" font-weight="700" fill="${COL.sec}">${n.name}</text>`;
+                s += `<text x="${n.x}" y="${y + BH + 15}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--sec)">${n.name}</text>`;
                 s += seqG(n.x, y + BH + 32, [...SEQ[n.name]], v.active ? v.s : -1);
             } else {
-                s += `<text x="${x - 5}" y="${y + HDR + 15}" text-anchor="end" font-size="11" fill="${COL.kmt}">${n.name}</text>`;
+                s += `<text x="${x - 5}" y="${y + HDR + 15}" text-anchor="end" font-size="11" fill="var(--kmt)">${n.name}</text>`;
                 const chars = [];
                 for (let t = 0; t < M; t++) chars.push(stateAt(v, n, t) || '·');
                 s += seqG(n.x, y + BH + 14, chars, v.active ? v.s : -1, true);
@@ -328,28 +324,28 @@ F TCCGAT</textarea>
         let s = '';
         chars.forEach((c, k) => {
             const x = x0 + k * step;
-            if (k === cur) s += `<rect x="${x - step / 2}" y="${y - fs + 1}" width="${step}" height="${fs + 3}" fill="${COL.hl}"/>`;
-            s += `<text x="${x}" y="${y}" text-anchor="middle" font-size="${fs}" font-family="monospace" fill="${c === '·' ? '#CDB9C3' : (k === cur ? COL.kap : COL.kom)}"${k === cur ? ' font-weight="700"' : ''}>${c}</text>`;
+            if (k === cur) s += `<rect x="${x - step / 2}" y="${y - fs + 1}" width="${step}" height="${fs + 3}" fill="var(--hl)"/>`;
+            s += `<text x="${x}" y="${y}" text-anchor="middle" font-size="${fs}" font-family="monospace" fill="${c === '·' ? 'var(--empty)' : (k === cur ? 'var(--kap)' : 'var(--kom)')}"${k === cur ? ' font-weight="700"' : ''}>${c}</text>`;
         });
         return s;
     }
 
     function sideG(v) {
         const ev = v.ev, cw = 22, rh = 20;
-        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="${COL.kap}">Kostenmatrix c(a,b)</text>`;
+        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="var(--kap)">Kostenmatrix c(a,b)</text>`;
         let y = 28;
         // aktive Zeile: Zeichen a (bottom-up) bzw. z(Elternknoten) (top-down)
         let rowA = null;
         if (ev && ev.type === 'up') rowA = ev.ch;
         if (ev && ev.type === 'down' && NODES[ev.node].parent) rowA = STATE[ev.s][NODES[ev.node].parent.id];
         const x0 = 22;
-        SIGMA.forEach((b, k) => s += `<text x="${x0 + k * cw + cw / 2}" y="${y + 12}" text-anchor="middle" font-size="11" fill="${COL.kmt}" font-family="monospace">${b}</text>`);
+        SIGMA.forEach((b, k) => s += `<text x="${x0 + k * cw + cw / 2}" y="${y + 12}" text-anchor="middle" font-size="11" fill="var(--kmt)" font-family="monospace">${b}</text>`);
         y += 16;
         SIGMA.forEach(a => {
-            s += `<text x="8" y="${y + 14}" text-anchor="middle" font-size="11" fill="${a === rowA ? COL.kap : COL.kmt}" font-family="monospace" font-weight="${a === rowA ? 700 : 400}">${a}</text>`;
+            s += `<text x="8" y="${y + 14}" text-anchor="middle" font-size="11" fill="${a === rowA ? 'var(--kap)' : 'var(--kmt)'}" font-family="monospace" font-weight="${a === rowA ? 700 : 400}">${a}</text>`;
             SIGMA.forEach((b, k) => {
-                s += `<rect x="${x0 + k * cw}" y="${y}" width="${cw}" height="${rh}" fill="${a === rowA ? COL.hl : '#fff'}" stroke="${COL.bd}" stroke-width="0.7"/>`;
-                s += `<text x="${x0 + k * cw + cw / 2}" y="${y + 14}" text-anchor="middle" font-size="12" font-family="monospace" fill="${CM[a][b] ? COL.kom : COL.kmt}">${CM[a][b]}</text>`;
+                s += `<rect x="${x0 + k * cw}" y="${y}" width="${cw}" height="${rh}" fill="${a === rowA ? 'var(--hl)' : 'white'}" stroke="var(--bd)" stroke-width="0.7"/>`;
+                s += `<text x="${x0 + k * cw + cw / 2}" y="${y + 14}" text-anchor="middle" font-size="12" font-family="monospace" fill="${CM[a][b] ? 'var(--kom)' : 'var(--kmt)'}">${CM[a][b]}</text>`;
             });
             y += rh;
         });
@@ -357,34 +353,34 @@ F TCCGAT</textarea>
 
         // Alignment & Kosten
         const nameW = 50, ac = 20;
-        s += `<text x="0" y="${y}" font-size="14" font-weight="700" fill="${COL.kap}">Alignment & Kosten</text>`;
+        s += `<text x="0" y="${y}" font-size="14" font-weight="700" fill="var(--kap)">Alignment &amp; Kosten</text>`;
         y += 10;
-        for (let t = 0; t < M; t++) s += `<text x="${nameW + t * ac + ac / 2}" y="${y + 12}" text-anchor="middle" font-size="10" fill="${COL.kmt}">${t + 1}</text>`;
+        for (let t = 0; t < M; t++) s += `<text x="${nameW + t * ac + ac / 2}" y="${y + 12}" text-anchor="middle" font-size="10" fill="var(--kmt)">${t + 1}</text>`;
         y += 18;
         [...LEAVES, null, ...INNER].forEach(n => {
             if (n === null) { y += 8; return; }
-            s += `<text x="0" y="${y + 14}" font-size="12" font-weight="${n.leaf ? 700 : 400}" fill="${n.leaf ? COL.sec : COL.kmt}">${n.name}</text>`;
+            s += `<text x="0" y="${y + 14}" font-size="12" font-weight="${n.leaf ? 700 : 400}" fill="${n.leaf ? 'var(--sec)' : 'var(--kmt)'}">${n.name}</text>`;
             for (let t = 0; t < M; t++) {
                 const c = n.leaf ? SEQ[n.name][t] : (v.active ? stateAt(v, n, t) : null);
                 const cur = v.active && t === v.s;
-                s += `<rect x="${nameW + t * ac}" y="${y}" width="${ac}" height="${rh}" fill="${cur ? COL.hl : '#fff'}" stroke="${COL.bd}" stroke-width="0.7"/>`;
-                s += `<text x="${nameW + t * ac + ac / 2}" y="${y + 14}" text-anchor="middle" font-size="12" font-family="monospace" fill="${c ? COL.kom : '#CDB9C3'}">${c || '·'}</text>`;
+                s += `<rect x="${nameW + t * ac}" y="${y}" width="${ac}" height="${rh}" fill="${cur ? 'var(--hl)' : 'white'}" stroke="var(--bd)" stroke-width="0.7"/>`;
+                s += `<text x="${nameW + t * ac + ac / 2}" y="${y + 14}" text-anchor="middle" font-size="12" font-family="monospace" fill="${c ? 'var(--kom)' : 'var(--empty)'}">${c || '·'}</text>`;
             }
             y += rh;
         });
         y += 8;
-        s += `<text x="0" y="${y + 14}" font-size="12" font-weight="700" fill="${COL.kap}">Kosten</text>`;
+        s += `<text x="0" y="${y + 14}" font-size="12" font-weight="700" fill="var(--kap)">Kosten</text>`;
         let tot = 0;
         for (let t = 0; t < M; t++) {
             let c = null;
             if (v.active && t < v.doneSites) c = SCOST[t];
             else if (v.active && t === v.s && ev.cost != null) c = ev.cost;
             if (c != null) tot += c;
-            s += `<rect x="${nameW + t * ac}" y="${y}" width="${ac}" height="${rh}" fill="${c ? '#FBD9EA' : '#fff'}" stroke="${COL.bd}" stroke-width="0.7"/>`;
-            s += `<text x="${nameW + t * ac + ac / 2}" y="${y + 14}" text-anchor="middle" font-size="12" font-family="monospace" fill="${c == null ? '#CDB9C3' : COL.kap}">${c == null ? '·' : c}</text>`;
+            s += `<rect x="${nameW + t * ac}" y="${y}" width="${ac}" height="${rh}" fill="${c ? 'var(--cost-pos)' : 'white'}" stroke="var(--bd)" stroke-width="0.7"/>`;
+            s += `<text x="${nameW + t * ac + ac / 2}" y="${y + 14}" text-anchor="middle" font-size="12" font-family="monospace" fill="${c == null ? 'var(--empty)' : 'var(--kap)'}">${c == null ? '·' : c}</text>`;
         }
         y += rh + 22;
-        s += `<text x="0" y="${y}" font-size="13" font-weight="700" fill="${COL.kap}">Σ Parsimony-Score = ${v.active ? tot : 0}</text>`;
+        s += `<text x="0" y="${y}" font-size="13" font-weight="700" fill="var(--kap)">Σ Parsimony-Score = ${v.active ? tot : 0}</text>`;
         return {s, w: Math.max(nameW + M * ac + 10, x0 + SIGMA.length * cw + 10, 190), h: y + 6};
     }
 
@@ -404,9 +400,9 @@ F TCCGAT</textarea>
         const W = Math.max(Tg.w + 40 + Sg.w + 20, 760);
         let inner = `<g transform="translate(10,8)">${Tg.s}</g><g transform="translate(${10 + Tg.w + 40},8)">${Sg.s}</g>`;
         let ly = 8 + Math.max(Tg.h, Sg.h) + 20, lx = 12, cx = lx;
-        const items = [['aktueller Eintrag', 'cur', COL.kap], ['Minimum im Kind (bottom-up)', 'arg', COL.defi],
-            ['Argmin (top-down)', 'arg', COL.grn], ['zugewiesenes Zeichen', 'box', COL.kap],
-            ['Mutation (+Kosten)', 'line', COL.defi], ['Σk = Kantenkosten bisher', 'txt', COL.kmt]];
+        const items = [['aktueller Eintrag', 'cur', 'var(--kap)'], ['Minimum im Kind (bottom-up)', 'arg', 'var(--defi)'],
+            ['Argmin (top-down)', 'arg', 'var(--grn)'], ['zugewiesenes Zeichen', 'box', 'var(--kap)'],
+            ['Mutation (+Kosten)', 'line', 'var(--defi)'], ['Σk = Kantenkosten bisher', 'txt', 'var(--kmt)']];
         items.forEach(it => {
             const w = it[0].length * 6.2 + 40;
             if (cx + w > W - 10) { cx = lx; ly += 22; }
@@ -414,14 +410,14 @@ F TCCGAT</textarea>
             else if (it[1] === 'arg') inner += `<rect x="${cx}" y="${ly - 9}" width="14" height="14" fill="none" stroke="${it[2]}" stroke-width="2"/>`;
             else if (it[1] === 'box') inner += `<rect x="${cx}" y="${ly - 9}" width="14" height="14" fill="${it[2]}"/>`;
             else if (it[1] === 'line') inner += `<line x1="${cx}" y1="${ly - 2}" x2="${cx + 14}" y2="${ly - 2}" stroke="${it[2]}" stroke-width="3"/>`;
-            inner += `<text x="${cx + (it[1] === 'txt' ? 0 : 19)}" y="${ly + 2}" font-size="11" fill="${COL.kmt}">${it[0]}</text>`;
+            inner += `<text x="${cx + (it[1] === 'txt' ? 0 : 19)}" y="${ly + 2}" font-size="11" fill="var(--kmt)">${it[0]}</text>`;
             cx += w;
         });
         ly += 28;
         wrap(sts, Math.floor((W - 30) / 6.8)).forEach(l => { inner += `<text x="${lx}" y="${ly}" font-size="13" fill="black">${l}</text>`; ly += 18; });
-        wrap(dfs, Math.floor((W - 30) / 7.4)).forEach(l => { inner += `<text x="${lx}" y="${ly}" font-size="12" font-family="monospace" font-weight="600" fill="${COL.defi}">${l}</text>`; ly += 17; });
+        wrap(dfs, Math.floor((W - 30) / 7.4)).forEach(l => { inner += `<text x="${lx}" y="${ly}" font-size="12" font-family="monospace" font-weight="600" fill="var(--defi)">${l}</text>`; ly += 17; });
         const H = ly + 6;
-        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>${inner}</svg>`;
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W}" height="${H}" fill="white"/>${inner}</svg>`;
     }
 
     /* ---------- Steuerung ---------- */
@@ -473,8 +469,14 @@ F TCCGAT</textarea>
         timer = setInterval(() => { if (reveal >= total) stop(); else stepOnce(); }, 450);
     }
 
+    // Exportierte Dateien kennen das Stylesheet nicht: var(--x) durch den aktuellen Farbwert ersetzen
+    function resolveVars(svg) {
+        const cs = getComputedStyle(document.documentElement);
+        return svg.replace(/var\((--[\w-]+)\)/g, (m, name) => cs.getPropertyValue(name).trim() || m);
+    }
+
     function download(name, svg) {
-        const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + svg], {type: 'image/svg+xml;charset=utf-8'});
+        const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + resolveVars(svg)], {type: 'image/svg+xml;charset=utf-8'});
         const u = URL.createObjectURL(blob), a = document.createElement('a');
         a.href = u; a.download = name;
         document.body.appendChild(a); a.click(); a.remove();
@@ -482,7 +484,7 @@ F TCCGAT</textarea>
     }
 
     function downloadPng(filename, svgString, scale = 2) {
-        const doc = new DOMParser().parseFromString(svgString, 'image/svg+xml');
+        const doc = new DOMParser().parseFromString(resolveVars(svgString), 'image/svg+xml');
         if (doc.querySelector('parsererror')) { console.error('SVG ist ungültig.'); return; }
         const svg = doc.documentElement;
         const vb = (svg.getAttribute('viewBox') || '').trim().split(/\s+/).map(Number);

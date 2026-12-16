@@ -5,6 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Binärsuche im Suffixarray</title>
     <link rel="stylesheet" href="https://liliana-sanfilippo.github.io/uni/demo_styles.css"/>
+    <style>
+        /* Ergänzung zu den Farben aus demo_styles.css */
+        :root {
+            --blue: #2F6FB0;         /* Zeiger L */
+            --blue-bg: #E6EEF8;      /* Zeile an L */
+            --cur-bg: #FDE7F1;       /* Zeile an R */
+            --range-bg: #FFF7FB;     /* Suchbereich zwischen L und R */
+            --out: #BBAEB5;          /* Schrift außerhalb des Suchbereichs */
+            --out-bg: #F3EFF1;       /* Zeilen außerhalb des Suchbereichs */
+            --border-bg: #FAF7F9;    /* gedachte Ränder −1 und n */
+            --match-bg: #DDF2E8;     /* übereinstimmende Zeichen, Treffer */
+            --mismatch-bg: #FBD9EA;  /* erster Unterschied */
+            --skip-bg: #EEE6EA;      /* übersprungen (min(l, r)) */
+        }
+    </style>
 </head>
 <body>
 <h1>Binärsuche im Suffixarray pos</h1>
@@ -32,11 +47,6 @@
 
 
 <script>
-    const COL = {
-        kap: '#950E4F', kom: '#14060D', sec: '#BF1266', defi: '#EF58A0', bsp: '#F49EC4',
-        kmt: '#8A7B84', bd: '#E3CBD6', hl: '#F8CFE1', ring: '#FCE1EE', grn: '#1E9E6A'
-    };
-    const K_BLU = '#2F6FB0';
 
     let S, P, T, N, M, POS, MLR, EV, LEFT, RIGHT, reveal, total, timer = null;
     let sts = '', dfs = '';
@@ -112,46 +122,46 @@
     const RH = 24, CW = 15;
 
     function t(x, y, s, o = {}) {
-        return `<text x="${x}" y="${y}" text-anchor="${o.anchor || 'middle'}" font-size="${o.size || 13}" fill="${o.fill || COL.kom}"` +
-            `${o.mono === false ? '' : ' font-family="monospace"'}${o.bold ? ' font-weight="700"' : ''}>${s}</text>`;
+        return `<text x="${x}" y="${y}" text-anchor="${o.anchor || 'middle'}" font-size="${o.size || 13}" fill="${o.fill || 'var(--kom)'}"` +
+            `${o.mono === false ? '' : ' font-family="monospace"'}${o.bold ? ' font-weight="700"' : ''}>${String(s).replace(/</g, '&lt;')}</text>`;
     }
 
     function tableG(v) {
         const xm = 26, xi = 64, xp = 100, xs = 136, gy = 82;
         const ry = i => gy + i * RH;
-        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="${COL.kap}">Suffixarray pos (Suffixe sortiert)</text>`;
-        s += t(xi, gy - RH - 6, 'i', {size: 11, fill: COL.kmt, mono: false});
-        s += t(xp, gy - RH - 6, 'pos[i]', {size: 11, fill: COL.sec, mono: false});
-        s += t(xs, gy - RH - 6, 'Suffix', {size: 11, fill: COL.kmt, mono: false, anchor: 'start'});
+        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="var(--kap)">Suffixarray pos (Suffixe sortiert)</text>`;
+        s += t(xi, gy - RH - 6, 'i', {size: 11, fill: 'var(--kmt)', mono: false});
+        s += t(xp, gy - RH - 6, 'pos[i]', {size: 11, fill: 'var(--sec)', mono: false});
+        s += t(xs, gy - RH - 6, 'Suffix', {size: 11, fill: 'var(--kmt)', mono: false, anchor: 'start'});
         const w = xs + N * CW + 10 - 44;
         // gedachte Ränder −1 und n
-        s += `<rect x="44" y="${ry(-1)}" width="${w}" height="${RH}" fill="${v && !v.result && v.L === -1 ? '#E6EEF8' : '#FAF7F9'}" stroke="${COL.bd}" stroke-dasharray="3,2"/>`;
-        s += t(xi, ry(-1) + 16, '−1', {size: 11, fill: COL.kmt});
-        s += `<rect x="44" y="${ry(N)}" width="${w}" height="${RH}" fill="${v && !v.result && v.R === N ? '#FDE7F1' : '#FAF7F9'}" stroke="${COL.bd}" stroke-dasharray="3,2"/>`;
-        s += t(xi, ry(N) + 16, N, {size: 11, fill: COL.kmt});
+        s += `<rect x="44" y="${ry(-1)}" width="${w}" height="${RH}" fill="${v && !v.result && v.L === -1 ? 'var(--blue-bg)' : 'var(--border-bg)'}" stroke="var(--bd)" stroke-dasharray="3,2"/>`;
+        s += t(xi, ry(-1) + 16, '−1', {size: 11, fill: 'var(--kmt)'});
+        s += `<rect x="44" y="${ry(N)}" width="${w}" height="${RH}" fill="${v && !v.result && v.R === N ? 'var(--cur-bg)' : 'var(--border-bg)'}" stroke="var(--bd)" stroke-dasharray="3,2"/>`;
+        s += t(xi, ry(N) + 16, N, {size: 11, fill: 'var(--kmt)'});
         for (let i = 0; i < N; i++) {
             const y = ry(i), x = POS[i];
             const inRange = v && !v.result && i > v.L && i < v.R;
             const found = v && v.result && i >= LEFT && i <= RIGHT;
             const isL = v && !v.result && i === v.L, isR = v && !v.result && i === v.R;
             const isRes = v && v.done && i === v.res;
-            const rowFill = found || isRes ? '#DDF2E8' : (isL ? '#E6EEF8' : (isR ? '#FDE7F1' : (inRange ? '#FFF7FB' : '#F3EFF1')));
-            s += `<rect x="44" y="${y}" width="${w}" height="${RH}" fill="${rowFill}" stroke="${COL.bd}" stroke-width="0.7"/>`;
-            s += t(xi, y + 16, i, {size: 11, fill: COL.kmt});
-            s += t(xp, y + 16, x, {size: 13, fill: COL.sec, bold: true});
+            const rowFill = found || isRes ? 'var(--match-bg)' : (isL ? 'var(--blue-bg)' : (isR ? 'var(--cur-bg)' : (inRange ? 'var(--range-bg)' : 'var(--out-bg)')));
+            s += `<rect x="44" y="${y}" width="${w}" height="${RH}" fill="${rowFill}" stroke="var(--bd)" stroke-width="0.7"/>`;
+            s += t(xi, y + 16, i, {size: 11, fill: 'var(--kmt)'});
+            s += t(xp, y + 16, x, {size: 13, fill: 'var(--sec)', bold: true});
             const suf = T.slice(x), isM = v && v.Mi === i;
             [...suf].forEach((c, q) => {
-                let fill = inRange || found || isL || isR || isRes ? COL.kom : '#BBAEB5', bold = false, bg = null;
-                if (found && q < M) { fill = COL.grn; bold = true; }
+                let fill = inRange || found || isL || isR || isRes ? 'var(--kom)' : 'var(--out)', bold = false, bg = null;
+                if (found && q < M) { fill = 'var(--grn)'; bold = true; }
                 if (isM && q < M + 1) {
-                    if (q < v.start) { bg = '#EEE6EA'; fill = COL.kmt; }
-                    else if (q < v.k) { bg = '#DDF2E8'; fill = COL.grn; bold = true; }
-                    else if (q === v.k && v.k < M) { bg = '#FBD9EA'; fill = COL.defi; bold = true; }
+                    if (q < v.start) { bg = 'var(--skip-bg)'; fill = 'var(--kmt)'; }
+                    else if (q < v.k) { bg = 'var(--match-bg)'; fill = 'var(--grn)'; bold = true; }
+                    else if (q === v.k && v.k < M) { bg = 'var(--mismatch-bg)'; fill = 'var(--defi)'; bold = true; }
                 }
                 if (bg) s += `<rect x="${xs + q * CW}" y="${y + 3}" width="${CW}" height="${RH - 6}" fill="${bg}"/>`;
                 s += t(xs + q * CW + CW / 2, y + 16, c, {size: 13, fill, bold});
             });
-            if (isM) s += `<rect x="45" y="${y + 1}" width="${w - 2}" height="${RH - 2}" fill="none" stroke="${COL.kap}" stroke-width="2"/>`;
+            if (isM) s += `<rect x="45" y="${y + 1}" width="${w - 2}" height="${RH - 2}" fill="none" stroke="var(--kap)" stroke-width="2"/>`;
         }
         // Zeiger
         if (v && !v.result) {
@@ -159,55 +169,55 @@
                 const y = ry(i) + RH / 2;
                 return `<path d="M ${xm - 14} ${y - 7 + dy} L ${xm + 6} ${y + dy} L ${xm - 14} ${y + 7 + dy} z" fill="${col}"/>` + t(xm - 18, y + 4 + dy, lab, {size: 12, fill: col, bold: true, anchor: 'end', mono: false});
             };
-            s += ptr(v.L, 'L', K_BLU, 0);
-            s += ptr(v.R, 'R', COL.sec, 0);
-            if (v.Mi != null) s += ptr(v.Mi, 'M', COL.kap, 0);
+            s += ptr(v.L, 'L', 'var(--blue)', 0);
+            s += ptr(v.R, 'R', 'var(--sec)', 0);
+            if (v.Mi != null) s += ptr(v.Mi, 'M', 'var(--kap)', 0);
             // Ergebnis-Markierung nach jeder Suche
             if (v.done) {
                 const y = ry(v.res) + RH / 2;
-                s += `<rect x="${xs + N * CW - 20}" y="${y - 9}" width="60" height="18" rx="4" fill="${COL.grn}"/>`;
-                s += t(xs + N * CW + 10, y + 4, v.side === 'left' ? 'links' : 'rechts', {size: 11, fill: '#fff', bold: true, mono: false});
+                s += `<rect x="${xs + N * CW - 20}" y="${y - 9}" width="60" height="18" rx="4" fill="var(--grn)"/>`;
+                s += t(xs + N * CW + 10, y + 4, v.side === 'left' ? 'links' : 'rechts', {size: 11, fill: 'white', bold: true, mono: false});
             }
         }
         if (v && v.result && LEFT <= RIGHT) {
             const y1 = ry(LEFT) + 2, y2 = ry(RIGHT + 1) - 2, bx = xs + N * CW + 4;
-            s += `<path d="M ${bx} ${y1} h 6 V ${y2} h -6" fill="none" stroke="${COL.grn}" stroke-width="2"/>`;
-            s += t(bx + 12, (y1 + y2) / 2 + 4, `${RIGHT - LEFT + 1}×`, {size: 13, fill: COL.grn, bold: true, anchor: 'start', mono: false});
+            s += `<path d="M ${bx} ${y1} h 6 V ${y2} h -6" fill="none" stroke="var(--grn)" stroke-width="2"/>`;
+            s += t(bx + 12, (y1 + y2) / 2 + 4, `${RIGHT - LEFT + 1}×`, {size: 13, fill: 'var(--grn)', bold: true, anchor: 'start', mono: false});
         }
         return {s, w: xs + N * CW + 70, h: ry(N) + RH + 6};
     }
 
     function sideG(v) {
-        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="${COL.kap}">Muster P</text>`;
+        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="var(--kap)">Muster P</text>`;
         [...P].forEach((c, k) => {
-            let bg = '#fff', fill = COL.kom;
+            let bg = 'white', fill = 'var(--kom)';
             if (v && v.Mi != null) {
-                if (k < v.start) { bg = '#EEE6EA'; fill = COL.kmt; }
-                else if (k < v.k) { bg = '#DDF2E8'; fill = COL.grn; }
-                else if (k === v.k) { bg = '#FBD9EA'; fill = COL.defi; }
+                if (k < v.start) { bg = 'var(--skip-bg)'; fill = 'var(--kmt)'; }
+                else if (k < v.k) { bg = 'var(--match-bg)'; fill = 'var(--grn)'; }
+                else if (k === v.k) { bg = 'var(--mismatch-bg)'; fill = 'var(--defi)'; }
             }
-            s += t(k * 28 + 13, 34, k, {size: 9, fill: COL.kmt});
-            s += `<rect x="${k * 28}" y="40" width="26" height="28" rx="4" fill="${bg}" stroke="${COL.bd}"/>`;
+            s += t(k * 28 + 13, 34, k, {size: 9, fill: 'var(--kmt)'});
+            s += `<rect x="${k * 28}" y="40" width="26" height="28" rx="4" fill="${bg}" stroke="var(--bd)"/>`;
             s += t(k * 28 + 13, 59, c, {size: 16, fill, bold: true});
         });
         let y = 100;
         if (v && !v.result) {
-            const rows = [['L', v.L, K_BLU], ['R', v.R, COL.sec], ['M', v.Mi == null ? '–' : v.Mi, COL.kap]];
+            const rows = [['L', v.L, 'var(--blue)'], ['R', v.R, 'var(--sec)'], ['M', v.Mi == null ? '–' : v.Mi, 'var(--kap)']];
             rows.forEach(([lab, val, col], k) => {
                 s += t(0, y + k * 22, `${lab} = ${val}`, {size: 13, fill: col, bold: true, anchor: 'start', mono: false});
             });
-            s += t(90, y, `l = ${v.l}`, {size: 13, fill: K_BLU, anchor: 'start', mono: false});
-            s += t(90, y + 22, `r = ${v.r}`, {size: 13, fill: COL.sec, anchor: 'start', mono: false});
-            if (MLR) s += t(90, y + 44, `min(l, r) = ${Math.min(v.l, v.r)}`, {size: 13, fill: COL.kmt, anchor: 'start', mono: false});
+            s += t(90, y, `l = ${v.l}`, {size: 13, fill: 'var(--blue)', anchor: 'start', mono: false});
+            s += t(90, y + 22, `r = ${v.r}`, {size: 13, fill: 'var(--sec)', anchor: 'start', mono: false});
+            if (MLR) s += t(90, y + 44, `min(l, r) = ${Math.min(v.l, v.r)}`, {size: 13, fill: 'var(--kmt)', anchor: 'start', mono: false});
             y += 76;
         }
-        s += t(0, y, `Zeichenvergleiche: ${v ? v.comps : 0}`, {size: 13, fill: COL.kap, bold: true, anchor: 'start', mono: false});
+        s += t(0, y, `Zeichenvergleiche: ${v ? v.comps : 0}`, {size: 13, fill: 'var(--kap)', bold: true, anchor: 'start', mono: false});
         y += 26;
         // Verlauf
         if (v) {
             const hist = EV.slice(0, reveal).filter(e => e.Mi != null && e.ph === v.ph);
             if (hist.length) {
-                s += t(0, y, 'Verlauf', {size: 12, fill: COL.kmt, anchor: 'start', mono: false, bold: true});
+                s += t(0, y, 'Verlauf', {size: 12, fill: 'var(--kmt)', anchor: 'start', mono: false, bold: true});
                 y += 18;
                 hist.forEach(e => {
                     s += t(0, y, `M = ${e.Mi}: ${e.k === M ? 'beginnt mit P' : (P[e.k] < T[e.x + e.k] ? 'P kleiner' : 'P größer')} → ${e.dir} ← ${e.Mi}`, {size: 12, anchor: 'start', mono: false});
@@ -223,12 +233,12 @@
         const inOcc = new Set();
         occ.forEach(p => { for (let d = 0; d < M; d++) inOcc.add(p + d); });
         const xS = v && v.x != null ? v.x : null;
-        let s = t(0, 30, 't', {size: 12, fill: COL.kmt, anchor: 'start', mono: false});
+        let s = t(0, 30, 't', {size: 12, fill: 'var(--kmt)', anchor: 'start', mono: false});
         [...T].forEach((c, k) => {
             const x = 30 + k * 20, on = inOcc.has(k), m = xS != null && k >= xS && k < xS + M;
-            s += t(x, 12, k, {size: 9, fill: COL.kmt});
-            if (m) s += `<rect x="${x - 10}" y="16" width="20" height="20" fill="${COL.hl}"/>`;
-            s += t(x, 31, c, {size: 15, fill: on ? COL.grn : (m ? COL.kap : COL.kom), bold: on || m});
+            s += t(x, 12, k, {size: 9, fill: 'var(--kmt)'});
+            if (m) s += `<rect x="${x - 10}" y="16" width="20" height="20" fill="var(--hl)"/>`;
+            s += t(x, 31, c, {size: 15, fill: on ? 'var(--grn)' : (m ? 'var(--kap)' : 'var(--kom)'), bold: on || m});
         });
         // Klammern unter jedem Vorkommen; überlappende/angrenzende Vorkommen in eigene Ebene
         const lvlEnd = [];
@@ -239,8 +249,8 @@
             lvlEnd[lv] = p + M;
             maxLvl = Math.max(maxLvl, lv);
             const x1 = 30 + p * 20 - 8, x2 = 30 + (p + M - 1) * 20 + 8, y = 40 + lv * 16;
-            s += `<path d="M ${x1} ${y} v 5 H ${x2} v -5" fill="none" stroke="${COL.grn}" stroke-width="2"/>`;
-            s += t((x1 + x2) / 2, y + 15, `ab ${p}`, {size: 10, fill: COL.grn, bold: true, mono: false});
+            s += `<path d="M ${x1} ${y} v 5 H ${x2} v -5" fill="none" stroke="var(--grn)" stroke-width="2"/>`;
+            s += t((x1 + x2) / 2, y + 15, `ab ${p}`, {size: 10, fill: 'var(--grn)', bold: true, mono: false});
         });
         return {s, h: 44 + (maxLvl + 1) * 16 + (maxLvl >= 0 ? 8 : 0)};
     }
@@ -265,19 +275,19 @@
         y += Tx.h + 8;
         inner += `<g transform="translate(30,${y})">${Tb.s}</g><g transform="translate(${30 + Tb.w + 40},${y})">${Sd.s}</g>`;
         y += Math.max(Tb.h, Sd.h) + 12;
-        const items = [['übereinstimmend', '#DDF2E8', COL.grn], ['erster Unterschied', '#FBD9EA', COL.defi], ['übersprungen (min(l, r))', '#EEE6EA', COL.kmt], ['Suchbereich zwischen L und R', '#FFF7FB', COL.bd], ['Zeile an L', '#E6EEF8', K_BLU], ['Zeile an R', '#FDE7F1', COL.sec]];
+        const items = [['übereinstimmend', 'var(--match-bg)', 'var(--grn)'], ['erster Unterschied', 'var(--mismatch-bg)', 'var(--defi)'], ['übersprungen (min(l, r))', 'var(--skip-bg)', 'var(--kmt)'], ['Suchbereich zwischen L und R', 'var(--range-bg)', 'var(--bd)'], ['Zeile an L', 'var(--blue-bg)', 'var(--blue)'], ['Zeile an R', 'var(--cur-bg)', 'var(--sec)']];
         let cx = 14;
         items.forEach(it => {
             if (cx > 14 && cx + it[0].length * 6.2 + 44 > W - 10) { cx = 14; y += 22; }
             inner += `<rect x="${cx}" y="${y - 11}" width="14" height="14" fill="${it[1]}" stroke="${it[2]}"/>`;
-            inner += t(cx + 20, y, it[0], {size: 11, fill: COL.kmt, anchor: 'start', mono: false});
+            inner += t(cx + 20, y, it[0], {size: 11, fill: 'var(--kmt)', anchor: 'start', mono: false});
             cx += it[0].length * 6.2 + 44;
         });
         y += 26;
         wrap(sts, Math.floor((W - 30) / 6.8)).forEach(l => { inner += t(14, y, l, {size: 13, fill: 'black', anchor: 'start', mono: false}); y += 18; });
-        wrap(dfs, Math.floor((W - 30) / 7.4)).forEach(l => { inner += t(14, y, l, {size: 12, fill: COL.defi, anchor: 'start', bold: true}); y += 17; });
+        wrap(dfs, Math.floor((W - 30) / 7.4)).forEach(l => { inner += t(14, y, l, {size: 12, fill: 'var(--defi)', anchor: 'start', bold: true}); y += 17; });
         const H = y + 6;
-        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>${inner}</svg>`;
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W}" height="${H}" fill="white"/>${inner}</svg>`;
     }
 
     /* ---------- Steuerung ---------- */
@@ -324,8 +334,14 @@
         timer = setInterval(() => { if (reveal >= total) stop(); else stepOnce(); }, 1200);
     }
 
+    // Exportierte Dateien kennen das Stylesheet nicht: var(--x) durch den aktuellen Farbwert ersetzen
+    function resolveVars(svg) {
+        const cs = getComputedStyle(document.documentElement);
+        return svg.replace(/var\((--[\w-]+)\)/g, (m, name) => cs.getPropertyValue(name).trim() || m);
+    }
+
     function download(name, svg) {
-        const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + svg], {type: 'image/svg+xml;charset=utf-8'});
+        const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + resolveVars(svg)], {type: 'image/svg+xml;charset=utf-8'});
         const u = URL.createObjectURL(blob), a = document.createElement('a');
         a.href = u; a.download = name;
         document.body.appendChild(a); a.click(); a.remove();
@@ -333,7 +349,7 @@
     }
 
     function downloadPng(filename, svgString, scale = 2) {
-        const doc = new DOMParser().parseFromString(svgString, 'image/svg+xml');
+        const doc = new DOMParser().parseFromString(resolveVars(svgString), 'image/svg+xml');
         if (doc.querySelector('parsererror')) { console.error('SVG ist ungültig.'); return; }
         const svg = doc.documentElement;
         const vb = (svg.getAttribute('viewBox') || '').trim().split(/\s+/).map(Number);
