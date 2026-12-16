@@ -1,6 +1,35 @@
+\input{../preamble/general}
+\usepackage[ngerman]{babel}
+\input{../preamble/packages}
+\input{../preamble/colors}
+\input{../preamble/germanAddons}
+\input{../preamble/theorems}
+%\input{../preamble/glossarydefs}
 \input{preamble}
+\loadglsentries{glossary/definitionen}
+\input{../preamble/commands}
+
+\title{Genomforschung \\ \small{by Dr. Ell} \\ \textit{\footnotesize{Winter semester 2026/2027} } }
+
+\newcommand\reporttitle{Vorlesung Genomforschung}
+\newcommand\reportsubtitle{Winter semester 2023/2024 -- 2026/2027}
+\newcommand\profs{Vorlesung von Dr. Ell}
+\newcommand\reportsubsubtitle{Vorlesungsnotizen und Aufarbeitung}
+\newcommand\reportauthors{
+    \textbf{Liliana Sanfilippo}
+}
+
 \begin{document}
-\tableofcontents 
+    \frontmatter
+    \input{../preamble/frontpage}
+    % Generates a ToC without page number
+    {\hypersetup{linkcolor=black} % Keeps the ToC black even with non-black linkcolor
+    \tableofcontents\thispagestyle{empty}}
+    \newpage
+
+    \mainmatter
+
+
 
 %\addcontentsline{toc}{chapter}{Vorwort}
 %\chapter*{Vorwort} 

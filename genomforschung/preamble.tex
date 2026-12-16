@@ -1,19 +1,4 @@
-\documentclass{book}
-\usepackage[a4paper,left=20mm,top=20mm,bottom=20mm]{geometry}
-\usepackage[T1]{fontenc}
-% NAME 
-\title{Genomforschung}
-\author{Lil'Jana und Nicki}
-\date{WS 25/26}
-% IMAGES AND FIGURES 
-\usepackage{float}
-\usepackage{graphicx}
-\graphicspath{{images/}}
-\usepackage{caption}
-\usepackage{adjustbox}
-\usepackage{subcaption}
-% COLORS 
-\usepackage{xcolor}
+
 \definecolor{accdark}{HTML}{102542}
 \definecolor{accdarklight}{HTML}{204983}
 \definecolor{acclight}{HTML}{FFCB77}
@@ -46,38 +31,14 @@
 \definecolor{purp}{HTML}{850F78}
 \definecolor{orang}{HTML}{F59121}
 \definecolor{yello}{HTML}{fae99e}
-% MATH & SYMBOLS
-\usepackage{textcmds}
-\usepackage{amsmath}
-\usepackage{amssymb}
-\usepackage{nomencl}
-\usepackage[normalem]{ulem}
-% LINKS
-\usepackage{hyperref}
-\hypersetup{
-    colorlinks=true,
-    linkcolor=accdarklight,
-    filecolor=colorthree,      
-    urlcolor=acclight,
-    pdfpagemode=FullScreen,
-}
-\urlstyle{same}
-\usepackage{cleveref} 
-% LISTS
-\usepackage{enumitem}
+
 \newlist{todolist}{itemize}{2}
 \setlist[todolist]{label=$\square$}
-% COLUMNS
-\usepackage{multicol}
-% BIBTEX 
+
 \usepackage{biblatex}
 \addbibresource{sources.bib}
-% INDEX 
-\usepackage{makeidx}
-\makeindex
-% POSITIONING
-\usepackage{float}
-% Glossary 
+
+
 \usepackage[automake]{glossaries}
 \glsaddkey{genitiv}% key
  {}% default value
@@ -151,123 +112,7 @@
 \newcommand{\niv}{\newline \newline \newline \newline}
 \newcommand{\angaben}[2]{M(#1) = #2 g/mol}
 \newcommand{\angabenH}[2]{H°(#1) = #2 kj/mol}
-% BOXES 
-\usepackage{tikz}
-\usepackage[most]{tcolorbox}
-\tcbset{my box/.style={ 
-    enhanced, fonttitle=\bfseries,
-    colback=boxBackground, colframe=boxFrame,
-    coltitle=black, colbacktitle=boxTitle,
-    attach boxed title to top left={xshift=0.3cm,
-                                    yshift*=-\tcboxedtitleheight/2},
-    boxed title style={
-      before upper=\hspace*{0.5cm}, % reserve space for the image
-      overlay={
-       \node at ([xshift=0.5cm]frame.west) {};
-        
-      }
-    }
-  }
-}
-\tcbset{my other box/.style={
-    enhanced, fonttitle=\bfseries,
-    colback=white, colframe=rose-d,
-    coltitle=white, colbacktitle=rose,
-    attach boxed title to top left={xshift=0.3cm,
-                                    yshift*=-\tcboxedtitleheight/2},
-    boxed title style={
-      before upper=\hspace*{0.5cm}, % reserve space for the image
-      overlay={
-       \node at ([xshift=0.5cm]frame.west) {};
-        
-      }
-    }
-  }
-}
-\tcbset{blue box/.style={
-    enhanced, fonttitle=\bfseries,
-    colback=white, colframe=accdarklight,
-    coltitle=white, colbacktitle=accdark,
-    attach boxed title to top left={xshift=0.3cm,
-                                    yshift*=-\tcboxedtitleheight/2},
-    boxed title style={
-      before upper=\hspace*{0.5cm}, % reserve space for the image
-      overlay={
-       \node at ([xshift=0.5cm]frame.west) {};
-        
-      }
-    }
-  }
-}
-\newtcolorbox{mybox}[1][]{blue box, #1}
-\newtcolorbox{greenbox}[1][]{my box, #1}
-\newtcolorbox{mechanism}[1][]{my other box, #1}
-% OTHER
-\setcounter{tocdepth}{2}
 
-% HEADER
-\usepackage{fancyhdr}
-\pagestyle{fancy}
-\lhead{WiSe 24/25}
-\chead{}
-\rhead{\fcolorbox{reds}{reds}{
-        \footnotesize\bfseries{\makebox[9em]
-        {\color{white}Genomforschung}}}%
-}
-\renewcommand{\headrulewidth}{1pt}
-\usepackage{xpatch}
-\xpretocmd\headrule{\color{reds}}{}{\PatchFailed}
-% THEOREM 
-\newtcbtheorem[number within=section]{Theorem}{}{
-        enhanced,
-        sharp corners,
-        attach boxed title to top left={
-            xshift=-1mm,
-            yshift=-5mm,
-            yshifttext=-1mm
-        },
-        top=1.5em,
-        colback=white,
-        colframe=blush,
-        fonttitle=\bfseries,
-        boxed title style={
-            sharp corners,
-            size=small,
-            colback=blush,
-            colframe=blush,
-        } 
-    }{thm}
-
-\newtcbtheorem[number within=section]{Definition}{}{
-        enhanced,
-        sharp corners,
-        attach boxed title to top left={
-            xshift=-1mm,
-            yshift=-5mm,
-            yshifttext=-1mm
-        },
-        top=1.5em,
-        colback=white,
-        colframe=ash,
-        fonttitle=\bfseries,
-        boxed title style={
-            sharp corners,
-            size=small,
-            colback=ash,
-            colframe=ash,
-        } 
-    }{def}
-
-\newenvironment{myTheorem}[2]{ \begin{Theorem}[adjusted title=#1]{}{#2} 
-  }{\end{Theorem}}
-
-  \newenvironment{myDefinition}[2]{ \begin{Definition}[adjusted title=#1]{}{#2} }{\end{Definition}}
-
-
-\newcommand{\finishedContent}[0]{\textcolor{ForestGreen}{\CheckmarkBold}}
-\newcommand{\finishedKlausurfragen}[0]{\textcolor{rose}{\CheckmarkBold}}
-\newcommand{\finishedLinking}[0]{\textcolor{Orange}{\CheckmarkBold}}
-\newcommand{\finishedKarteikarten}[0]{\textcolor{Yellow}{\CheckmarkBold}}
 
 \newcommand{\todo}[0]{\textbf{\textcolor{red}{TODO - hier muss noch etwas gemacht werden}}}
 
