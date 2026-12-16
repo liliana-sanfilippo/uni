@@ -40,10 +40,10 @@
     \label{tab:rnaspezies}
 \end{table} \index{RNA!circRNA}\index{RNA!mRNA}  \index{RNA!miRNA} \index{RNA!siRNA}
 \index{RNA!lnRNA} \index{RNA!snoRNA} \index{RNA!rRNA} \index{RNA!tRNA}
-\begin{mechanism}[title=Unterschied zwischen miRNA und siRNA]
+\begin{orchidbox}[title=Unterschied zwischen miRNA und siRNA]
  \textbf{miRNAs} regulieren die Genexpression, indem sie an die \glspl{3utr} von Ziel-mRNAs binden und \textbf{siRNAs} wirken in der Regel durch die \textit{gezielte Zerschneidung} von komplementären mRNAs.  \\
  Daher können siRNAs auch gezielt gegen fremde RNA verteidigen (Infektion durch ein \gls{RNA-Virus}).  \index{RNA-Virus}
-\end{mechanism}
+\end{orchidbox}
 
 \begin{mybox}[title=Unterschied zwischen Genregulation und Regulation der Genexpression] %K
 Werden teils synonym verwendet. 
@@ -101,14 +101,14 @@ Gibt Stabilität, ist wichtig für den Export der mRNA aus dem Zellkern, erleich
 \end{itemize}
 \section{Methoden der Expressionsanalyse}\label{sec:methoden-der-expressionsanalyse} \index{Expressionsanalyse}
 Wichtig: Die Expressionsanalyse dient der Quantifizierung der RNA
-\begin{mechanism}[title=3 Techniken\, um Genexpression zu messen/untersuchen + deren wesentliche Eigenschaften] \index{Genexpression} %K
+\begin{orchidbox}[title=3 Techniken\, um Genexpression zu messen/untersuchen + deren wesentliche Eigenschaften] \index{Genexpression} %K
 \begin{itemize}
     \item qRT-PCR
     \item RNA-Seq
     \item Microarray-Analyse
     \item Nothern Blotting
 \end{itemize}
-\end{mechanism}
+\end{orchidbox}
 \subsection{Der Northern-Blot}\label{subsec:der-northern-blot} \index{Northern Blot}
 \begin{figure}[H] %K
 \centering
@@ -123,7 +123,7 @@ Außerdem findet im Nothern-Blot keine Denaturierung und kein Restriktionsenzym-
 \end{mybox} 
 PSAT = Phosphoserin-Aminotransferase \\
 PHGDH = Phosphoglycerat-Dehydrogenase
-\begin{mechanism}[title=Wie funktioniert Northern Blot? Und wofür wird es verwendet?]
+\begin{orchidbox}[title=Wie funktioniert Northern Blot? Und wofür wird es verwendet?]
 \begin{enumerate}
     \item DNA-Extraktion und -Aufbereitung (Reinigung)
     \item Gelelektrophorese
@@ -133,7 +133,7 @@ PHGDH = Phosphoglycerat-Dehydrogenase
     \item Detektieren
 \end{enumerate}
 Verwendung:  RNA-Moleküle innerhalb einer Probe zu detektieren und zu quantifizieren
-\end{mechanism}
+\end{orchidbox}
 \subsection{Reverse Transkriptase PCR (RT-PCR)}\label{subsec:reverse-transkriptase-pcr-(rt-pcr)}
 \index{Reverse Transkriptase PCR}
 \begin{figure}[H]%K
@@ -158,7 +158,7 @@ Eine Kombination aus RT-PCR und qPCR. Also eine PCR unter Verwendeung einer reve
 Auswertung der PCR über die Amplifikationskurve: Fluoreszenzintensität wird nach jedem Zyklus aufgezeichnet und gegen die Zyklusnummer aufgetragen (aka eine Achse des Graphen ist die Fluoreszenzintensität und die andere die Zyklusnummer). \\
 Der Ct-Wert (Threshold Cycle) ist der Zyklus, in dem die Fluoreszenzintensität einen definierten Schwellenwert (Threshold) überschreitet. Ist ein Maß für die Menge der ursprünglichen DNA-Vorlage in der Probe. \\ \index{Ct-Wert} \index{Threshold Cycle}
 \noindent Floreszenz ensteht übrigens durch den Förster Resonanz Energy Transfer (FRET). \index{Förster Resonanz Energy Transfer}
-\begin{mechanism}[title=Wie funktioniert qPCR\, was ist der Ct-Wert und welche mRNA liegt am meisten vor?]
+\begin{orchidbox}[title=Wie funktioniert qPCR\, was ist der Ct-Wert und welche mRNA liegt am meisten vor?]
 Methode zur quantitativen Messung von DNA (oder RNA als qRT-PCR). \\ Der Ct-Wert ist der Zyklus, bei dem die fluoreszierende Signale die definierte Schwelle (Threshold) überschreiten und somit deutlich über dem Hintergrundrauschen liegen. \\
 Ablauf: 
 \begin{itemize}
@@ -167,7 +167,7 @@ Ablauf:
     \item Echtzeit-Detektion der Floreszenz während der PCR-Zyklen 
 \end{itemize}
 In einer qPCR-Analyse wird die mRNA mit dem niedrigsten Ct-Wert als die am meisten vorkommende betrachtet. 
-\end{mechanism} \index{qPCR}
+\end{orchidbox} \index{qPCR}
  
 \begin{table}[H] %K
     \centering
@@ -297,10 +297,10 @@ Methoden:
 
 
 \subsection{Transkriptomsequenzierung / RNAseq}\label{subsec:transkriptomsequenzierung-/-rnaseq} \index{RNAseq}
-\begin{mechanism}[title=Was versteht man unter dem Begriff RNAseq?]
+\begin{orchidbox}[title=Was versteht man unter dem Begriff RNAseq?]
 RNA-Sequenzierung - quantitative Methode zur Analyse des Transkriptoms eines Organismus.
-\end{mechanism}
-\begin{mechanism}[title=Erläutern Sie das Prinzip der RNAseq und skizzieren Sie den Workflow]
+\end{orchidbox}
+\begin{orchidbox}[title=Erläutern Sie das Prinzip der RNAseq und skizzieren Sie den Workflow]
 Prinzip: RNA-Moleküle in cDNA umzuschreiben und diese dann zu sequenzieren  \\
 Workflow: 
 \begin{enumerate}
@@ -310,7 +310,7 @@ Workflow:
     \item Sequenzierung
     \item (weitere Analyse)
 \end{enumerate}
-\end{mechanism}
+\end{orchidbox}
 quantitativ \\
 Ziel: Identifizierung \textbf{aller} Arten von Transkripten \\
 
@@ -381,11 +381,11 @@ Scatter plots werden verwendet, um die Beziehung zwischen zwei verschiedenen kon
 \end{itemize}
 
 %FISH gab es ja schon
-\begin{mechanism}[title=Sie wollen die Genexpression in einer prokaryotischen Zelle quantitativ und qualitativ messen.\\ Wie gehen Sie vor?]
+\begin{orchidbox}[title=Sie wollen die Genexpression in einer prokaryotischen Zelle quantitativ und qualitativ messen.\\ Wie gehen Sie vor?]
 Als Qualitative Analyse führt man eine RT-PCR durch, um herauszufinden, ob ein Gen in der Probe exprimiert wird. \\
 Als quantitative Analyse führt man eine qPCR mit anschließender RNAseq durch.  \\ \newline
 Man kann auch direkt eine RT-qPCR durchführen und anschließend eine RNAseq. 
-\end{mechanism}
+\end{orchidbox}
 
 \section{Räumliche Transkriptomik}\label{sec:raumliche-transkriptomik}%K
 Räumliche Transkriptomik (spatial transcriptomis) oder räumlich aufgelöste Transkriptomik ist eine Methode, die den Positionskontext der Transkriptionsaktivität in intaktem Gewebe erfasst. \\

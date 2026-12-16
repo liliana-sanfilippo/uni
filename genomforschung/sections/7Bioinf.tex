@@ -40,9 +40,9 @@
     \includegraphics[width=12cm]{images/readassembly}
     \caption{Read-Assembly von mehreren Genom-Sequenzen zu einer \gls{Konsensussequenz}.}
 \end{figure}
-\begin{mechanism}[title=Beschreiben Sie Gen Assembly]
+\begin{orchidbox}[title=Beschreiben Sie Gen Assembly]
 \texttt{Machen} %TODO
-\end{mechanism}
+\end{orchidbox}
 \subsection{Ansätze}
 \subsubsection{Greedy}
 Ausgehend von einem Read werden alle weiteren Reads auf der Grundlage der besten Überlappung zusammengesetzt.
@@ -62,14 +62,14 @@ Problem: Pfad finden is Hamiltonpfad-Problem (NP-hart)
     \item Genome sind oft nicht haploid oder homozygot, sondern eher diploid und heterozygot oder sogar polyploid
     \item Genome enthalten oft große Mengen an \textbf{repetitiven Sequenzen}
 \end{itemize}
-\begin{mechanism}[title=Welche Probleme können bei Gen Assembly auftreten?]
+\begin{orchidbox}[title=Welche Probleme können bei Gen Assembly auftreten?]
 \begin{itemize}
     \item \textbf{Große Genome}
     \item \textbf{Sequenzierungsfehler}: Verschiebung des Leserasters oder schlicht falsche Daten 
     \item \textbf{Ungleichmäßige Abdeckung}: bspw. Lücken in der Assemblierung
     \item \textbf{Repetitive Sequenzen} sind schwer zu asselmblieren
 \end{itemize}
-\end{mechanism}
+\end{orchidbox}
 
 \begin{mybox}[title=Auswirkungen der Ploidie auf die Seuenzierung]
 \texttt{Heraussuchen} %TODO 
@@ -100,7 +100,7 @@ Problem: Pfad finden is Hamiltonpfad-Problem (NP-hart)
 \subsection{Smith-Waterman}
 \subsection{BLAST}
 
-\begin{mechanism}[title=Unterschied von BLAST und Smith-(Waterman-Algorithmus?) erklären]
+\begin{orchidbox}[title=Unterschied von BLAST und Smith-(Waterman-Algorithmus?) erklären]
 \begin{table}[H]
     \centering
     \begin{tabular}{p{2cm}p{6cm}p{6cm}}
@@ -109,10 +109,10 @@ Problem: Pfad finden is Hamiltonpfad-Problem (NP-hart)
        \textbf{Empfindlich-keit} & Kann einige optimale Alignments übersehen & Liefert das bestmögliche lokale Alignment 
     \end{tabular}
 \end{table}
-\end{mechanism}
-\begin{mechanism}[title=Wieso ist BLAST schneller als das Alignment nach W.?]
+\end{orchidbox}
+\begin{orchidbox}[title=Wieso ist BLAST schneller als das Alignment nach W.?]
 Weil BLAST heuristisch ist und mit einer definierten Wortgröße, die die Länge der initialen Seed-Segmente bestimmt, arbeitet.
-\end{mechanism}
+\end{orchidbox}
 
 \section{Alignment-Qualität}
 
@@ -120,9 +120,9 @@ Weil BLAST heuristisch ist und mit einer definierten Wortgröße, die die Länge
 
 
 
-\begin{mechanism}[title=Coding Sequenz bioinformatisch analysieren - wie geht das?]
+\begin{orchidbox}[title=Coding Sequenz bioinformatisch analysieren - wie geht das?]
 \texttt{Machen} %TODO
-\end{mechanism}
+\end{orchidbox}
 
 
 

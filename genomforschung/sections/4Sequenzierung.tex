@@ -82,7 +82,7 @@ Wenn man diese Stücke nun durch Gelelektrophorese ihrer Größe nach aufteilt u
     \item langsam und arbeitsintensiv ist.
     \item NICHT automatisiert werden kann.
 \end{itemize}       
-\begin{mechanism}[title=Wie ist der Ablauf von Sanger Sequencing?]
+\begin{orchidbox}[title=Wie ist der Ablauf von Sanger Sequencing?]
 \begin{enumerate}
     \item 1. Primer bindet and 5’ ende des komplementären Stranges und wird mit
 einer DNA Polymerase verlängert.
@@ -95,13 +95,13 @@ hangen werden.
 Somit ist dann die Sequenzierung zuende!
 ddNTP’s sind: ddATP, ddCTP, ddGTP, ddTTP
 \end{enumerate}
-\end{mechanism}
-\begin{mechanism}[title=Prinzip der Sanger Sequenzierung und seiner Nachweis- u. Detektionsmethoden?]
+\end{orchidbox}
+\begin{orchidbox}[title=Prinzip der Sanger Sequenzierung und seiner Nachweis- u. Detektionsmethoden?]
 Kettenabbruchmethode: Während der DNA-Synthese durch die DNA-Polymerase werden die ddNTPs zufällig in die wachsende DNA-Kette eingebaut.
 Wenn ein ddNTP eingebaut wird, stoppt die Verlängerung der DNA-Kette, da keine weitere Bindung möglich ist. \\ Dieser Prozess führt zu einer Mischung von DNA-Fragmenten unterschiedlicher Länge, die jeweils mit einem ddNTP enden.
 Jedes ddNTP ist typischerweise mit einem einzigartigen Fluoreszenzfarbstoff markiert.
-\end{mechanism}\index{Sequenzierung!Sanger}
-\begin{mechanism}[title=Wichtige Komponenten und Enzyme der Sanger-Sequenzierung]
+\end{orchidbox}\index{Sequenzierung!Sanger}
+\begin{orchidbox}[title=Wichtige Komponenten und Enzyme der Sanger-Sequenzierung]
 \begin{itemize}
     \item \glspl{dntp}
     \item \glspl{ddntp}
@@ -109,7 +109,7 @@ Jedes ddNTP ist typischerweise mit einem einzigartigen Fluoreszenzfarbstoff mark
     \item Pufferlösung
     \item Fluoreszenzfarbstoffe
 \end{itemize}
-\end{mechanism}
+\end{orchidbox}
 
 \subsubsection{Weiterentwicklung}
 
@@ -182,11 +182,11 @@ Außerdem steigt bei der PCR die Produktkonzentration mit der Anzahl der Zyklen 
         \end{figure}
     \end{enumerate}
 \end{enumerate}
-\begin{mechanism}[title=Welcher Schritt ist ausschlaggebend für die Pyrosequenzierung? In welchem Schritt wird detektiert?]
+\begin{orchidbox}[title=Welcher Schritt ist ausschlaggebend für die Pyrosequenzierung? In welchem Schritt wird detektiert?]
 Wenn die DNA-Polymerase ein Nukleotid einbaut, so wird Pyrophosphat (PPi) freigesetzt.\\
 Solches ist entscheident, da es durch die Enzyme ATP-Sulfurylase und Luciferase in Lichtsignale umgewandelt wird. \\
 Das Detektieren passiert ganz am Ende, indem eine Kamera die Lichtsignale aufzeichnet.
-\end{mechanism}\index{Sequenzierung!Pyro}
+\end{orchidbox}\index{Sequenzierung!Pyro}
 
 
 \subsection{Illumina Sequenzierung}\label{subsec:illumina-sequenzierung}\index{Sequenzierung!Illumina}
@@ -231,7 +231,7 @@ Detaillierter Ablauf:
 
 
 
-\begin{mechanism}[title=Erklären Sie Illumina Sequencing]
+\begin{orchidbox}[title=Erklären Sie Illumina Sequencing]
 \begin{itemize}
     \item Extraktion und Fragmentierung der DNA
     \item Reparatur der Enden
@@ -245,11 +245,11 @@ Detaillierter Ablauf:
     \item Hinzufügen der nächste Base und Detektion bis Sequenzierung abgeschlossen ist
     \item Bestimmung der Basenabfolge durch Vergleich mit einer Referenzsequenz
 \end{itemize}
-\end{mechanism}
-\begin{mechanism}[title=Prinzip von Illumina Sequencing]
+\end{orchidbox}
+\begin{orchidbox}[title=Prinzip von Illumina Sequencing]
 Illumina ist eine synthetische basierte ”short read” Sequenzierung mit Clusterbildung ist.
 Es ermöglicht die parallele Sequenzierung von Millionen von DNA-Fragmenten.
-\end{mechanism}
+\end{orchidbox}
 
 \subsection{Ionen-Halbleiter-Sequenzierung}\label{subsec:ionen-halbleiter-sequenzierung}\index{Sequenzierung!Ionen-Halbleiter}
 \begin{figure}[H]
@@ -271,12 +271,12 @@ Es ermöglicht die parallele Sequenzierung von Millionen von DNA-Fragmenten.
     \caption{Funktion der DNA Polymerase und markierten Nukleotiden}\label{fig:figure7}
 \end{figure}
 
-\begin{mechanism}[title=Was ist PACBIO-SMRT-Sequencing?]
+\begin{orchidbox}[title=Was ist PACBIO-SMRT-Sequencing?]
 Eine Single-Molecule Sequencing-Methode, die Sequenzierung in Echtzeit und ohne vorherige Amplifikation ermöglicht.  \\
 Während die DNA-Polymerase die DNA repliziert, werden fluoreszenzmarkierte Nukleotide eingebaut.
 Die Fluoreszenzfarbstoffe befinden sich an den Phosphatgruppen der Nukleotide.
 Sobald ein Nukleotid eingebaut ist, wird der Farbstoff abgespalten und erzeugt ein Fluoreszenzsignal.
-\end{mechanism}
+\end{orchidbox}
 
 \subsection{Nanopore}\label{subsec:nanopore}\index{Sequenzierung!Nanopore}
 \begin{figure}[H]
@@ -285,7 +285,7 @@ Sobald ein Nukleotid eingebaut ist, wird der Farbstoff abgespalten und erzeugt e
     \caption{Nanopore Kanal mit Erläuterung des Aufbaus und Ablauf}\label{fig:figure6}
 \end{figure}
 
-\begin{mechanism}[title=Unterschied Illumina vs. Nanopore]
+\begin{orchidbox}[title=Unterschied Illumina vs. Nanopore]
 Der signifikante Unterschied liegt hierbei darin, dass Illumina eine synthetisch
 basierte ”short read” Sequenzierung ist.
 Characteristisch für solche sind ihre
@@ -293,17 +293,17 @@ Cluster an vielen kurzen Sequenzen.
 Nanopore hingegen ist eine ”long read” Sequenzierung.
 Dies wird ermöglicht
 durch elektronische Spannungsunterschiede bei Nukleotiden in der Nanopore.
-\end{mechanism}
+\end{orchidbox}
 
-\begin{mechanism}[title=Was sind die Nachteile von Oxford Nanopore?]
+\begin{orchidbox}[title=Was sind die Nachteile von Oxford Nanopore?]
 Hohe Fehlerrate und Anschaffungskosten sehr hoch
-\end{mechanism}
-\begin{mechanism}[title=Was sind die Vorteile langer Reads?]
+\end{orchidbox}
+\begin{orchidbox}[title=Was sind die Vorteile langer Reads?]
 Direktes Lesen von epigenetischen Modifikationen und direkte Sequenzierung einzelner DNA-Moleküle
-\end{mechanism}
+\end{orchidbox}
 
-\begin{mechanism}[title=Durch einen Sequenzierfehler wurde eine zusätzliche Base in die Sequenz eingebaut. Welche späteren Folgen kann dies haben?]
+\begin{orchidbox}[title=Durch einen Sequenzierfehler wurde eine zusätzliche Base in die Sequenz eingebaut. Welche späteren Folgen kann dies haben?]
 Durch die Insertion wurde das Leseraster der Basentrippletts verändert.
 Somit kann es zu missinterpretationen der Proteinsequenzen und oder zu falschen bzw.
 keinen Ergebnissen in dem Datenbank abgleich führen.
-\end{mechanism}
+\end{orchidbox}
