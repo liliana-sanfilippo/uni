@@ -1,0 +1,780 @@
+% =====================================================================
+% Kapitel 6 – Intramolekulare Bindungen
+% =====================================================================
+
+\newglossaryentry{f_lewis_formel_aufstellen}{
+    name={Wie stellt man eine Lewis-Formel aus einer Summenformel auf},
+    description={(1) Mögliche Bindungen pro Atom bestimmen: Differenz zur nächsten Edelgaskonfiguration. Das Atom mit den meisten möglichen Bindungen kommt ins Zentrum. \newline (2) Valenzelektronen aller Atome addieren; bei Anionen die Ladung dazuzählen, bei Kationen abziehen. Durch 2 teilen ergibt die Zahl der Elektronenpaare. \newline (3) Molekülgerüst mit Einfachbindungen zeichnen. \newline (4) Restliche Elektronenpaare als freie Paare verteilen, zuerst an die äußeren Atome. \newline (5) Fehlt einem Atom das Oktett: freie Paare zu Mehrfachbindungen umklappen. \newline (6) Formalladungen bestimmen und einzeichnen},
+    type=frage
+}
+
+\newglossaryentry{formalladung}{
+    name={Formalladung},
+    description={Ladung, die ein Atom in der Lewis-Formel hätte, wenn alle Bindungselektronen gleichmäßig geteilt würden. Die Summe aller Formalladungen ist die Gesamtladung des Teilchens. Mit $N_\text{Valenz}$ = Valenzelektronen des freien Atoms, $N_\text{frei}$ = Elektronen in freien Paaren, $N_\text{Bindung}$ = Bindungselektronen am Atom: \newline $\mathrm{FL} = N_\text{Valenz} - \left( N_\text{frei} + \frac{1}{2}\, N_\text{Bindung} \right)$},
+    formF={Ladung, die ein Atom in der Lewis-Formel hätte, wenn alle Bindungselektronen gleichmäßig geteilt würden. Die Summe aller Formalladungen ist die Gesamtladung des Teilchens. Mit $N_\text{Valenz}$ = Valenzelektronen des freien Atoms, $N_\text{frei}$ = Elektronen in freien Paaren, $N_\text{Bindung}$ = Bindungselektronen am Atom:},
+    formB={\mathrm{FL} = N_\text{Valenz} - \left( N_\text{frei} + \frac{1}{2}\, N_\text{Bindung} \right)},
+    type=defi
+}
+
+% Quelle: Skript, Folie 173/174
+\newglossaryentry{bsp_lewis_chcl3}{
+    name={Lewis-Formel von \ce{CHCl3}},
+    sort={Lewis-Formel von CHCl3},
+    description={Mögliche Bindungen: H 1, C 4 (Zentrum), Cl 1. \newline Valenzelektronen: $1 + 4 + 3 \cdot 7 = 26$, also 13 Elektronenpaare. \newline Gerüst (C in der Mitte, daran H und 3 Cl): verbraucht 4 Paare. \newline Die restlichen 9 Paare sind freie Paare, je 3 an jedem Cl. \newline Kontrolle: H hat 2, C und Cl haben je 8 Elektronen},
+    type=frage
+}
+
+% Quelle: Skript, Folie 175
+\newglossaryentry{bsp_lewis_co}{
+    name={Lewis-Formel von \ce{CO} mit Formalladungen},
+    sort={Lewis-Formel von CO mit Formalladungen},
+    description={Valenzelektronen: $4 + 6 = 10$, also 5 Elektronenpaare. \newline Mit einer Doppelbindung hätte C kein Oktett, deshalb Dreifachbindung: \ce{C\bond{3}O} mit je einem freien Paar an C und O (3 + 2 = 5 Paare). \newline Formalladungen: C: $4 - (2 + 3) = -1$, O: $6 - (2 + 3) = +1$. Die Summe ist 0 und passt zum neutralen Molekül},
+    type=frage
+}
+
+% Quelle: Skript, Folie 176
+\newglossaryentry{bsp_lewis_cn}{
+    name={Lewis-Formel von \ce{CN-}: Wo sitzt die Ladung?},
+    sort={Lewis-Formel von CN-: Wo sitzt die Ladung?},
+    description={Valenzelektronen: $4 + 5 + 1 = 10$, also 5 Elektronenpaare: \ce{C\bond{3}N} mit je einem freien Paar an C und N. \newline Formalladungen: C: $4 - 5 = -1$, N: $5 - 5 = 0$. Die negative Ladung sitzt am Kohlenstoff},
+    type=frage
+}
+
+\newglossaryentry{f_vsepr_vorgehen}{
+    name={Wie bestimmt man die Molekülgestalt mit dem VSEPR-Modell},
+    description={(1) Lewis-Formel aufstellen. \newline (2) Am Zentralatom A die Bindungspartner B und die freien Elektronenpaare E zählen; Mehrfachbindungen zählen einfach. Ergebnis: \ce{AB_xE_y}. \newline (3) $x + y$ ergibt die Grundstruktur: 2 linear, 3 trigonal planar, 4 tetraedrisch, 5 trigonal bipyramidal, 6 oktaedrisch. \newline (4) Freie Paare weglassen, dann bleibt die Molekülgestalt: \ce{AB2E} gewinkelt, \ce{AB3E} trigonal pyramidal, \ce{AB2E2} gewinkelt. \newline (5) Winkel anpassen: Freie Paare und Doppelbindungen brauchen mehr Platz},
+    type=frage
+}
+
+% Quelle: eigenes Beispiel zu Folie 197-201
+\newglossaryentry{bsp_vsepr_wasser_ammoniak}{
+    name={Molekülgestalt von \ce{CH4}, \ce{NH3} und \ce{H2O}},
+    sort={Molekuelgestalt von CH4, NH3 und H2O},
+    description={Alle drei haben vier Elektronenpaare am Zentralatom, die Grundstruktur ist tetraedrisch. \newline \ce{CH4}: \ce{AB4}, tetraedrisch, $109{,}5^\circ$. \newline \ce{NH3}: \ce{AB3E}, trigonal pyramidal, Winkel kleiner als $109{,}5^\circ$. \newline \ce{H2O}: \ce{AB2E2}, gewinkelt, Winkel noch kleiner},
+    type=frage
+}
+
+\newglossaryentry{bindungsordnung}{
+    name={Bindungsordnung},
+    description={Gibt an, wie viele Bindungen zwischen zwei Atomen effektiv vorliegen (0: keine Bindung, 1: Einfach-, 2: Doppel-, 3: Dreifachbindung). Mit $n_\text{bindend}$ und $n_\text{antibindend}$ = Elektronen in bindenden bzw. antibindenden Molekülorbitalen: \newline $\mathrm{BO} = \frac{1}{2} \left( n_\text{bindend} - n_\text{antibindend} \right)$},
+    formF={Gibt an, wie viele Bindungen zwischen zwei Atomen effektiv vorliegen (0: keine Bindung, 1: Einfach-, 2: Doppel-, 3: Dreifachbindung). Mit $n_\text{bindend}$ und $n_\text{antibindend}$ = Elektronen in bindenden bzw. antibindenden Molekülorbitalen:},
+    formB={\mathrm{BO} = \frac{1}{2} \left( n_\text{bindend} - n_\text{antibindend} \right)},
+    type=defi
+}
+
+% Quelle: Skript, Folie 177 und 231
+\newglossaryentry{bsp_bindungsordnung}{
+    name={Bindungsordnung von \ce{H2}, \ce{He2} und \ce{O2}},
+    sort={Bindungsordnung von H2, He2 und O2},
+    description={\ce{H2}: $\frac{1}{2}(2 - 0) = 1$, Einfachbindung. \newline \ce{He2}: $\frac{1}{2}(2 - 2) = 0$, das Molekül existiert nicht. \newline \ce{O2}: $\frac{1}{2}(8 - 4) = 2$, Doppelbindung},
+    type=frage
+}
+
+\newglossaryentry{sym_bindungsordnung}{
+    name={\ensuremath{\mathrm{BO}}},
+    sort={BO},
+    description={Bindungsordnung. Keine Einheit},
+    type=symbolslist
+}
+
+\newglossaryentry{sym_formalladung}{
+    name={\ensuremath{\mathrm{FL}}},
+    sort={FL},
+    description={Formalladung. Einheit: Elementarladungen},
+    type=symbolslist
+}
+
+% =====================================================================
+% Kapitel 7 – Stöchiometrie
+% =====================================================================
+
+\newglossaryentry{f_reaktionsgleichung_ausgleichen}{
+    name={Wie gleicht man eine Reaktionsgleichung aus},
+    description={(1) Edukte und Produkte mit richtigen Summenformeln aufschreiben. Diese werden danach nicht mehr verändert. \newline (2) Atome jeder Sorte auf beiden Seiten zählen. \newline (3) Nur die stöchiometrischen Koeffizienten anpassen. Günstig: zuerst Elemente, die nur in je einer Verbindung vorkommen, elementare Stoffe wie \ce{O2} zuletzt. \newline (4) Brüche durch Multiplikation der ganzen Gleichung beseitigen. \newline (5) Kontrolle: Atome und Ladungen müssen links und rechts gleich sein (Massenerhaltung)},
+    type=frage
+}
+
+% Quelle: Reaktion aus Folie 666
+\newglossaryentry{bsp_verbrennung_ethan}{
+    name={Verbrennung von Ethan ausgleichen: \ce{C2H6 + O2 -> CO2 + H2O}},
+    sort={Verbrennung von Ethan ausgleichen: C2H6 + O2 - CO2 + H2O},
+    description={C: $2$ \ce{CO2}. H: $3$ \ce{H2O}. \newline O: rechts $2 \cdot 2 + 3 = 7$, also $\frac{7}{2}$ \ce{O2}. \newline Mal 2: \ce{2 C2H6 + 7 O2 -> 4 CO2 + 6 H2O} \newline Kontrolle: 4 C, 12 H und 14 O auf beiden Seiten},
+    type=frage
+}
+
+\newglossaryentry{begrenzender_reaktand}{
+    name={Begrenzender Reaktand},
+    description={Das Edukt, das bei einer unstöchiometrischen Reaktion zuerst verbraucht ist. Es bestimmt, wie viel Produkt höchstens entstehen kann; die anderen Edukte liegen im Überschuss vor},
+    type=defi
+}
+
+\newglossaryentry{stoechiometrische_reaktion}{
+    name={Stöchiometrische Reaktion},
+    description={Reaktion, bei der die eingesetzten Stoffmengen genau im Verhältnis der Koeffizienten der Reaktionsgleichung stehen. Andernfalls ist sie unstöchiometrisch},
+    type=defi
+}
+
+\newglossaryentry{f_begrenzenden_reaktanden_bestimmen}{
+    name={Wie bestimmt man den begrenzenden Reaktanden},
+    description={(1) Reaktionsgleichung ausgleichen. \newline (2) Massen in Stoffmengen umrechnen: $n = m / M$. \newline (3) Jede Stoffmenge durch ihren stöchiometrischen Koeffizienten teilen. \newline (4) Der kleinste Wert gehört zum begrenzenden Reaktanden. Mit ihm werden Produktmenge und Ausbeute berechnet},
+    type=frage
+}
+
+\newglossaryentry{f_masse_produkt_berechnen}{
+    name={Wie berechnet man die entstehende Masse eines Produktes},
+    description={Immer über die Stoffmenge: \newline (1) $n_\text{Edukt} = m_\text{Edukt} / M_\text{Edukt}$ (begrenzender Reaktand) \newline (2) mit den Koeffizienten umrechnen: $n_\text{Produkt} = \frac{c}{a} \cdot n_\text{Edukt}$ ($a$: Koeffizient des Eduktes, $c$: Koeffizient des Produktes) \newline (3) $m_\text{Produkt} = n_\text{Produkt} \cdot M_\text{Produkt}$},
+    type=frage
+}
+
+% Quelle: Zahlen aus Folie 291
+\newglossaryentry{bsp_masse_produkt}{
+    name={Wie viel Gramm \ce{O2} entstehen aus 68\,g \ce{H2O2}?},
+    sort={Wie viel Gramm O2 entstehen aus 68 g H2O2?},
+    description={\ce{2 H2O2 -> 2 H2O + O2} \newline $n(\ce{H2O2}) = \dfrac{68\ \mathrm{g}}{34\ \mathrm{g/mol}} = 2\ \mathrm{mol}$ \newline $n(\ce{O2}) = \frac{1}{2} \cdot 2\ \mathrm{mol} = 1\ \mathrm{mol}$ \newline $m(\ce{O2}) = 1\ \mathrm{mol} \cdot 32\ \mathrm{g/mol} = 32\ \mathrm{g}$},
+    type=frage
+}
+
+\newglossaryentry{ausbeute_allgemein}{
+    name={Ausbeute mit stöchiometrischen Koeffizienten},
+    description={Für $a\,\mathrm{A} + b\,\mathrm{B} \rightarrow c\,\mathrm{C} + d\,\mathrm{D}$, bezogen auf das Edukt A (sinnvoll: der begrenzende Reaktand), gilt: \newline $\text{Ausbeute} = \frac{n_\mathrm{C} / c}{n_\mathrm{A} / a} \cdot 100\,\%$},
+    formF={Für $a\,\mathrm{A} + b\,\mathrm{B} \rightarrow c\,\mathrm{C} + d\,\mathrm{D}$, bezogen auf das Edukt A (sinnvoll: der begrenzende Reaktand), gilt:},
+    formB={\text{Ausbeute} = \frac{n_\mathrm{C} / c}{n_\mathrm{A} / a} \cdot 100\,\%},
+    type=defi
+}
+
+% Quelle: Skript, Folie 294; dort mit gerundeten Werten 100 % und 85 %
+\newglossaryentry{bsp_ausbeute_caco3}{
+    name={Ausbeute: 30\,g \ce{CaO} und 20\,g \ce{CO2} liefern 45\,g \ce{CaCO3}},
+    sort={Ausbeute: 30 g CaO und 20 g CO2 liefern 45 g CaCO3},
+    description={\ce{CaO + CO2 -> CaCO3}, alle Koeffizienten sind 1. \newline $n(\ce{CaO}) = 30/56 = 0{,}54\ \mathrm{mol}$, $n(\ce{CO2}) = 20/44 = 0{,}45\ \mathrm{mol}$, $n(\ce{CaCO3}) = 45/100 = 0{,}45\ \mathrm{mol}$ \newline Begrenzender Reaktand: \ce{CO2}. \newline Ausbeute bezogen auf \ce{CO2}: $\approx 99\,\%$ (gerundet 100\,\%); bezogen auf \ce{CaO}: $\approx 84\,\%$},
+    type=frage
+}
+
+\newglossaryentry{ionenkonzentration_salzloesung}{
+    name={Ionenkonzentration in Salzlösungen},
+    description={Löst sich ein Salz vollständig, muss seine Stöchiometrie beachtet werden. Mit $\nu$ = Anzahl des Ions in der Summenformel: \newline $c(\text{Ion}) = \nu \cdot c(\text{Salz})$},
+    formF={Löst sich ein Salz vollständig, muss seine Stöchiometrie beachtet werden. Mit $\nu$ = Anzahl des Ions in der Summenformel:},
+    formB={c(\text{Ion}) = \nu \cdot c(\text{Salz})},
+    type=defi
+}
+
+% Quelle: Skript, Folie 388
+\newglossaryentry{bsp_mgcl2}{
+    name={Ionenkonzentrationen in einer \ce{MgCl2}-Lösung mit $c = 1\ \mathrm{mol/L}$},
+    sort={Ionenkonzentrationen in einer MgCl2-Loesung mit c = 1 mol/L},
+    description={\ce{MgCl2 -> Mg^2+ + 2 Cl-} \newline $c(\ce{Mg^2+}) = 1\ \mathrm{mol/L}$, $c(\ce{Cl-}) = 2 \cdot 1\ \mathrm{mol/L} = 2\ \mathrm{mol/L}$},
+    type=frage
+}
+
+% =====================================================================
+% Kapitel 9 – Säuren und Basen
+% =====================================================================
+
+\newglossaryentry{f_ph_vorgehen}{
+    name={Wie geht man bei einer pH-Wert-Berechnung vor},
+    description={(1) Säure oder Base? Bei Basen zuerst den pOH-Wert berechnen, dann $\mathrm{pH} = 14 - \mathrm{pOH}$. \newline (2) Stärke prüfen. \newline $\mathrm{p}K \leq 0$: stark, vollständige Dissoziation: $\mathrm{pH} = -\lg(c_0 \cdot z)$. \newline $\mathrm{p}K \geq 4$: schwach, Näherung: $\mathrm{pH} = \frac{1}{2}(\mathrm{p}K_\mathrm{S} - \lg c_0)$. \newline Dazwischen ist die Näherung ungenau, dann $K_\mathrm{S} = \dfrac{[\ce{H+}]^2}{c_0 - [\ce{H+}]}$ nach $[\ce{H+}]$ auflösen. \newline (3) Liegen Säure und konjugierte Base nebeneinander vor: Henderson-Hasselbalch-Gleichung. \newline (4) Bei sehr kleinen Konzentrationen (ab etwa $10^{-6}$\,mol/L) die Autoprotolyse berücksichtigen. \newline (5) Plausibilität: Säuren unter 7, Basen über 7},
+    type=frage
+}
+
+% Quelle: eigenes Beispiel
+\newglossaryentry{bsp_ph_hcl}{
+    name={pH-Wert von Salzsäure mit $c_0 = 0{,}01\ \mathrm{mol/L}$},
+    sort={pH-Wert von Salzsaeure mit c0 = 0,01 mol/L},
+    description={\ce{HCl} ist eine starke, einbasige Säure: \newline $[\ce{H3O+}] = c_0 = 10^{-2}\ \mathrm{mol/L}$, $\mathrm{pH} = -\lg(10^{-2}) = 2$},
+    type=frage
+}
+
+% Quelle: eigenes Beispiel
+\newglossaryentry{bsp_ph_naoh}{
+    name={pH-Wert von Natronlauge mit $c_0 = 0{,}01\ \mathrm{mol/L}$},
+    sort={pH-Wert von Natronlauge mit c0 = 0,01 mol/L},
+    description={\ce{NaOH} ist eine starke Base: \newline $\mathrm{pOH} = -\lg(10^{-2}) = 2$, $\mathrm{pH} = 14 - 2 = 12$},
+    type=frage
+}
+
+% Quelle: eigenes Beispiel mit pKS aus Folie 380
+\newglossaryentry{bsp_ph_essigsaeure}{
+    name={pH-Wert von Essigsäure mit $c_0 = 0{,}1\ \mathrm{mol/L}$ ($\mathrm{p}K_\mathrm{S} = 4{,}75$)},
+    sort={pH-Wert von Essigsaeure mit c0 = 0,1 mol/L (pKS = 4,75)},
+    description={Schwache Säure: \newline $\mathrm{pH} = \frac{1}{2}\,(4{,}75 - \lg 0{,}1) = \frac{1}{2}\,(4{,}75 + 1) = 2{,}88$},
+    type=frage
+}
+
+% Quelle: eigenes Beispiel mit pKB aus Folie 381
+\newglossaryentry{bsp_ph_ammoniak}{
+    name={pH-Wert von Ammoniak mit $c_0 = 0{,}1\ \mathrm{mol/L}$ ($\mathrm{p}K_\mathrm{B} = 4{,}75$)},
+    sort={pH-Wert von Ammoniak mit c0 = 0,1 mol/L (pKB = 4,75)},
+    description={Schwache Base: \newline $\mathrm{pH} = 14 - \frac{1}{2}\,(4{,}75 - \lg 0{,}1) = 14 - 2{,}88 = 11{,}12$},
+    type=frage
+}
+
+% Quelle: Aufgabe aus Folie 378
+\newglossaryentry{bsp_ph_hcl_verduennt}{
+    name={pH-Wert von Salzsäure mit $c_0 = 10^{-8}\ \mathrm{mol/L}$},
+    sort={pH-Wert von Salzsaeure mit c0 = 10-8 mol/L},
+    description={$-\lg(10^{-8}) = 8$ wäre basisch und damit unsinnig, die Autoprotolyse muss berücksichtigt werden: \newline $[\ce{H3O+}] = \dfrac{10^{-8}}{2} + \sqrt{\dfrac{(10^{-8})^2}{4} + 10^{-14}} = 1{,}05 \cdot 10^{-7}\ \mathrm{mol/L}$ \newline $\mathrm{pH} = 6{,}98$},
+    type=frage
+}
+
+% Quelle: eigenes Beispiel mit KS aus Folie 380
+\newglossaryentry{bsp_dissoziationsgrad}{
+    name={Dissoziationsgrad von Essigsäure mit $c_0 = 0{,}1\ \mathrm{mol/L}$ ($K_\mathrm{S} = 1{,}8 \cdot 10^{-5}$)},
+    sort={Dissoziationsgrad von Essigsaeure mit c0 = 0,1 mol/L (KS = 1,8 10-5)},
+    description={$\alpha = \sqrt{\dfrac{1{,}8 \cdot 10^{-5}}{0{,}1}} = 0{,}013 = 1{,}3\,\%$ \newline Beim Verdünnen auf $0{,}001\ \mathrm{mol/L}$ steigt $\alpha$ auf rund 13\,\% (Ostwaldsches Verdünnungsgesetz)},
+    type=frage
+}
+
+% Quelle: eigenes Beispiel
+\newglossaryentry{bsp_titration_h2so4}{
+    name={25\,mL Schwefelsäure verbrauchen 20\,mL Natronlauge ($0{,}1\ \mathrm{mol/L}$). Wie groß ist $c(\ce{H2SO4})$?},
+    sort={25 mL Schwefelsaeure verbrauchen 20 mL Natronlauge (0,1 mol/L). Wie gross ist c(H2SO4)?},
+    description={\ce{H2SO4} gibt 2 Protonen ab ($z = 2$), \ce{NaOH} hat $z = 1$: \newline $c(\ce{H2SO4}) = \dfrac{0{,}1\ \mathrm{mol/L} \cdot 20\ \mathrm{mL} \cdot 1}{25\ \mathrm{mL} \cdot 2} = 0{,}04\ \mathrm{mol/L}$},
+    type=frage
+}
+
+\newglossaryentry{titrationsgrad}{
+    name={Titrationsgrad},
+    description={Gibt an, welcher Anteil der Probe schon umgesetzt ist. $\tau = 0$: Beginn, $\tau = 1$: Äquivalenzpunkt: \newline $\tau = \frac{n_\text{Titrant} \cdot z_\text{Titrant}}{n_\text{Probe} \cdot z_\text{Probe}}$},
+    formF={Gibt an, welcher Anteil der Probe schon umgesetzt ist. $\tau = 0$: Beginn, $\tau = 1$: Äquivalenzpunkt:},
+    formB={\tau = \frac{n_\text{Titrant} \cdot z_\text{Titrant}}{n_\text{Probe} \cdot z_\text{Probe}}},
+    type=defi
+}
+
+\newglossaryentry{pufferplateau}{
+    name={Pufferplateau},
+    description={Flacher Bereich der Titrationskurve einer schwachen Säure oder Base, in dem sich der pH-Wert kaum ändert. In seiner Mitte (Halbäquivalenzpunkt, $\tau = 0{,}5$) gilt $[\ce{A-}] = [\ce{HA}]$ und damit $\mathrm{pH} = \mathrm{p}K_\mathrm{S}$},
+    type=defi
+}
+
+\newglossaryentry{f_kurve_starke_saeure_starke_base}{
+    name={Wie verläuft die Titrationskurve einer starken Säure mit einer starken Base},
+    description={Start bei sehr niedrigem pH-Wert, flacher Verlauf ohne Pufferplateau, dann ein großer Sprung. \newline Äquivalenzpunkt bei $\mathrm{pH} = 7$, weil nur Wasser und neutrale Ionen vorliegen. \newline Indikator: Bromthymolblau. \newline Starke Base mit starker Säure: gleiche Kurve gespiegelt, Äquivalenzpunkt ebenfalls bei 7},
+    type=frage
+}
+
+\newglossaryentry{f_kurve_schwache_saeure_starke_base}{
+    name={Wie verläuft die Titrationskurve einer schwachen Säure mit einer starken Base},
+    description={Start bei höherem pH-Wert als bei einer starken Säure, dann Pufferplateau um $\mathrm{pH} = \mathrm{p}K_\mathrm{S}$, kleinerer Sprung. \newline Äquivalenzpunkt im Basischen (Essigsäure: ca. 9), weil dort die konjugierte Base vorliegt. \newline Indikator: Phenolphthalein},
+    type=frage
+}
+
+% Quelle: Folie 398 nennt Thymolblau; dessen Umschlagsbereiche (ca. 1-3 und 8-9,5) passen aber nicht zu einem Äquivalenzpunkt bei etwa 5
+\newglossaryentry{f_kurve_schwache_base_starke_saeure}{
+    name={Wie verläuft die Titrationskurve einer schwachen Base mit einer starken Säure},
+    description={Start im Basischen, dann Pufferplateau, danach fällt der pH-Wert steil ab. \newline Äquivalenzpunkt im Sauren, weil dort die konjugierte Säure vorliegt. \newline Indikator mit Umschlag im Sauren, z.\,B. Methylrot (Ammoniak: Äquivalenzpunkt bei etwa 5)},
+    type=frage
+}
+
+\newglossaryentry{f_kurve_mehrbasige_saeure}{
+    name={Woran erkennt man in der Titrationskurve eine mehrbasige Säure},
+    description={Für jedes Proton gibt es ein eigenes Pufferplateau (jeweils um $\mathrm{pH} = \mathrm{p}K_{\mathrm{S},i}$) und einen eigenen Äquivalenzpunkt, jeweils nach dem gleichen zusätzlichen Volumen. \newline Phosphorsäure: Äquivalenzpunkte bei $x$, $2x$ und $3x$\,mL mit pH ca. 4,5, ca. 10 und ca. 14; der dritte ist kaum sichtbar},
+    type=frage
+}
+
+\newglossaryentry{f_indikator_auswaehlen}{
+    name={Wie wählt man den passenden Indikator aus},
+    description={(1) pH-Wert am Äquivalenzpunkt bestimmen: neutral (stark/stark), basisch (schwache Säure), sauer (schwache Base). \newline (2) Indikator wählen, dessen Umschlagsbereich im steilen Teil der Kurve liegt, also $\mathrm{p}K_\mathrm{S}(\text{Indikator}) \approx \mathrm{pH}$ am Äquivalenzpunkt. \newline Umschlagsbereiche (ca.): Methylorange 3--4,5, Methylrot 4,5--6, Bromthymolblau 6--7,5, Phenolphthalein 8--10},
+    type=frage
+}
+
+\newglossaryentry{f_puffer_vorgehen}{
+    name={Wie berechnet man den pH-Wert eines Puffers nach Zugabe von Säure oder Base},
+    description={(1) Stoffmengen von \ce{HA} und \ce{A-} vor der Zugabe bestimmen. \newline (2) Reaktion verrechnen. Zugabe von \ce{H+}: $n(\ce{A-})$ sinkt, $n(\ce{HA})$ steigt um denselben Betrag. Zugabe von \ce{OH-}: genau umgekehrt. \newline (3) Neue Stoffmengen in die Henderson-Hasselbalch-Gleichung einsetzen. Das Volumen kürzt sich heraus, deshalb darf man direkt mit Stoffmengen rechnen},
+    type=frage
+}
+
+% Quelle: eigenes Beispiel
+\newglossaryentry{bsp_puffer_zugabe}{
+    name={1\,L Puffer mit je 0,1\,mol \ce{CH3COOH} und \ce{CH3COO-} ($\mathrm{p}K_\mathrm{S} = 4{,}75$): pH vor und nach Zugabe von 0,01\,mol \ce{HCl}},
+    sort={1 L Puffer mit je 0,1 mol CH3COOH und CH3COO- (pKS = 4,75): pH vor und nach Zugabe von 0,01 mol HCl},
+    description={Vorher: $\mathrm{pH} = 4{,}75 + \lg\dfrac{0{,}1}{0{,}1} = 4{,}75$ \newline Nachher: $n(\ce{A-}) = 0{,}09\ \mathrm{mol}$, $n(\ce{HA}) = 0{,}11\ \mathrm{mol}$ \newline $\mathrm{pH} = 4{,}75 + \lg\dfrac{0{,}09}{0{,}11} = 4{,}66$ \newline Vergleich: In 1\,L reinem Wasser würde der pH-Wert von 7 auf 2 fallen},
+    type=frage
+}
+
+\newglossaryentry{sym_titrationsgrad}{
+    name={\ensuremath{\tau}},
+    sort={tau},
+    description={Titrationsgrad. Keine Einheit},
+    type=symbolslist
+}
+
+% =====================================================================
+% Kapitel 10 – Löslichkeit
+% =====================================================================
+
+\newglossaryentry{loeslichkeitsprodukt_allgemein}{
+    name={Löslichkeitsprodukt eines Salzes},
+    description={Für \ce{M_nA_m(s) <=> n M^{x+}(aq) + m A^{y-}(aq)} ist die Konzentration des Feststoffs konstant und steckt in $K_\mathrm{L}$. Die Koeffizienten werden zu Exponenten: \newline $K_\mathrm{L} = [\mathrm{M}^{x+}]^n \cdot [\mathrm{A}^{y-}]^m$},
+    formF={Für \ce{M_nA_m(s) <=> n M^{x+}(aq) + m A^{y-}(aq)} ist die Konzentration des Feststoffs konstant und steckt in $K_\mathrm{L}$. Die Koeffizienten werden zu Exponenten:},
+    formB={K_\mathrm{L} = [\mathrm{M}^{x+}]^n \cdot [\mathrm{A}^{y-}]^m},
+    type=defi
+}
+
+\newglossaryentry{loeslichkeit}{
+    name={Löslichkeit},
+    description={Stoffmenge eines Salzes, die sich pro Liter maximal löst (gesättigte Lösung). Für ein Salz $\mathrm{M}_n\mathrm{A}_m$ gilt: \newline $L = \frac{[\mathrm{M}^{x+}]}{n} = \frac{[\mathrm{A}^{y-}]}{m} = \sqrt[n+m]{\frac{K_\mathrm{L}}{n^n \cdot m^m}}$},
+    formF={Stoffmenge eines Salzes, die sich pro Liter maximal löst (gesättigte Lösung). Für ein Salz $\mathrm{M}_n\mathrm{A}_m$ gilt:},
+    formB={L = \frac{[\mathrm{M}^{x+}]}{n} = \frac{[\mathrm{A}^{y-}]}{m} = \sqrt[n+m]{\frac{K_\mathrm{L}}{n^n \cdot m^m}}},
+    type=defi
+}
+
+\newglossaryentry{f_loeslichkeit_vorgehen}{
+    name={Wie berechnet man die Löslichkeit aus dem Löslichkeitsprodukt},
+    description={(1) Lösungsgleichung aufstellen und $n$ und $m$ ablesen. \newline (2) Ionenkonzentrationen durch $L$ ausdrücken: $n \cdot L$ und $m \cdot L$. \newline (3) In $K_\mathrm{L}$ einsetzen und nach $L$ auflösen. \newline (4) Für Gramm pro Liter mit der molaren Masse multiplizieren. \newline Achtung: $K_\mathrm{L}$-Werte darf man nur bei Salzen mit gleichem $n + m$ direkt vergleichen},
+    type=frage
+}
+
+% Quelle: Skript, Folie 411
+\newglossaryentry{bsp_loeslichkeit_agcl}{
+    name={Löslichkeit von \ce{AgCl} ($K_\mathrm{L} = 2 \cdot 10^{-10}\ \mathrm{mol^2/L^2}$)},
+    sort={Loeslichkeit von AgCl (KL = 2 10-10 mol2/L2)},
+    description={\ce{AgCl <=> Ag+ + Cl-}, $n = m = 1$: \newline $K_\mathrm{L} = L \cdot L$, $L = \sqrt{2 \cdot 10^{-10}}\ \mathrm{mol/L} = 1{,}4 \cdot 10^{-5}\ \mathrm{mol/L}$},
+    type=frage
+}
+
+% Quelle: eigenes Beispiel mit KL aus Folie 410
+\newglossaryentry{bsp_loeslichkeit_mgoh2}{
+    name={Löslichkeit von \ce{Mg(OH)2} ($K_\mathrm{L} = 1 \cdot 10^{-11}\ \mathrm{mol^3/L^3}$)},
+    sort={Loeslichkeit von Mg(OH)2 (KL = 1 10-11 mol3/L3)},
+    description={\ce{Mg(OH)2 <=> Mg^2+ + 2 OH-}, $n = 1$, $m = 2$: \newline $K_\mathrm{L} = L \cdot (2L)^2 = 4L^3$ \newline $L = \sqrt[3]{\dfrac{10^{-11}}{4}}\ \mathrm{mol/L} = 1{,}4 \cdot 10^{-4}\ \mathrm{mol/L}$},
+    type=frage
+}
+
+\newglossaryentry{faellungsreaktion}{
+    name={Fällungsreaktion},
+    description={Reaktion, bei der sich aus gelösten Ionen ein schwerlösliches Salz bildet und als Niederschlag ausfällt, z.\,B. \ce{Pb^2+ + 2 I- -> PbI2 v}},
+    type=defi
+}
+
+% Quelle: Ergänzung; folgt aus Kapitel 8 (Q und K) und steht so nicht auf den Folien
+\newglossaryentry{f_niederschlag_pruefen}{
+    name={Wie prüft man, ob ein Niederschlag ausfällt},
+    description={Die tatsächlichen Konzentrationen in das Löslichkeitsprodukt einsetzen (Reaktionsquotient $Q$) und mit $K_\mathrm{L}$ vergleichen: \newline $Q > K_\mathrm{L}$: übersättigt, Niederschlag fällt aus. \newline $Q = K_\mathrm{L}$: gesättigte Lösung. \newline $Q < K_\mathrm{L}$: ungesättigt, es löst sich noch mehr Salz},
+    type=frage
+}
+
+\newglossaryentry{f_gleichioniger_zusatz}{
+    name={Wie wirkt sich ein gleichioniger Zusatz auf die Löslichkeit aus},
+    description={Gibt man eines der Ionen des schwerlöslichen Salzes zu, sinkt die Konzentration des anderen Ions, weil $K_\mathrm{L}$ konstant bleibt (Le Châtelier): Das Salz löst sich schlechter. \newline Rechnung: $[\ce{Ag+}] = K_\mathrm{L} / [\ce{Cl-}]$, wobei für das zugegebene Ion nur die zugesetzte Konzentration zählt. \newline Ausnahme: Ein großer Überschuss kann den Niederschlag als Komplex wieder auflösen, z.\,B. \ce{[AgCl2]-}},
+    type=frage
+}
+
+% Quelle: Skript, Folie 411
+\newglossaryentry{bsp_gleichioniger_zusatz}{
+    name={Zu 1\,L gesättigter \ce{AgCl}-Lösung kommen 0,25\,mol \ce{AgNO3}. Wie groß ist $[\ce{Cl-}]$?},
+    sort={Zu 1 L gesaettigter AgCl-Loesung kommen 0,25 mol AgNO3. Wie gross ist [Cl-]?},
+    description={$[\ce{Ag+}] \approx 0{,}25\ \mathrm{mol/L}$ (die $1{,}4 \cdot 10^{-5}\ \mathrm{mol/L}$ aus \ce{AgCl} sind vernachlässigbar) \newline $[\ce{Cl-}] = \dfrac{K_\mathrm{L}}{[\ce{Ag+}]} = \dfrac{2 \cdot 10^{-10}}{0{,}25}\ \mathrm{mol/L} = 8 \cdot 10^{-10}\ \mathrm{mol/L}$ \newline Vorher waren es $1{,}4 \cdot 10^{-5}\ \mathrm{mol/L}$},
+    type=frage
+}
+
+\newglossaryentry{f_niederschlag_komplex_aufloesen}{
+    name={Warum löst sich ein \ce{AgCl}-Niederschlag in Ammoniak auf},
+    sort={Warum loest sich ein AgCl-Niederschlag in Ammoniak auf},
+    description={\ce{Ag+} reagiert mit \ce{NH3} zum stabilen Komplex \ce{[Ag(NH3)2]+}. Dadurch sinkt $[\ce{Ag+}]$, das Lösungsgleichgewicht wird gestört und \ce{AgCl} geht nach, bis der Niederschlag bei ausreichend \ce{NH3} ganz gelöst ist},
+    type=frage
+}
+
+\newglossaryentry{faellungstitration}{
+    name={Fällungstitration},
+    description={Bestimmung von Halogenidionen durch Titration mit \ce{AgNO3}-Lösung bekannter Konzentration: \ce{Ag+ + Cl- -> AgCl v}. Voraussetzung: möglichst kleines $K_\mathrm{L}$. Indikator: \ce{SCN-}, das mit überschüssigem \ce{Ag+} einen rotbraunen Niederschlag bildet (so im Skript)},
+    type=defi
+}
+
+\newglossaryentry{komplexometrische_titration}{
+    name={Komplexometrische Titration},
+    description={Bestimmung von Metallionen durch Titration mit einem Komplexbildner bekannter Konzentration, meist EDTA (bindet Metallionen im Verhältnis $1:1$). Voraussetzung: möglichst stabiler Titrationskomplex. Indikator: Farbstoff wie Eriochromschwarz T, der als Metallkomplex eine andere Farbe hat als frei},
+    type=defi
+}
+
+\newglossaryentry{auswertung_eins_zu_eins_titration}{
+    name={Auswertung einer 1:1-Titration},
+    description={Reagieren Probe und Titrant im Verhältnis $1:1$ (\ce{Ag+} mit \ce{Cl-}, EDTA mit \ce{Ca^2+}), gilt am Äquivalenzpunkt $n_\text{Probe} = n_\text{Titrant}$, also: \newline $c_\text{Probe} = \frac{c_\text{Titrant} \cdot V_\text{Titrant}}{V_\text{Probe}}$},
+    formF={Reagieren Probe und Titrant im Verhältnis $1:1$ (\ce{Ag+} mit \ce{Cl-}, EDTA mit \ce{Ca^2+}), gilt am Äquivalenzpunkt $n_\text{Probe} = n_\text{Titrant}$, also:},
+    formB={c_\text{Probe} = \frac{c_\text{Titrant} \cdot V_\text{Titrant}}{V_\text{Probe}}},
+    type=defi
+}
+
+% Quelle: eigenes Beispiel
+\newglossaryentry{bsp_edta_calcium}{
+    name={50\,mL Wasser verbrauchen 10\,mL EDTA-Lösung ($0{,}01\ \mathrm{mol/L}$). Wie groß sind $c(\ce{Ca^2+})$ und die Massenkonzentration?},
+    sort={50 mL Wasser verbrauchen 10 mL EDTA-Loesung (0,01 mol/L). Wie gross sind c(Ca2+) und die Massenkonzentration?},
+    description={$c(\ce{Ca^2+}) = \dfrac{0{,}01\ \mathrm{mol/L} \cdot 10\ \mathrm{mL}}{50\ \mathrm{mL}} = 0{,}002\ \mathrm{mol/L}$ \newline Mit $M(\ce{Ca}) = 40\ \mathrm{g/mol}$: $0{,}002\ \mathrm{mol/L} \cdot 40\ \mathrm{g/mol} = 0{,}08\ \mathrm{g/L} = 80\ \mathrm{mg/L}$},
+    type=frage
+}
+
+\newglossaryentry{sym_loeslichkeit}{
+    name={\ensuremath{L}},
+    sort={L},
+    description={Löslichkeit. Einheit: mol/L},
+    type=symbolslist
+}
+
+% =====================================================================
+% Kapitel 11 – Redoxreaktionen
+% =====================================================================
+
+% Quelle: Folie 429 sagt „immer +1“, bezogen auf Molekülverbindungen; Hydride mit H- stehen auf Folie 158
+\newglossaryentry{oxidationszahl_wasserstoff}{
+    name={Oxidationszahl von Wasserstoff},
+    description={$+1$ in Verbindungen mit Nichtmetallen. Ausnahme: $-1$ in Metallhydriden, z.\,B. \ce{CaH2}},
+    type=regel
+}
+
+\newglossaryentry{oxidationszahl_fluor}{
+    name={Oxidationszahl von Fluor in Verbindungen},
+    description={Immer $-1$},
+    type=regel
+}
+
+\newglossaryentry{oxidationszahl_formel}{
+    name={Berechnung der Oxidationszahl aus der Lewis-Formel},
+    description={Alle Bindungselektronen werden dem elektronegativeren Partner zugeteilt, bei gleichen Atomen wird geteilt. Mit $N_\text{Valenz}$ = Valenzelektronen des freien Atoms, $N_\text{zugeteilt}$ = Elektronen nach der Zuteilung: \newline $\mathrm{OX} = N_\text{Valenz} - N_\text{zugeteilt}$},
+    formF={Alle Bindungselektronen werden dem elektronegativeren Partner zugeteilt, bei gleichen Atomen wird geteilt. Mit $N_\text{Valenz}$ = Valenzelektronen des freien Atoms, $N_\text{zugeteilt}$ = Elektronen nach der Zuteilung:},
+    formB={\mathrm{OX} = N_\text{Valenz} - N_\text{zugeteilt}},
+    type=defi
+}
+
+\newglossaryentry{f_oxidationszahl_vorgehen}{
+    name={Wie bestimmt man Oxidationszahlen},
+    description={Schnell, über die Summenformel: \newline (1) Bekannte Werte nach den Regeln eintragen (Elemente 0, F $-1$, H $+1$, O $-2$, einatomige Ionen = Ladung). \newline (2) Das fehlende Element so wählen, dass die Summe die Gesamtladung ergibt. \newline Bei organischen Molekülen oder ungewöhnlichen Bindungen: über die Lewis-Formel Bindungselektronen nach Elektronegativität zuteilen},
+    type=frage
+}
+
+% Quelle: Werte aus Folie 435
+\newglossaryentry{bsp_ox_mno4}{
+    name={Oxidationszahl von Mangan in \ce{MnO4-} und von Kohlenstoff in \ce{C2O4^2-}},
+    sort={Oxidationszahl von Mangan in MnO4- und von Kohlenstoff in C2O42-},
+    description={\ce{MnO4-}: $x + 4 \cdot (-2) = -1$, also $x = +7$. \newline \ce{C2O4^2-}: $2x + 4 \cdot (-2) = -2$, also $x = +3$},
+    type=frage
+}
+
+% Quelle: Skript, Folie 430
+\newglossaryentry{bsp_ox_chcl3}{
+    name={Oxidationszahlen in \ce{CHCl3} über die Elektronegativität},
+    sort={Oxidationszahlen in CHCl3 ueber die Elektronegativitaet},
+    description={EN: H 2,2, C 2,5, Cl 3,2. Die Elektronen der C--H-Bindung gehen an C, die der C--Cl-Bindungen an Cl. \newline H: $1 - 0 = +1$, C: $4 - 2 = +2$, Cl: $7 - 8 = -1$ \newline Kontrolle: $1 + 2 + 3 \cdot (-1) = 0$},
+    type=frage
+}
+
+\newglossaryentry{f_redoxgleichung_sauer}{
+    name={Wie gleicht man eine Redoxgleichung in saurer Lösung aus},
+    description={(1) Oxidationszahlen bestimmen. \newline (2) In Oxidation und Reduktion aufteilen und die Elektronen ergänzen (Änderung der Oxidationszahl mal Anzahl der Atome). \newline (3) Ladungen mit \ce{H+} ausgleichen, danach Sauerstoff und Wasserstoff mit \ce{H2O}. \newline (4) Halbreaktionen so multiplizieren, dass gleich viele Elektronen abgegeben und aufgenommen werden. \newline (5) Teilchen kürzen, die auf beiden Seiten stehen. \newline (6) Halbreaktionen addieren. \newline (7) Kontrolle: Atome und Ladungen},
+    type=frage
+}
+
+\newglossaryentry{f_redoxgleichung_basisch}{
+    name={Wie gleicht man eine Redoxgleichung in basischer Lösung aus},
+    description={Gleiche Schritte wie im Sauren, nur Schritt (3) ist anders: \newline Ladungen werden mit \ce{OH-} statt mit \ce{H+} ausgeglichen, Sauerstoff und Wasserstoff danach mit \ce{H2O}. \newline In der fertigen Gleichung darf kein \ce{H+} stehen},
+    type=frage
+}
+
+% Quelle: Skript, Folie 435-440
+\newglossaryentry{bsp_redox_sauer}{
+    name={Permanganat und Oxalat in saurer Lösung: \ce{MnO4- + C2O4^2- -> Mn^2+ + CO2}},
+    sort={Permanganat und Oxalat in saurer Loesung: MnO4- + C2O42- - Mn2+ + CO2},
+    description={Reduktion (Mn: $+7 \rightarrow +2$): \newline \ce{MnO4- + 5 e- + 8 H+ -> Mn^2+ + 4 H2O} \hfill $|\cdot 2$ \newline Oxidation (C: $+3 \rightarrow +4$): \newline \ce{C2O4^2- -> 2 CO2 + 2 e-} \hfill $|\cdot 5$ \newline Summe: \newline \ce{2 MnO4- + 5 C2O4^2- + 16 H+ -> 2 Mn^2+ + 10 CO2 + 8 H2O} \newline Ladung: links $-2 - 10 + 16 = +4$, rechts $+4$},
+    type=frage
+}
+
+% Quelle: Skript, Folie 441-445
+\newglossaryentry{bsp_redox_basisch}{
+    name={Permanganat und Cyanid in basischer Lösung: \ce{MnO4- + CN- -> MnO2 + OCN-}},
+    sort={Permanganat und Cyanid in basischer Loesung: MnO4- + CN- - MnO2 + OCN-},
+    description={Reduktion (Mn: $+7 \rightarrow +4$): \newline \ce{MnO4- + 3 e- + 2 H2O -> MnO2 + 4 OH-} \hfill $|\cdot 2$ \newline Oxidation (C: $+2 \rightarrow +4$): \newline \ce{CN- + 2 OH- -> OCN- + H2O + 2 e-} \hfill $|\cdot 3$ \newline Summe nach dem Kürzen von \ce{OH-} und \ce{H2O}: \newline \ce{2 MnO4- + 3 CN- + H2O -> 2 MnO2 + 3 OCN- + 2 OH-} \newline Ladung: links $-5$, rechts $-5$},
+    type=frage
+}
+
+% Quelle: Beispiel mit Fe(III) wie auf Folie 447; tatsächlich entsteht mit Salzsäure vor allem Fe(II)
+\newglossaryentry{f_redox_oder_saeure_base}{
+    name={Wie unterscheidet man eine Redoxreaktion von einer Säure-Base-Reaktion},
+    description={Oxidationszahlen vergleichen: Ändern sie sich, ist es eine Redoxreaktion; bleiben sie gleich, eine Säure-Base-Reaktion. \newline Metalloxid in Säure: \ce{Fe2O3 + 6 HCl -> 2 FeCl3 + 3 H2O} (Säure-Base, Fe bleibt $+3$). \newline Metall in Säure: \ce{2 Fe + 6 HCl -> 2 FeCl3 + 3 H2} (Redox, Fe: $0 \rightarrow +3$)},
+    type=frage
+}
+
+\newglossaryentry{auswertung_redoxtitration}{
+    name={Auswertung einer Redoxtitration},
+    description={Am Äquivalenzpunkt sind gleich viele Elektronen aufgenommen wie abgegeben. Mit $z$ = Elektronen pro Teilchen: \newline $c_\text{Probe} = \frac{c_\text{Titrant} \cdot V_\text{Titrant} \cdot z_\text{Titrant}}{V_\text{Probe} \cdot z_\text{Probe}}$},
+    formF={Am Äquivalenzpunkt sind gleich viele Elektronen aufgenommen wie abgegeben. Mit $z$ = Elektronen pro Teilchen:},
+    formB={c_\text{Probe} = \frac{c_\text{Titrant} \cdot V_\text{Titrant} \cdot z_\text{Titrant}}{V_\text{Probe} \cdot z_\text{Probe}}},
+    type=defi
+}
+
+% Quelle: eigenes Beispiel
+\newglossaryentry{bsp_redoxtitration_eisen}{
+    name={25\,mL \ce{Fe^2+}-Lösung verbrauchen 20\,mL \ce{KMnO4} ($0{,}02\ \mathrm{mol/L}$, sauer). Wie groß ist $c(\ce{Fe^2+})$?},
+    sort={25 mL Fe2+-Loesung verbrauchen 20 mL KMnO4 (0,02 mol/L, sauer). Wie gross ist c(Fe2+)?},
+    description={\ce{MnO4-} nimmt 5 Elektronen auf ($z = 5$), \ce{Fe^2+} gibt eines ab ($z = 1$): \newline $c(\ce{Fe^2+}) = \dfrac{0{,}02\ \mathrm{mol/L} \cdot 20\ \mathrm{mL} \cdot 5}{25\ \mathrm{mL} \cdot 1} = 0{,}08\ \mathrm{mol/L}$},
+    type=frage
+}
+
+% =====================================================================
+% Kapitel 12 – Elektrochemie
+% =====================================================================
+
+\newglossaryentry{f_zellspannung_vorgehen}{
+    name={Wie geht man bei der Berechnung einer Zellspannung vor},
+    description={(1) Beide Halbreaktionen als Reduktionen mit ihrem $E^\circ$ aufschreiben. \newline (2) Höheres $E^\circ$: Kathode (Reduktion). Niedrigeres $E^\circ$: Anode (Oxidation, Gleichung umdrehen). \newline (3) Bei Nicht-Standardbedingungen jedes Potential zuerst mit der Nernst-Gleichung umrechnen. \newline (4) $E_\text{Zelle} = E_\text{Kathode} - E_\text{Anode}$. \newline Achtung: $E^\circ$ wird nie mit stöchiometrischen Faktoren multipliziert},
+    type=frage
+}
+
+\newglossaryentry{f_schreibweise_galvanische_zelle}{
+    name={Wie schreibt man eine galvanische Zelle verkürzt auf},
+    description={Anode links, Kathode rechts; ein Strich ist eine Phasengrenze, der Doppelstrich das Diaphragma: \newline $\ce{Zn} \mid \ce{Zn^2+} \parallel \ce{Cu^2+} \mid \ce{Cu}$ \newline Elektronen fließen von der Anode zur Kathode (von links nach rechts), Anionen wandern zur Anode, Kationen zur Kathode},
+    type=frage
+}
+
+% Quelle: Skript, Folie 472
+\newglossaryentry{bsp_daniell}{
+    name={Standard-Zellspannung von $\ce{Zn} \mid \ce{Zn^2+} \parallel \ce{Cu^2+} \mid \ce{Cu}$},
+    sort={Standard-Zellspannung von Zn Zn2+ Cu2+ Cu},
+    description={$E^\circ(\ce{Cu^2+}/\ce{Cu}) = +0{,}35\ \mathrm{V}$ (Kathode), $E^\circ(\ce{Zn^2+}/\ce{Zn}) = -0{,}76\ \mathrm{V}$ (Anode) \newline $E^\circ_\text{Zelle} = 0{,}35\ \mathrm{V} - (-0{,}76\ \mathrm{V}) = 1{,}11\ \mathrm{V}$ \newline Positiv, die Reaktion läuft freiwillig ab},
+    type=frage
+}
+
+\newglossaryentry{nernst_gleichung_25_grad}{
+    name={Nernst-Gleichung bei $25\,^\circ$C},
+    sort={Nernst-Gleichung bei 25 C},
+    description={Mit $T = 298$\,K eingesetzt und $n$ = Anzahl der Elektronen. Die Konzentrationen stehen mit ihren Koeffizienten als Exponenten; Feststoffe und Wasser werden gleich 1 gesetzt: \newline $E = E^\circ + \frac{0{,}0592\ \mathrm{V}}{n} \cdot \lg\frac{[\mathrm{Ox}]}{[\mathrm{Red}]}$},
+    formF={Mit $T = 298$\,K eingesetzt und $n$ = Anzahl der Elektronen. Die Konzentrationen stehen mit ihren Koeffizienten als Exponenten; Feststoffe und Wasser werden gleich 1 gesetzt:},
+    formB={E = E^\circ + \frac{0{,}0592\ \mathrm{V}}{n} \cdot \lg\frac{[\mathrm{Ox}]}{[\mathrm{Red}]}},
+    type=defi
+}
+
+% Quelle: Skript, Folie 478
+\newglossaryentry{bsp_nernst_zink}{
+    name={Potential einer Zinkhalbzelle mit $[\ce{Zn^2+}] = 0{,}1\ \mathrm{mol/L}$},
+    sort={Potential einer Zinkhalbzelle mit [Zn2+] = 0,1 mol/L},
+    description={$n = 2$, $[\ce{Zn}] = 1$ (Feststoff): \newline $E = -0{,}76\ \mathrm{V} + \dfrac{0{,}0592\ \mathrm{V}}{2} \cdot \lg 0{,}1 = -0{,}79\ \mathrm{V}$},
+    type=frage
+}
+
+% Quelle: Skript, Folie 481
+\newglossaryentry{bsp_nernst_permanganat}{
+    name={Potential von \ce{MnO4-}/\ce{Mn^2+} bei $\mathrm{pH} = 5$ (übrige Konzentrationen $1\ \mathrm{mol/L}$, $E^\circ = 1{,}51\ \mathrm{V}$)},
+    sort={Potential von MnO4-/Mn2+ bei pH = 5 (uebrige Konzentrationen 1 mol/L, E = 1,51 V)},
+    description={\ce{MnO4- + 8 H+ + 5 e- -> Mn^2+ + 4 H2O}, $n = 5$: \newline $E = 1{,}51\ \mathrm{V} + \dfrac{0{,}0592\ \mathrm{V}}{5} \cdot \lg\dfrac{[\ce{MnO4-}] \cdot [\ce{H+}]^8}{[\ce{Mn^2+}]}$ \newline $\phantom{E} = 1{,}51\ \mathrm{V} + \dfrac{0{,}0592\ \mathrm{V}}{5} \cdot \lg\,(10^{-5})^8 = 1{,}04\ \mathrm{V}$ \newline Permanganat oxidiert im Sauren also stärker},
+    type=frage
+}
+
+\newglossaryentry{konzentrationszelle}{
+    name={Konzentrationszelle},
+    description={Galvanische Zelle aus zwei gleichen Halbzellen, die sich nur in der Ionenkonzentration unterscheiden. Die Triebkraft ist der Konzentrationsausgleich; $E^\circ_\text{Zelle}$ ist null. Die verdünnte Lösung ist die Anode, die konzentrierte die Kathode},
+    type=defi
+}
+
+\newglossaryentry{konzentrationszelle_spannung}{
+    name={Spannung einer Konzentrationszelle},
+    description={Bei $25\,^\circ$C, weil $E^\circ_\text{Zelle} = 0$ ist und sich die Elektrodenmetalle herauskürzen: \newline $\Delta E = \frac{0{,}0592\ \mathrm{V}}{n} \cdot \lg\frac{c_\text{konzentriert}}{c_\text{verdünnt}}$},
+    formF={Bei $25\,^\circ$C, weil $E^\circ_\text{Zelle} = 0$ ist und sich die Elektrodenmetalle herauskürzen:},
+    formB={\Delta E = \frac{0{,}0592\ \mathrm{V}}{n} \cdot \lg\frac{c_\text{konzentriert}}{c_\text{verdünnt}}},
+    type=defi
+}
+
+% Quelle: Skript, Folie 484
+\newglossaryentry{bsp_konzentrationszelle_nickel}{
+    name={Spannung von $\ce{Ni} \mid \ce{Ni^2+}\,(1\ \mathrm{mmol/L}) \parallel \ce{Ni^2+}\,(1\ \mathrm{mol/L}) \mid \ce{Ni}$},
+    sort={Spannung von Ni Ni2+ (1 mmol/L) Ni2+ (1 mol/L) Ni},
+    description={$\Delta E = \dfrac{0{,}0592\ \mathrm{V}}{2} \cdot \lg\dfrac{1}{0{,}001} = \dfrac{0{,}0592\ \mathrm{V}}{2} \cdot 3 = 0{,}089\ \mathrm{V}$},
+    type=frage
+}
+
+% =====================================================================
+% Kapitel 14 – Thermodynamik
+% =====================================================================
+
+\newglossaryentry{f_hess_vorgehen}{
+    name={Wie berechnet man eine unbekannte Enthalpie mit dem Hess'schen Satz},
+    description={(1) Zielreaktion aufschreiben. \newline (2) Bekannte Teilreaktionen so anordnen, dass ihre Summe die Zielreaktion ergibt. \newline (3) Wird eine Reaktion umgedreht, wechselt $\Delta H$ das Vorzeichen; wird sie mit einem Faktor multipliziert, auch $\Delta H$. \newline (4) $\Delta H$-Werte addieren. \newline Elemente in ihrer stabilsten Form haben $\Delta_\mathrm{f}H^\circ = 0$},
+    type=frage
+}
+
+% Quelle: Skript, Folie 556
+\newglossaryentry{bsp_hess_co}{
+    name={Reaktionsenthalpie von \ce{CO + 1/2 O2 -> CO2} aus Bildungsenthalpien},
+    sort={Reaktionsenthalpie von CO + 1/2 O2 - CO2 aus Bildungsenthalpien},
+    description={$\Delta_\mathrm{f}H^\circ(\ce{CO}) = -110{,}6\ \mathrm{kJ/mol}$, $\Delta_\mathrm{f}H^\circ(\ce{CO2}) = -393{,}8\ \mathrm{kJ/mol}$, $\Delta_\mathrm{f}H^\circ(\ce{O2}) = 0$ \newline $\Delta_\mathrm{R}H^\circ = -393{,}8 - (-110{,}6 + 0) = -283{,}2\ \mathrm{kJ/mol}$ (exotherm)},
+    type=frage
+}
+
+\newglossaryentry{gitterenergie}{
+    name={Gitterenergie},
+    description={Energie, die frei wird, wenn sich gasförmige Ionen zum festen Ionengitter zusammenlagern ($\Delta_\mathrm{G}H^\circ < 0$). Beim Lösen oder Schmelzen des Salzes muss sie wieder aufgebracht werden. Sie ist nicht direkt messbar und wird über einen Kreisprozess (Born-Haber) berechnet},
+    type=defi
+}
+
+\newglossaryentry{gitterenergie_formel}{
+    name={Gitterenergie aus dem Born-Haber-Kreisprozess},
+    description={Für \ce{NaCl}. Die Bildungsenthalpie ist die Summe aus Sublimation des Metalls ($\Delta_\mathrm{Sub}H^\circ$), halber Dissoziationsenergie $D$ von \ce{Cl2}, Ionisierungsenergie $I_1$, Elektronenaffinität $E_\mathrm{A}$ und Gitterenergie. Umgestellt: \newline $\Delta_\mathrm{G}H^\circ = \Delta_\mathrm{f}H^\circ - \Delta_\mathrm{Sub}H^\circ - \frac{1}{2} D - I_1 - E_\mathrm{A}$},
+    formF={Für \ce{NaCl}. Die Bildungsenthalpie ist die Summe aus Sublimation des Metalls ($\Delta_\mathrm{Sub}H^\circ$), halber Dissoziationsenergie $D$ von \ce{Cl2}, Ionisierungsenergie $I_1$, Elektronenaffinität $E_\mathrm{A}$ und Gitterenergie. Umgestellt:},
+    formB={\Delta_\mathrm{G}H^\circ = \Delta_\mathrm{f}H^\circ - \Delta_\mathrm{Sub}H^\circ - \frac{1}{2} D - I_1 - E_\mathrm{A}},
+    type=defi
+}
+
+% Quelle: Skript, Folie 559-561
+\newglossaryentry{bsp_gitterenergie_nacl}{
+    name={Gitterenergie von \ce{NaCl}},
+    sort={Gitterenergie von NaCl},
+    description={Gegeben (kJ/mol): $\Delta_\mathrm{f}H^\circ = -411$, $\Delta_\mathrm{Sub}H^\circ = 107$, $D(\ce{Cl2}) = 242$, $I_1 = 496$, $E_\mathrm{A} = -349$ \newline $\Delta_\mathrm{G}H^\circ = [-411 - 107 - \frac{1}{2} \cdot 242 - 496 - (-349)]\ \mathrm{kJ/mol} = -786\ \mathrm{kJ/mol}$},
+    type=frage
+}
+
+% Quelle: Skript, Folie 567
+\newglossaryentry{bsp_bindungsenergien}{
+    name={Reaktionsenthalpie von \ce{CH4 + Cl2 -> CH3Cl + HCl} aus Bindungsenergien},
+    sort={Reaktionsenthalpie von CH4 + Cl2 - CH3Cl + HCl aus Bindungsenergien},
+    description={Gebrochen: 1 \ce{Cl-Cl} (242) und 1 \ce{C-H} (412). Gebildet: 1 \ce{C-Cl} (338) und 1 \ce{H-Cl} (431), alle Werte in kJ/mol. \newline $\Delta_\mathrm{R}H = (242 + 412) - (338 + 431) = -115\ \mathrm{kJ/mol}$ (exotherm)},
+    type=frage
+}
+
+\newglossaryentry{resonanzenergie}{
+    name={Resonanzenergie},
+    description={Stabilisierung eines Moleküls durch delokalisierte Elektronen. Sie ist der Unterschied zwischen der Hydrierungsenthalpie, die man für lokalisierte Doppelbindungen erwartet, und der gemessenen: \newline $E_\text{Resonanz} = \left| \Delta H_\text{erwartet} \right| - \left| \Delta H_\text{gemessen} \right|$},
+    formF={Stabilisierung eines Moleküls durch delokalisierte Elektronen. Sie ist der Unterschied zwischen der Hydrierungsenthalpie, die man für lokalisierte Doppelbindungen erwartet, und der gemessenen:},
+    formB={E_\text{Resonanz} = \left| \Delta H_\text{erwartet} \right| - \left| \Delta H_\text{gemessen} \right|},
+    type=defi
+}
+
+% Quelle: Skript, Folie 578
+\newglossaryentry{bsp_resonanzenergie_benzol}{
+    name={Resonanzenergie von Benzol},
+    description={Erwartet für drei konjugierte Doppelbindungen: $-330\ \mathrm{kJ/mol}$, gemessen: $-209\ \mathrm{kJ/mol}$ \newline $E_\text{Resonanz} = 330 - 209 = 121\ \mathrm{kJ/mol}$ \newline Benzol ist um diesen Betrag stabiler als mit lokalisierten Doppelbindungen},
+    type=frage
+}
+
+\newglossaryentry{entropie_reversibel}{
+    name={Entropieänderung bei konstanter Temperatur},
+    description={Für reversible Prozesse, z.\,B. Schmelzen oder Verdampfen. Mit $Q_\text{rev}$ = reversibel ausgetauschte Wärme, $T$ in Kelvin: \newline $\Delta S = \frac{Q_\text{rev}}{T}$},
+    formF={Für reversible Prozesse, z.\,B. Schmelzen oder Verdampfen. Mit $Q_\text{rev}$ = reversibel ausgetauschte Wärme, $T$ in Kelvin:},
+    formB={\Delta S = \frac{Q_\text{rev}}{T}},
+    type=defi
+}
+
+% Quelle: Ergebnis wie auf Folie 584; Schmelzenthalpie ergänzt
+\newglossaryentry{bsp_schmelzentropie_eis}{
+    name={Entropieänderung beim Schmelzen von 1\,mol Eis ($\Delta H_\text{Schmelz} = 6{,}01\ \mathrm{kJ/mol}$, $0\,^\circ$C)},
+    sort={Entropieaenderung beim Schmelzen von 1 mol Eis (Delta HSchmelz = 6,01 kJ/mol, 0 C)},
+    description={$\Delta S = \dfrac{6010\ \mathrm{J/mol}}{273\ \mathrm{K}} = 22{,}0\ \mathrm{J/(mol \cdot K)}$ \newline Positiv: In flüssigem Wasser sind die Moleküle beweglicher},
+    type=frage
+}
+
+\newglossaryentry{entropie_umgebung}{
+    name={Entropieänderung der Umgebung},
+    description={Bei konstantem Druck ist die vom System aufgenommene Wärme gleich $\Delta_\mathrm{R}H$. Eine exotherme Reaktion erhöht die Entropie der Umgebung: \newline $\Delta S_\text{Umgebung} = -\frac{\Delta_\mathrm{R}H}{T}$},
+    formF={Bei konstantem Druck ist die vom System aufgenommene Wärme gleich $\Delta_\mathrm{R}H$. Eine exotherme Reaktion erhöht die Entropie der Umgebung:},
+    formB={\Delta S_\text{Umgebung} = -\frac{\Delta_\mathrm{R}H}{T}},
+    type=defi
+}
+
+\newglossaryentry{entropie_universum_formel}{
+    name={Entropieänderung des Universums},
+    description={Eine Reaktion läuft freiwillig ab, wenn die Summe positiv ist: \newline $\Delta S_\text{Universum} = \Delta_\mathrm{R}S + \Delta S_\text{Umgebung}$},
+    formF={Eine Reaktion läuft freiwillig ab, wenn die Summe positiv ist:},
+    formB={\Delta S_\text{Universum} = \Delta_\mathrm{R}S + \Delta S_\text{Umgebung}},
+    type=defi
+}
+
+% Quelle: Skript, Folie 596-602
+\newglossaryentry{bsp_entropie_ammoniak}{
+    name={Läuft \ce{N2 + 3 H2 -> 2 NH3} bei 298\,K freiwillig ab? Rechnung über die Entropie},
+    sort={Laeuft N2 + 3 H2 - 2 NH3 bei 298 K freiwillig ab? Rechnung ueber die Entropie},
+    description={$S^\circ$ in J/(mol$\cdot$K): \ce{N2} 191,5, \ce{H2} 130,6, \ce{NH3} 192,5; $\Delta_\mathrm{R}H^\circ = -92{,}38\ \mathrm{kJ/mol}$ \newline $\Delta_\mathrm{R}S^\circ = 2 \cdot 192{,}5 - (191{,}5 + 3 \cdot 130{,}6) = -198{,}3\ \mathrm{J/(mol \cdot K)}$ \newline $\Delta S_\text{Umgebung} = \dfrac{92\,380\ \mathrm{J/mol}}{298\ \mathrm{K}} = 310\ \mathrm{J/(mol \cdot K)}$ \newline $\Delta S_\text{Universum} = -198{,}3 + 310 = +111{,}7\ \mathrm{J/(mol \cdot K)}$ \newline Positiv, die Reaktion läuft freiwillig ab},
+    type=frage
+}
+
+\newglossaryentry{f_spontanitaet_vorgehen}{
+    name={Wie prüft man rechnerisch, ob eine Reaktion spontan abläuft},
+    description={(1) $\Delta_\mathrm{R}H^\circ$ aus den Bildungsenthalpien berechnen (Produkte minus Edukte). \newline (2) $\Delta_\mathrm{R}S^\circ$ aus den Standardentropien berechnen. \newline (3) Einheiten angleichen: $\Delta H$ steht meist in kJ, $\Delta S$ in J, also $\Delta S$ durch 1000 teilen. Temperatur in Kelvin. \newline (4) $\Delta G = \Delta H - T \cdot \Delta S$ berechnen und das Vorzeichen deuten},
+    type=frage
+}
+
+% Quelle: Skript, Folie 629 und 596/597
+\newglossaryentry{bsp_gibbs_ammoniak}{
+    name={Freie Enthalpie der Ammoniaksynthese bei 298\,K ($\Delta H^\circ = -92{,}38\ \mathrm{kJ/mol}$, $\Delta S^\circ = -198{,}3\ \mathrm{J/(mol \cdot K)}$)},
+    sort={Freie Enthalpie der Ammoniaksynthese bei 298 K (Delta H = -92,38 kJ/mol, Delta S = -198,3 J/(mol K))},
+    description={$\Delta G^\circ = -92{,}38\ \mathrm{kJ/mol} - 298\ \mathrm{K} \cdot (-0{,}1983\ \mathrm{kJ/(mol \cdot K)}) = -33{,}3\ \mathrm{kJ/mol}$ \newline Negativ: Die Reaktion verläuft spontan},
+    type=frage
+}
+
+% Quelle: Ergänzung; folgt direkt aus der Gibbs-Helmholtz-Gleichung
+\newglossaryentry{grenztemperatur}{
+    name={Grenztemperatur einer Reaktion},
+    description={Temperatur, bei der $\Delta G = 0$ wird und das Vorzeichen wechselt. Sinnvoll nur, wenn $\Delta H$ und $\Delta S$ das gleiche Vorzeichen haben (Annahme: beide unabhängig von $T$): \newline $T = \frac{\Delta H}{\Delta S}$},
+    formF={Temperatur, bei der $\Delta G = 0$ wird und das Vorzeichen wechselt. Sinnvoll nur, wenn $\Delta H$ und $\Delta S$ das gleiche Vorzeichen haben (Annahme: beide unabhängig von $T$):},
+    formB={T = \frac{\Delta H}{\Delta S}},
+    type=defi
+}
+
+% Quelle: eigenes Beispiel
+\newglossaryentry{bsp_grenztemperatur_ammoniak}{
+    name={Ab welcher Temperatur läuft die Ammoniaksynthese unter Standarddruck nicht mehr spontan ab?},
+    description={$T = \dfrac{-92\,380\ \mathrm{J/mol}}{-198{,}3\ \mathrm{J/(mol \cdot K)}} = 466\ \mathrm{K} \approx 193\,^\circ$C \newline Darüber ist $\Delta G^\circ > 0$, deshalb braucht man bei $400$ bis $500\,^\circ$C hohen Druck},
+    type=frage
+}
+
+% Quelle: Skript, Folie 629
+\newglossaryentry{bsp_k_aus_delta_g}{
+    name={Gleichgewichtskonstante aus $\Delta G^\circ = -33{,}3\ \mathrm{kJ/mol}$ bei 298\,K},
+    sort={Gleichgewichtskonstante aus Delta G = -33,3 kJ/mol bei 298 K},
+    description={$K = e^{-\Delta G^\circ / (R \cdot T)} = e^{33\,300 / (8{,}314 \cdot 298)} = e^{13{,}44} = 6{,}9 \cdot 10^5$ \newline $K \gg 1$: Das Gleichgewicht liegt auf der Seite der Produkte},
+    type=frage
+}
+
+% Quelle: Folie 626 rechnet mit 450 °C, setzt dabei aber den ΔG°-Wert für 298 K ein; hier deshalb durchgehend 298 K
+\newglossaryentry{bsp_delta_g_aus_q}{
+    name={$\Delta G$ der Ammoniaksynthese bei 298\,K mit $p(\ce{H2}) = 225$\,bar, $p(\ce{N2}) = 75$\,bar, $p(\ce{NH3}) = 1$\,bar},
+    sort={Delta G der Ammoniaksynthese bei 298 K mit p(H2) = 225 bar, p(N2) = 75 bar, p(NH3) = 1 bar},
+    description={$Q = \dfrac{p(\ce{NH3})^2}{p(\ce{N2}) \cdot p(\ce{H2})^3} = \dfrac{1^2}{75 \cdot 225^3} = 1{,}2 \cdot 10^{-9}$ \newline $\Delta G = \Delta G^\circ + R \cdot T \cdot \ln Q = -33{,}3 + 0{,}008314 \cdot 298 \cdot (-20{,}6) = -84{,}3\ \mathrm{kJ/mol}$ \newline Der hohe Eduktdruck verschiebt das Gleichgewicht zum Produkt},
+    type=frage
+}
+
+% Quelle: Folie 631 nennt -212,27 kJ/mol (mit 1,10 V gerechnet)
+\newglossaryentry{bsp_delta_g_daniell}{
+    name={Freie Enthalpie der Zelle \ce{Zn + Cu^2+ -> Zn^2+ + Cu} mit $E^\circ_\text{Zelle} = 1{,}11\ \mathrm{V}$},
+    sort={Freie Enthalpie der Zelle Zn + Cu2+ - Zn2+ + Cu mit EZelle = 1,11 V},
+    description={$z = 2$ Elektronen, $1\ \mathrm{V \cdot A \cdot s} = 1\ \mathrm{J}$: \newline $\Delta G^\circ = -2 \cdot 96\,485\ \mathrm{A \cdot s/mol} \cdot 1{,}11\ \mathrm{V} = -214\ \mathrm{kJ/mol}$},
+    type=frage
+}
+
+\newglossaryentry{sym_gitterenergie}{
+    name={\ensuremath{\Delta_\mathrm{G}H^\circ}},
+    sort={Delta GH},
+    description={Gitterenergie (Gitterenthalpie). Einheit: kJ/mol},
+    type=symbolslist
+}
+
+% =====================================================================
+% Kapitel 23 – Nomenklatur
+% =====================================================================
+
+\newglossaryentry{prioritaet_funktionelle_gruppen}{
+    name={Priorität funktioneller Gruppen im Verbindungsnamen},
+    description={Carbonsäure $>$ Carbonsäureanhydrid $>$ Ester $>$ Säurehalogenid $>$ Amid $>$ Aldehyd $>$ Keton $>$ Alkohol $>$ Amin $>$ Ether $>$ Alken $>$ Alkin $>$ Alkan. \newline Die Gruppe mit der höchsten Priorität bestimmt das Suffix, alle anderen stehen als Präfix},
+    type=regel
+}
+
+\newglossaryentry{f_struktur_zu_name}{
+    name={Wie kommt man von der Struktur zum systematischen Namen},
+    description={(1) Längste C-Kette mit der Gruppe höchster Priorität suchen: Stammname. \newline (2) Alle funktionellen Gruppen bestimmen. \newline (3) Gruppe höchster Priorität als Suffix verwenden. \newline (4) Kette so nummerieren, dass diese Gruppe die kleinste Zahl bekommt. \newline (5) Übrige Gruppen mit Position als Präfixe in alphabetischer Reihenfolge voranstellen (bei mehrfachem Auftreten di-, tri-, \dots)},
+    type=frage
+}
+
+% Quelle: Skript, Folie 827
+\newglossaryentry{bsp_name_aminohydroxyhexansaeure}{
+    name={Benenne \ce{H2N-CH2-CH2-CH2-CH(OH)-CH2-COOH}},
+    sort={Benenne H2N-CH2-CH2-CH2-CH(OH)-CH2-COOH},
+    description={Längste Kette: 6 C, also Hexan. \newline Gruppen: Säure, Alkohol, Amin. Höchste Priorität: Säure, Suffix -säure (C1). \newline Hydroxy an C3, Amino an C6, alphabetisch Amino vor Hydroxy. \newline Name: 6-Amino-3-hydroxyhexansäure},
+    type=frage
+}
+
+\newglossaryentry{f_name_zu_struktur}{
+    name={Wie kommt man vom systematischen Namen zur Struktur},
+    description={(1) Suffix lesen: funktionelle Gruppe höchster Priorität. \newline (2) Stammname direkt vor dem Suffix: Länge der Hauptkette zeichnen und nummerieren. \newline (3) Präfixe mit ihren Positionen anfügen. \newline (4) Mit H-Atomen auffüllen, jeder Kohlenstoff hat vier Bindungen. \newline Bei Estern steht der Alkoholteil vorne, der Säureteil endet auf -oat},
+    type=frage
+}
+
+% Quelle: Skript, Folie 828
+\newglossaryentry{bsp_struktur_ester}{
+    name={Zeichne 1-Methylpropylpropanoat},
+    description={Suffix -oat: Ester. Säureteil Propan-: 3 C, also ein \ce{CH3CH2-CO}-Rest. \newline Alkoholteil: Propylrest, an C1 (am Sauerstoff) mit einer Methylgruppe. \newline Struktur: \ce{CH3CH2-CO-O-CH(CH3)-CH2CH3}},
+    type=frage
+}
