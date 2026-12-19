@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Binärsuche im Suffixarray</title>
+    <link rel="stylesheet" href="https://liliana-sanfilippo.github.io/uni/demo_styles.css"/>
+    <style>
+        /* Ergänzung zu den Farben aus demo_styles.css */
+        :root {
+            --blue: #2F6FB0;         /* Zeiger L */
+            --blue-bg: #E6EEF8;      /* Zeile an L */
+            --cur-bg: #FDE7F1;       /* Zeile an R */
+            --range-bg: #FFF7FB;     /* Suchbereich zwischen L und R */
+            --out: #BBAEB5;          /* Schrift außerhalb des Suchbereichs */
+            --out-bg: #F3EFF1;       /* Zeilen außerhalb des Suchbereichs */
+            --border-bg: #FAF7F9;    /* gedachte Ränder −1 und n */
+            --match-bg: #DDF2E8;     /* übereinstimmende Zeichen, Treffer */
+            --mismatch-bg: #FBD9EA;  /* erster Unterschied */
+            --skip-bg: #EEE6EA;      /* übersprungen (min(l, r)) */
+        }
+    </style>
+</head>
+<body>
+<h1>Binärsuche im Suffixarray pos</h1>
+
+<div class="controls">
+    <label>s</label><input id="t" type="text" value="MISSISSIPPI">
+    <label>P</label><input id="p" type="text" value="SSI">
+    <label class="chk"><input id="mlr" type="checkbox"> Vergleich ab min(l, r) beginnen</label>
+    <button class="primary" id="load">Berechnen</button>
+    <span style="flex:1"></span>
+    <button id="reset">Zurück</button>
+    <button id="step">Schritt</button>
+    <button id="phase">Phase ⏭</button>
+    <button id="fill">Alles</button>
+    <button id="play">▶ Abspielen</button>
+    <button id="dl">Als SVG ⬇</button>
+    <button id="dlpng">Als PNG ⬇</button>
+</div>
+
+<div id="status"></div>
+<div id="diff"></div>
+<div class="svgwrap">
+    <div id="stage"></div>
+</div>
+
+
+<script>
+
+    let S, P, T, N, M, POS, MLR, EV, LEFT, RIGHT, reveal, total, timer = null;
+    let sts = '', dfs = '';
+
+    // erster Unterschied zwischen P und Suffix ab Position start (höchstens m)
+    function cmpFrom(x, start) {
+        let k = start;
+        while (k < M && T[x + k] === P[k]) k++;
+        return k;
+    }
+
+    function search(side) {
+        const name = side === 'left' ? 'Linke Grenze' : 'Rechte Grenze';
+        let L = -1, R = N, l = 0, r = 0, steps = 0, comps = 0;
+        EV.push({ph: name, L, R, l, r, Mi: null, comps: 0, side,
+            note: side === 'left' ? 'Suche die erste Zeile, deren Suffix mit P beginnt' : 'Suche die letzte Zeile, deren Suffix mit P beginnt',
+            text: `Start: L = −1, R = ${N} (gedachte Ränder) · l = r = 0`});
+        while (R - L > 1) {
+            const Mi = (L + R) >> 1, x = POS[Mi];
+            const start = MLR ? Math.min(l, r) : 0;
+            const k = cmpFrom(x, start);
+            const c = (k - start) + (k < M ? 1 : 0);
+            comps += c;
+            steps++;
+            let dir, why;
+            if (k === M) {
+                why = `Suffix beginnt mit P`;
+                dir = side === 'left' ? 'R' : 'L';
+            } else if (P[k] < T[x + k]) {
+                why = `P[${k}] = „${P[k]}“ < „${T[x + k]}“ = Suffix[${k}] → P ist kleiner`;
+                dir = 'R';
+            } else {
+                why = `P[${k}] = „${P[k]}“ > „${T[x + k]}“ = Suffix[${k}] → P ist größer`;
+                dir = 'L';
+            }
+            const before = {L, R, l, r};
+            if (dir === 'R') { R = Mi; r = k; } else { L = Mi; l = k; }
+            EV.push({ph: name, L: before.L, R: before.R, l: before.l, r: before.r, Mi, x, k, start, comps, side, dir,
+                note: `M = ⌊(${String(before.L).replace('-', '−')} + ${before.R}) / 2⌋ = ${Mi}: vergleiche P mit Suffix pos[${Mi}] = ${x}` + (MLR ? ` ab Zeichen ${start}` : ''),
+                text: `${why} → ${dir} ← ${Mi}` + (k === M && side === 'left' ? ' (Treffer, aber weiter links könnte noch einer sein)' : '') +
+                    (k === M && side === 'right' ? ' (Treffer, aber weiter rechts könnte noch einer sein)' : '') + `  ·  ${c} Zeichenvergleich(e)`});
+        }
+        const res = side === 'left' ? R : L;
+        EV.push({ph: name, L, R, l, r, Mi: null, comps, side, done: true, res,
+            note: `R = L + 1 → fertig nach ${steps} Schritten, ${comps} Zeichenvergleichen`,
+            text: side === 'left' ? `linke Grenze = R = ${R}` : `rechte Grenze = L = ${L}`});
+        return {res, comps};
+    }
+
+    function compute() {
+        S = document.getElementById('t').value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 20) || 'MISSISSIPPI';
+        P = document.getElementById('p').value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 10) || 'SSI';
+        MLR = document.getElementById('mlr').checked;
+        document.getElementById('t').value = S;
+        document.getElementById('p').value = P;
+        T = S + '$';
+        N = T.length; M = P.length;
+        POS = [...Array(N).keys()].sort((a, b) => T.slice(a) < T.slice(b) ? -1 : 1);
+        EV = [];
+        const a = search('left'), b = search('right');
+        LEFT = a.res; RIGHT = b.res;
+        const occ = LEFT <= RIGHT ? POS.slice(LEFT, RIGHT + 1).slice().sort((x, y) => x - y) : [];
+        EV.push({ph: 'Ergebnis', L: LEFT - 1, R: RIGHT + 1, Mi: null, comps: a.comps + b.comps, result: true, occ,
+            note: occ.length ? `P = ${P} kommt ${occ.length}× vor: Zeilen ${LEFT}..${RIGHT}` : `P = ${P} kommt nicht vor (links ${LEFT} > rechts ${RIGHT})`,
+            text: occ.length ? `Positionen = pos[${LEFT}..${RIGHT}] = ${POS.slice(LEFT, RIGHT + 1).join(', ')} · insgesamt ${a.comps + b.comps} Zeichenvergleiche` : `insgesamt ${a.comps + b.comps} Zeichenvergleiche`});
+        total = EV.length;
+        reveal = 0;
+        stop();
+        render();
+    }
+
+    /* ---------- SVG ---------- */
+    const RH = 24, CW = 15;
+
+    function t(x, y, s, o = {}) {
+        return `<text x="${x}" y="${y}" text-anchor="${o.anchor || 'middle'}" font-size="${o.size || 13}" fill="${o.fill || 'var(--kom)'}"` +
+            `${o.mono === false ? '' : ' font-family="monospace"'}${o.bold ? ' font-weight="700"' : ''}>${String(s).replace(/</g, '&lt;')}</text>`;
+    }
+
+    function tableG(v) {
+        const xm = 26, xi = 64, xp = 100, xs = 136, gy = 82;
+        const ry = i => gy + i * RH;
+        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="var(--kap)">Suffixarray pos (Suffixe sortiert)</text>`;
+        s += t(xi, gy - RH - 6, 'i', {size: 11, fill: 'var(--kmt)', mono: false});
+        s += t(xp, gy - RH - 6, 'pos[i]', {size: 11, fill: 'var(--sec)', mono: false});
+        s += t(xs, gy - RH - 6, 'Suffix', {size: 11, fill: 'var(--kmt)', mono: false, anchor: 'start'});
+        const w = xs + N * CW + 10 - 44;
+        // gedachte Ränder −1 und n
+        s += `<rect x="44" y="${ry(-1)}" width="${w}" height="${RH}" fill="${v && !v.result && v.L === -1 ? 'var(--blue-bg)' : 'var(--border-bg)'}" stroke="var(--bd)" stroke-dasharray="3,2"/>`;
+        s += t(xi, ry(-1) + 16, '−1', {size: 11, fill: 'var(--kmt)'});
+        s += `<rect x="44" y="${ry(N)}" width="${w}" height="${RH}" fill="${v && !v.result && v.R === N ? 'var(--cur-bg)' : 'var(--border-bg)'}" stroke="var(--bd)" stroke-dasharray="3,2"/>`;
+        s += t(xi, ry(N) + 16, N, {size: 11, fill: 'var(--kmt)'});
+        for (let i = 0; i < N; i++) {
+            const y = ry(i), x = POS[i];
+            const inRange = v && !v.result && i > v.L && i < v.R;
+            const found = v && v.result && i >= LEFT && i <= RIGHT;
+            const isL = v && !v.result && i === v.L, isR = v && !v.result && i === v.R;
+            const isRes = v && v.done && i === v.res;
+            const rowFill = found || isRes ? 'var(--match-bg)' : (isL ? 'var(--blue-bg)' : (isR ? 'var(--cur-bg)' : (inRange ? 'var(--range-bg)' : 'var(--out-bg)')));
+            s += `<rect x="44" y="${y}" width="${w}" height="${RH}" fill="${rowFill}" stroke="var(--bd)" stroke-width="0.7"/>`;
+            s += t(xi, y + 16, i, {size: 11, fill: 'var(--kmt)'});
+            s += t(xp, y + 16, x, {size: 13, fill: 'var(--sec)', bold: true});
+            const suf = T.slice(x), isM = v && v.Mi === i;
+            [...suf].forEach((c, q) => {
+                let fill = inRange || found || isL || isR || isRes ? 'var(--kom)' : 'var(--out)', bold = false, bg = null;
+                if (found && q < M) { fill = 'var(--grn)'; bold = true; }
+                if (isM && q < M + 1) {
+                    if (q < v.start) { bg = 'var(--skip-bg)'; fill = 'var(--kmt)'; }
+                    else if (q < v.k) { bg = 'var(--match-bg)'; fill = 'var(--grn)'; bold = true; }
+                    else if (q === v.k && v.k < M) { bg = 'var(--mismatch-bg)'; fill = 'var(--defi)'; bold = true; }
+                }
+                if (bg) s += `<rect x="${xs + q * CW}" y="${y + 3}" width="${CW}" height="${RH - 6}" fill="${bg}"/>`;
+                s += t(xs + q * CW + CW / 2, y + 16, c, {size: 13, fill, bold});
+            });
+            if (isM) s += `<rect x="45" y="${y + 1}" width="${w - 2}" height="${RH - 2}" fill="none" stroke="var(--kap)" stroke-width="2"/>`;
+        }
+        // Zeiger
+        if (v && !v.result) {
+            const ptr = (i, lab, col, dy) => {
+                const y = ry(i) + RH / 2;
+                return `<path d="M ${xm - 14} ${y - 7 + dy} L ${xm + 6} ${y + dy} L ${xm - 14} ${y + 7 + dy} z" fill="${col}"/>` + t(xm - 18, y + 4 + dy, lab, {size: 12, fill: col, bold: true, anchor: 'end', mono: false});
+            };
+            s += ptr(v.L, 'L', 'var(--blue)', 0);
+            s += ptr(v.R, 'R', 'var(--sec)', 0);
+            if (v.Mi != null) s += ptr(v.Mi, 'M', 'var(--kap)', 0);
+            // Ergebnis-Markierung nach jeder Suche
+            if (v.done) {
+                const y = ry(v.res) + RH / 2;
+                s += `<rect x="${xs + N * CW - 20}" y="${y - 9}" width="60" height="18" rx="4" fill="var(--grn)"/>`;
+                s += t(xs + N * CW + 10, y + 4, v.side === 'left' ? 'links' : 'rechts', {size: 11, fill: 'white', bold: true, mono: false});
+            }
+        }
+        if (v && v.result && LEFT <= RIGHT) {
+            const y1 = ry(LEFT) + 2, y2 = ry(RIGHT + 1) - 2, bx = xs + N * CW + 4;
+            s += `<path d="M ${bx} ${y1} h 6 V ${y2} h -6" fill="none" stroke="var(--grn)" stroke-width="2"/>`;
+            s += t(bx + 12, (y1 + y2) / 2 + 4, `${RIGHT - LEFT + 1}×`, {size: 13, fill: 'var(--grn)', bold: true, anchor: 'start', mono: false});
+        }
+        return {s, w: xs + N * CW + 70, h: ry(N) + RH + 6};
+    }
+
+    function sideG(v) {
+        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="var(--kap)">Muster P</text>`;
+        [...P].forEach((c, k) => {
+            let bg = 'white', fill = 'var(--kom)';
+            if (v && v.Mi != null) {
+                if (k < v.start) { bg = 'var(--skip-bg)'; fill = 'var(--kmt)'; }
+                else if (k < v.k) { bg = 'var(--match-bg)'; fill = 'var(--grn)'; }
+                else if (k === v.k) { bg = 'var(--mismatch-bg)'; fill = 'var(--defi)'; }
+            }
+            s += t(k * 28 + 13, 34, k, {size: 9, fill: 'var(--kmt)'});
+            s += `<rect x="${k * 28}" y="40" width="26" height="28" rx="4" fill="${bg}" stroke="var(--bd)"/>`;
+            s += t(k * 28 + 13, 59, c, {size: 16, fill, bold: true});
+        });
+        let y = 100;
+        if (v && !v.result) {
+            const rows = [['L', v.L, 'var(--blue)'], ['R', v.R, 'var(--sec)'], ['M', v.Mi == null ? '–' : v.Mi, 'var(--kap)']];
+            rows.forEach(([lab, val, col], k) => {
+                s += t(0, y + k * 22, `${lab} = ${val}`, {size: 13, fill: col, bold: true, anchor: 'start', mono: false});
+            });
+            s += t(90, y, `l = ${v.l}`, {size: 13, fill: 'var(--blue)', anchor: 'start', mono: false});
+            s += t(90, y + 22, `r = ${v.r}`, {size: 13, fill: 'var(--sec)', anchor: 'start', mono: false});
+            if (MLR) s += t(90, y + 44, `min(l, r) = ${Math.min(v.l, v.r)}`, {size: 13, fill: 'var(--kmt)', anchor: 'start', mono: false});
+            y += 76;
+        }
+        s += t(0, y, `Zeichenvergleiche: ${v ? v.comps : 0}`, {size: 13, fill: 'var(--kap)', bold: true, anchor: 'start', mono: false});
+        y += 26;
+        // Verlauf
+        if (v) {
+            const hist = EV.slice(0, reveal).filter(e => e.Mi != null && e.ph === v.ph);
+            if (hist.length) {
+                s += t(0, y, 'Verlauf', {size: 12, fill: 'var(--kmt)', anchor: 'start', mono: false, bold: true});
+                y += 18;
+                hist.forEach(e => {
+                    s += t(0, y, `M = ${e.Mi}: ${e.k === M ? 'beginnt mit P' : (P[e.k] < T[e.x + e.k] ? 'P kleiner' : 'P größer')} → ${e.dir} ← ${e.Mi}`, {size: 12, anchor: 'start', mono: false});
+                    y += 17;
+                });
+            }
+        }
+        return {s, w: Math.max(260, M * 28), h: y + 10};
+    }
+
+    function textLine(v) {
+        const occ = v && v.result ? v.occ : [];
+        const inOcc = new Set();
+        occ.forEach(p => { for (let d = 0; d < M; d++) inOcc.add(p + d); });
+        const xS = v && v.x != null ? v.x : null;
+        let s = t(0, 30, 't', {size: 12, fill: 'var(--kmt)', anchor: 'start', mono: false});
+        [...T].forEach((c, k) => {
+            const x = 30 + k * 20, on = inOcc.has(k), m = xS != null && k >= xS && k < xS + M;
+            s += t(x, 12, k, {size: 9, fill: 'var(--kmt)'});
+            if (m) s += `<rect x="${x - 10}" y="16" width="20" height="20" fill="var(--hl)"/>`;
+            s += t(x, 31, c, {size: 15, fill: on ? 'var(--grn)' : (m ? 'var(--kap)' : 'var(--kom)'), bold: on || m});
+        });
+        // Klammern unter jedem Vorkommen; überlappende/angrenzende Vorkommen in eigene Ebene
+        const lvlEnd = [];
+        let maxLvl = -1;
+        occ.forEach(p => {
+            let lv = 0;
+            while (lvlEnd[lv] != null && lvlEnd[lv] >= p) lv++;
+            lvlEnd[lv] = p + M;
+            maxLvl = Math.max(maxLvl, lv);
+            const x1 = 30 + p * 20 - 8, x2 = 30 + (p + M - 1) * 20 + 8, y = 40 + lv * 16;
+            s += `<path d="M ${x1} ${y} v 5 H ${x2} v -5" fill="none" stroke="var(--grn)" stroke-width="2"/>`;
+            s += t((x1 + x2) / 2, y + 15, `ab ${p}`, {size: 10, fill: 'var(--grn)', bold: true, mono: false});
+        });
+        return {s, h: 44 + (maxLvl + 1) * 16 + (maxLvl >= 0 ? 8 : 0)};
+    }
+
+    function wrap(text, maxChars) {
+        const out = [];
+        let line = '';
+        text.split(' ').forEach(w => {
+            if ((line + ' ' + w).trim().length > maxChars && line) { out.push(line); line = w; }
+            else line = (line + ' ' + w).trim();
+        });
+        if (line) out.push(line);
+        return out;
+    }
+
+    function buildSVG() {
+        const v = reveal > 0 ? EV[reveal - 1] : null;
+        const Tx = textLine(v), Tb = tableG(v), Sd = sideG(v);
+        const W = Math.max(30 + Tb.w + 40 + Sd.w + 20, 30 + N * 20 + 40, 760);
+        let y = 8, inner = '';
+        inner += `<g transform="translate(14,${y})">${Tx.s}</g>`;
+        y += Tx.h + 8;
+        inner += `<g transform="translate(30,${y})">${Tb.s}</g><g transform="translate(${30 + Tb.w + 40},${y})">${Sd.s}</g>`;
+        y += Math.max(Tb.h, Sd.h) + 12;
+        const items = [['übereinstimmend', 'var(--match-bg)', 'var(--grn)'], ['erster Unterschied', 'var(--mismatch-bg)', 'var(--defi)'], ['übersprungen (min(l, r))', 'var(--skip-bg)', 'var(--kmt)'], ['Suchbereich zwischen L und R', 'var(--range-bg)', 'var(--bd)'], ['Zeile an L', 'var(--blue-bg)', 'var(--blue)'], ['Zeile an R', 'var(--cur-bg)', 'var(--sec)']];
+        let cx = 14;
+        items.forEach(it => {
+            if (cx > 14 && cx + it[0].length * 6.2 + 44 > W - 10) { cx = 14; y += 22; }
+            inner += `<rect x="${cx}" y="${y - 11}" width="14" height="14" fill="${it[1]}" stroke="${it[2]}"/>`;
+            inner += t(cx + 20, y, it[0], {size: 11, fill: 'var(--kmt)', anchor: 'start', mono: false});
+            cx += it[0].length * 6.2 + 44;
+        });
+        y += 26;
+        wrap(sts, Math.floor((W - 30) / 6.8)).forEach(l => { inner += t(14, y, l, {size: 13, fill: 'black', anchor: 'start', mono: false}); y += 18; });
+        wrap(dfs, Math.floor((W - 30) / 7.4)).forEach(l => { inner += t(14, y, l, {size: 12, fill: 'var(--defi)', anchor: 'start', bold: true}); y += 17; });
+        const H = y + 6;
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W}" height="${H}" fill="white"/>${inner}</svg>`;
+    }
+
+    /* ---------- Steuerung ---------- */
+    function status() {
+        const st = document.getElementById('status'), df = document.getElementById('diff');
+        if (reveal === 0) {
+            st.innerHTML = 'Drücke <b>Schritt</b>, <b>Phase</b> oder <b>Abspielen</b>.';
+            df.textContent = '';
+            sts = `t = ${T}, P = ${P}, n + 1 = ${N} Suffixe`; dfs = '';
+            return;
+        }
+        const e = EV[reveal - 1];
+        st.innerHTML = `<b>${e.ph}</b> · Schritt ${reveal} / ${total} · ${e.note}`;
+        sts = `${e.ph} · ${e.note}`;
+        df.textContent = e.text;
+        dfs = e.text;
+    }
+
+    function render() {
+        status();
+        window.curSVG = buildSVG();
+        document.getElementById('stage').innerHTML = window.curSVG;
+    }
+
+    function stepOnce() { if (reveal < total) { reveal++; render(); } else stop(); }
+
+    function phaseStep() {
+        stop();
+        if (reveal >= total) return;
+        const p = EV[reveal].ph;
+        while (reveal < total && EV[reveal].ph === p) reveal++;
+        render();
+    }
+
+    function stop() {
+        if (timer) { clearInterval(timer); timer = null; }
+        document.getElementById('play').textContent = '▶ Abspielen';
+    }
+
+    function play() {
+        if (timer) { stop(); return; }
+        if (reveal >= total) reveal = 0;
+        document.getElementById('play').textContent = '⏸ Pause';
+        timer = setInterval(() => { if (reveal >= total) stop(); else stepOnce(); }, 1200);
+    }
+
+    // Exportierte Dateien kennen das Stylesheet nicht: var(--x) durch den aktuellen Farbwert ersetzen
+    function resolveVars(svg) {
+        const cs = getComputedStyle(document.documentElement);
+        return svg.replace(/var\((--[\w-]+)\)/g, (m, name) => cs.getPropertyValue(name).trim() || m);
+    }
+
+    function download(name, svg) {
+        const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + resolveVars(svg)], {type: 'image/svg+xml;charset=utf-8'});
+        const u = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = u; a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(u), 1500);
+    }
+
+    function downloadPng(filename, svgString, scale = 2) {
+        const doc = new DOMParser().parseFromString(resolveVars(svgString), 'image/svg+xml');
+        if (doc.querySelector('parsererror')) { console.error('SVG ist ungültig.'); return; }
+        const svg = doc.documentElement;
+        const vb = (svg.getAttribute('viewBox') || '').trim().split(/\s+/).map(Number);
+        const width = vb[2], height = vb[3];
+        svg.setAttribute('width', width);
+        svg.setAttribute('height', height);
+        svg.removeAttribute('style');
+        const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], {type: 'image/svg+xml;charset=utf-8'}));
+        const img = new Image();
+        img.onload = function () {
+            const canvas = document.createElement('canvas');
+            canvas.width = width * scale; canvas.height = height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(scale, scale);
+            ctx.drawImage(img, 0, 0, width, height);
+            URL.revokeObjectURL(url);
+            canvas.toBlob(function (png) {
+                if (!png) { console.error('PNG konnte nicht erzeugt werden.'); return; }
+                const pu = URL.createObjectURL(png), a = document.createElement('a');
+                a.href = pu; a.download = filename;
+                document.body.appendChild(a); a.click(); a.remove();
+                setTimeout(() => URL.revokeObjectURL(pu), 1000);
+            }, 'image/png');
+        };
+        img.onerror = () => { console.error('SVG konnte nicht als Bild geladen werden.'); URL.revokeObjectURL(url); };
+        img.src = url;
+    }
+
+    document.getElementById('load').onclick = compute;
+    document.getElementById('mlr').onchange = compute;
+    document.getElementById('reset').onclick = () => { reveal = 0; stop(); render(); };
+    document.getElementById('step').onclick = stepOnce;
+    document.getElementById('phase').onclick = phaseStep;
+    document.getElementById('fill').onclick = () => { stop(); reveal = total; render(); };
+    document.getElementById('play').onclick = play;
+    document.getElementById('dl').onclick = () => download('sa_binaersuche.svg', window.curSVG || buildSVG());
+    document.getElementById('dlpng').onclick = () => downloadPng('sa_binaersuche.png', window.curSVG || buildSVG());
+    compute();
+</script>
+</body>
+</html>

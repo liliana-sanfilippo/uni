@@ -1,0 +1,427 @@
+:root {
+    --kap: #950E4F;
+    --kom: #14060D;
+    --sec: #BF1266;
+    --defi: #EF58A0;
+    --bsp: #F49EC4;
+    --kmt: #8A7B84;
+    --bd: #E3CBD6;
+    --hl: #F8CFE1;
+    --ring: #FCE1EE;
+    --grn: #1E9E6A;
+    --gray: #F1EAEE;
+
+    /* suffixbaum_lcp */
+    --prev: #2F6FB0;     /* Pfad zum Vorgänger */
+    --prev-bg: #E6EEF8;  /* Zeile/Zelle des Vorgängers */
+    --prev-hl: #CFE0F2;  /* gemeinsames Präfix beim Vorgänger */
+    --cur-bg: #FDE7F1;   /* Zeile/Zelle des aktuellen Blatts */
+    --edge: #B9A9B1;     /* inaktive Kanten */
+    --grid: #F4ECF0;     /* Gitterlinien */
+
+    /* center star */
+    --new-bg: #FFF3F8;
+
+    /* dcl */
+    --cut-4: #C77BA8;    /* Schnitte der 4. Rekursionsebene */
+    --base-bg: #E6F6EE;  /* Basisblöcke (grün) */
+    --cost-bg: #F7F3F5;  /* Zellen im Kostenprofil */
+
+    /*mmd*/
+    --link: #A22F69;
+
+    /*pairwise_alignment_vergleich*/
+    --zero: #FBD9EA;     /* Smith-Waterman: auf 0 gesetzt */
+    --end-gap: #BBAEB5;  /* kostenlose Endlücken im Alignment */
+
+    /* sellers_ukkonen */
+    --skip: #FBD9EA;     /* von Ukkonen übersprungen */
+
+    /* bwt */
+    --dim: #D5C6CE;      /* abgeblendete (unbekannte) Zeichen */
+
+    /* bwt_suche */
+    --faint: #DDD1D7;  /* nicht benutzte Zeichen zwischen F und L */
+
+   /* dotplot */
+    --match-bg: #DDF2E8;     /* Übereinstimmung im Fenster */
+    --mismatch-bg: #FBD9EA;  /* Mismatch im Fenster */
+    --void-bg: #F7F3F5;      /* Fenster passt nicht */
+    --count: #CDBEC6;        /* Anzahl in Zellen ohne Punkt */
+
+    /* qgram_distanz */
+    --seq-y: #2F6FB0;     /* Sequenz y: Schrift und Rahmen */
+    --seq-y-bg: #E3F1F8;  /* Sequenz y: Hintergrund */
+    --empty: #C9BCC3;     /* Anzahl 0 im Profil */
+    --diff-bg: #FBD9EA;   /* Differenz ungleich 0 */
+    --same-bg: #F6F2F4;   /* Differenz gleich 0 */
+
+    /* fitch */
+    --union: #FBD9EA;    /* Vereinigung (Kosten +1) */
+
+    /* linearer_speicher */
+    --gone: #F3EEF1;       /* verworfene Zellen */
+    --gone-line: #CDBEC6;  /* Strich in verworfenen Zellen */
+
+    /* mauve */
+    /* weitere Farben für die LCBs */
+    --blue: #2F6FB0;
+    --orange: #C77A00;
+    --violet: #7A3FB0;
+    --teal: #0E8C95;
+    --ochre: #8A6D1F;
+    /* Filtern */
+    --removed: #CFC3C9;       /* entfernter Anker */
+    --removed-line: #B9AAB2;  /* Verbindungslinie des LCB, der entfernt wird */
+    --removed-bg: #EDE6E9;    /* Fläche des LCB, der entfernt wird */
+    --removed-row: #FBD9EA;   /* Tabellenzeile des LCB, der entfernt wird */
+
+    /* sankoff */
+    --cost-pos: #FBD9EA;  /* Spalten mit Kosten > 0 */
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #fff;
+    color: var(--kom);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    padding: 18px;
+}
+
+h1 {
+    color: var(--kap);
+    font-size: 21px;
+    font-weight: 600;
+    margin: 0 0 4px;
+}
+
+h2 {
+    color: var(--sec);
+    font-size: 20px;
+    font-weight: 500;
+    margin: 0 0 4px;
+}
+
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+textarea {
+    width: 180px;
+    height: 96px;
+    padding: 6px 8px;
+    border: 1px solid var(--bd);
+    border-radius: 6px;
+    font-family: monospace;
+    text-transform: uppercase;
+    font-size: 14px;
+    resize: vertical;
+}
+
+button {
+    padding: 6px 12px;
+    border: 1px solid var(--kap);
+    background: #fff;
+    color: var(--kap);
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--ring);
+}
+
+button.primary {
+    background: var(--kap);
+    color: #fff;
+}
+
+label {
+    color: var(--sec);
+    font-weight: 500;
+    margin-right: 5px;
+}
+
+.btns {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+#status {
+    font-size: 13px;
+    color: var(--kom);
+    margin: 4px 0 10px;
+    min-height: 18px;
+}
+
+#status b {
+    color: var(--kap);
+}
+
+
+.svgwrap {
+    overflow-x: auto;
+    border: 1px solid var(--bd);
+    border-radius: 10px;
+    padding: 8px;
+}
+
+#diff {
+    font-size: 13px;
+    color: var(--defi);
+    font-weight: 600;
+    min-height: 18px;
+    margin-bottom: 8px;
+    font-family: monospace;
+}
+
+#err { color: #B00020; font-size: 13px; font-weight: 600; min-height: 0; }
+
+input:disabled { background: #f6f2f4; color: var(--kmt); }
+
+input[type=text], input[type=number], select, option {
+    padding: 6px 8px;
+    border: 1px solid var(--bd);
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: monospace;
+    width: 220px;
+    background-color: white;
+}
+
+.inputs > div { display: flex; flex-direction: column; gap: 4px; }
+
+.short {
+    width: 60px;
+}
+
+.medium {
+    width: 100px;
+}
+
+input[type=text], input[type=number] {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+input.num { width: 60px; text-transform: none; letter-spacing: 0; }
+
+
+
+
+
+table.cmp { border-collapse: collapse; margin-top: 16px; font-size: 13px; max-width: 1100px; }
+table.cmp th, table.cmp td { border: 1px solid var(--bd); padding: 6px 10px; text-align: left; vertical-align: top; }
+table.cmp th { background: var(--ring); color: var(--kap); font-weight: 600; }
+table.cmp td:first-child { font-weight: 600; color: var(--sec); white-space: nowrap; }
+
+code { font-family: monospace; font-size: 12.5px; }
+
+/* qgram_ranking */
+
+table{font-size:13px;}
+td{text-align:center;border:0.5px solid #8A7B84;
+    color:black;transition:background .15s;}
+
+
+/*Hirschberg & MMD */
+
+.panel {
+    border: 1px solid var(--bd);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin: 14px 0;
+}
+
+.panel.cur {
+    border-color: var(--kap);
+    box-shadow: 0 0 0 2px var(--ring);
+}
+
+.panelhead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.panelhead h2, .panelhead h3 {
+    margin: 0;
+    color: var(--kap);
+}
+
+.panelhead h3 {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.panelhead h2 {
+    font-size: 18px;
+}
+
+.depthbadge {
+    display: inline-block;
+    background: var(--sec);
+    color: #fff;
+    border-radius: 10px;
+    font-size: 11px;
+    padding: 1px 8px;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+.final {
+    border: 2px solid var(--kap);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin: 8px 0 22px;
+    background: #FFF7FB;
+}
+
+.legend {
+    font-size: 12px;
+    color: var(--kmt);
+    margin: 6px 0 0;
+}
+
+
+/* maximal matches distanz */
+.progress {
+    display: flex;
+    gap: 6px;
+    margin: 18px 0 8px;
+    flex-wrap: wrap;
+}
+
+.wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 18px 50px;
+}
+
+
+.dot {
+    width: 28px;
+    height: 8px;
+    border-radius: 99px;
+    background: #dfe3eb;
+}
+
+.dot.done {
+    background: var(--grn);
+}
+
+.dot.current {
+    background: var(--link);
+}
+
+.sequence {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    margin: 10px 0 18px;
+}
+
+.char, .token {
+    min-width: 38px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--bsp);
+    border-radius: 8px;
+    background: white;
+    font-weight: 700;
+}
+
+.token.match {
+    background: var(--grn);
+    border-color: var(--grn-border);
+}
+
+.token.sep {
+    background: var(--bsp);
+    border-color: var(--bsp-border);
+}
+
+.char.active {
+    background: var(--kap);
+    border: 2px solid var(--kap-border);
+}
+
+.char.consumed-match {
+    background: var(--grn);
+    border-color: var(--grn-border);
+}
+
+.char.consumed-sep {
+    background: var(--bsp);
+    border-color: var(--bsp-border);
+}
+
+
+.explain {
+    padding: 13px 15px;
+    background: var(--bd);
+    border-radius: 7px;
+    margin-top: 14px;
+}
+
+.result {
+    font-size: 22px;
+    font-weight: 800;
+    margin-top: 12px;
+}
+
+.math {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: #f3f4f6;
+    border-radius: 7px;
+    padding: 2px 6px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.small {
+    color: var(--kom);
+    font-size: 14px;
+}
+
+.steps {
+    display: grid;
+    gap: 9px;
+}
+
+.step strong {
+    display: block;
+    margin-bottom: 3px;
+}
+
+@media (max-width: 760px) {
+    .inputs, .grid {
+        grid-template-columns: 1fr;
+    }
+}

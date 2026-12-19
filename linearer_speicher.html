@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pull-Algorithmus – Laufzeit O(mn), Speicher O(m + n)</title>
+    <link rel="stylesheet" href="https://liliana-sanfilippo.github.io/uni/demo_styles.css"/>
+</head>
+<body>
+<h1>Pull-Algorithmus: Laufzeit O(mn), Speicher O(m + n)</h1>
+
+<div class="controls">
+    <label>x</label><input id="x" type="text" value="ANANAS">
+    <label>y</label><input id="y" type="text" value="BANANE">
+    <label>Reihenfolge</label>
+    <select id="mode">
+        <option value="col">spaltenweise (Speicher O(m))</option>
+        <option value="row">zeilenweise (Speicher O(n))</option>
+    </select>
+    <button class="primary" id="load">Berechnen</button>
+    <span style="flex:1"></span>
+    <button id="reset">Zurück</button>
+    <button id="step">Schritt</button>
+    <button id="line">Spalte/Zeile ⏭</button>
+    <button id="fill">Alles</button>
+    <button id="play">▶ Abspielen</button>
+    <button id="dl">Als SVG ⬇</button>
+    <button id="dlpng">Als PNG ⬇</button>
+</div>
+
+<div id="status"></div>
+<div id="diff"></div>
+<div class="svgwrap">
+    <div id="stage"></div>
+</div>
+
+<script>
+    let X, Y, M, N, MODE, D, ORDER, total, reveal, timer = null;
+    let sts = '', dfs = '';
+
+    function compute() {
+        X = document.getElementById('x').value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 10);
+        Y = document.getElementById('y').value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 12);
+        document.getElementById('x').value = X;
+        document.getElementById('y').value = Y;
+        MODE = document.getElementById('mode').value;
+        M = X.length; N = Y.length;
+        D = [];
+        for (let i = 0; i <= M; i++) {
+            D[i] = [];
+            for (let j = 0; j <= N; j++) {
+                if (i === 0) D[i][j] = j;
+                else if (j === 0) D[i][j] = i;
+                else D[i][j] = Math.min(D[i - 1][j - 1] + (X[i - 1] === Y[j - 1] ? 0 : 1), D[i - 1][j] + 1, D[i][j - 1] + 1);
+            }
+        }
+        // Berechnungsreihenfolge
+        ORDER = [];
+        if (MODE === 'col') { for (let j = 0; j <= N; j++) for (let i = 0; i <= M; i++) ORDER.push([i, j]); }
+        else { for (let i = 0; i <= M; i++) for (let j = 0; j <= N; j++) ORDER.push([i, j]); }
+        total = ORDER.length;
+        reveal = 0;
+        stop();
+        render();
+    }
+
+    // Linie (Spalte bzw. Zeile) einer Zelle
+    const lineOf = (i, j) => MODE === 'col' ? j : i;
+    const LINE = () => MODE === 'col' ? 'Spalte' : 'Zeile';
+    const lineLen = () => MODE === 'col' ? M + 1 : N + 1;
+
+    function state() {
+        const k = reveal, cur = k > 0 ? ORDER[k - 1] : null;
+        const idx = new Map();
+        ORDER.forEach((c, q) => idx.set(c[0] + ',' + c[1], q));
+        const curLine = cur ? lineOf(cur[0], cur[1]) : -1;
+        const computed = (i, j) => idx.get(i + ',' + j) < k;
+        // rechts: im Speicher sind die vorherige und die aktuelle Linie (soweit berechnet)
+        const inMem = (i, j) => computed(i, j) && (lineOf(i, j) === curLine || lineOf(i, j) === curLine - 1);
+        let full = k, lin = 0;
+        for (let q = 0; q < k; q++) if (inMem(ORDER[q][0], ORDER[q][1])) lin++;
+        return {k, cur, curLine, computed, inMem, full, lin};
+    }
+
+    /* ---------- SVG ---------- */
+    const CW = 30, CH = 26, RHW = 26, TH = 26, HH = 22;
+
+    function matrixG(st, linear) {
+        const gy = TH + HH, cx = j => RHW + j * CW, cy = i => gy + i * CH;
+        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="var(--kap)">${linear ? `Nur zwei ${LINE() === 'Spalte' ? 'Spalten' : 'Zeilen'} im Speicher` : 'Volle Matrix D im Speicher'}</text>`;
+        s += `<text x="${RHW + CW / 2}" y="${TH + 15}" text-anchor="middle" font-size="11" fill="var(--kmt)">ε</text>`;
+        for (let j = 0; j < N; j++) s += `<text x="${cx(j + 1) + CW / 2}" y="${TH + 15}" text-anchor="middle" font-size="12" font-family="monospace" fill="var(--kmt)">${Y[j]}</text>`;
+        s += `<text x="${RHW - 13}" y="${gy + CH / 2 + 4}" text-anchor="middle" font-size="11" fill="var(--kmt)">ε</text>`;
+        for (let i = 0; i < M; i++) s += `<text x="${RHW - 13}" y="${cy(i + 1) + CH / 2 + 4}" text-anchor="middle" font-size="12" font-family="monospace" fill="var(--kmt)">${X[i]}</text>`;
+        const deps = st.cur && st.cur[0] > 0 && st.cur[1] > 0 ? [[st.cur[0] - 1, st.cur[1] - 1], [st.cur[0] - 1, st.cur[1]], [st.cur[0], st.cur[1] - 1]] : [];
+        for (let i = 0; i <= M; i++) for (let j = 0; j <= N; j++) {
+            const x = cx(j), y = cy(i), comp = st.computed(i, j);
+            let fill = 'white', show = comp, txtCol = 'var(--kom)';
+            if (linear && comp) {
+                const ln = lineOf(i, j);
+                if (ln === st.curLine) fill = 'var(--hl)';
+                else if (ln === st.curLine - 1) fill = 'var(--ring)';
+                else { fill = 'var(--gone)'; show = false; }
+            } else if (!linear && comp && st.k < total) {
+                const ln = lineOf(i, j);
+                if (ln === st.curLine) fill = 'var(--hl)';
+            }
+            s += `<rect x="${x}" y="${y}" width="${CW}" height="${CH}" fill="${fill}" stroke="var(--bd)" stroke-width="0.7"/>`;
+            if (show) s += `<text x="${x + CW / 2}" y="${y + CH / 2 + 5}" text-anchor="middle" font-size="13" font-family="monospace" fill="${txtCol}">${D[i][j]}</text>`;
+            else if (linear && comp) s += `<line x1="${x + 8}" y1="${y + CH / 2}" x2="${x + CW - 8}" y2="${y + CH / 2}" stroke="var(--gone-line)" stroke-width="1.2"/>`;
+        }
+        // Abhängigkeiten
+        deps.forEach(([i, j]) => {
+            s += `<rect x="${cx(j) + 2}" y="${cy(i) + 2}" width="${CW - 4}" height="${CH - 4}" rx="3" fill="none" stroke="var(--defi)" stroke-width="1.8"/>`;
+        });
+        if (st.cur) {
+            const [i, j] = st.cur;
+            s += `<rect x="${cx(j) + 1}" y="${cy(i) + 1}" width="${CW - 2}" height="${CH - 2}" fill="none" stroke="var(--kap)" stroke-width="2.4"/>`;
+            // Pfeile der Abhängigkeiten
+            deps.forEach(([a, b]) => {
+                s += `<line x1="${cx(b) + CW / 2}" y1="${cy(a) + CH / 2}" x2="${cx(j) + CW / 2 - (b < j ? 9 : 0)}" y2="${cy(i) + CH / 2 - (a < i ? 7 : 0)}" stroke="var(--defi)" stroke-width="1.3" marker-end="url(#ar)" opacity="0.8"/>`;
+            });
+        }
+        if (st.k === total) {
+            s += `<rect x="${cx(N) + 2}" y="${cy(M) + 2}" width="${CW - 4}" height="${CH - 4}" rx="4" fill="none" stroke="var(--grn)" stroke-width="2"/>`;
+        }
+        return {s, w: RHW + (N + 1) * CW, h: gy + (M + 1) * CH};
+    }
+
+    function memG(st, W) {
+        const maxCells = (M + 1) * (N + 1), barW = W - 300, y0 = 30;
+        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="var(--kap)">Speicherbedarf (belegte Zellen)</text>`;
+        const bar = (y, label, val, color, limitLabel, limitVal) => {
+            let b = `<text x="0" y="${y + 15}" font-size="12" fill="var(--kom)">${label}</text>`;
+            b += `<rect x="190" y="${y}" width="${barW}" height="20" fill="white" stroke="var(--bd)"/>`;
+            b += `<rect x="190" y="${y}" width="${barW * val / maxCells}" height="20" fill="${color}"/>`;
+            const lx = 190 + barW * limitVal / maxCells;
+            b += `<line x1="${lx}" y1="${y - 4}" x2="${lx}" y2="${y + 24}" stroke="var(--kap)" stroke-dasharray="3,2"/>`;
+            b += `<text x="${lx + 4}" y="${y - 6}" font-size="10" fill="var(--kap)">${limitLabel}</text>`;
+            b += `<text x="${190 + barW + 8}" y="${y + 15}" font-size="13" font-weight="700" fill="var(--kap)">${val}</text>`;
+            return b;
+        };
+        s += bar(y0 + 16, 'volle Matrix', st.full, 'var(--bsp)', `(m+1)(n+1) = ${maxCells}`, maxCells);
+        s += bar(y0 + 62, `zwei ${LINE() === 'Spalte' ? 'Spalten' : 'Zeilen'}`, st.lin, 'var(--kap)', `2·(${LINE() === 'Spalte' ? 'm' : 'n'}+1) = ${2 * lineLen()}`, Math.min(2 * lineLen(), maxCells));
+        return {s, h: y0 + 96};
+    }
+
+    function wrap(text, maxChars) {
+        const out = [];
+        let line = '';
+        text.split(' ').forEach(w => {
+            if ((line + ' ' + w).trim().length > maxChars && line) { out.push(line); line = w; }
+            else line = (line + ' ' + w).trim();
+        });
+        if (line) out.push(line);
+        return out;
+    }
+
+    function buildSVG() {
+        const st = state(), A = matrixG(st, false), B = matrixG(st, true);
+        const W = Math.max(A.w * 2 + 60 + 20, 760);
+        const Mm = memG(st, W);
+        let inner = `<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--defi)"/></marker></defs>`;
+        inner += `<g transform="translate(10,8)">${A.s}</g><g transform="translate(${10 + A.w + 60},8)">${B.s}</g>`;
+        let y = 8 + A.h + 20;
+        inner += `<g transform="translate(14,${y})">${Mm.s}</g>`;
+        y += Mm.h + 10;
+        // Legende
+        const items = [['aktuelle Zelle', 'cur'], ['benötigte Nachbarn', 'dep'], [`aktuelle ${LINE()}`, 'var(--hl)'], [`vorherige ${LINE()}`, 'var(--ring)'], ['verworfen (nicht mehr gespeichert)', 'gone']];
+        let cx = 14;
+        items.forEach(it => {
+            if (it[1] === 'cur') inner += `<rect x="${cx}" y="${y - 10}" width="14" height="14" fill="none" stroke="var(--kap)" stroke-width="2.2"/>`;
+            else if (it[1] === 'dep') inner += `<rect x="${cx}" y="${y - 10}" width="14" height="14" rx="3" fill="none" stroke="var(--defi)" stroke-width="1.8"/>`;
+            else if (it[1] === 'gone') inner += `<rect x="${cx}" y="${y - 10}" width="14" height="14" fill="var(--gone)" stroke="var(--bd)"/><line x1="${cx + 3}" y1="${y - 3}" x2="${cx + 11}" y2="${y - 3}" stroke="var(--gone-line)"/>`;
+            else inner += `<rect x="${cx}" y="${y - 10}" width="14" height="14" fill="${it[1]}" stroke="var(--bd)"/>`;
+            inner += `<text x="${cx + 19}" y="${y + 2}" font-size="11" fill="var(--kmt)">${it[0]}</text>`;
+            cx += it[0].length * 6.2 + 40;
+        });
+        y += 28;
+        wrap(sts, Math.floor((W - 30) / 6.8)).forEach(l => { inner += `<text x="14" y="${y}" font-size="13" fill="black">${l}</text>`; y += 18; });
+        wrap(dfs, Math.floor((W - 30) / 7.4)).forEach(l => { inner += `<text x="14" y="${y}" font-size="12" font-family="monospace" font-weight="600" fill="var(--defi)">${l}</text>`; y += 17; });
+        const H = y + 6;
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W}" height="${H}" fill="white"/>${inner}</svg>`;
+    }
+
+    /* ---------- Steuerung ---------- */
+    function status() {
+        const st = document.getElementById('status'), df = document.getElementById('diff');
+        const s = state();
+        if (reveal === 0) {
+            st.innerHTML = 'Drücke <b>Schritt</b>, <b>Spalte/Zeile</b> oder <b>Abspielen</b>.';
+            df.textContent = '';
+            sts = `m = ${M}, n = ${N}: ${(M + 1) * (N + 1)} Werte, je O(1) Zeit`; dfs = '';
+            return;
+        }
+        const [i, j] = s.cur;
+        let formula;
+        if (i === 0 || j === 0) formula = `D(${i},${j}) = ${D[i][j]}  (Initialisierung)`;
+        else {
+            const c = X[i - 1] === Y[j - 1] ? 0 : 1;
+            formula = `D(${i},${j}) = min( D(${i - 1},${j - 1}) + ${c}, D(${i - 1},${j}) + 1, D(${i},${j - 1}) + 1 ) = min(${D[i - 1][j - 1] + c}, ${D[i - 1][j] + 1}, ${D[i][j - 1] + 1}) = ${D[i][j]}`;
+        }
+        const ln = s.curLine, fresh = (MODE === 'col' ? i : j) === 0 && ln >= 2;
+        let note = `Schritt ${reveal} / ${total} · ${LINE()} ${ln} · Speicher: volle Matrix ${s.full} Zellen, zwei ${LINE() === 'Spalte' ? 'Spalten' : 'Zeilen'} ${s.lin} Zellen`;
+        if (fresh) note += ` · ${LINE()} ${ln - 2} wird jetzt nicht mehr gebraucht und verworfen`;
+        if (reveal === total) note = `Fertig · d(x, y) = D(${M},${N}) = ${D[M][N]} · Zeit O(mn) in beiden Fällen · Speicher ${s.full} vs. höchstens ${2 * lineLen()} Zellen → O(mn) vs. O(${MODE === 'col' ? 'm' : 'n'})`;
+        st.innerHTML = note.replace(/(\d+) Zellen/g, '<b>$1</b> Zellen');
+        sts = note;
+        df.textContent = formula + (reveal === total ? '  ·  Für den Traceback (das Alignment selbst) bräuchte man die volle Matrix → Hirschberg' : '');
+        dfs = df.textContent;
+    }
+
+    function render() {
+        status();
+        window.curSVG = buildSVG();
+        document.getElementById('stage').innerHTML = window.curSVG;
+    }
+
+    function stepOnce() { if (reveal < total) { reveal++; render(); } else stop(); }
+
+    function lineStep() {
+        stop();
+        if (reveal >= total) return;
+        const ln = lineOf(...ORDER[reveal]);
+        while (reveal < total && lineOf(...ORDER[reveal]) === ln) reveal++;
+        render();
+    }
+
+    function stop() {
+        if (timer) { clearInterval(timer); timer = null; }
+        document.getElementById('play').textContent = '▶ Abspielen';
+    }
+
+    function play() {
+        if (timer) { stop(); return; }
+        if (reveal >= total) reveal = 0;
+        document.getElementById('play').textContent = '⏸ Pause';
+        timer = setInterval(() => { if (reveal >= total) stop(); else stepOnce(); }, 300);
+    }
+
+    // Exportierte Dateien kennen das Stylesheet nicht: var(--x) durch den aktuellen Farbwert ersetzen
+    function resolveVars(svg) {
+        const cs = getComputedStyle(document.documentElement);
+        return svg.replace(/var\((--[\w-]+)\)/g, (m, name) => cs.getPropertyValue(name).trim() || m);
+    }
+
+    function download(name, svg) {
+        const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + resolveVars(svg)], {type: 'image/svg+xml;charset=utf-8'});
+        const u = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = u; a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(u), 1500);
+    }
+
+    function downloadPng(filename, svgString, scale = 2) {
+        const doc = new DOMParser().parseFromString(resolveVars(svgString), 'image/svg+xml');
+        if (doc.querySelector('parsererror')) { console.error('SVG ist ungültig.'); return; }
+        const svg = doc.documentElement;
+        const vb = (svg.getAttribute('viewBox') || '').trim().split(/\s+/).map(Number);
+        const width = vb[2], height = vb[3];
+        svg.setAttribute('width', width);
+        svg.setAttribute('height', height);
+        svg.removeAttribute('style');
+        const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], {type: 'image/svg+xml;charset=utf-8'}));
+        const img = new Image();
+        img.onload = function () {
+            const canvas = document.createElement('canvas');
+            canvas.width = width * scale; canvas.height = height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(scale, scale);
+            ctx.drawImage(img, 0, 0, width, height);
+            URL.revokeObjectURL(url);
+            canvas.toBlob(function (png) {
+                if (!png) { console.error('PNG konnte nicht erzeugt werden.'); return; }
+                const pu = URL.createObjectURL(png), a = document.createElement('a');
+                a.href = pu; a.download = filename;
+                document.body.appendChild(a); a.click(); a.remove();
+                setTimeout(() => URL.revokeObjectURL(pu), 1000);
+            }, 'image/png');
+        };
+        img.onerror = () => { console.error('SVG konnte nicht als Bild geladen werden.'); URL.revokeObjectURL(url); };
+        img.src = url;
+    }
+
+    document.getElementById('load').onclick = compute;
+    document.getElementById('mode').onchange = compute;
+    document.getElementById('reset').onclick = () => { reveal = 0; stop(); render(); };
+    document.getElementById('step').onclick = stepOnce;
+    document.getElementById('line').onclick = lineStep;
+    document.getElementById('fill').onclick = () => { stop(); reveal = total; render(); };
+    document.getElementById('play').onclick = play;
+    document.getElementById('dl').onclick = () => download('linearer_speicher.svg', window.curSVG || buildSVG());
+    document.getElementById('dlpng').onclick = () => downloadPng('linearer_speicher.png', window.curSVG || buildSVG());
+    compute();
+</script>
+</body>
+</html>

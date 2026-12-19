@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Burrows-Wheeler-Transformation – Konstruktion, Rücktransformation, Rückwärtssuche</title>
+    <link rel="stylesheet" href="https://liliana-sanfilippo.github.io/uni/demo_styles.css"/>
+</head>
+<body>
+<h1>Burrows-Wheeler-Transformation</h1>
+
+<div class="controls">
+    <label>T</label><input id="t" type="text" value="MISSISSIPPI">
+    <label>P</label><input id="p" type="text" value="SSI">
+    <button class="primary" id="load">Berechnen</button>
+    <span style="flex:1"></span>
+    <button id="reset">Zurück</button>
+    <button id="step">Schritt</button>
+    <button id="phase">Phase ⏭</button>
+    <button id="fill">Alles</button>
+    <button id="play">▶ Abspielen</button>
+    <button id="dl">Als SVG ⬇</button>
+    <button id="dlpng">Als PNG ⬇</button>
+</div>
+
+<div id="status"></div>
+<div id="diff"></div>
+<div class="svgwrap">
+    <div id="stage"></div>
+</div>
+
+<script>
+    let T, N, ROT, ORD, F, L, RF, RL, ALPHA, C, OCC, PAT, EV, reveal, total, timer = null;
+    let sts = '', dfs = '';
+
+    /* ---------- Berechnung ---------- */
+    function compute() {
+        const raw = document.getElementById('t').value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 14) || 'MISSISSIPPI';
+        PAT = document.getElementById('p').value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 8);
+        document.getElementById('t').value = raw;
+        document.getElementById('p').value = PAT;
+        T = raw + '$';
+        N = T.length;
+        ROT = [];
+        for (let k = 0; k < N; k++) ROT.push(T.slice(k) + T.slice(0, k));
+        ORD = [...Array(N).keys()].sort((a, b) => ROT[a] < ROT[b] ? -1 : 1);   // ORD[r] = Startindex (0-basiert) der Zeile r
+        F = ORD.map(k => ROT[k][0]);
+        L = ORD.map(k => ROT[k][N - 1]);
+        ALPHA = [...new Set(T)].sort();
+        C = {};
+        ALPHA.forEach(c => C[c] = [...T].filter(x => x < c).length);
+        OCC = {};
+        ALPHA.forEach(c => {
+            OCC[c] = [0];
+            for (let i = 1; i <= N; i++) OCC[c][i] = OCC[c][i - 1] + (L[i - 1] === c ? 1 : 0);
+        });
+        RL = L.map((c, r) => OCC[c][r + 1]);       // Rang des Zeichens in L
+        RF = F.map((c, r) => r + 1 - C[c]);        // Rang des Zeichens in F
+
+        buildEvents();
+        total = EV.length;
+        reveal = 0;
+        stop();
+        render();
+    }
+
+    function buildEvents() {
+        EV = [];
+        let v = {
+            phase: 'Start', unsorted: 0, taken: 0, showFL: false, dim: false, ranks: false, bwt: false,
+            showC: false, showOcc: false, recon: null, reconPos: null, interval: null, patPos: null, found: null
+        };
+        const add = ch => {
+            v = Object.assign({}, v, {sortedCur: null, rowFrom: null, rowTo: null, hiC: null, hiOcc: []}, ch);
+            EV.push(v);
+        };
+
+        // 1. Konstruktion
+        for (let k = 0; k < N; k++)
+            add({phase: 'Konstruktion', unsorted: k + 1, note: `Rotation ${k + 1} beginnt an Position ${k + 1}`, text: ROT[k]});
+        for (let r = 0; r < N; r++)
+            add({
+                phase: 'Konstruktion', taken: r + 1, sortedCur: r,
+                note: `Kleinste verbleibende Rotation → Zeile ${r + 1}`,
+                text: `${ROT[ORD[r]]}   SA[${r + 1}] = ${ORD[r] + 1}`
+            });
+        add({phase: 'Konstruktion', showFL: true, bwt: true, note: 'F = erste Spalte, L = letzte Spalte', text: `BWT(T) = L = ${L.join('')}`});
+
+        // 2. Tabellen
+        add({phase: 'Tabellen', showC: true, note: 'C[c] = Anzahl der Zeichen in T$, die kleiner als c sind',
+            text: ALPHA.map(c => `C[${c}] = ${C[c]}`).join(' · ')});
+        add({phase: 'Tabellen', showOcc: true, note: 'Occ(c, i) = Anzahl der Vorkommen von c in L[1..i]', text: 'Occ wird aus L berechnet (Zeile 0 = leeres Präfix)'});
+        add({phase: 'Tabellen', ranks: true, note: 'LF-Eigenschaft: das k-te c in L ist dasselbe Textzeichen wie das k-te c in F',
+            text: 'Kleine Zahlen an F und L = Rang (Nummer des Vorkommens) des Zeichens in seiner Spalte'});
+
+        // 3. Rücktransformation
+        const recon = Array(N).fill('·');
+        recon[N - 1] = '$';
+        add({phase: 'Rücktransformation', dim: true, recon: recon.slice(), reconPos: N - 1, rowFrom: 0,
+            note: 'Nur L ist bekannt (F = sortiertes L). Start in Zeile 1, denn dort steht F = $ – das Textende.',
+            text: `T[${N}] = $ · i = 1`});
+        let i = 1;
+        for (let k = N - 2; k >= 0; k--) {
+            const c = L[i - 1], occ = OCC[c][i], j = C[c] + occ;
+            recon[k] = c;
+            add({
+                phase: 'Rücktransformation', recon: recon.slice(), reconPos: k, rowFrom: i - 1, rowTo: j - 1,
+                hiC: c, hiOcc: [[c, i]],
+                note: `L[${i}] = ${c} steht in T vor F[${i}] → T[${k + 1}] = ${c}; weiter in Zeile LF(${i}) = ${j}`,
+                text: `LF(${i}) = C[${c}] + Occ(${c}, ${i}) = ${C[c]} + ${occ} = ${j}`
+            });
+            i = j;
+        }
+        add({phase: 'Rücktransformation', reconPos: null, note: `Rekonstruiert: T = ${recon.join('')}`,
+            text: recon.join('') === T ? 'Rücktransformation korrekt – stimmt mit dem Original überein' : 'Achtung: weicht vom Original ab'});
+
+        // 4. Rückwärtssuche
+        if (!PAT) return;
+        let sp = 1, ep = N;
+        add({phase: 'Rückwärtssuche', dim: false, recon: null, interval: [sp, ep], patPos: PAT.length,
+            note: `Suche P = ${PAT} von hinten nach vorn. Zu Beginn passen alle Zeilen.`, text: `[sp, ep] = [1, ${N}]`});
+        for (let k = PAT.length - 1; k >= 0; k--) {
+            const c = PAT[k];
+            if (!(c in C)) {
+                add({phase: 'Rückwärtssuche', interval: [1, 0], patPos: k, found: [],
+                    note: `${c} kommt in T gar nicht vor → P kommt nicht vor`, text: `${c} ∉ Σ`});
+                return;
+            }
+            const o1 = OCC[c][sp - 1], o2 = OCC[c][ep], nsp = C[c] + o1 + 1, nep = C[c] + o2;
+            const text = `sp = C[${c}] + Occ(${c}, ${sp - 1}) + 1 = ${C[c]} + ${o1} + 1 = ${nsp} ,  ep = C[${c}] + Occ(${c}, ${ep}) = ${C[c]} + ${o2} = ${nep}`;
+            const hiOcc = [[c, sp - 1], [c, ep]];
+            sp = nsp; ep = nep;
+            if (sp > ep) {
+                add({phase: 'Rückwärtssuche', interval: [sp, ep], patPos: k, hiC: c, hiOcc, found: [],
+                    note: `Intervall leer → ${PAT.slice(k)} und damit P kommt nicht vor`, text});
+                return;
+            }
+            add({phase: 'Rückwärtssuche', interval: [sp, ep], patPos: k, hiC: c, hiOcc,
+                note: `Zeilen ${sp}..${ep} beginnen mit ${PAT.slice(k)} (${ep - sp + 1} Stück)`, text});
+        }
+        const pos = [];
+        for (let r = sp; r <= ep; r++) pos.push(ORD[r - 1] + 1);
+        pos.sort((a, b) => a - b);
+        add({phase: 'Rückwärtssuche', found: pos,
+            note: `P = ${PAT} kommt ${pos.length}× vor, an Position(en) ${pos.join(', ')}`,
+            text: `Positionen = SA[${sp}..${ep}] = ${[...Array(ep - sp + 1).keys()].map(d => ORD[sp - 1 + d] + 1).join(', ')}`});
+    }
+
+    /* ---------- SVG ---------- */
+    const RH = 22, CWC = 17, TT = 26, HH = 20;
+
+    function txt(x, y, s, o = {}) {
+        return `<text x="${x}" y="${y}" font-size="${o.size || 13}" ${o.anchor ? `text-anchor="${o.anchor}"` : 'text-anchor="middle"'} ` +
+            `fill="${o.fill || 'var(--kom)'}" ${o.mono === false ? '' : 'font-family="monospace"'} ${o.bold ? 'font-weight="700"' : ''}>${s}</text>`;
+    }
+
+    function unsortedPanel(v) {
+        const x0 = 30, w = x0 + N * CWC, gy = TT + HH;
+        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="var(--kap)">Rotationen</text>`;
+        s += txt(12, gy - 6, 'p', {size: 11, fill: 'var(--kmt)', mono: false});
+        const taken = new Set(ORD.slice(0, v.taken)), cur = v.sortedCur != null ? ORD[v.sortedCur] : null;
+        for (let k = 0; k < v.unsorted; k++) {
+            const y = gy + k * RH, tk = taken.has(k);
+            const fill = k === cur ? 'var(--hl)' : (tk ? 'var(--gray)' : 'white');
+            s += `<rect x="${x0 - 4}" y="${y}" width="${N * CWC + 8}" height="${RH}" fill="${fill}" stroke="var(--bd)" stroke-width="0.7"/>`;
+            if (k === cur) s += `<rect x="${x0 - 3}" y="${y + 1}" width="${N * CWC + 6}" height="${RH - 2}" fill="none" stroke="var(--kap)" stroke-width="2"/>`;
+            s += txt(12, y + 15, k + 1, {size: 11, fill: 'var(--kmt)'});
+            for (let c = 0; c < N; c++) s += txt(x0 + c * CWC + CWC / 2, y + 15, ROT[k][c], {fill: tk && k !== cur ? 'var(--kmt)' : 'var(--kom)'});
+        }
+        return {s, w: w + 6, h: gy + N * RH};
+    }
+
+    function sortedPanel(v) {
+        const xi = 14, xs = 44, x0 = 66, gy = TT + HH, w = x0 + N * CWC + 10;
+        const fx = x0, lx = x0 + (N - 1) * CWC;
+        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="var(--kap)">Sortierte Rotationen (BWT-Matrix)</text>`;
+        s += txt(xi, gy - 6, 'i', {size: 11, fill: 'var(--kmt)', mono: false});
+        s += txt(xs, gy - 6, 'SA', {size: 11, fill: 'var(--kmt)', mono: false});
+        if (v.showFL) {
+            s += txt(fx + CWC / 2, gy - 6, 'F', {size: 12, fill: 'var(--kap)', bold: true, mono: false});
+            s += txt(lx + CWC / 2, gy - 6, 'L', {size: 12, fill: 'var(--kap)', bold: true, mono: false});
+        }
+        const inInt = r => v.interval && r + 1 >= v.interval[0] && r + 1 <= v.interval[1];
+        const mlen = v.interval && v.patPos != null ? PAT.length - v.patPos : 0;
+        for (let r = 0; r < v.taken; r++) {
+            const y = gy + r * RH, row = ROT[ORD[r]];
+            const rowHl = r === v.sortedCur || r === v.rowFrom || inInt(r);
+            s += `<rect x="${x0 - 4}" y="${y}" width="${N * CWC + 8}" height="${RH}" fill="${rowHl ? 'var(--hl)' : 'white'}" stroke="var(--bd)" stroke-width="0.7"/>`;
+            if (v.showFL) {
+                s += `<rect x="${fx}" y="${y + 1}" width="${CWC}" height="${RH - 2}" fill="${rowHl ? 'var(--bsp)' : 'var(--ring)'}" opacity="0.7"/>`;
+                s += `<rect x="${lx}" y="${y + 1}" width="${CWC}" height="${RH - 2}" fill="${rowHl ? 'var(--bsp)' : 'var(--ring)'}" opacity="0.7"/>`;
+            }
+            // passendes Präfix bei der Suche
+            if (inInt(r) && mlen > 0)
+                s += `<rect x="${fx + 1}" y="${y + 3}" width="${mlen * CWC - 2}" height="${RH - 6}" rx="3" fill="none" stroke="var(--kap)" stroke-width="1.4"/>`;
+            s += txt(xi, y + 15, r + 1, {size: 11, fill: 'var(--kmt)'});
+            s += txt(xs, y + 15, ORD[r] + 1, {size: 11, fill: 'var(--sec)'});
+            for (let c = 0; c < N; c++) {
+                const isF = c === 0, isL = c === N - 1, mid = !isF && !isL;
+                const fill = mid && v.dim ? 'var(--dim)' : ((isF || isL) && v.showFL ? 'var(--kap)' : 'var(--kom)');
+                s += txt(x0 + c * CWC + CWC / 2 - (v.ranks && !mid ? 2 : 0), y + 15, row[c], {fill, bold: (isF || isL) && v.showFL});
+            }
+            if (v.ranks) {
+                if (F[r] !== '$') s += txt(fx + CWC - 2, y + 19, RF[r], {size: 8, fill: 'var(--sec)'});
+                if (L[r] !== '$') s += txt(lx + CWC - 2, y + 19, RL[r], {size: 8, fill: 'var(--sec)'});
+            }
+            if (r === v.sortedCur) s += `<rect x="${x0 - 3}" y="${y + 1}" width="${N * CWC + 6}" height="${RH - 2}" fill="none" stroke="var(--kap)" stroke-width="2"/>`;
+        }
+        // Intervallklammer
+        if (v.interval && v.interval[0] <= v.interval[1]) {
+            const y1 = gy + (v.interval[0] - 1) * RH + 2, y2 = gy + v.interval[1] * RH - 2, bx = x0 + N * CWC + 10;
+            s += `<path d="M ${bx} ${y1} h 5 V ${y2} h -5" fill="none" stroke="var(--kap)" stroke-width="1.6"/>`;
+            s += txt(bx + 9, y1 + 9, 'sp', {size: 10, fill: 'var(--kap)', anchor: 'start', mono: false});
+            s += txt(bx + 9, y2, 'ep', {size: 10, fill: 'var(--kap)', anchor: 'start', mono: false});
+        }
+        // LF-Pfeil: L[i] → F[LF(i)]
+        if (v.rowFrom != null) {
+            const yf = gy + v.rowFrom * RH;
+            s += `<rect x="${lx + 1}" y="${yf + 1}" width="${CWC - 2}" height="${RH - 2}" fill="none" stroke="var(--kap)" stroke-width="2.2"/>`;
+        }
+        if (v.rowFrom != null && v.rowTo != null) {
+            const yf = gy + v.rowFrom * RH + RH / 2, yt = gy + v.rowTo * RH + RH / 2, yb = gy + v.rowTo * RH;
+            const sx = lx, ex = fx + CWC;
+            s += `<rect x="${fx + 1}" y="${yb + 1}" width="${CWC - 2}" height="${RH - 2}" fill="none" stroke="var(--defi)" stroke-width="2.2"/>`;
+            s += `<path d="M ${sx} ${yf} C ${sx - 60} ${yf}, ${ex + 60} ${yt}, ${ex + 2} ${yt}" fill="none" stroke="var(--defi)" stroke-width="1.8" marker-end="url(#arr)"/>`;
+        }
+        return {s, w: w + 34, h: gy + N * RH};
+    }
+
+    function tablePanel(v) {
+        const cw = 26, x0 = 30;
+        let s = '', y = 0, w = x0 + ALPHA.length * cw;
+        if (!v.showC && !v.showOcc) return {s, w: 0, h: 0};
+        s += `<text x="0" y="16" font-size="14" font-weight="700" fill="var(--kap)">C und Occ</text>`;
+        y = 30;
+        // C
+        if (v.showC) {
+            ALPHA.forEach((c, k) => s += txt(x0 + k * cw + cw / 2, y + 12, c, {size: 12, fill: 'var(--kmt)'}));
+            s += txt(12, y + 12 + 22, 'C', {size: 12, fill: 'var(--sec)', bold: true, mono: false});
+            ALPHA.forEach((c, k) => {
+                const hi = v.hiC === c;
+                s += `<rect x="${x0 + k * cw}" y="${y + 18}" width="${cw}" height="${RH}" fill="${hi ? 'var(--hl)' : 'white'}" stroke="${hi ? 'var(--defi)' : 'var(--bd)'}" stroke-width="${hi ? 2 : 0.7}"/>`;
+                s += txt(x0 + k * cw + cw / 2, y + 18 + 15, C[c]);
+            });
+            y += 18 + RH + 22;
+        }
+        // Occ
+        if (v.showOcc) {
+            s += txt(0, y + 12, 'Occ(c, i)', {size: 12, fill: 'var(--sec)', bold: true, mono: false, anchor: 'start'});
+            y += 20;
+            s += txt(12, y + 12, 'i', {size: 11, fill: 'var(--kmt)', mono: false});
+            ALPHA.forEach((c, k) => s += txt(x0 + k * cw + cw / 2, y + 12, c, {size: 12, fill: 'var(--kmt)'}));
+            s += txt(x0 + ALPHA.length * cw + 14, y + 12, 'L', {size: 11, fill: 'var(--kmt)'});
+            y += 18;
+            const hi = new Set(v.hiOcc.map(p => p[0] + ',' + p[1]));
+            for (let i = 0; i <= N; i++) {
+                const yy = y + i * 20;
+                s += txt(12, yy + 14, i, {size: 11, fill: 'var(--kmt)'});
+                ALPHA.forEach((c, k) => {
+                    const h = hi.has(c + ',' + i);
+                    s += `<rect x="${x0 + k * cw}" y="${yy}" width="${cw}" height="20" fill="${h ? 'var(--hl)' : 'white'}" stroke="var(--bd)" stroke-width="0.7"/>`;
+                    s += txt(x0 + k * cw + cw / 2, yy + 14, OCC[c][i], {size: 12, fill: OCC[c][i] ? 'var(--kom)' : 'var(--kmt)'});
+                });
+                if (i > 0) s += txt(x0 + ALPHA.length * cw + 14, yy + 14, L[i - 1], {size: 12, fill: 'var(--kmt)'});
+            }
+            // Hervorhebungen obenauf
+            v.hiOcc.forEach(([c, i]) => {
+                const k = ALPHA.indexOf(c);
+                s += `<rect x="${x0 + k * cw + 1}" y="${y + i * 20 + 1}" width="${cw - 2}" height="18" fill="none" stroke="var(--defi)" stroke-width="2"/>`;
+            });
+            y += (N + 1) * 20;
+            w += 30;
+        }
+        return {s, w, h: y};
+    }
+
+    function seqLine(x, y, label, chars, styleFn) {
+        let s = txt(x, y, label, {size: 12, fill: 'var(--kmt)', anchor: 'start', mono: false});
+        chars.forEach((c, k) => {
+            const st = styleFn ? styleFn(k) : {};
+            const cx = x + 70 + k * 14;
+            if (st.bg) s += `<rect x="${cx - 7}" y="${y - 13}" width="14" height="18" fill="${st.bg}"/>`;
+            s += txt(cx, y, c, {size: 14, fill: st.fill || 'var(--kom)', bold: st.bold});
+        });
+        return s;
+    }
+
+    function buildSVG() {
+        const v = reveal > 0 ? EV[reveal - 1] : {
+            phase: 'Start', unsorted: 0, taken: 0, hiOcc: [], dim: false, ranks: false, showC: false, showOcc: false
+        };
+        const U = unsortedPanel(v), S = sortedPanel(v), R = tablePanel(v);
+        const ux = 10, sx = ux + U.w + 30, rx = sx + S.w + 10;
+        const W = Math.max(rx + R.w + 20, 820);
+        let inner = `<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--defi)"/></marker></defs>`;
+        inner += `<g transform="translate(${ux},8)">${U.s}</g><g transform="translate(${sx},8)">${S.s}</g><g transform="translate(${rx},8)">${R.s}</g>`;
+
+        // Sequenzzeilen
+        let y = 8 + Math.max(U.h, S.h, R.h) + 30;
+        const lx = 14;
+        // T mit Positionen; gefundene Vorkommen markieren
+        const occSet = new Set();
+        if (v.found) v.found.forEach(p => { for (let d = 0; d < PAT.length; d++) occSet.add(p - 1 + d); });
+        [...T].forEach((c, k) => inner += txt(lx + 70 + k * 14, y - 16, k + 1, {size: 8, fill: 'var(--kmt)'}));
+        inner += seqLine(lx, y, 'T$', [...T], k => occSet.has(k) ? {bg: 'var(--hl)', fill: 'var(--kap)', bold: true} : {});
+        y += 24;
+        if (v.bwt) {
+            inner += seqLine(lx, y, 'BWT = L', L, () => ({fill: 'var(--kap)', bold: true}));
+            y += 24;
+        }
+        if (v.recon) {
+            inner += seqLine(lx, y, 'Rekonstr.', v.recon, k => k === v.reconPos ? {bg: 'var(--hl)', fill: 'var(--kap)', bold: true} : (v.recon[k] === '·' ? {fill: 'var(--dim)'} : {}));
+            y += 24;
+        }
+        if (v.patPos != null) {
+            inner += seqLine(lx, y, 'P', [...PAT], k => k === v.patPos ? {bg: 'var(--hl)', fill: 'var(--kap)', bold: true} : (k > v.patPos ? {fill: 'var(--kap)'} : {fill: 'var(--kmt)'}));
+            y += 24;
+        }
+        // Status
+        y += 8;
+        wrap(sts, Math.floor((W - 30) / 6.8)).forEach(l => { inner += txt(lx, y, l, {size: 13, fill: 'black', anchor: 'start', mono: false}); y += 18; });
+        wrap(dfs, Math.floor((W - 30) / 7.4)).forEach(l => { inner += txt(lx, y, l, {size: 12, fill: 'var(--defi)', anchor: 'start', bold: true}); y += 17; });
+        const H = y + 6;
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W}" height="${H}" fill="white"/>${inner}</svg>`;
+    }
+
+    function wrap(text, maxChars) {
+        const out = [];
+        let line = '';
+        text.split(' ').forEach(w => {
+            if ((line + ' ' + w).trim().length > maxChars && line) { out.push(line); line = w; }
+            else line = (line + ' ' + w).trim();
+        });
+        if (line) out.push(line);
+        return out;
+    }
+
+    /* ---------- Steuerung ---------- */
+    function status() {
+        const st = document.getElementById('status'), df = document.getElementById('diff');
+        if (reveal === 0) {
+            st.innerHTML = 'Drücke <b>Schritt</b>, <b>Phase</b> oder <b>Abspielen</b>.';
+            df.textContent = '';
+            sts = `T = ${T.slice(0, -1)}` + (PAT ? `, P = ${PAT}` : ''); dfs = '';
+            return;
+        }
+        const v = EV[reveal - 1];
+        st.innerHTML = `<b>${v.phase}</b> · Schritt ${reveal} / ${total} · ${v.note}`;
+        sts = `${v.phase} · ${v.note}`;
+        df.textContent = v.text;
+        dfs = v.text;
+    }
+
+    function render() {
+        status();
+        window.curSVG = buildSVG();
+        document.getElementById('stage').innerHTML = window.curSVG;
+    }
+
+    function stepOnce() { if (reveal < total) { reveal++; render(); } else stop(); }
+
+    function phaseStep() {
+        stop();
+        if (reveal >= total) return;
+        const p = EV[reveal].phase;
+        while (reveal < total && EV[reveal].phase === p) reveal++;
+        render();
+    }
+
+    function stop() {
+        if (timer) { clearInterval(timer); timer = null; }
+        document.getElementById('play').textContent = '▶ Abspielen';
+    }
+
+    function play() {
+        if (timer) { stop(); return; }
+        if (reveal >= total) reveal = 0;
+        document.getElementById('play').textContent = '⏸ Pause';
+        timer = setInterval(() => { if (reveal >= total) stop(); else stepOnce(); }, 600);
+    }
+
+    // Exportierte Dateien kennen das Stylesheet nicht: var(--x) durch den aktuellen Farbwert ersetzen
+    function resolveVars(svg) {
+        const cs = getComputedStyle(document.documentElement);
+        return svg.replace(/var\((--[\w-]+)\)/g, (m, name) => cs.getPropertyValue(name).trim() || m);
+    }
+
+    function download(name, svg) {
+        const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + resolveVars(svg)], {type: 'image/svg+xml;charset=utf-8'});
+        const u = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = u; a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(u), 1500);
+    }
+
+    function downloadPng(filename, svgString, scale = 2) {
+        const doc = new DOMParser().parseFromString(resolveVars(svgString), 'image/svg+xml');
+        if (doc.querySelector('parsererror')) { console.error('SVG ist ungültig.'); return; }
+        const svg = doc.documentElement;
+        const vb = (svg.getAttribute('viewBox') || '').trim().split(/\s+/).map(Number);
+        const width = vb[2], height = vb[3];
+        svg.setAttribute('width', width);
+        svg.setAttribute('height', height);
+        svg.removeAttribute('style');
+        const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], {type: 'image/svg+xml;charset=utf-8'}));
+        const img = new Image();
+        img.onload = function () {
+            const canvas = document.createElement('canvas');
+            canvas.width = width * scale; canvas.height = height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(scale, scale);
+            ctx.drawImage(img, 0, 0, width, height);
+            URL.revokeObjectURL(url);
+            canvas.toBlob(function (png) {
+                if (!png) { console.error('PNG konnte nicht erzeugt werden.'); return; }
+                const pu = URL.createObjectURL(png), a = document.createElement('a');
+                a.href = pu; a.download = filename;
+                document.body.appendChild(a); a.click(); a.remove();
+                setTimeout(() => URL.revokeObjectURL(pu), 1000);
+            }, 'image/png');
+        };
+        img.onerror = () => { console.error('SVG konnte nicht als Bild geladen werden.'); URL.revokeObjectURL(url); };
+        img.src = url;
+    }
+
+    document.getElementById('load').onclick = compute;
+    document.getElementById('reset').onclick = () => { reveal = 0; stop(); render(); };
+    document.getElementById('step').onclick = stepOnce;
+    document.getElementById('phase').onclick = phaseStep;
+    document.getElementById('fill').onclick = () => { stop(); reveal = total; render(); };
+    document.getElementById('play').onclick = play;
+    document.getElementById('dl').onclick = () => download('bwt.svg', window.curSVG || buildSVG());
+    document.getElementById('dlpng').onclick = () => downloadPng('bwt.png', window.curSVG || buildSVG());
+    compute();
+
+    // Beispiele:
+    // MISSISSIPPI / SSI
+    // BANANA / ANA
+    // ABRACADABRA / ABRA
+</script>
+</body>
+</html>

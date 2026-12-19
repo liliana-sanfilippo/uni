@@ -4,75 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>LCP-Array aus dem Suffixbaum ablesen</title>
-    <style>
-        :root {
-            --kap: #950E4F;
-            --kom: #14060D;
-            --sec: #BF1266;
-            --defi: #EF58A0;
-            --bsp: #F49EC4;
-            --kmt: #8A7B84;
-            --bd: #E3CBD6;
-            --hl: #F8CFE1;
-            --ring: #FCE1EE;
-            --grn: #1E9E6A;
-        }
-
-        * { box-sizing: border-box; }
-
-        body {
-            margin: 0;
-            background: #fff;
-            color: var(--kom);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-            padding: 20px;
-        }
-
-        h1 { color: var(--kap); font-size: 22px; font-weight: 600; margin: 0 0 4px; }
-
-        .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
-
-        label { font-size: 13px; color: var(--sec); font-weight: 500; }
-
-        input[type=text] {
-            padding: 6px 8px;
-            border: 1px solid var(--bd);
-            border-radius: 6px;
-            font-size: 14px;
-            font-family: monospace;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            width: 220px;
-        }
-
-        button {
-            padding: 6px 12px;
-            border: 1px solid var(--kap);
-            background: #fff;
-            color: var(--kap);
-            border-radius: 6px;
-            font-size: 13px;
-            cursor: pointer;
-        }
-
-
-
-        button:hover { background: var(--ring); }
-        button.primary { background: var(--kap); color: #fff; }
-
-        #status { font-size: 13px; color: var(--kom); margin: 6px 0 4px; min-height: 20px; }
-        #status b { color: var(--kap); }
-
-        #diff { font-size: 13px; color: var(--defi); font-weight: 600; min-height: 18px; margin-bottom: 8px; font-family: monospace; }
-
-        .svgwrap { overflow-x: auto; border: 1px solid var(--bd); border-radius: 10px; padding: 8px; }
-
-        table.cmp { border-collapse: collapse; margin-top: 16px; font-size: 13px; max-width: 1100px; }
-        table.cmp th, table.cmp td { border: 1px solid var(--bd); padding: 6px 10px; text-align: left; vertical-align: top; }
-        table.cmp th { background: var(--ring); color: var(--kap); font-weight: 600; }
-        table.cmp td:first-child { font-weight: 600; color: var(--sec); white-space: nowrap; }
-        code { font-family: monospace; font-size: 12.5px; }
-    </style>
+    <link rel="stylesheet" href="https://liliana-sanfilippo.github.io/uni/demo_styles.css"/>
 </head>
 <body>
 <h1>LCP-Array aus dem Suffixbaum ablesen</h1>
@@ -95,12 +27,6 @@
 </div>
 
 <script>
-    const COL = {
-        kap: '#950E4F', kom: '#14060D', sec: '#BF1266', defi: '#EF58A0', bsp: '#F49EC4',
-        kmt: '#14060D', bd: '#E3CBD6', hl: '#F8CFE1', ring: '#FCE1EE', grn: '#1E9E6A'
-    };
-    const K_PREV = '#2F6FB0';
-
     let T, N, ROOT, NODES, LEAVES, SA, LCP, EV, reveal, total, timer = null;
     let sts = '', dfs = '';
 
@@ -147,7 +73,8 @@
 
     /* ---------- Ereignisse ---------- */
     function compute() {
-        const s = document.getElementById('s').value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 15) || 'IETENIETETEN';
+        const s = document.getElementById('s').value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 25) ||
+            'IETENIETETEN';
         document.getElementById('s').value = s;
         T = s + '$';
         N = T.length;
@@ -181,7 +108,7 @@
     const LW = 54, DY = 24, AX = 46;
 
     function t(x, y, s, o = {}) {
-        return `<text x="${x}" y="${y}" text-anchor="${o.anchor || 'middle'}" font-size="${o.size || 13}" fill="${o.fill || COL.kom}"` +
+        return `<text x="${x}" y="${y}" text-anchor="${o.anchor || 'middle'}" font-size="${o.size || 13}" fill="${o.fill || 'var(--kom)'}"` +
             `${o.mono === false ? '' : ' font-family="monospace"'}${o.bold ? ' font-weight="700"' : ''}>${s}</text>`;
     }
 
@@ -195,10 +122,10 @@
         let s = ``;
         // Achse und Gitter
         for (let d = 0; d <= N; d++) {
-            s += `<line x1="${AX}" y1="${yOf(d)}" x2="${W - 10}" y2="${yOf(d)}" stroke="#F4ECF0" stroke-width="1"/>`;
-            s += t(AX - 8, yOf(d) + 4, d, {size: 10, fill: COL.kmt, anchor: 'end'});
+            s += `<line x1="${AX}" y1="${yOf(d)}" x2="${W - 10}" y2="${yOf(d)}" stroke="var(--grid)" stroke-width="1"/>`;
+            s += t(AX - 8, yOf(d) + 4, d, {size: 10, fill: 'var(--kmt)', anchor: 'end'});
         }
-        s += t(AX - 8, yOf(N) + 22, 'Tiefe', {size: 10, fill: COL.kmt, anchor: 'end', mono: false});
+        s += t(AX - 8, yOf(N) + 22, 'Tiefe', {size: 10, fill: 'var(--kmt)', anchor: 'end', mono: false});
 
         // Pfade des aktuellen Paares
         const ev = v, cur = ev && ev.i > 0 ? ev.i : null;
@@ -216,54 +143,56 @@
         NODES.forEach(n => {
             if (!n.parent) return;
             const p = n.parent, yp = yOf(p.depth), yc = yOf(n.depth);
-            let color = '#B9A9B1', w = 1.3;
-            if (common.has(n.id)) { color = COL.kap; w = 3.5; }
-            else if (pCur.has(n.id)) { color = COL.defi; w = 2.6; }
-            else if (pPrev.has(n.id)) { color = K_PREV; w = 2.6; }
+            const active = pCur.has(n.id) || pPrev.has(n.id);
+            let color = 'var(--edge)', w = 1.3;
+            if (common.has(n.id)) { color = 'var(--kap)'; w = 3.5; }
+            else if (pCur.has(n.id)) { color = 'var(--defi)'; w = 2.6; }
+            else if (pPrev.has(n.id)) { color = 'var(--prev)'; w = 2.6; }
             s += `<path d="M ${p.x} ${yp} H ${n.x} V ${yc}" fill="none" stroke="${color}" stroke-width="${w}"/>`;
             [...n.label].forEach((c, k) => {
                 const yy = yOf(p.depth + k) + DY / 2 + 4;
-                s += t(n.x + 7, yy, c, {size: 12, fill: color === '#B9A9B1' ? COL.kom : color, anchor: 'start', bold: color !== '#B9A9B1'});
+                s += t(n.x + 7, yy, c, {size: 12, fill: active ? color : 'var(--kom)', anchor: 'start', bold: active});
             });
         });
         // Knoten
         NODES.forEach(n => {
             const y = yOf(n.depth);
             if (n.leaf != null) {
-                const on = pCur.has(n.id) ? COL.defi : (pPrev.has(n.id) ? K_PREV : COL.sec);
-                const ttt = t(0,5, n.leaf, {size: 11, fill: on === COL.sec ? COL.sec : '#fff', bold: true});
-               // s += `<rect x="${n.x - 11}" y="${y}" width="22" height="18" rx="3"  stroke="${on}" stroke-width="1.5"/>`;
-               s +=
-                   `<g transform="translate(${n.x} ${y+15})"><path stroke="${on}" d="M0 -22 V-15"></path><path fill="${on === COL.sec ? '#F8CFE1' : on}" stroke="${on}"
+                const active = pCur.has(n.id) || pPrev.has(n.id);
+                const on = pCur.has(n.id) ? 'var(--defi)' : (pPrev.has(n.id) ? 'var(--prev)' : 'var(--sec)');
+                const ttt = t(0,5, n.leaf, {size: 11, fill: active ? 'white' : 'var(--sec)', bold: true});
+                // s += `<rect x="${n.x - 11}" y="${y}" width="22" height="18" rx="3"  stroke="${on}" stroke-width="1.5"/>`;
+                s +=
+                    `<g transform="translate(${n.x} ${y+15})"><path stroke="${on}" d="M0 -22 V-15"></path><path fill="${active ? on : 'var(--hl)'}" stroke="${on}"
                 d="M0 -17 C15 -9 15 9 0 21 C-15 9 -15 -9 0 -17 Z"></path><path stroke="${on}"
                 d="M0 13 V19"></path>${ttt}</g>`
 
             } else {
                 const isV = vNode && vNode.id === n.id;
-                s += `<circle cx="${n.x}" cy="${y}" r="${isV ? 8 : 5}" fill="${isV ? COL.kap : (common.has(n.id) ? COL.kap : '#fff')}" stroke="${COL.kap}" stroke-width="1.6"/>`;
+                s += `<circle cx="${n.x}" cy="${y}" r="${isV ? 8 : 5}" fill="${isV ? 'var(--kap)' : (common.has(n.id) ? 'var(--kap)' : 'white')}" stroke="var(--kap)" stroke-width="1.6"/>`;
             }
         });
         // Höhenlinie des Trennknotens
         if (vNode) {
             const y = yOf(vNode.depth);
-            s += `<line x1="${AX}" y1="${y}" x2="${vNode.x - 9}" y2="${y}" stroke="${COL.kap}" stroke-width="1.5" stroke-dasharray="5,3"/>`;
-            s += `<rect x="${AX - 34}" y="${y - 10}" width="28" height="20" rx="4" fill="${COL.kap}"/>`;
-            s += t(AX - 20, y + 5, vNode.depth, {size: 13, fill: '#fff', bold: true});
-            s += `<rect x="${AX + 4}" y="${y - 19}" width="62" height="15" fill="#fff" opacity="0.9"/>`;
-            s += t(AX + 6, y - 7, `lcp[${ev.i}] = ${vNode.depth}`, {size: 12, fill: COL.kap, bold: true, anchor: 'start', mono: false});
+            s += `<line x1="${AX}" y1="${y}" x2="${vNode.x - 9}" y2="${y}" stroke="var(--kap)" stroke-width="1.5" stroke-dasharray="5,3"/>`;
+            s += `<rect x="${AX - 34}" y="${y - 10}" width="28" height="20" rx="4" fill="var(--kap)"/>`;
+            s += t(AX - 20, y + 5, vNode.depth, {size: 13, fill: 'white', bold: true});
+            s += `<rect x="${AX + 4}" y="${y - 19}" width="62" height="15" fill="white" opacity="0.9"/>`;
+            s += t(AX + 6, y - 7, `lcp[${ev.i}] = ${vNode.depth}`, {size: 12, fill: 'var(--kap)', bold: true, anchor: 'start', mono: false});
         }
         const yBottom = yOf(N) + 26 + 24;
         // Zeilen unter dem Baum: i, SA, lcp
         let sb = '';
         if (v && v.showSA) {
-            const rows = [['i', k => k, COL.kmt], ['SA[i]', k => SA[k], COL.sec], ['lcp[i]', k => (k <= v.upto ? LCP[k] : ''), COL.kap]];
+            const rows = [['i', k => k, 'var(--kmt)'], ['SA[i]', k => SA[k], 'var(--sec)'], ['lcp[i]', k => (k <= v.upto ? LCP[k] : ''), 'var(--kap)']];
             rows.forEach(([lab, fn, col], r) => {
                 const y = yBottom + r * 24;
                 sb += t(AX - 8, y + 15, lab, {size: 11, fill: col, anchor: 'end', mono: false, bold: r > 0});
                 LEAVES.forEach((l, k) => {
                     const hiCur = v.i === k, hiPrev = v.i != null && v.i > 0 && k === v.i - 1;
-                    const fill = r === 2 && hiCur ? COL.hl : (hiCur ? '#FDE7F1' : (hiPrev ? '#E6EEF8' : '#fff'));
-                    sb += `<rect x="${l.x - LW / 2 + 2}" y="${y}" width="${LW - 4}" height="22" fill="${fill}" stroke="${COL.bd}" stroke-width="0.7"/>`;
+                    const fill = r === 2 && hiCur ? 'var(--hl)' : (hiCur ? 'var(--cur-bg)' : (hiPrev ? 'var(--prev-bg)' : 'white'));
+                    sb += `<rect x="${l.x - LW / 2 + 2}" y="${y}" width="${LW - 4}" height="22" fill="${fill}" stroke="var(--bd)" stroke-width="0.7"/>`;
                     sb += t(l.x, y + 15, fn(k), {size: 13, fill: col, bold: r === 2 && hiCur});
                 });
             });
@@ -273,27 +202,27 @@
 
     function suffixList(v) {
         if (!v || !v.showSA) return {s: '', h: 0};
-        let s = `<text x="0" y="14" font-size="14" font-weight="700" fill="${COL.kap}">Suffixe in SA-Reihenfolge</text>`;
+        let s = `<text x="0" y="14" font-size="14" font-weight="700" fill="var(--kap)">Suffixe in SA-Reihenfolge</text>`;
         const cw = 13;
         for (let k = 0; k < N; k++) {
             const y = 30 + k * 20, suf = T.slice(SA[k]);
             const known = k <= v.upto, l = known ? LCP[k] : 0;
             const hiCur = v.i === k, hiPrev = v.i != null && v.i > 0 && k === v.i - 1;
-            if (hiCur || hiPrev) s += `<rect x="0" y="${y - 2}" width="${100 + N * cw}" height="20" fill="${hiCur ? '#FDE7F1' : '#E6EEF8'}"/>`;
-            s += t(14, y + 12, k, {size: 11, fill: COL.kmt});
-            s += t(44, y + 12, SA[k], {size: 12, fill: COL.sec, bold: true});
-            s += t(80, y + 12, known ? l : '', {size: 12, fill: COL.kap, bold: hiCur});
+            if (hiCur || hiPrev) s += `<rect x="0" y="${y - 2}" width="${100 + N * cw}" height="20" fill="${hiCur ? 'var(--cur-bg)' : 'var(--prev-bg)'}"/>`;
+            s += t(14, y + 12, k, {size: 11, fill: 'var(--kmt)'});
+            s += t(44, y + 12, SA[k], {size: 12, fill: 'var(--sec)', bold: true});
+            s += t(80, y + 12, known ? l : '', {size: 12, fill: 'var(--kap)', bold: hiCur});
             // gemeinsames Präfix mit dem Vorgänger hervorheben (nur aktuelles Paar bzw. bekannte Einträge)
             const pl = v.i != null && v.i > 0 ? LCP[v.i] : 0;
             [...suf].forEach((c, q) => {
                 const inPref = (hiCur || hiPrev) && q < pl;
-                if (inPref) s += `<rect x="${100 + q * cw}" y="${y - 1}" width="${cw}" height="18" fill="${hiCur ? COL.hl : '#CFE0F2'}"/>`;
-                s += t(100 + q * cw + cw / 2, y + 12, c, {size: 12, fill: inPref ? (hiPrev ? K_PREV : COL.kap) : COL.kom, bold: inPref});
+                if (inPref) s += `<rect x="${100 + q * cw}" y="${y - 1}" width="${cw}" height="18" fill="${hiCur ? 'var(--hl)' : 'var(--prev-hl)'}"/>`;
+                s += t(100 + q * cw + cw / 2, y + 12, c, {size: 12, fill: inPref ? (hiPrev ? 'var(--prev)' : 'var(--kap)') : 'var(--kom)', bold: inPref});
             });
         }
-        s += t(14, 26 + N * 20 + 14, 'i', {size: 10, fill: COL.kmt, mono: false});
-        s += t(44, 26 + N * 20 + 14, 'SA', {size: 10, fill: COL.kmt, mono: false});
-        s += t(80, 26 + N * 20 + 14, 'lcp', {size: 10, fill: COL.kmt, mono: false});
+        s += t(14, 26 + N * 20 + 14, 'i', {size: 10, fill: 'var(--kmt)', mono: false});
+        s += t(44, 26 + N * 20 + 14, 'SA', {size: 10, fill: 'var(--kmt)', mono: false});
+        s += t(80, 26 + N * 20 + 14, 'lcp', {size: 10, fill: 'var(--kmt)', mono: false});
         return {s, h: 30 + N * 20 + 20, w: 100 + N * cw + 10};
     }
 
@@ -315,21 +244,21 @@
         let inner = `<g transform="translate(10,8)">${Tr.s}</g>`;
         if (Sl.h) inner += `<g transform="translate(${Tr.w + 40},40)">${Sl.s}</g>`;
         let y = 20 + Math.max(Tr.h, Sl.h + 40) + 16;
-        const items = [['Pfad zum Vorgänger', K_PREV], ['Pfad zum aktuellen Blatt', COL.defi],
-            ['gemeinsamer Teil = gemeinsames Präfix', COL.kap]];
+        const items = [['Pfad zum Vorgänger', 'var(--prev)'], ['Pfad zum aktuellen Blatt', 'var(--defi)'],
+            ['gemeinsamer Teil = gemeinsames Präfix', 'var(--kap)']];
         let cx = 14;
         items.forEach(it => {
             inner += `<line x1="${cx}" y1="${y - 4}" x2="${cx + 22}" y2="${y - 4}" stroke="${it[1]}" stroke-width="3"/>`;
-            inner += t(cx + 28, y, it[0], {size: 11, fill: COL.kmt, anchor: 'start', mono: false});
+            inner += t(cx + 28, y, it[0], {size: 11, fill: 'var(--kmt)', anchor: 'start', mono: false});
             cx += it[0].length * 6.2 + 60;
         });
-        inner += `<circle cx="${cx + 8}" cy="${y - 4}" r="7" fill="${COL.kap}"/>`;
-        inner += t(cx + 22, y, 'Trennknoten v: Höhe = lcp[i]', {size: 11, fill: COL.kmt, anchor: 'start', mono: false});
+        inner += `<circle cx="${cx + 8}" cy="${y - 4}" r="7" fill="var(--kap)"/>`;
+        inner += t(cx + 22, y, 'Trennknoten v: Höhe = lcp[i]', {size: 11, fill: 'var(--kmt)', anchor: 'start', mono: false});
         y += 28;
         wrap(sts, Math.floor((W - 30) / 6.8)).forEach(l => { inner += t(14, y, l, {size: 13, fill: 'black', anchor: 'start', mono: false}); y += 18; });
-        wrap(dfs, Math.floor((W - 30) / 7.4)).forEach(l => { inner += t(14, y, l, {size: 12, fill: COL.defi, anchor: 'start', bold: true}); y += 17; });
+        wrap(dfs, Math.floor((W - 30) / 7.4)).forEach(l => { inner += t(14, y, l, {size: 12, fill: 'var(--defi)', anchor: 'start', bold: true}); y += 17; });
         const H = y + 6;
-        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>${inner}</svg>`;
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W}" height="${H}" fill="white"/>${inner}</svg>`;
     }
 
     /* ---------- Steuerung ---------- */
@@ -363,6 +292,12 @@
         if (reveal >= total) reveal = 0;
         document.getElementById('play').textContent = '⏸ Pause';
         timer = setInterval(() => { if (reveal >= total) stop(); else stepOnce(); }, 1300);
+    }
+
+    // Exportierte Dateien kennen das Stylesheet nicht: var(--x) durch den aktuellen Farbwert ersetzen
+    function resolveVars(svg) {
+        const cs = getComputedStyle(document.documentElement);
+        return svg.replace(/var\((--[\w-]+)\)/g, (m, name) => cs.getPropertyValue(name).trim() || m);
     }
 
     function download(name, svg) {
@@ -408,8 +343,8 @@
     document.getElementById('step').onclick = stepOnce;
     document.getElementById('fill').onclick = () => { stop(); reveal = total; render(); };
     document.getElementById('play').onclick = play;
-    document.getElementById('dl').onclick = () => download('suffixbaum_lcp.svg', window.curSVG || buildSVG());
-    document.getElementById('dlpng').onclick = () => downloadPng('suffixbaum_lcp.png', window.curSVG || buildSVG());
+    document.getElementById('dl').onclick = () => download('suffixbaum_lcp.svg', resolveVars(window.curSVG || buildSVG()));
+    document.getElementById('dlpng').onclick = () => downloadPng('suffixbaum_lcp.png', resolveVars(window.curSVG || buildSVG()));
     compute();
 </script>
 </body>

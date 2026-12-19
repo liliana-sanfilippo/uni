@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dot-Plot – ungefiltert und gefiltert (q)</title>
+    <link rel="stylesheet" href="https://liliana-sanfilippo.github.io/uni/demo_styles.css"/>
+
+</head>
+<body>
+<h1>Dot-Plot – ungefiltert und gefiltert</h1>
+
+<div class="controls">
+    <label>x</label><input id="x" class="seq" type="text" value="FLUORESCENCEISESSENTIAL">
+    <label>y</label><input id="y" class="seq" type="text" value="REMINISCENCE">
+    <label>q₁</label><input id="q1" class="num" type="text" value="2">
+    <label>q₂ (optional)</label><input id="q2" class="num" type="text" value="3">
+    <label>Herausgefilterte Punkte</label>
+    <select id="mode">
+        <option value="show">klein anzeigen</option>
+        <option value="hide">entfernen</option>
+    </select>
+    <button class="primary" id="load">Berechnen</button>
+    <button id="ex">Beispiel 6.1</button>
+    <button id="üb23">ÜB 6.1 (2023)</button>
+    <span style="flex:1"></span>
+    <button id="reset">Zurück</button>
+    <button id="step">Schritt</button>
+    <button id="diag">Diagonale ⏭</button>
+    <button id="fill">Alles</button>
+    <button id="play">▶ Abspielen</button>
+    <button id="dl">Als SVG ⬇</button>
+    <button id="dlpng">Als PNG ⬇</button>
+</div>
+
+<div id="status"></div>
+<div id="diff"></div>
+<div class="svgwrap">
+    <div id="stage"></div>
+</div>
+
+
+<script>
+    let X, Y, M, N, Q1, Q2, HIDE, EV, LEN, SEEN, CLOSED, reveal, total, timer = null;
+    let sts = '', dfs = '';
+    const MAXLEN = 24;
+    const EX_X = 'FLUORESCENCEISESSENTIAL', EX_Y = 'REMINISCENCE';
+    const ÜB23_X = 'AGGACTTGGATGCCTT', ÜB23_Y = 'GATGCCTGGACTTGCC';
+
+    // x waagerecht (Index i), y senkrecht (Index j), beide 1-basiert
+    const eq = (i, j) => X[i - 1] === Y[j - 1];
+
+    // Was macht der Filter mit einem maximalen Lauf?
+    function verdict(str) {
+        const l = str.length, q = Q2 == null ? 'q' : 'q₁';
+        const head = `„${str}“ hat Länge ${l}`;
+        if (l < Q1) return `${head} < ${q} = ${Q1} → ${l === 1 ? 'Punkt wird' : 'Punkte werden'} herausgefiltert`;
+        if (Q2 == null) return `${head} ≥ ${q} = ${Q1} → ${l === 1 ? 'Punkt bleibt' : 'Punkte bleiben'}`;
+        if (l < Q2) return `${head} ≥ q₁ = ${Q1}, aber < q₂ = ${Q2} → bleibt nur beim Filter q₁`;
+        return `${head} ≥ q₂ = ${Q2} → bleibt bei beiden Filtern`;
+    }
+
+    function compute() {
+        const val = id => document.getElementById(id).value;
+        const seq = (id, def) => val(id).toUpperCase().replace(/[^A-Z]/g, '').slice(0, MAXLEN) || def;
+        X = seq('x', EX_X);
+        Y = seq('y', EX_Y);
+        M = X.length; N = Y.length;
+        const a = parseInt(val('q1')), b = parseInt(val('q2'));
+        Q1 = isNaN(a) ? 2 : Math.max(1, Math.min(MAXLEN, a));
+        Q2 = isNaN(b) ? null : Math.max(1, Math.min(MAXLEN, b));
+        if (Q2 != null && Q2 < Q1) [Q1, Q2] = [Q2, Q1];
+        if (Q2 === Q1) Q2 = null;
+        document.getElementById('x').value = X;
+        document.getElementById('y').value = Y;
+        document.getElementById('q1').value = Q1;
+        document.getElementById('q2').value = Q2 == null ? '' : Q2;
+        HIDE = val('mode') === 'hide';
+
+        // Jede Diagonale i − j = d einmal ablaufen und dabei die Länge des aktuellen Laufs mitzählen.
+        // LEN: Länge des maximalen Laufs, zu dem ein Punkt gehört · SEEN / CLOSED: Schritt, in dem die
+        // Zelle besucht bzw. ihr Lauf abgeschlossen (und damit gefiltert) wird
+        EV = []; LEN = {}; SEEN = {}; CLOSED = {};
+        let longest = [];
+        for (let d = -(N - 1); d <= M - 1; d++) {
+            let run = [];
+            for (let i = Math.max(1, 1 + d); i <= M && i - d <= N; i++) {
+                const j = i - d, hit = eq(i, j), last = i === M || j === N;
+                const note = `Diagonale i − j = ${d}: Zelle (${i}, ${j})`;
+                let text;
+                SEEN[i + ',' + j] = EV.length;
+                if (hit) {
+                    run.push([i, j]);
+                    text = `x[${i}] = y[${j}] = ${X[i - 1]} → Punkt, Lauf hat jetzt Länge ${run.length}`;
+                } else text = `x[${i}] = ${X[i - 1]} ≠ y[${j}] = ${Y[j - 1]} → kein Punkt`;
+                const shown = run.slice(), ends = run.length > 0 && (!hit || last);
+                if (ends) {
+                    const str = run.map(c => X[c[0] - 1]).join('');
+                    run.forEach(c => { LEN[c] = run.length; CLOSED[c] = EV.length; });
+                    text += ` · ${hit ? 'Diagonale zu Ende' : 'Lauf zu Ende'}: ${verdict(str)}`;
+                    if (!longest.length || str.length > longest[0].length) longest = [str];
+                    else if (str.length === longest[0].length && !longest.includes(str)) longest.push(str);
+                    run = [];
+                }
+                EV.push({d, i, j, hit, run: shown, note, text});
+            }
+        }
+        const lens = Object.values(LEN), cnt = q => lens.filter(l => l >= q).length;
+        EV.push({final: true,
+            note: `Fertig: ${lens.length} Punkte ungefiltert → ${cnt(Q1)} bei q = ${Q1}` + (Q2 == null ? '' : ` → ${cnt(Q2)} bei q = ${Q2}`),
+            text: longest.length ? `Längster gemeinsamer Teilstring: ${longest.join(', ')} (Länge ${longest[0].length})` : 'Keine gemeinsamen Zeichen'});
+        total = EV.length;
+        reveal = 0;
+        stop();
+        render();
+    }
+
+    /* ---------- SVG ---------- */
+    const C = 20;
+
+    function t(x, y, s, o = {}) {
+        return `<text x="${x}" y="${y}" text-anchor="${o.anchor || 'middle'}" font-size="${o.size || 13}" fill="${o.fill || 'var(--kom)'}"` +
+            `${o.mono === false ? '' : ' font-family="monospace"'}${o.bold ? ' font-weight="700"' : ''}>${String(s).replace(/</g, '&lt;')}</text>`;
+    }
+
+    function gridBase(title, sub) {
+        const ox = 36, oy = 64;
+        let s = `<text x="0" y="16" font-size="14" font-weight="700" fill="var(--kap)">${title}</text>`;
+        s += t(0, 34, sub, {size: 11, fill: 'var(--kmt)', anchor: 'start', mono: false});
+        for (let i = 1; i <= M; i++) {
+            s += t(ox + (i - 1) * C + C / 2, oy - 15, i, {size: 8, fill: 'var(--kmt)'});
+            s += t(ox + (i - 1) * C + C / 2, oy - 4, X[i - 1], {size: 12, bold: true});
+        }
+        for (let j = 1; j <= N; j++) {
+            s += t(ox - 22, oy + (j - 1) * C + C / 2 + 3, j, {size: 8, fill: 'var(--kmt)'});
+            s += t(ox - 8, oy + (j - 1) * C + C / 2 + 4, Y[j - 1], {size: 12, bold: true});
+        }
+        for (let j = 1; j <= N; j++) for (let i = 1; i <= M; i++)
+            s += `<rect x="${ox + (i - 1) * C}" y="${oy + (j - 1) * C}" width="${C}" height="${C}" fill="white" stroke="var(--grid)" stroke-width="1"/>`;
+        s += t(ox + M * C + 6, oy - 4, 'x →', {size: 11, fill: 'var(--kmt)', mono: false, anchor: 'start', bold: true});
+        s += t(ox - 8, oy + N * C + 16, 'y ↓', {size: 11, fill: 'var(--kmt)', mono: false, bold: true});
+        return {s, ox, oy, w: ox + M * C + 30, h: oy + N * C + 22,
+            cx: i => ox + (i - 1) * C + C / 2, cy: j => oy + (j - 1) * C + C / 2};
+    }
+
+    // Symbole: kleiner Punkt = ungefiltert, kleines Quadrat = Filter q₁, großes Quadrat = Filter q₂
+    const dot = (x, y) => `<circle cx="${x}" cy="${y}" r="2.8" fill="var(--kom)"/>`;
+    const openDot = (x, y) => `<circle cx="${x}" cy="${y}" r="3.4" fill="white" stroke="var(--grn)" stroke-width="1.6"/>`;
+    const square = (x, y, a, fill) => `<rect x="${x - a / 2}" y="${y - a / 2}" width="${a}" height="${a}" fill="${fill}"/>`;
+    const small = (x, y) => square(x, y, 9, 'var(--defi)');
+    const big = (x, y) => square(x, y, 18, 'var(--kap)');
+
+    const frame = (g, v) => v && v.i != null
+        ? `<rect x="${g.cx(v.i) - C / 2 + 0.5}" y="${g.cy(v.j) - C / 2 + 0.5}" width="${C - 1}" height="${C - 1}" fill="none" stroke="var(--sec)" stroke-width="2.2"/>` : '';
+
+    function rawPlot(v) {
+        const g = gridBase('Ungefilterter Dot-Plot', 'Punkt bei (i, j), wenn x[i] = y[j]');
+        let s = g.s;
+        const bg = (i, j, fill) => `<rect x="${g.cx(i) - C / 2 + 1}" y="${g.cy(j) - C / 2 + 1}" width="${C - 2}" height="${C - 2}" fill="${fill}"/>`;
+        if (v && v.run) {
+            v.run.forEach(([i, j]) => s += bg(i, j, 'var(--match-bg)'));
+            if (!v.hit) s += bg(v.i, v.j, 'var(--mismatch-bg)');
+        }
+        for (let j = 1; j <= N; j++) for (let i = 1; i <= M; i++) if (eq(i, j)) s += dot(g.cx(i), g.cy(j));
+        // aktueller Lauf: Linie entlang der Diagonalen
+        if (v && v.run && v.run.length > 1) {
+            const a = v.run[0], b = v.run[v.run.length - 1];
+            s += `<line x1="${g.cx(a[0])}" y1="${g.cy(a[1])}" x2="${g.cx(b[0])}" y2="${g.cy(b[1])}" stroke="var(--grn)" stroke-width="2"/>`;
+        }
+        return {s: s + frame(g, v), w: g.w, h: g.h};
+    }
+
+    function filtPlot(v) {
+        const g = gridBase(`Gefilterter Dot-Plot (${Q2 == null ? `q = ${Q1}` : `q₁ = ${Q1}, q₂ = ${Q2}`})`,
+            'Punkt bleibt, wenn er Teil eines gemeinsamen Teilstrings der Länge ≥ q ist');
+        let s = g.s;
+        for (let j = 1; j <= N; j++) for (let i = 1; i <= M; i++) {
+            const key = i + ',' + j, x = g.cx(i), y = g.cy(j);
+            if (!eq(i, j) || SEEN[key] >= reveal) continue;
+            if (CLOSED[key] >= reveal) s += openDot(x, y);
+            else if (Q2 != null && LEN[key] >= Q2) s += big(x, y);
+            else if (LEN[key] >= Q1) s += small(x, y);
+            else if (!HIDE) s += dot(x, y);
+        }
+        return {s: s + frame(g, v), w: g.w, h: g.h};
+    }
+
+    function wrap(text, maxChars) {
+        const out = [];
+        let line = '';
+        text.split(' ').forEach(w => {
+            if ((line + ' ' + w).trim().length > maxChars && line) { out.push(line); line = w; }
+            else line = (line + ' ' + w).trim();
+        });
+        if (line) out.push(line);
+        return out;
+    }
+
+    function buildSVG() {
+        const v = reveal > 0 ? EV[reveal - 1] : null;
+        const A = rawPlot(v), B = filtPlot(v);
+        const W2 = Math.max(A.w + 30 + B.w + 20, 820);
+        let inner = `<g transform="translate(10,8)">${A.s}</g><g transform="translate(${10 + A.w + 30},8)">${B.s}</g>`;
+        let y = 8 + Math.max(A.h, B.h) + 18;
+        const items = [['ungefiltert', dot], [`gefiltert (q = ${Q1})`, small]];
+        if (Q2 != null) items.push([`gefiltert (q = ${Q2})`, big]);
+        items.push(['Lauf noch nicht zu Ende', openDot]);
+        let cx = 14;
+        items.forEach(([label, sym]) => {
+            inner += sym(cx + 9, y - 4) + t(cx + 24, y, label, {size: 11, fill: 'var(--kmt)', anchor: 'start', mono: false});
+            cx += label.length * 6.2 + 46;
+        });
+        y += 26;
+        wrap(sts, Math.floor((W2 - 30) / 6.8)).forEach(l => { inner += t(14, y, l, {size: 13, fill: 'black', anchor: 'start', mono: false}); y += 18; });
+        wrap(dfs, Math.floor((W2 - 30) / 7.4)).forEach(l => { inner += t(14, y, l, {size: 12, fill: 'var(--defi)', anchor: 'start', bold: true}); y += 17; });
+        const H = y + 6;
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W2}" height="${H}" viewBox="0 0 ${W2} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W2}" height="${H}" fill="white"/>${inner}</svg>`;
+    }
+
+    /* ---------- Steuerung ---------- */
+    function status() {
+        const st = document.getElementById('status'), df = document.getElementById('diff');
+        if (reveal === 0) {
+            st.innerHTML = 'Drücke <b>Schritt</b>, <b>Diagonale</b> oder <b>Abspielen</b>.';
+            df.textContent = '';
+            sts = `|x| = ${M}, |y| = ${N}, ` + (Q2 == null ? `q = ${Q1}` : `q₁ = ${Q1}, q₂ = ${Q2}`); dfs = '';
+            return;
+        }
+        const e = EV[reveal - 1];
+        st.innerHTML = `Schritt ${reveal} / ${total} · ${e.note}`;
+        sts = e.note;
+        df.textContent = e.text;
+        dfs = e.text;
+    }
+
+    function render() {
+        status();
+        window.curSVG = buildSVG();
+        document.getElementById('stage').innerHTML = window.curSVG;
+    }
+
+    function stepOnce() { if (reveal < total) { reveal++; render(); } else stop(); }
+
+    function diagStep() {
+        stop();
+        if (reveal >= total) return;
+        const d = EV[reveal].d;
+        while (reveal < total && EV[reveal].d === d && d != null) reveal++;
+        if (d == null && reveal < total) reveal++;
+        render();
+    }
+
+    function stop() {
+        if (timer) { clearInterval(timer); timer = null; }
+        document.getElementById('play').textContent = '▶ Abspielen';
+    }
+
+    function play() {
+        if (timer) { stop(); return; }
+        if (reveal >= total) reveal = 0;
+        document.getElementById('play').textContent = '⏸ Pause';
+        timer = setInterval(() => { if (reveal >= total) stop(); else stepOnce(); }, 350);
+    }
+
+    // Exportierte Dateien kennen das Stylesheet nicht: var(--x) durch den aktuellen Farbwert ersetzen
+    function resolveVars(svg) {
+        const cs = getComputedStyle(document.documentElement);
+        return svg.replace(/var\((--[\w-]+)\)/g, (m, name) => cs.getPropertyValue(name).trim() || m);
+    }
+
+    function download(name, svg) {
+        const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + resolveVars(svg)], {type: 'image/svg+xml;charset=utf-8'});
+        const u = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = u; a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(u), 1500);
+    }
+
+    function downloadPng(filename, svgString, scale = 2) {
+        const doc = new DOMParser().parseFromString(resolveVars(svgString), 'image/svg+xml');
+        if (doc.querySelector('parsererror')) { console.error('SVG ist ungültig.'); return; }
+        const svg = doc.documentElement;
+        const vb = (svg.getAttribute('viewBox') || '').trim().split(/\s+/).map(Number);
+        const width = vb[2], height = vb[3];
+        svg.setAttribute('width', width);
+        svg.setAttribute('height', height);
+        svg.removeAttribute('style');
+        const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], {type: 'image/svg+xml;charset=utf-8'}));
+        const img = new Image();
+        img.onload = function () {
+            const canvas = document.createElement('canvas');
+            canvas.width = width * scale; canvas.height = height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(scale, scale);
+            ctx.drawImage(img, 0, 0, width, height);
+            URL.revokeObjectURL(url);
+            canvas.toBlob(function (png) {
+                if (!png) { console.error('PNG konnte nicht erzeugt werden.'); return; }
+                const pu = URL.createObjectURL(png), a = document.createElement('a');
+                a.href = pu; a.download = filename;
+                document.body.appendChild(a); a.click(); a.remove();
+                setTimeout(() => URL.revokeObjectURL(pu), 1000);
+            }, 'image/png');
+        };
+        img.onerror = () => { console.error('SVG konnte nicht als Bild geladen werden.'); URL.revokeObjectURL(url); };
+        img.src = url;
+    }
+
+    document.getElementById('load').onclick = compute;
+    document.getElementById('mode').onchange = () => { HIDE = document.getElementById('mode').value === 'hide'; render(); };
+    document.getElementById('ex').onclick = () => {
+        document.getElementById('x').value = EX_X;
+        document.getElementById('y').value = EX_Y;
+        document.getElementById('q1').value = 2;
+        document.getElementById('q2').value = 3;
+        compute();
+    };
+    document.getElementById('üb23').onclick = () => {
+        document.getElementById('x').value = ÜB23_X;
+        document.getElementById('y').value = ÜB23_Y;
+        document.getElementById('q1').value = 3;
+        document.getElementById('q2').value = 6;
+        compute();
+    };
+    document.getElementById('reset').onclick = () => { reveal = 0; stop(); render(); };
+    document.getElementById('step').onclick = stepOnce;
+    document.getElementById('diag').onclick = diagStep;
+    document.getElementById('fill').onclick = () => { stop(); reveal = total; render(); };
+    document.getElementById('play').onclick = play;
+    document.getElementById('dl').onclick = () => download('dotplot_filter.svg', window.curSVG || buildSVG());
+    document.getElementById('dlpng').onclick = () => downloadPng('dotplot_filter.png', window.curSVG || buildSVG());
+    compute();
+</script>
+</body>
+</html>

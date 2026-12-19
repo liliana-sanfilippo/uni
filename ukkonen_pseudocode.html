@@ -3,121 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://liliana-sanfilippo.github.io/uni/demo_styles.css"/>
     <title>Ukkonen (Cutoff) – Pseudocode-Ausführung</title>
-    <style>
-        :root {
-            --kap: #950E4F;
-            --kom: #14060D;
-            --sec: #BF1266;
-            --defi: #EF58A0;
-            --bsp: #F49EC4;
-            --kmt: #8A7B84;
-            --bd: #E3CBD6;
-            --hl: #F8CFE1;
-            --ring: #FCE1EE;
-            --grn: #1E9E6A;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            background: #fff;
-            color: var(--kom);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-            padding: 18px;
-        }
-
-        h1 {
-            color: var(--kap);
-            font-size: 21px;
-            font-weight: 600;
-            margin: 0 0 4px;
-        }
-
-        .sub {
-            color: var(--kmt);
-            font-size: 13px;
-            margin: 0 0 14px;
-            max-width: 820px;
-        }
-
-        .controls {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 9px;
-            align-items: center;
-            margin-bottom: 12px;
-        }
-
-        label {
-            font-size: 13px;
-            color: var(--sec);
-            font-weight: 500;
-        }
-
-        input[type=text] {
-            padding: 6px 8px;
-            border: 1px solid var(--bd);
-            border-radius: 6px;
-            font-family: monospace;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-size: 14px;
-        }
-
-        input#p {
-            width: 90px;
-        }
-
-        input#t {
-            width: 170px;
-        }
-
-        input#k {
-            width: 44px;
-            text-transform: none;
-        }
-
-        button {
-            padding: 6px 12px;
-            border: 1px solid var(--kap);
-            background: #fff;
-            color: var(--kap);
-            border-radius: 6px;
-            font-size: 13px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: var(--ring);
-        }
-
-        button.primary {
-            background: var(--kap);
-            color: #fff;
-        }
-
-        #status {
-            font-size: 13px;
-            color: var(--kom);
-            margin: 4px 0 10px;
-            min-height: 18px;
-        }
-
-        #status b {
-            color: var(--kap);
-        }
-
-        .svgwrap {
-            overflow-x: auto;
-            border: 1px solid var(--bd);
-            border-radius: 10px;
-            padding: 8px;
-        }
-    </style>
 </head>
 <body>
 <h1>Ukkonen-Cutoff</h1>
@@ -140,10 +27,6 @@
 </div>
 
 <script>
-    const COL = {
-        kap: '#950E4F', kom: '#14060D', sec: '#BF1266', defi: '#EF58A0', bsp: '#F49EC4',
-        kmt: '#8A7B84', bd: '#E3CBD6', hl: '#F8CFE1', ring: '#FCE1EE', grn: '#1E9E6A'
-    };
     let P, T, K, DS, TR, events, step, timer = null;
     const INF = Infinity, inf = x => x === INF ? '∞' : x;
 
@@ -345,20 +228,20 @@
         ['L36', 'end', 0, 'end for', null],
     ];
     const CLSCOL = {
-        comment: COL.kmt,
-        loop: COL.sec,
-        'if': COL.sec,
-        code: COL.kom,
-        formula: COL.kom,
-        end: COL.kmt,
-        'return': COL.kap
+        comment: 'var(--kmt)',
+        loop: 'var(--sec)',
+        'if': 'var(--sec)',
+        code: 'var(--kom)',
+        formula: 'var(--kom)',
+        end: 'var(--kmt)',
+        'return': 'var(--kap)'
     };
 
     function fillVals(tpl, V) {
         return tpl.replace(/\{(\w+)\}/g, (_, n) => {
             let v = V[n];
             if (v === undefined) v = '·';
-            return `<tspan fill="${COL.kap}" font-weight="700">${v}</tspan>`;
+            return `<tspan fill="var(--kap)" font-weight="700">${v}</tspan>`;
         });
     }
 
@@ -386,9 +269,9 @@
         LINES.forEach((L, idx) => {
             const [id, cls, ind, sym, val] = L, y = 24 + idx * lh;
             const isCur = cur && cur.line === id, isHdr = headers.has(id), active = isCur || isHdr;
-            if (active) s += `<rect x="6" y="${y - 18}" width="560" height="24" rx="4" fill="${isCur ? COL.hl : COL.ring}"/>`;
+            if (active) s += `<rect x="6" y="${y - 18}" width="560" height="24" rx="4" fill="${isCur ? 'var(--hl)' : 'var(--ring)'}"/>`;
             const txt = (active && val) ? fillVals(val, cur.V) : sym;
-            const col = isCur ? COL.kap : CLSCOL[cls];
+            const col = isCur ? 'var(--kap)' : CLSCOL[cls];
             const fw = (cls === 'loop' || cls === 'if' || isCur) ? '600' : '400';
             s += `<text x="${x0 + ind}" y="${y}" font-family="monospace" font-size="14.5" font-weight="${fw}" fill="${col}">${txt}</text>`;
         });
@@ -397,11 +280,11 @@
 
     function matG(title, isU, S) {
         const m = P.length, n = T.length, cw = 24, ch = 24, rHW = 22, cHH = 20, tH = 20, gx = 0, gy = tH + cHH;
-        let s = `<text x="0" y="14" font-size="13" font-weight="700" fill="${COL.kap}">${title}</text>`;
-        s += `<text x="${gx + rHW - 8}" y="${gy - 7}" text-anchor="middle" font-size="10" fill="${COL.kmt}">ε</text>`;
-        for (let j = 0; j < n; j++) s += `<text x="${gx + rHW + (j + 1) * cw + cw / 2}" y="${tH + 12}" text-anchor="middle" font-size="11" font-family="monospace" fill="${COL.kmt}">${T[j]}</text>`;
-        s += `<text x="${gx + rHW - 11}" y="${gy + ch / 2 + 4}" text-anchor="middle" font-size="10" fill="${COL.kmt}">ε</text>`;
-        for (let i = 0; i < m; i++) s += `<text x="${gx + rHW - 11}" y="${gy + (i + 1) * ch + ch / 2 + 4}" text-anchor="middle" font-size="11" font-family="monospace" fill="${COL.kmt}">${P[i]}</text>`;
+        let s = `<text x="0" y="14" font-size="13" font-weight="700" fill="var(--kap)">${title}</text>`;
+        s += `<text x="${gx + rHW - 8}" y="${gy - 7}" text-anchor="middle" font-size="10" fill="var(--kmt)">ε</text>`;
+        for (let j = 0; j < n; j++) s += `<text x="${gx + rHW + (j + 1) * cw + cw / 2}" y="${tH + 12}" text-anchor="middle" font-size="11" font-family="monospace" fill="var(--kmt)">${T[j]}</text>`;
+        s += `<text x="${gx + rHW - 11}" y="${gy + ch / 2 + 4}" text-anchor="middle" font-size="10" fill="var(--kmt)">ε</text>`;
+        for (let i = 0; i < m; i++) s += `<text x="${gx + rHW - 11}" y="${gy + (i + 1) * ch + ch / 2 + 4}" text-anchor="middle" font-size="11" font-family="monospace" fill="var(--kmt)">${P[i]}</text>`;
         for (let i = 0; i <= m; i++) for (let j = 0; j <= n; j++) {
             const x = gx + rHW + j * cw, y = gy + i * ch;
             let show = false, val = null, skip = false;
@@ -419,32 +302,32 @@
                     if (j >= 0 && i >= 1 && S.uk[i + ',' + j] === undefined) skip = true;
                 }
             }
-            let fill = '#fff';
+            let fill = 'white';
             if (show) {
-                if (skip) fill = '#FBD9EA'; else if (isU) {
-                    fill = val <= K ? COL.hl : (i > 0 ? '#F1EAEE' : '#fff');
+                if (skip) fill = 'var(--skip)'; else if (isU) {
+                    fill = val <= K ? 'var(--hl)' : (i > 0 ? 'var(--gray)' : 'white');
                 }
             }
-            s += `<rect x="${x}" y="${y}" width="${cw}" height="${ch}" fill="${fill}" stroke="${COL.bd}" stroke-width="0.7"/>`;
+            s += `<rect x="${x}" y="${y}" width="${cw}" height="${ch}" fill="${fill}" stroke="var(--bd)" stroke-width="0.7"/>`;
             if (show) {
                 if (skip) {
-                    s += `<line x1="${x + 3}" y1="${y + ch - 3}" x2="${x + cw - 3}" y2="${y + 3}" stroke="${COL.defi}" stroke-width="1"/>`;
+                    s += `<line x1="${x + 3}" y1="${y + ch - 3}" x2="${x + cw - 3}" y2="${y + 3}" stroke="var(--defi)" stroke-width="1"/>`;
                 } else {
-                    const tc = val <= K ? COL.kap : COL.kom;
+                    const tc = val <= K ? 'var(--kap)' : 'var(--kom)';
                     s += `<text x="${x + cw / 2}" y="${y + ch / 2 + 4}" text-anchor="middle" font-size="12" font-family="monospace" fill="${tc}">${val}</text>`;
                     if (i === m && j >= 0 && val <= K) s +=
-                        `<rect x="${x + 2}" y="${y + 2}" width="${cw - 4}" height="${ch - 4}" rx="3" fill="none" stroke="${COL.grn}" stroke-width="1.7"/>`;
+                        `<rect x="${x + 2}" y="${y + 2}" width="${cw - 4}" height="${ch - 4}" rx="3" fill="none" stroke="var(--grn)" stroke-width="1.7"/>`;
                 }
             }
             if (isU && S.curCell && S.curCell.i === i && S.curCell.j === j)
-                s += `<rect x="${x + 1}" y="${y + 1}" width="${cw - 2}" height="${ch - 2}" fill="none" stroke="${COL.kap}" stroke-width="2.4"/>`;
+                s += `<rect x="${x + 1}" y="${y + 1}" width="${cw - 2}" height="${ch - 2}" fill="none" stroke="var(--kap)" stroke-width="2.4"/>`;
         }
         // Ukkonen: iⱼ* Marker + Cutoff-Linie
         if (isU) {
             for (const j in S.colIstar) {
                 const ii = S.colIstar[j], x = gx + rHW + (+j) * cw, y = gy + ii * ch;
                 if (ii >= 0) {
-                    s += `<circle cx="${x + cw - 4}" cy="${y + cw - 4}" r="2.4" fill="${COL.sec}"/>`;
+                    s += `<circle cx="${x + cw - 4}" cy="${y + cw - 4}" r="2.4" fill="var(--sec)"/>`;
                 }
             }
         }
@@ -462,20 +345,20 @@
         inner += `<g transform="translate(${mx},${14 + mS.h + gapv})">${mU.s}</g>`;
         // Legende
         const ly = 14 + mS.h + gapv + mU.h + 24, lx = mx;
-        const items = [['Treffer', 'ring', COL.grn], ['aktiv ≤k', 'box', COL.hl], ['>k', 'box', '#F1EAEE'],
-            ['übersprungen', 'skip', COL.defi], ['iⱼ*', 'dot', COL.sec]];
+        const items = [['Treffer', 'ring', 'var(--grn)'], ['aktiv ≤k', 'box', 'var(--hl)'], ['>k', 'box', 'var(--gray)'],
+            ['übersprungen', 'skip', 'var(--defi)'], ['iⱼ*', 'dot', 'var(--sec)']];
         let cx = lx, lg = '';
         items.forEach(it => {
             if (it[1] === 'ring') lg += `<rect x="${cx}" y="${ly - 9}" width="13" height="13" rx="3" fill="none" stroke="${it[2]}" stroke-width="1.6"/>`;
-            else if (it[1] === 'skip') lg += `<rect x="${cx}" y="${ly - 9}" width="13" height="13" fill="#FBD9EA" stroke="${COL.bd}"/><line x1="${cx + 2}" y1="${ly + 2}" x2="${cx + 11}" y2="${ly - 7}" stroke="${it[2]}"/>`;
+            else if (it[1] === 'skip') lg += `<rect x="${cx}" y="${ly - 9}" width="13" height="13" fill="var(--skip)" stroke="var(--bd)"/><line x1="${cx + 2}" y1="${ly + 2}" x2="${cx + 11}" y2="${ly - 7}" stroke="${it[2]}"/>`;
             else if (it[1] === 'dot') lg += `<circle cx="${cx + 7}" cy="${ly - 3}" r="2.6" fill="${it[2]}"/>`;
-            else lg += `<rect x="${cx}" y="${ly - 9}" width="13" height="13" fill="${it[2]}" stroke="${COL.bd}"/>`;
-            lg += `<text x="${cx + 18}" y="${ly + 1}" font-size="11" fill="${COL.kmt}">${it[0]}</text>`;
+            else lg += `<rect x="${cx}" y="${ly - 9}" width="13" height="13" fill="${it[2]}" stroke="var(--bd)"/>`;
+            lg += `<text x="${cx + 18}" y="${ly + 1}" font-size="11" fill="var(--kmt)">${it[0]}</text>`;
             cx += it[0].length * 6.4 + 34;
         });
         inner += `<g>${lg}</g>`;
         const W = Math.max(mx + mS.w + 20, mx + cx), H = Math.max(ps.h + 16, ly + 20);
-        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>${inner}</svg>`;
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%;height:auto" font-family="sans-serif"><rect width="${W}" height="${H}" fill="white"/>${inner}</svg>`;
     }
 
     /* ---------- driver ---------- */
@@ -527,8 +410,14 @@
         }, 130);
     }
 
+    // Exportierte Dateien kennen das Stylesheet nicht: var(--x) durch den aktuellen Farbwert ersetzen
+    function resolveVars(svg) {
+        const cs = getComputedStyle(document.documentElement);
+        return svg.replace(/var\((--[\w-]+)\)/g, (m, name) => cs.getPropertyValue(name).trim() || m);
+    }
+
     function download(name, svg) {
-        const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + svg], {type: 'image/svg+xml;charset=utf-8'});
+        const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + resolveVars(svg)], {type: 'image/svg+xml;charset=utf-8'});
         const u = URL.createObjectURL(blob), a = document.createElement('a');
         a.href = u;
         a.download = name;
