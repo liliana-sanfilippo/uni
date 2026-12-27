@@ -1,0 +1,888 @@
+% =====================================================================
+% Kapitel 3 – Das Periodensystem der Elemente (PSE)
+% =====================================================================
+
+% Quelle: Ergänzung zu Folie 74
+\newglossaryentry{periode_pse}{
+    name={Periode},
+    description={Waagerechte Reihe im Periodensystem (1 bis 7). Die Elemente einer Periode haben dieselbe äußerste Schale, die Periodennummer ist also die höchste besetzte Hauptquantenzahl},
+    type=defi
+}
+
+% Quelle: Skript, Folie 74; Begründung über die Valenzelektronen ergänzt
+\newglossaryentry{hauptgruppe_pse}{
+    name={Hauptgruppe},
+    description={Senkrechte Spalte im Periodensystem (1 bis 8). Die Elemente einer Hauptgruppe haben gleich viele Valenzelektronen und ähneln sich deshalb stark in ihren Eigenschaften},
+    type=defi
+}
+
+% Quelle: Skript, Folie 74
+\newglossaryentry{f_atommasse_pse}{
+    name={Wie ändert sich die Atommasse im PSE und welche Ausnahmen gibt es},
+    description={Sie nimmt mit steigender Ordnungszahl zu. Ausnahmen sind die Paare Ar/K, Co/Ni, Te/I und Th/Pa: Hier ist das Element mit der kleineren Ordnungszahl das schwerere},
+    type=frage
+}
+
+% Quelle: Skript, Folie 75 und 78
+\newglossaryentry{f_pse_trends_ueberblick}{
+    name={Wie verlaufen die wichtigsten Trends im PSE},
+    description={Von links unten nach rechts oben nehmen zu: Elektronegativität und Ionisierungsenergie. \newline Von rechts oben nach links unten nehmen zu: Atomradius, metallischer Charakter und Basizität der Oxide. \newline Merkhilfe: Links unten stehen große Atome, die Elektronen leicht abgeben. Rechts oben stehen kleine Atome, die Elektronen stark festhalten},
+    type=frage
+}
+
+% Quelle: Skript, Folie 77
+\newglossaryentry{f_trend_atomradius}{
+    name={Wie ändert sich der Atomradius im PSE und warum},
+    description={Innerhalb einer Periode nimmt er von links nach rechts ab: Mehr Protonen im Kern ziehen die Elektronen der Hülle stärker an. \newline Innerhalb einer Gruppe nimmt er von oben nach unten zu: Es werden neue Schalen besetzt},
+    type=frage
+}
+
+% Quelle: eigenes Beispiel, Werte aus Folie 77
+\newglossaryentry{bsp_trend_atomradius}{
+    name={Ordne nach steigendem Atomradius: Na, Cl, K},
+    description={Na und Cl stehen beide in der 3. Periode, Cl weiter rechts: Cl ist kleiner als Na. \newline K steht unter Na, hat also eine Schale mehr: K ist größer als Na. \newline Ergebnis: Cl (99\,pm) $<$ Na (191\,pm) $<$ K (235\,pm)},
+    type=frage
+}
+
+% Quelle: Skript, Folie 81 (nur Abbildung); Begründung ergänzt
+\newglossaryentry{f_ionenradius_atomradius}{
+    name={Wie unterscheiden sich Ionenradius und Atomradius},
+    description={Kationen sind kleiner als ihr Atom: Oft fällt die äußerste Schale weg, und die übrigen Elektronen werden stärker angezogen. \newline Anionen sind größer als ihr Atom: Bei gleicher Kernladung stoßen sich mehr Elektronen gegenseitig ab},
+    type=frage
+}
+
+% Quelle: Definition ergänzt; Pauling-Werte auf Folie 78
+\newglossaryentry{elektronegativitaet}{
+    name={Elektronegativität},
+    description={Maß für die Fähigkeit eines Atoms, in einer Bindung die Bindungselektronen zu sich zu ziehen. Meist wird die Pauling-Skala verwendet. Fluor hat mit etwa $4{,}0$ den höchsten Wert},
+    type=defi
+}
+
+% Quelle: Skript, Folie 78
+\newglossaryentry{f_trend_elektronegativitaet}{
+    name={Wie ändert sich die Elektronegativität im PSE},
+    description={Sie nimmt innerhalb einer Periode von links nach rechts zu und innerhalb einer Gruppe von oben nach unten ab. Ausnahme: Edelgase},
+    type=frage
+}
+
+% Quelle: Skript, Folie 76
+\newglossaryentry{f_trend_metallcharakter}{
+    name={Wie ändert sich der metallische Charakter im PSE},
+    description={Er nimmt innerhalb einer Periode von rechts nach links und innerhalb einer Hauptgruppe von oben nach unten zu. \newline Beispiel 4. Hauptgruppe: Kohlenstoff (Nichtmetall), Silizium (Halbmetall), Blei (Metall)},
+    type=frage
+}
+
+% Quelle: Skript, Folie 76
+\newglossaryentry{f_trend_basizitaet_oxide}{
+    name={Wie ändert sich die Basizität der Oxide im PSE},
+    description={Sie nimmt wie der metallische Charakter innerhalb einer Periode von rechts nach links und innerhalb einer Gruppe von oben nach unten zu. \newline Metalloxid, basisch: \ce{Na2O + H2O -> 2 NaOH} \newline Nichtmetalloxid, sauer: \ce{SO2 + H2O -> H2SO3}},
+    type=frage
+}
+
+% Quelle: Skript, Folie 86
+\newglossaryentry{f_vorzeichen_elektronenaffinitaet}{
+    name={Was sagt das Vorzeichen der Elektronenaffinität aus},
+    description={Negativ: Energie wird frei, das Anion bildet sich leicht (z.\,B. \ce{F + e- -> F-}). \newline Positiv: Energie wird benötigt, um das Anion zu bilden (z.\,B. He)},
+    type=frage
+}
+
+% Quelle: Skript, Folie 78/79; Begründung für die Gruppe ergänzt
+\newglossaryentry{f_trend_ionisierungsenergie}{
+    name={Wie ändert sich die erste Ionisierungsenergie im PSE und warum},
+    description={Innerhalb einer Periode nimmt sie tendenziell zu, weil die Kernladung steigt. \newline Innerhalb einer Gruppe nimmt sie von oben nach unten ab, weil das Valenzelektron weiter vom Kern entfernt und besser abgeschirmt ist},
+    type=frage
+}
+
+% Quelle: Skript, Folie 80
+\newglossaryentry{f_knicke_ionisierungsenergie}{
+    name={Warum hat die erste Ionisierungsenergie in der 2. Periode Knicke bei Bor und Sauerstoff},
+    description={Bor: \ce{B+} hat ein vollständig gefülltes 2s-Orbital und ist dadurch stabil. Das Elektron lässt sich leichter entfernen als bei Be. \newline Sauerstoff: \ce{O+} hat drei halb gefüllte 2p-Orbitale und ist dadurch ebenfalls stabil. Das Elektron lässt sich leichter entfernen als bei N},
+    type=frage
+}
+
+% Quelle: Skript, Folie 84
+\newglossaryentry{f_weitere_ionisierungsenergien}{
+    name={Warum steigt die Ionisierungsenergie von Lithium ab dem zweiten Elektron so stark},
+    description={1.: 519\,kJ/mol, 2.: 7280\,kJ/mol, 3.: 11740\,kJ/mol. \newline \ce{Li+} hat bereits Edelgaskonfiguration (He) und ist sehr stabil. Das zweite Elektron muss aus einer vollen, kernnahen Schale entfernt werden},
+    type=frage
+}
+
+% Quelle: Skript, Folie 83 und 91
+\newglossaryentry{f_reaktivitaet_alkalimetalle}{
+    name={Warum nimmt die Reaktivität der Alkalimetalle von Li nach K zu},
+    description={Die erste Ionisierungsenergie sinkt innerhalb der Gruppe, das Valenzelektron wird immer leichter abgegeben. \newline Mit Wasser: Li sprudelt, bei Na entzündet sich der Wasserstoff durch die Hitze, K reagiert beinahe explosionsartig. \newline Allgemein: \ce{2 M + 2 H2O -> 2 MOH + H2}},
+    type=frage
+}
+
+% Quelle: Skript, Folie 88
+\newglossaryentry{f_eigenschaften_metalle_pse}{
+    name={Welche Eigenschaften haben Metalle},
+    description={Metallischer Glanz, meist silberne Farbe, gute Strom- und Wärmeleiter, verform- und dehnbar. \newline Ihre Oxide sind ionische Feststoffe und reagieren mit Wasser zu Basen. \newline In Verbindungen haben sie vor allem positive Oxidationsstufen (Kationen)},
+    type=frage
+}
+
+% Quelle: Skript, Folie 88
+\newglossaryentry{f_eigenschaften_nichtmetalle}{
+    name={Welche Eigenschaften haben Nichtmetalle},
+    description={Unterschiedliches Aussehen und verschiedene Farben, schlechte Strom- und Wärmeleiter, als Feststoffe spröde, hart oder weich. \newline Ihre Oxide sind molekulare Substanzen und reagieren mit Wasser zu Säuren. \newline In Verbindungen mit Metallen haben sie negative Oxidationsstufen (Anionen)},
+    type=frage
+}
+
+% Quelle: Skript, Folie 88, 97, 103 und 105
+\newglossaryentry{halbmetalle}{
+    name={Halbmetalle},
+    description={Elemente, deren Eigenschaften zwischen denen von Metallen und Nichtmetallen liegen, z.\,B. Silizium, Germanium, Arsen, Antimon, Selen und Tellur},
+    type=defi
+}
+
+% Quelle: Skript, Folie 109
+\newglossaryentry{edelgaskonfiguration}{
+    name={Edelgaskonfiguration},
+    description={Zustand, in dem die Valenzschale eines Atoms oder Ions vollständig mit Elektronen gefüllt ist. Solche Teilchen sind sehr stabil und nehmen kaum Elektronen auf oder geben sie ab},
+    type=defi
+}
+
+% Quelle: Skript, Folie 90
+\newglossaryentry{alkalimetalle}{
+    name={Alkalimetalle},
+    description={Elemente der 1. Hauptgruppe (ohne Wasserstoff): Li, Na, K, Rb, Cs, Fr. Weiche, sehr unedle und reaktive Leichtmetalle mit der Valenzkonfiguration s$^1$. Sie bilden einwertige Kationen (\ce{M+}) und kommen in der Natur nur in Verbindungen vor, z.\,B. \ce{NaCl}},
+    type=defi
+}
+
+% Quelle: Skript, Folie 93; Ra ergänzt
+\newglossaryentry{erdalkalimetalle}{
+    name={Erdalkalimetalle},
+    description={Elemente der 2. Hauptgruppe: Be, Mg, Ca, Sr, Ba, Ra. Leichtmetalle mit der Valenzkonfiguration s$^2$, die an der Luft eine Oxidschicht bilden. Sie bilden zweiwertige Kationen (\ce{M^2+}) und kommen in der Natur nur in Verbindungen vor, z.\,B. \ce{CaCO3} (Kalk, Marmor) und \ce{CaSO4.2H2O} (Gips)},
+    type=defi
+}
+
+% Quelle: Skript, Folie 95
+\newglossaryentry{uebergangsmetalle}{
+    name={Übergangsmetalle},
+    sort={Uebergangsmetalle},
+    description={Metalle der Nebengruppen, meist Schwermetalle mit einer Dichte über 5\,g/cm$^3$ (Ausnahme: Ti mit 4,5\,g/cm$^3$). Ihr Verhalten reicht von unedel (Ti, Fe) bis edel (Ag, Au). Ihre Verbindungen sind oft farbig. Edle Metalle kommen auch gediegen, also elementar, vor},
+    type=defi
+}
+
+% Quelle: Skript, Folie 97
+\newglossaryentry{tetrele}{
+    name={Tetrele},
+    description={Elemente der 4. Hauptgruppe (Kohlenstoffgruppe): C (Nichtmetall), Si und Ge (Halbmetalle), Sn und Pb (Metalle). Alle bilden Verbindungen mit vier Bindungspartnern, z.\,B. \ce{CH4}. Mit steigender Ordnungszahl werden Verbindungen mit zwei Bindungspartnern stabiler, z.\,B. \ce{PbCl2}},
+    type=defi
+}
+
+% Quelle: Skript, Folie 103
+\newglossaryentry{stickstoffgruppe}{
+    name={Stickstoffgruppe},
+    description={Elemente der 5. Hauptgruppe: N und P (Nichtmetalle), As und Sb (Halbmetalle), Bi (Metall). Stickstoff ist Bestandteil von Proteinen, Phosphor Bestandteil von DNA und Knochen},
+    type=defi
+}
+
+% Quelle: Skript, Folie 105
+\newglossaryentry{chalkogene}{
+    name={Chalkogene},
+    description={Elemente der 6. Hauptgruppe (Sauerstoffgruppe): O und S (Nichtmetalle), Se und Te (Halbmetalle), Po (Metall, radioaktiv). Sauerstoff steckt in Wasser und Proteinen, Schwefel in Proteinen},
+    type=defi
+}
+
+% Quelle: Skript, Folie 107
+\newglossaryentry{halogene}{
+    name={Halogene},
+    description={Elemente der 7. Hauptgruppe (Salzbildner): F, Cl, Br, I. Nichtmetalle, die elementar als zweiatomige Moleküle vorliegen. Sie sind sehr elektronegativ und reaktiv, bilden in Salzen einwertige Anionen (\ce{X-}) und kommen in der Natur nur in Verbindungen vor. Die Halogenwasserstoffe \ce{HX} reagieren in Wasser sauer},
+    type=defi
+}
+
+% Quelle: Skript, Folie 109/110
+\newglossaryentry{edelgase}{
+    name={Edelgase},
+    description={Elemente der 8. Hauptgruppe: He, Ne, Ar, Kr, Xe, Rn. Ihre Valenzschale ist voll besetzt, daher reagieren sie kaum und liegen als einatomige Gase vor. Von den schweren Edelgasen sind Verbindungen mit F und O bekannt, z.\,B. \ce{XeF4}},
+    type=defi
+}
+
+% Quelle: Skript, Folie 90, 93 und 107; 3. und 6. Hauptgruppe ergänzt
+\newglossaryentry{f_ionenladung_hauptgruppe}{
+    name={Wie leitet man die Ladung eines Ions aus der Hauptgruppe ab},
+    description={Atome erreichen durch Abgabe oder Aufnahme von Elektronen die nächste Edelgaskonfiguration. \newline 1. Hauptgruppe: $1+$ (\ce{Na+}), 2. Hauptgruppe: $2+$ (\ce{Ca^2+}), 3. Hauptgruppe: $3+$ (\ce{Al^3+}) \newline 6. Hauptgruppe: $2-$ (\ce{O^2-}), 7. Hauptgruppe: $1-$ (\ce{Cl-}) \newline Bei Nichtmetallen gilt: Ladung $=$ Gruppennummer $- 8$},
+    type=frage
+}
+
+% Quelle: Skript, Folie 99/100
+\newglossaryentry{allotrope}{
+    name={Allotrope},
+    description={Verschiedene Erscheinungsformen (Modifikationen) desselben Elements. Sie unterscheiden sich in der Anordnung der Atome und damit in ihren Eigenschaften, z.\,B. Graphit und Diamant},
+    type=defi
+}
+
+% Quelle: Skript, Folie 99/100
+\newglossaryentry{f_graphit_diamant}{
+    name={Wie unterscheiden sich Graphit und Diamant},
+    description={Graphit: Schichten, in denen jedes C drei Nachbarn hat (142\,pm). Der Schichtabstand ist groß (335\,pm), daher ist Graphit weich (Mohshärte 1--2). Delokalisierte Elektronen machen ihn elektrisch leitfähig. \newline Diamant: Jedes C ist tetraedrisch mit vier Nachbarn verbunden (154\,pm). Dadurch ist er sehr hart (Mohshärte 10) und ein Isolator. \newline Beide sind brennbar},
+    type=frage
+}
+
+\newglossaryentry{sym_elektronegativitaet}{
+    name={\ensuremath{\mathrm{EN}}},
+    sort={EN},
+    description={Elektronegativität. Keine Einheit},
+    type=symbolslist
+}
+
+\newglossaryentry{sym_ionisierungsenergie}{
+    name={\ensuremath{\mathrm{IE}}},
+    sort={IE},
+    description={Ionisierungsenergie. Einheit: kJ/mol},
+    type=symbolslist
+}
+
+\newglossaryentry{sym_elektronenaffinitaet}{
+    name={\ensuremath{\mathrm{EA}}},
+    sort={EA},
+    description={Elektronenaffinität. Einheit: kJ/mol},
+    type=symbolslist
+}
+
+% =====================================================================
+% Kapitel 6 – Intramolekulare Bindungen
+% =====================================================================
+
+% Quelle: Skript, Folie 245/246
+\newglossaryentry{komplex}{
+    name={Komplex},
+    description={Verbindung aus einem Zentralatom oder Zentralion (meist ein Metall) und daran gebundenen Liganden. In Formeln steht ein ionischer Komplex in eckigen Klammern, z.\,B. \ce{K4[Fe(CN)6]}},
+    type=defi
+}
+
+% Quelle: Skript, Folie 246 und 250
+\newglossaryentry{komplexbindung}{
+    name={Komplexbindung},
+    description={Auch: dative oder koordinative Bindung. Bindung, bei der beide Bindungselektronen vom Liganden stammen: Sein freies Elektronenpaar überlappt mit einem leeren Orbital des Metalls ($\sigma$-Hinbindung). Die Elektronendichte liegt nahe am Liganden},
+    type=defi
+}
+
+% Quelle: Skript, Folie 246 und 250
+\newglossaryentry{ligand}{
+    name={Ligand},
+    description={Molekül oder Ion, das über mindestens ein freies Elektronenpaar an das Zentralatom bindet (Elektronenpaardonor, Lewis-Base). Beispiele: \ce{H2O}, \ce{NH3}, \ce{CO}, \ce{CN-}, \ce{Cl-}},
+    type=defi
+}
+
+% Quelle: Skript, Folie 246; Lewis-Säure ergänzt
+\newglossaryentry{zentralatom}{
+    name={Zentralatom},
+    description={Auch: Koordinationszentrum. Metallatom oder Metallion in der Mitte des Komplexes, das die Elektronenpaare der Liganden aufnimmt (Lewis-Säure)},
+    type=defi
+}
+
+% Quelle: Skript, Folie 247
+\newglossaryentry{donoratom}{
+    name={Donoratom},
+    description={Atom des Liganden, das mit seinem freien Elektronenpaar direkt an das Zentralatom bindet, z.\,B. N in \ce{NH3}},
+    type=defi
+}
+
+% Quelle: Skript, Folie 246; Beispiel Folie 248
+\newglossaryentry{koordinationszahl}{
+    name={Koordinationszahl},
+    description={Anzahl der Donoratome, die an das Zentralatom gebunden sind. Mehrzähnige Liganden zählen mehrfach: \ce{[Co(en)3]^3+} hat drei Liganden, aber die Koordinationszahl 6},
+    type=defi
+}
+
+% Quelle: Skript, Folie 247/248
+\newglossaryentry{zaehnigkeit}{
+    name={Zähnigkeit},
+    description={Anzahl der Donoratome eines Liganden, die an dasselbe Zentralatom binden. \ce{H2O} und \ce{NH3} sind einzähnig, Ethylendiamin (en, \ce{H2N-CH2-CH2-NH2}) ist zweizähnig, \ce{EDTA^4-} ist sechszähnig},
+    type=defi
+}
+
+% Quelle: Skript, Folie 246
+\newglossaryentry{gegenion}{
+    name={Gegenion},
+    description={Ion außerhalb der eckigen Klammern, das die Ladung des Komplexes ausgleicht, z.\,B. \ce{Cl-} in \ce{[Co(NH3)4Cl2]Cl}. Es ist nicht an das Zentralatom gebunden},
+    type=defi
+}
+
+% Quelle: Skript, Folie 262-268; Folie 265 nennt Methylcobalamin einen Cobalt(II)-Komplex, üblich ist Cobalt(III)
+\newglossaryentry{f_biologische_komplexe}{
+    name={Welche biologisch wichtigen Komplexe gibt es und welches Metall enthalten sie},
+    description={Hämoglobin: Eisen, bindet Sauerstoff. \newline Chlorophyll a: Magnesium, Photosynthese. \newline Cobalamin (Vitamin B$_{12}$): Cobalt, Coenzym. \newline Carboanhydrase: Zink, Umsetzung von \ce{CO2} mit Wasser zu \ce{HCO3-}. \newline Siderophore: Fe(III), Eisenaufnahme bei Bakterien und Pilzen; das Eisen wird durch Reduktion zu Fe(II) freigesetzt},
+    type=frage
+}
+
+% Quelle: Skript, Folie 248
+\newglossaryentry{chelateffekt}{
+    name={Chelateffekt},
+    description={Komplexe mit mehrzähnigen Liganden sind stabiler als Komplexe mit vergleichbaren einzähnigen Liganden},
+    type=defi
+}
+
+% Quelle: Ergänzung, nicht im Skript
+\newglossaryentry{f_ursache_chelateffekt}{
+    name={Warum sind Chelatkomplexe stabiler},
+    description={Vor allem wegen der Entropie: Ein mehrzähniger Ligand ersetzt mehrere einzähnige, dadurch entstehen mehr freie Teilchen und $\Delta S > 0$. \newline Beispiel: \ce{[Ni(NH3)6]^2+ + 3 en -> [Ni(en)3]^2+ + 6 NH3} (aus 4 Teilchen werden 7)},
+    type=frage
+}
+
+% Quelle: Skript, Folie 253
+\newglossaryentry{ligandenaustausch}{
+    name={Ligandenaustausch},
+    description={Reaktion, bei der Liganden eines Komplexes durch andere ersetzt werden, wenn sich die Zusammensetzung der Lösung ändert. Es bildet sich jeweils der stabilste Komplex. Beispiel: \ce{[Cu(H2O)6]^2+} (hellblau) wird mit Ammoniak zu \ce{[Cu(NH3)4]^2+} (tiefblau)},
+    type=defi
+}
+
+% Quelle: Skript, Folie 254-256
+\newglossaryentry{f_geometrie_komplexe}{
+    name={Welche Geometrie haben Komplexe je nach Koordinationszahl},
+    description={2: linear, z.\,B. \ce{[Ag(NH3)2]+} \newline 4: tetraedrisch, z.\,B. \ce{[Zn(NH3)4]^2+}, oder quadratisch planar, z.\,B. \ce{[Pt(NH3)4]^2+} \newline 6: oktaedrisch, z.\,B. \ce{[Co(en)3]^3+} und \ce{[Co(EDTA)]-}},
+    type=frage
+}
+
+% Quelle: Skript, Folie 252
+\newglossaryentry{f_ladung_komplex}{
+    name={Wie bestimmt man die Ladung eines Komplexes oder die Oxidationsstufe des Metalls},
+    description={Ladung des Komplexes $=$ Oxidationsstufe des Metalls $+$ Summe der Ligandenladungen. \newline (1) Ladung des Komplexes aus den Gegenionen ablesen. \newline (2) Ladungen der Liganden addieren: \ce{H2O}, \ce{NH3}, \ce{CO} und en: 0; \ce{Cl-}, \ce{CN-} und \ce{OH-}: $-1$; \ce{EDTA^4-}: $-4$. \newline (3) Nach der gesuchten Größe auflösen},
+    type=frage
+}
+
+% Quelle: Komplex aus Folie 244/245
+\newglossaryentry{bsp_ladung_blutlaugensalz}{
+    name={Oxidationsstufe von Eisen in \ce{K4[Fe(CN)6]}},
+    sort={Oxidationsstufe von Eisen in K4[Fe(CN)6]},
+    description={Vier \ce{K+} als Gegenionen, der Komplex ist also \ce{[Fe(CN)6]^4-}. \newline Sechs \ce{CN-}: $6 \cdot (-1) = -6$ \newline $x + (-6) = -4$, also $x = +2$: Fe(II) \newline Der Name passt dazu: Kaliumhexacyanidoferrat(II)},
+    type=frage
+}
+
+% Quelle: Komplexe aus Folie 246 und 252
+\newglossaryentry{bsp_ladung_cobalt}{
+    name={Ladung von Cobalt(III)-Komplexen mit verschiedenen Liganden},
+    description={Mit 3 en: $+3 + 3 \cdot 0 = +3$, also \ce{[Co(en)3]^3+} \newline Mit 4 \ce{NH3} und 2 \ce{Cl-}: $+3 + 0 - 2 = +1$, also \ce{[Co(NH3)4Cl2]+} \newline Mit \ce{EDTA^4-}: $+3 - 4 = -1$, also \ce{[Co(EDTA)]-}},
+    type=frage
+}
+
+% Quelle: Namen aus Folie 244 und 253-256; Regeln ergänzt
+\newglossaryentry{f_komplexe_benennen}{
+    name={Wie benennt man einen Komplex},
+    description={(1) Zuerst das Kation, dann das Anion nennen. \newline (2) Im Komplex zuerst die Liganden alphabetisch, mit Zahlwort (di, tri, tetra, hexa): aqua (\ce{H2O}), ammin (\ce{NH3}), chlorido (\ce{Cl-}), cyanido (\ce{CN-}), carbonyl (\ce{CO}). \newline (3) Dann das Metall. Ist der Komplex ein Anion, endet es auf -at (Ferrat, Cobaltat). \newline (4) Oxidationsstufe in römischen Ziffern in Klammern. \newline Beispiele: \ce{[Cu(NH3)4]^2+}: Tetraamminkupfer(II); \ce{[Fe(CN)6]^4-}: Hexacyanidoferrat(II)},
+    type=frage
+}
+
+% Quelle: Skript, Folie 257
+\newglossaryentry{ligandenfeldaufspaltung}{
+    name={Ligandenfeldaufspaltung},
+    description={Aufspaltung der im freien Ion energiegleichen d-Orbitale durch die Liganden. Im oktaedrischen Feld liegen drei Orbitale tiefer (t$_{2g}$: d$_{xy}$, d$_{xz}$, d$_{yz}$) und zwei höher (e$_g$: d$_{z^2}$, d$_{x^2-y^2}$). Der Abstand heißt $\Delta_\mathrm{O}$ oder 10\,Dq},
+    type=defi
+}
+
+% Quelle: Skript, Folie 259
+\newglossaryentry{f_farbe_komplexe}{
+    name={Warum sind viele Komplexe farbig},
+    description={(1) Licht passender Wellenlänge hebt ein Elektron vom tieferen in ein höheres d-Orbital (d-d-Übergang). \newline (2) Diese Wellenlänge wird absorbiert. \newline (3) Sichtbar ist die Komplementärfarbe. \newline Beispiel: \ce{[Ti(H2O)6]^3+} (d$^1$) absorbiert grünes Licht (495\,nm) und erscheint violett},
+    type=frage
+}
+
+% Quelle: Skript, Folie 257; Umformung mit der Wellenlänge ergänzt
+\newglossaryentry{energie_lichtquant}{
+    name={Energie eines Lichtquants},
+    description={Ein Photon wird absorbiert, wenn seine Energie genau der Aufspaltung entspricht. Mit $h$ = Plancksches Wirkungsquantum ($6{,}626 \cdot 10^{-34}\ \mathrm{J\,s}$), $f$ = Frequenz, $c$ = Lichtgeschwindigkeit, $\lambda$ = Wellenlänge: \newline $\Delta E = h \cdot f = \frac{h \cdot c}{\lambda}$},
+    formF={Ein Photon wird absorbiert, wenn seine Energie genau der Aufspaltung entspricht. Mit $h$ = Plancksches Wirkungsquantum ($6{,}626 \cdot 10^{-34}\ \mathrm{J\,s}$), $f$ = Frequenz, $c$ = Lichtgeschwindigkeit, $\lambda$ = Wellenlänge:},
+    formB={\Delta E = h \cdot f = \frac{h \cdot c}{\lambda}},
+    type=defi
+}
+
+% Quelle: eigene Rechnung, Wellenlänge aus Folie 259
+\newglossaryentry{bsp_energie_titan}{
+    name={Aufspaltung in \ce{[Ti(H2O)6]^3+} aus der Wellenlänge 495\,nm},
+    sort={Aufspaltung in [Ti(H2O)6]3+ aus der Wellenlaenge 495 nm},
+    description={$\Delta E = \dfrac{6{,}626 \cdot 10^{-34}\ \mathrm{J\,s} \cdot 2{,}998 \cdot 10^{8}\ \mathrm{m/s}}{495 \cdot 10^{-9}\ \mathrm{m}} = 4{,}01 \cdot 10^{-19}\ \mathrm{J}$ \newline Pro Mol: $4{,}01 \cdot 10^{-19}\ \mathrm{J} \cdot 6{,}022 \cdot 10^{23}\ \mathrm{mol^{-1}} \approx 242\ \mathrm{kJ/mol}$},
+    type=frage
+}
+
+% Quelle: Skript, Folie 260; Cl- und en ergänzt
+\newglossaryentry{spektrochemische_reihe}{
+    name={Spektrochemische Reihe},
+    description={Ordnung der Liganden nach der Stärke, mit der sie die d-Orbitale aufspalten: \ce{Cl-} $<$ \ce{F-} $<$ \ce{H2O} $<$ \ce{NH3} $<$ en $<$ \ce{CN-}. Der Ligand bestimmt so die Farbe. Bei Chrom(III): \ce{[CrF6]^3-} grün, \ce{[Cr(H2O)6]^3+} violett, \ce{[Cr(NH3)6]^3+} gelb},
+    type=defi
+}
+
+% Quelle: Beispiel aus Folie 251; Erklärung ergänzt
+\newglossaryentry{low_spin_komplex}{
+    name={Low-spin-Komplex},
+    description={Komplex mit möglichst wenigen ungepaarten Elektronen: Bei großer Aufspaltung werden zuerst die tiefer liegenden d-Orbitale vollständig gefüllt. Beispiel: \ce{[Co(H2O)6]^3+}},
+    type=defi
+}
+
+% Quelle: Skript, Folie 261
+\newglossaryentry{charge_transfer_komplex}{
+    name={Charge-Transfer-Komplex},
+    description={Komplex, dessen Farbe durch einen Elektronenübergang zwischen Ligand und Zentralatom entsteht, nicht durch einen d-d-Übergang. Beispiel: Im violetten \ce{MnO4-} geht ein nichtbindendes Elektron des Sauerstoffs in ein leeres d-Orbital des Mangans über. Ebenso \ce{CrO4^2-}},
+    type=defi
+}
+
+\newglossaryentry{sym_ligandenfeldaufspaltung}{
+    name={\ensuremath{\Delta_\mathrm{O}}},
+    sort={Delta O},
+    description={Ligandenfeldaufspaltung im oktaedrischen Feld, auch 10\,Dq. Einheit: J oder kJ/mol},
+    type=symbolslist
+}
+
+\newglossaryentry{sym_planck}{
+    name={\ensuremath{h}},
+    sort={h},
+    description={Plancksches Wirkungsquantum: $6{,}626 \cdot 10^{-34}\ \mathrm{J\,s}$},
+    type=symbolslist
+}
+
+% =====================================================================
+% Kapitel 24 – Kohlenhydrate
+% =====================================================================
+
+% Quelle: Skript, Folie 831
+\newglossaryentry{aldose}{
+    name={Aldose},
+    description={Zucker mit einer Aldehydgruppe (\ce{-CHO}) in der offenkettigen Form, z.\,B. Glycerinaldehyd, Ribose, Glucose},
+    type=defi
+}
+
+% Quelle: Skript, Folie 831
+\newglossaryentry{ketose}{
+    name={Ketose},
+    description={Zucker mit einer Ketogruppe (C=O) in der offenkettigen Form, z.\,B. Dihydroxyaceton, Fructose},
+    type=defi
+}
+
+% Quelle: Skript, Folie 831-840 und 853
+\newglossaryentry{f_zucker_einteilen}{
+    name={Wie teilt man Zucker ein},
+    description={Nach der Carbonylgruppe: Aldosen und Ketosen. \newline Nach der Zahl der C-Atome: Triosen (3), Tetrosen (4), Pentosen (5), Hexosen (6). \newline Nach der Zahl der Bausteine: Mono-, Di-, Oligo- und Polysaccharide. \newline Kombiniert: Glucose ist eine Aldohexose, Fructose eine Ketohexose, Ribose eine Aldopentose},
+    type=frage
+}
+
+% Quelle: Skript, Folie 837-840; Formeln für m ergänzt
+\newglossaryentry{stereoisomere_zucker}{
+    name={Anzahl der Stereoisomere eines Zuckers},
+    description={Gilt für die offenkettige Form. Aldosen mit $n$ C-Atomen haben $m = n - 2$ chirale C-Atome, Ketosen $m = n - 3$: \newline $N = 2^m$},
+    formF={Gilt für die offenkettige Form. Aldosen mit $n$ C-Atomen haben $m = n - 2$ chirale C-Atome, Ketosen $m = n - 3$:},
+    formB={N = 2^m},
+    type=defi
+}
+
+% Quelle: Skript, Folie 839/840
+\newglossaryentry{bsp_stereoisomere_hexosen}{
+    name={Wie viele Stereoisomere haben Aldohexosen und Ketohexosen?},
+    description={Aldohexose (z.\,B. Glucose): $m = 6 - 2 = 4$, also $2^4 = 16$ (8 D- und 8 L-Formen). \newline Ketohexose (z.\,B. Fructose): $m = 6 - 3 = 3$, also $2^3 = 8$ (4 D- und 4 L-Formen)},
+    type=frage
+}
+
+% Quelle: Skript, Folie 835; Beispiele mit Glucose ergänzt
+\newglossaryentry{f_epimere_zucker}{
+    name={Was sind Epimere bei Zuckern},
+    description={Zucker, die sich nur in der Konfiguration eines einzigen Stereozentrums unterscheiden, z.\,B. D-Erythrose und D-Threose (C2), D-Glucose und D-Mannose (C2), D-Glucose und D-Galactose (C4)},
+    type=frage
+}
+
+% Quelle: Skript, Folie 841-844
+\newglossaryentry{f_ringschluss_zucker}{
+    name={Wie entsteht die Ringform eines Zuckers},
+    description={Eine OH-Gruppe greift die Carbonylgruppe desselben Moleküls an, es entsteht ein intramolekulares Halbacetal. \newline Glucose: OH an C5 greift C1 an (Sechsring, stabiler), OH an C4 ergibt den Fünfring. \newline Fructose: OH an C6 greift C2 an (Sechsring, stabiler), OH an C5 ergibt den Fünfring},
+    type=frage
+}
+
+% Quelle: Skript, Folie 841
+\newglossaryentry{pyranose}{
+    name={Pyranose},
+    description={Zucker als Sechsring aus fünf C-Atomen und einem O-Atom. In Lösung meist die stabilere Form, z.\,B. Glucopyranose},
+    type=defi
+}
+
+% Quelle: Skript, Folie 841
+\newglossaryentry{furanose}{
+    name={Furanose},
+    description={Zucker als Fünfring aus vier C-Atomen und einem O-Atom. In Lösung meist weniger stabil als die Pyranose, z.\,B. Fructofuranose},
+    type=defi
+}
+
+% Quelle: Skript, Folie 845/846
+\newglossaryentry{anomeres_c_atom}{
+    name={Anomeres C-Atom},
+    description={C-Atom der früheren Carbonylgruppe, das beim Ringschluss ein neues Stereozentrum wird. Es trägt als einziges zwei O-Atome: das Ring-O und die OH-Gruppe. Bei Aldosen ist es C1, bei Ketosen C2},
+    type=defi
+}
+
+% Quelle: Skript, Folie 846
+\newglossaryentry{anomere}{
+    name={Anomere},
+    description={Diastereomere eines ringförmigen Zuckers, die sich nur in der Konfiguration am anomeren C-Atom unterscheiden. Bei D-Zuckern steht die anomere OH-Gruppe in der Haworth-Projektion in der $\alpha$-Form unten und in der $\beta$-Form oben},
+    type=defi
+}
+
+% Quelle: Skript, Folie 846
+\newglossaryentry{alpha_glucose}{
+    name={$\alpha$-D-Glucopyranose},
+    sort={-D-Glucopyranose},
+    description={Haworth-Projektion, OH am anomeren C-Atom (rechts) zeigt nach unten: \newline \rule{0pt}{15ex}\chemfig{HO-[2,0.5,2]?<[7,0.7](-[2,0.5]OH)-[,,,,line width=2pt](-[6,0.5]OH)>[1,0.7](-[6,0.5]OH)-[3,0.7]O-[4]?(-[2,0.5]CH_2OH)}},
+    type=defi
+}
+
+% Quelle: Skript, Folie 846
+\newglossaryentry{beta_glucose}{
+    name={$\beta$-D-Glucopyranose},
+    sort={-D-Glucopyranose},
+    description={Haworth-Projektion, OH am anomeren C-Atom (rechts) zeigt nach oben: \newline \rule{0pt}{15ex}\chemfig{HO-[2,0.5,2]?<[7,0.7](-[2,0.5]OH)-[,,,,line width=2pt](-[6,0.5]OH)>[1,0.7](-[2,0.5]OH)-[3,0.7]O-[4]?(-[2,0.5]CH_2OH)}},
+    type=defi
+}
+
+% Quelle: Skript, Folie 847
+\newglossaryentry{mutarotation}{
+    name={Mutarotation},
+    description={Änderung des Drehwinkels einer frischen Zuckerlösung, bis sich das Gleichgewicht zwischen $\alpha$-Form, offenkettiger Form und $\beta$-Form eingestellt hat. Bei Glucose wandelt sich das $\alpha$-Anomer zum Teil in das etwas stabilere $\beta$-Anomer um},
+    type=defi
+}
+
+% Quelle: Skript, Folie 842 und 848
+\newglossaryentry{haworth_projektion}{
+    name={Haworth-Projektion},
+    description={Darstellung des Zuckerrings als flaches Fünf- oder Sechseck. Die Substituenten zeigen senkrecht nach oben oder unten},
+    type=defi
+}
+
+% Quelle: Skript, Folie 842 und 846; als Schritte formuliert
+\newglossaryentry{f_fischer_zu_haworth}{
+    name={Wie übersetzt man eine Fischer- in eine Haworth-Projektion},
+    description={(1) Ring zeichnen, Ring-O hinten rechts, anomeres C-Atom rechts, dann im Uhrzeigersinn weiternummerieren. \newline (2) Was in der Fischer-Projektion rechts steht, kommt nach unten, was links steht, nach oben. \newline (3) Bei D-Zuckern zeigt die \ce{CH2OH}-Gruppe am Ring nach oben. \newline (4) Anomere OH-Gruppe: $\alpha$ unten, $\beta$ oben},
+    type=frage
+}
+
+% Quelle: Darstellung aus Folie 848; Begründung ergänzt
+\newglossaryentry{sesselprojektion}{
+    name={Sesselprojektion},
+    description={Darstellung des Zuckerrings in seiner tatsächlichen, gewinkelten Form. Bei der $\beta$-D-Glucopyranose stehen alle großen Substituenten äquatorial, deshalb ist sie besonders stabil},
+    type=defi
+}
+
+% Quelle: Edukte und Produkte aus Folie 849; Gleichung ergänzt
+\newglossaryentry{f_gleichung_fehling}{
+    name={Wie lautet die Reaktionsgleichung der Fehling-Probe},
+    description={\ce{R-CHO + 2 Cu^2+ + 5 OH- -> R-COO- + Cu2O + 3 H2O} \newline Die Aldose wird zur Aldonsäure oxidiert (Glucose zu Gluconsäure, im Basischen als Salz). \ce{Cu2O} ist der rote Niederschlag},
+    type=frage
+}
+
+% Quelle: Skript, Folie 850
+\newglossaryentry{tollens_probe}{
+    name={Tollens-Probe},
+    description={Nachweis reduzierender Zucker mit ammoniakalischer Silbernitratlösung. \ce{Ag+} wird zu elementarem Silber reduziert, das sich als Silberspiegel absetzt},
+    type=defi
+}
+
+% Quelle: Skript, Folie 850; Gleichung ergänzt
+\newglossaryentry{f_gleichung_tollens}{
+    name={Wie lautet die Reaktionsgleichung der Tollens-Probe},
+    description={\ce{R-CHO + 2 [Ag(NH3)2]+ + 3 OH- -> R-COO- + 2 Ag + 4 NH3 + 2 H2O} \newline Ketosen reagieren ebenfalls, sie werden zur $\alpha$-Dicarbonylverbindung oxidiert},
+    type=frage
+}
+
+% Quelle: Skript, Folie 851
+\newglossaryentry{ttc_nachweis}{
+    name={Nachweis mit Triphenyltetrazoliumchlorid},
+    description={Nachweis reduzierender Zucker: Das Triphenyltetrazolium-Kation nimmt Elektronen auf und wird zum roten Triphenylformazan reduziert},
+    type=defi
+}
+
+% Quelle: Skript, Folie 852
+\newglossaryentry{seliwanoff_probe}{
+    name={Seliwanoff-Probe},
+    description={Nachweis zur Unterscheidung von Ketosen und Aldosen. Ketosen spalten mit konzentrierter \ce{HCl} schnell Wasser ab und bilden 5-Hydroxymethylfurfural, das mit Resorcin einen roten Farbstoff ergibt. Aldosen reagieren nur sehr langsam},
+    type=defi
+}
+
+% Quelle: Skript, Folie 849-852, 855 und 865
+\newglossaryentry{f_welcher_zuckernachweis}{
+    name={Welcher Zuckernachweis zeigt was},
+    description={Fehling (rotes \ce{Cu2O}), Tollens (Silberspiegel) und Triphenyltetrazoliumchlorid (rotes Formazan): reduzierende Zucker, also Aldosen und Ketosen. \newline Seliwanoff (schnell rot): Ketosen. \newline Iod (blauviolett): Stärke. \newline Saccharose ist nicht reduzierend und bleibt bei den ersten drei negativ},
+    type=frage
+}
+
+% Quelle: Skript, Folie 853-855; Gleichung ergänzt
+\newglossaryentry{f_bildung_glykosidische_bindung}{
+    name={Wie entsteht eine glykosidische Bindung},
+    description={Die OH-Gruppe am anomeren C-Atom eines Zuckers reagiert mit einer OH-Gruppe eines zweiten Zuckers unter Abspaltung von Wasser. Aus dem Halbacetal wird ein Acetal. \newline \ce{2 C6H12O6 -> C12H22O11 + H2O}},
+    type=frage
+}
+
+% Quelle: Bezeichnung aus Folie 857-860; Erklärung ergänzt
+\newglossaryentry{f_bezeichnung_glykosidische_bindung}{
+    name={Was bedeutet die Bezeichnung $\alpha$-1,4-glykosidisch},
+    sort={Was bedeutet die Bezeichnung -1,4-glykosidisch},
+    description={$\alpha$: Stellung am anomeren C-Atom des ersten Zuckers. \newline 1,4: C1 des ersten Zuckers ist über O mit C4 des zweiten verbunden},
+    type=frage
+}
+
+% Quelle: Skript, Folie 855/856; Trivialname ergänzt
+\newglossaryentry{saccharose}{
+    name={Saccharose},
+    description={Rohrzucker: Disaccharid aus $\alpha$-D-Glucose und $\beta$-D-Fructose, $\alpha$-1,2-glykosidisch verknüpft. Nicht reduzierend},
+    type=defi
+}
+
+% Quelle: Skript, Folie 857; Trivialname ergänzt
+\newglossaryentry{lactose}{
+    name={Lactose},
+    description={Milchzucker: Disaccharid aus Galactose und Glucose, $\beta$-1,4-glykosidisch verknüpft. Reduzierend},
+    type=defi
+}
+
+% Quelle: Skript, Folie 858 und 860; Trivialname ergänzt
+\newglossaryentry{maltose}{
+    name={Maltose},
+    description={Malzzucker: Disaccharid aus zwei Glucosen, $\alpha$-1,4-glykosidisch verknüpft. Reduzierend und für den Menschen spaltbar},
+    type=defi
+}
+
+% Quelle: Skript, Folie 859/860
+\newglossaryentry{cellobiose}{
+    name={Cellobiose},
+    description={Disaccharid aus zwei Glucosen, $\beta$-1,4-glykosidisch verknüpft. Reduzierend, aber für den Menschen nicht spaltbar},
+    type=defi
+}
+
+% Quelle: Skript, Folie 855-858
+\newglossaryentry{f_saccharose_nicht_reduzierend}{
+    name={Warum ist Saccharose nicht reduzierend, Lactose und Maltose aber schon},
+    description={Saccharose: Beide anomeren C-Atome sind in der glykosidischen Bindung gebunden, beide Zucker liegen als Acetal vor. Kein Ring kann sich öffnen. \newline Lactose und Maltose: Nur ein anomeres C-Atom ist gebunden. Die zweite Einheit ist noch ein Halbacetal und kann sich zur offenkettigen Form mit Aldehydgruppe öffnen},
+    type=frage
+}
+
+% Quelle: Skript, Folie 864-866
+\newglossaryentry{staerke}{
+    name={Stärke},
+    description={Polysaccharid aus $\alpha$-Glucose und Energiespeicher der Pflanzen. Besteht aus Amylose (unverzweigt) und Amylopectin (verzweigt)},
+    type=defi
+}
+
+% Quelle: Skript, Folie 864/865
+\newglossaryentry{amylose}{
+    name={Amylose},
+    description={Unverzweigter Teil der Stärke, nur $\alpha$-1,4-glykosidische Bindungen. Die Kette bildet eine Helix, in die sich Iod einlagert},
+    type=defi
+}
+
+% Quelle: Skript, Folie 866
+\newglossaryentry{amylopectin}{
+    name={Amylopectin},
+    description={Verzweigter Teil der Stärke: $\alpha$-1,4-glykosidische Bindungen und etwa alle 30 Glucosen eine Verzweigung durch eine $\alpha$-1,6-glykosidische Bindung},
+    type=defi
+}
+
+% Quelle: Skript, Folie 867; Vorkommen ergänzt
+\newglossaryentry{glycogen}{
+    name={Glycogen},
+    description={Energiespeicher bei Tieren und Menschen. Aufgebaut wie Amylopectin, aber stärker verzweigt: etwa alle 10 Glucosen eine $\alpha$-1,6-glykosidische Bindung},
+    type=defi
+}
+
+% Quelle: Skript, Folie 861/862
+\newglossaryentry{cellulose}{
+    name={Cellulose},
+    description={Unverzweigtes Polysaccharid aus etwa 3000 Glucosen mit nur $\beta$-1,4-glykosidischen Bindungen. Wasserstoffbrücken zwischen den Strängen sorgen für große mechanische Stabilität},
+    type=defi
+}
+
+% Quelle: Skript, Folie 863
+\newglossaryentry{chitin}{
+    name={Chitin},
+    description={Abwandlung der Cellulose mit $\beta$-1,4-glykosidischen Bindungen: An C2 sitzt eine Amino-Gruppe statt der OH-Gruppe, die zu mehr als 50\,\% acetyliert ist. Die Wasserstoffbrücken zwischen den Ketten sind stärker als bei Cellulose},
+    type=defi
+}
+
+% Quelle: Skript, Folie 860, 861 und 864
+\newglossaryentry{f_staerke_cellulose_verdauung}{
+    name={Warum kann der Mensch Stärke verdauen, Cellulose aber nicht},
+    description={Beide bestehen aus Glucose. Stärke ist $\alpha$-1,4-verknüpft, dafür besitzt der Mensch spaltende Enzyme. Cellulose ist $\beta$-1,4-verknüpft, dafür fehlen sie ihm. Bakterien und Pilze haben geeignete Enzyme},
+    type=frage
+}
+
+% Quelle: Skript, Folie 865
+\newglossaryentry{f_iod_staerke_nachweis}{
+    name={Wie funktioniert der Stärkenachweis mit Iod},
+    description={Durch die $\alpha$-1,4-Verknüpfung bildet Amylose eine Helix. Iod lagert sich darin ein, der Iod-Stärke-Komplex ist blauviolett bis schwarz},
+    type=frage
+}
+
+% =====================================================================
+% Kapitel 25 – Aminosäuren, Peptide und Proteine
+% =====================================================================
+
+% Quelle: Skript, Folie 870/871
+\newglossaryentry{alpha_aminosaeure}{
+    name={Alpha-Aminosäure},
+    description={Aminosäure, deren Amino-Gruppe am C-Atom direkt neben der Carboxygruppe sitzt (C2): \ce{H2N-CHR-COOH}. Alle proteinogenen Aminosäuren gehören dazu},
+    type=defi
+}
+
+% Quelle: Skript, Folie 873
+\newglossaryentry{proteinogene_aminosaeuren}{
+    name={Proteinogene Aminosäuren},
+    description={Aminosäuren, aus denen Proteine aufgebaut sind. Das Skript nennt 21: die 20 Standard-Aminosäuren und Selenocystein (U)},
+    type=defi
+}
+
+% Quelle: Skript, Folie 873/874; Einteilung nach der Seitenkette ergänzt
+\newglossaryentry{f_liste_aminosaeuren}{
+    name={Welche proteinogenen Aminosäuren gibt es},
+    description={Unpolar: Glycin (Gly, G), Alanin (Ala, A), Valin (Val, V), Leucin (Leu, L), Isoleucin (Ile, I), Prolin (Pro, P), Phenylalanin (Phe, F), Methionin (Met, M), Tryptophan (Trp, W) \newline Polar: Serin (Ser, S), Threonin (Thr, T), Cystein (Cys, C), Tyrosin (Tyr, Y), Asparagin (Asn, N), Glutamin (Gln, Q), Selenocystein (Sec, U) \newline Sauer: Asparaginsäure (Asp, D), Glutaminsäure (Glu, E) \newline Basisch: Lysin (Lys, K), Arginin (Arg, R), Histidin (His, H)},
+    type=frage
+}
+
+% Quelle: Skript, Folie 872; Ausnahmen ergänzt, das Skript nennt alle 2S
+\newglossaryentry{f_konfiguration_aminosaeuren}{
+    name={Welche Konfiguration haben die natürlichen Aminosäuren},
+    description={Sie gehören zur L-Reihe: In der Fischer-Projektion (COOH oben) steht die Amino-Gruppe links. \newline Nach CIP ist das die S-Konfiguration. Ausnahmen: L-Cystein ist R (S hat eine höhere Priorität), Glycin ist achiral},
+    type=frage
+}
+
+% Quelle: Skript, Folie 876
+\newglossaryentry{f_ladung_aminosaeure_ph}{
+    name={Welche Ladung hat eine Aminosäure je nach pH-Wert},
+    description={Sauer (pH $<$ pI): Kation, \ce{H3N+-CHR-COOH} \newline Am isoelektrischen Punkt (pH $=$ pI): Zwitterion, \ce{H3N+-CHR-COO-}, nach außen neutral \newline Basisch (pH $>$ pI): Anion, \ce{H2N-CHR-COO-}},
+    type=frage
+}
+
+% Quelle: Ergänzung, passt zu den Werten auf Folie 874
+\newglossaryentry{berechnung_isoelektrischer_punkt}{
+    name={Berechnung des isoelektrischen Punktes},
+    description={Mittelwert der beiden p$K_\mathrm{S}$-Werte, zwischen denen das neutrale Zwitterion vorliegt. Neutrale Seitenkette: \ce{COOH} und \ce{NH3+}. Saure Seitenkette: die beiden Säuregruppen. Basische Seitenkette: die beiden Amino-Gruppen: \newline $\mathrm{pI} = \frac{1}{2} \left( \mathrm{p}K_\mathrm{S1} + \mathrm{p}K_\mathrm{S2} \right)$},
+    formF={Mittelwert der beiden p$K_\mathrm{S}$-Werte, zwischen denen das neutrale Zwitterion vorliegt. Neutrale Seitenkette: \ce{COOH} und \ce{NH3+}. Saure Seitenkette: die beiden Säuregruppen. Basische Seitenkette: die beiden Amino-Gruppen:},
+    formB={\mathrm{pI} = \frac{1}{2} \left( \mathrm{p}K_\mathrm{S1} + \mathrm{p}K_\mathrm{S2} \right)},
+    type=defi
+}
+
+% Quelle: Werte aus Folie 874
+\newglossaryentry{bsp_pi_aminosaeuren}{
+    name={Isoelektrischer Punkt von Alanin, Glutaminsäure und Lysin},
+    description={Alanin (neutral): $\frac{1}{2}(2{,}3 + 9{,}9) = 6{,}1$ \newline Glutaminsäure (sauer): $\frac{1}{2}(2{,}19 + 4{,}25) = 3{,}22$ \newline Lysin (basisch): $\frac{1}{2}(8{,}90 + 10{,}28) = 9{,}59$},
+    type=frage
+}
+
+% Quelle: eigenes Beispiel, Werte aus Folie 874
+\newglossaryentry{bsp_ladung_ph7}{
+    name={Welche Ladung haben Glutaminsäure, Alanin und Lysin bei pH 7?},
+    description={Glutaminsäure (pI 3,22): pH $>$ pI, negativ, wandert zum Pluspol. \newline Alanin (pI 6,1): nahe am pI, praktisch neutral, wandert kaum. \newline Lysin (pI 9,59): pH $<$ pI, positiv, wandert zum Minuspol},
+    type=frage
+}
+
+% Quelle: Bindung aus Folie 878; Definition ergänzt
+\newglossaryentry{peptidbindung}{
+    name={Peptidbindung},
+    description={Amidbindung (\ce{-CO-NH-}) zwischen der Carboxygruppe einer Aminosäure und der Amino-Gruppe der nächsten},
+    type=defi
+}
+
+% Quelle: Ergänzung zu Folie 878
+\newglossaryentry{f_bildung_peptidbindung}{
+    name={Wie entsteht eine Peptidbindung},
+    description={Durch Kondensation, also unter Abspaltung von Wasser: \newline \ce{H2N-CHR-COOH + H2N-CHR$'$-COOH -> H2N-CHR-CO-NH-CHR$'$-COOH + H2O} \newline Die Rückreaktion mit Wasser ist die Hydrolyse},
+    type=frage
+}
+
+% Quelle: Ergänzung, nicht im Skript
+\newglossaryentry{f_peptidbindung_starr}{
+    name={Warum ist die Peptidbindung starr und eben},
+    description={Das freie Elektronenpaar am N ist mit der C=O-Gruppe delokalisiert (Mesomerie). Die C--N-Bindung hat dadurch teilweise Doppelbindungscharakter und ist nicht frei drehbar},
+    type=frage
+}
+
+% Quelle: Skript, Folie 878/879
+\newglossaryentry{peptid}{
+    name={Peptid},
+    description={Oligomer aus wenigen Aminosäuren, die über Peptidbindungen verknüpft sind. Beispiel: Angiotensin II, ein Octapeptid (DRVYIHPF), das den Blutdruck reguliert},
+    type=defi
+}
+
+% Quelle: Skript, Folie 880
+\newglossaryentry{protein}{
+    name={Protein},
+    description={Polymer aus vielen Aminosäuren, die über Peptidbindungen verknüpft sind. Beispiele: Hämoglobin, Erythropoetin (EPO)},
+    type=defi
+}
+
+% Quelle: Skript, Folie 878/879; Vergleich ergänzt
+\newglossaryentry{f_n_terminus_c_terminus}{
+    name={Was sind N-Terminus und C-Terminus},
+    description={N-Terminus: Ende mit der freien Amino-Gruppe. C-Terminus: Ende mit der freien Carboxygruppe. \newline Sequenzen schreibt man vom N- zum C-Terminus. Ala-Gly (AG) und Gly-Ala (GA) sind daher verschiedene Moleküle},
+    type=frage
+}
+
+% Quelle: Skript, Folie 878
+\newglossaryentry{bsp_aspartam}{
+    name={Was ist Aspartam?},
+    description={Dipeptidmethylester aus Asparaginsäure und Phenylalanin: \ce{H2N-Asp-Phe-OCH3}. \newline Der C-Terminus ist mit Methanol verestert},
+    type=frage
+}
+
+% Quelle: Skript, Folie 877
+\newglossaryentry{f_perlon}{
+    name={Was haben Perlon und Proteine gemeinsam},
+    description={Beide sind Polyamide. Perlon (PA6) entsteht aus einer einzigen Aminosäure: $\varepsilon$-Caprolactam wird mit Wasser zu $\varepsilon$-Aminohexansäure geöffnet, die zum Polyamid reagiert},
+    type=frage
+}
+
+% Quelle: Skript, Folie 878 und 887; Peptidbindungen ergänzt
+\newglossaryentry{primaerstruktur}{
+    name={Primärstruktur},
+    description={Reihenfolge der Aminosäuren in der Kette (Aminosäuresequenz), zusammengehalten durch Peptidbindungen},
+    type=defi
+}
+
+% Quelle: Skript, Folie 888
+\newglossaryentry{sekundaerstruktur}{
+    name={Sekundärstruktur},
+    description={Regelmäßige räumliche Anordnung einzelner Kettenabschnitte, z.\,B. $\alpha$-Helix und $\beta$-Faltblatt. Stabilisiert durch Wasserstoffbrücken, teilweise auch durch ionische Wechselwirkungen. Ungeordnete Abschnitte heißen Random Coil},
+    type=defi
+}
+
+% Quelle: Skript, Folie 889; Disulfidbrücken ergänzt
+\newglossaryentry{tertiaerstruktur}{
+    name={Tertiärstruktur},
+    description={Faltung der gesamten Aminosäurekette im Raum. Stabilisiert durch Wasserstoffbrücken, ionische und Van-der-Waals-Wechselwirkungen sowie durch Disulfidbrücken},
+    type=defi
+}
+
+% Quelle: Skript, Folie 890/891
+\newglossaryentry{quartaerstruktur}{
+    name={Quartärstruktur},
+    description={Zusammenlagerung mehrerer Proteinketten zu einem Komplex. Beispiel: Hämoglobin aus zwei $\alpha$- und zwei $\beta$-Untereinheiten, jede mit einer Hämgruppe},
+    type=defi
+}
+
+% Quelle: Skript, Folie 887-891; zusammengefasst
+\newglossaryentry{f_proteinstrukturen_vergleich}{
+    name={Worin unterscheiden sich die vier Strukturebenen eines Proteins},
+    description={Primär: Sequenz (Peptidbindungen). \newline Sekundär: Helix und Faltblatt (Wasserstoffbrücken im Rückgrat). \newline Tertiär: Faltung einer ganzen Kette (Wechselwirkungen der Seitenketten). \newline Quartär: mehrere Ketten zusammen (gleiche Kräfte wie bei der Tertiärstruktur)},
+    type=frage
+}
+
+% Quelle: Skript, Folie 881
+\newglossaryentry{f_proteinmodifikation}{
+    name={Warum sind Modifikationen von Proteinen wichtig},
+    description={Veränderungen einzelner Aminosäuren erhöhen die strukturelle Vielfalt und sind entscheidend für die Funktion. Beispiel EPO: Viele endständige Sialinsäuren bedeuten hohe Aktivität},
+    type=frage
+}
+
+% Quelle: Skript, Folie 882-885
+\newglossaryentry{f_proteinsequenzierung}{
+    name={Wie bestimmt man die Sequenz eines Proteins},
+    description={Früher mit dem Edman-Abbau, heute mit Massenspektrometrie: \newline (1) Protein mit Trypsin spalten. Es schneidet C-terminal von Lysin (K) und Arginin (R). \newline (2) Massen der Spaltpeptide messen. \newline (3) Mit berechneten Massen aus Datenbanken vergleichen (Peptidmassen-Fingerabdruck) oder die Peptide weiter fragmentieren (MS/MS)},
+    type=frage
+}
+
+% Quelle: Skript, Folie 892
+\newglossaryentry{maillard_reaktion}{
+    name={Maillard-Reaktion},
+    description={Nicht-enzymatische Bräunung beim Erhitzen von Lebensmitteln: Aminosäuren reagieren mit reduzierenden Zuckern über Amadori-Produkte zu Aroma- und Farbstoffen, z.\,B. Maltol (Karamellnote)},
+    type=defi
+}
+
+% Quelle: Skript, Folie 893
+\newglossaryentry{f_einfluss_maillard}{
+    name={Was verstärkt die Maillard-Reaktion},
+    description={Mehr Protein, mehr reduzierende Zucker, höhere Temperatur, längere Kochzeit und höherer pH-Wert. Ein höherer Wasseranteil schwächt sie ab. \newline Beispiel: Laugenbrezeln werden durch das Bestreichen mit Lauge besonders braun},
+    type=frage
+}
