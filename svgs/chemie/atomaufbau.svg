@@ -1,46 +1,607 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 420" width="940" height="420" font-family="'Source Sans 3', 'Open Sans', Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
-<defs>
-<marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B0306A"/></marker>
-<marker id="arl" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E9729F"/></marker>
-<radialGradient id="tp" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#F7A9C7"/><stop offset="1" stop-color="#D6457F"/></radialGradient>
-</defs>
-<rect width="940" height="420" fill="#FFFFFF"/>
-<circle cx="210.0" cy="210.0" r="170.0" fill="#FCEAF2" stroke="#E9729F" stroke-width="1.5" stroke-dasharray="5 5"/>
-<circle cx="210.0" cy="210.0" r="95.0" fill="none" stroke="#B0306A" stroke-width="1.5" />
-<circle cx="210.0" cy="210.0" r="150.0" fill="none" stroke="#B0306A" stroke-width="1.5" />
-<circle cx="228.2" cy="222.4" r="9.0" fill="#D6457F" stroke="#8E1B4F" stroke-width="1.2" /><text x="228.15738352801293" y="226.9221344146908" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle" >+</text><circle cx="219.5" cy="229.8" r="9.0" fill="#F6C4D8" stroke="#8E1B4F" stroke-width="1.2" /><circle cx="208.3" cy="231.9" r="9.0" fill="#D6457F" stroke="#8E1B4F" stroke-width="1.2" /><text x="208.32080779165932" y="236.43582260886168" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle" >+</text><circle cx="197.6" cy="228.2" r="9.0" fill="#D6457F" stroke="#8E1B4F" stroke-width="1.2" /><text x="197.5778655853092" y="232.65738352801293" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle" >+</text><circle cx="190.2" cy="219.5" r="9.0" fill="#F6C4D8" stroke="#8E1B4F" stroke-width="1.2" /><circle cx="207.6" cy="199.3" r="9.0" fill="#F6C4D8" stroke="#8E1B4F" stroke-width="1.2" /><circle cx="220.5" cy="213.3" r="9.0" fill="#F6C4D8" stroke="#8E1B4F" stroke-width="1.2" /><circle cx="212.4" cy="220.7" r="9.0" fill="#D6457F" stroke="#8E1B4F" stroke-width="1.2" /><text x="212.43914262088703" y="225.22616349283248" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle" >+</text><circle cx="201.9" cy="217.5" r="9.0" fill="#D6457F" stroke="#8E1B4F" stroke-width="1.2" /><text x="201.93044124050536" y="221.97544121955775" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle" >+</text><circle cx="199.5" cy="206.7" r="9.0" fill="#D6457F" stroke="#8E1B4F" stroke-width="1.2" /><text x="199.49129861961833" y="211.24927772672527" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle" >+</text><circle cx="218.1" cy="202.5" r="9.0" fill="#F6C4D8" stroke="#8E1B4F" stroke-width="1.2" /><circle cx="210.0" cy="210.0" r="9.0" fill="#F6C4D8" stroke="#8E1B4F" stroke-width="1.2" />
-<circle cx="288.4" cy="263.6" r="8.0" fill="#8E1B4F" stroke="#8E1B4F" stroke-width="1" /><text x="288.4068834164194" y="267.64103497252836" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle" >−</text>
-<circle cx="131.6" cy="156.4" r="8.0" fill="#8E1B4F" stroke="#8E1B4F" stroke-width="1" /><text x="131.59311658358055" y="160.35896502747164" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle" >−</text>
-<circle cx="357.0" cy="239.8" r="8.0" fill="#8E1B4F" stroke="#8E1B4F" stroke-width="1" /><text x="357.00998667618626" y="243.80039961925917" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle" >−</text>
-<circle cx="180.2" cy="357.0" r="8.0" fill="#8E1B4F" stroke="#8E1B4F" stroke-width="1" /><text x="180.19960038074083" y="361.00998667618626" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle" >−</text>
-<circle cx="63.0" cy="180.2" r="8.0" fill="#8E1B4F" stroke="#8E1B4F" stroke-width="1" /><text x="62.99001332381377" y="184.1996003807408" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle" >−</text>
-<circle cx="239.8" cy="63.0" r="8.0" fill="#8E1B4F" stroke="#8E1B4F" stroke-width="1" /><text x="239.80039961925917" y="66.99001332381377" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle" >−</text>
-<line x1="230.0" y1="180.0" x2="290.0" y2="95.0" stroke="#7A5A68" stroke-width="1.5"  />
-<text x="295" y="90" font-size="16" font-weight="bold" fill="#8E1B4F" text-anchor="start" >Atomkern</text>
-<text x="60" y="60" font-size="16" font-weight="bold" fill="#8E1B4F" text-anchor="start" >Elektronenhülle</text>
-<text x="210" y="410" font-size="14" font-weight="normal" fill="#7A5A68" text-anchor="middle" >Kohlenstoff-12: 6 Protonen, 6 Neutronen, 6 Elektronen</text>
-<text x="445" y="110" font-size="17" font-weight="bold" fill="#8E1B4F" text-anchor="start" ></text>
-<text x="620.0" y="110" font-size="17" font-weight="bold" fill="#8E1B4F" text-anchor="middle" >Ladung</text>
-<text x="725.0" y="110" font-size="17" font-weight="bold" fill="#8E1B4F" text-anchor="middle" >Masse</text>
-<text x="825.0" y="110" font-size="17" font-weight="bold" fill="#8E1B4F" text-anchor="middle" >Ort</text>
-<rect x="430" y="138" width="450" height="50" rx="8" fill="#FCEAF2" stroke="#B0306A" stroke-width="1.2" />
-<circle cx="457.0" cy="163.0" r="10.0" fill="#D6457F" stroke="#8E1B4F" stroke-width="1.2" /><text x="457" y="167.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle" >+</text>
-<text x="475" y="168" font-size="17" font-weight="bold" fill="#8E1B4F" text-anchor="start" >Proton</text>
-<text x="620.0" y="168" font-size="17" font-weight="normal" fill="#4A1630" text-anchor="middle" >+1 e</text>
-<text x="725.0" y="168" font-size="17" font-weight="normal" fill="#4A1630" text-anchor="middle" >1,0073 u</text>
-<text x="825.0" y="168" font-size="17" font-weight="normal" fill="#4A1630" text-anchor="middle" >Kern</text>
-<rect x="430" y="196" width="450" height="50" rx="8" fill="#fff" stroke="#B0306A" stroke-width="1.2" />
-<circle cx="457.0" cy="221.0" r="10.0" fill="#F6C4D8" stroke="#8E1B4F" stroke-width="1.2" />
-<text x="475" y="226" font-size="17" font-weight="bold" fill="#8E1B4F" text-anchor="start" >Neutron</text>
-<text x="620.0" y="226" font-size="17" font-weight="normal" fill="#4A1630" text-anchor="middle" >0</text>
-<text x="725.0" y="226" font-size="17" font-weight="normal" fill="#4A1630" text-anchor="middle" >1,0087 u</text>
-<text x="825.0" y="226" font-size="17" font-weight="normal" fill="#4A1630" text-anchor="middle" >Kern</text>
-<rect x="430" y="254" width="450" height="50" rx="8" fill="#FCEAF2" stroke="#B0306A" stroke-width="1.2" />
-<circle cx="457.0" cy="279.0" r="10.0" fill="#8E1B4F" stroke="#8E1B4F" stroke-width="1" /><text x="457" y="283" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle" >−</text>
-<text x="475" y="284" font-size="17" font-weight="bold" fill="#8E1B4F" text-anchor="start" >Elektron</text>
-<text x="620.0" y="284" font-size="17" font-weight="normal" fill="#4A1630" text-anchor="middle" >−1 e</text>
-<text x="725.0" y="284" font-size="17" font-weight="normal" fill="#4A1630" text-anchor="middle" >0,00055 u</text>
-<text x="825.0" y="284" font-size="17" font-weight="normal" fill="#4A1630" text-anchor="middle" >Hülle</text>
-<text x="655.0" y="370" font-size="15" font-weight="normal" fill="#7A5A68" text-anchor="middle" >Fast die gesamte Masse sitzt im Kern; der Kern ist</text>
-<text x="655.0" y="392" font-size="15" font-weight="normal" fill="#7A5A68" text-anchor="middle" >etwa 10 000-mal kleiner als das Atom</text>
-<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo0ZjY5ODM2ZS0xYzhlLTRjZWItYTMxMS0yOWE2ZGU2ZTY3MmQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaHyBdtiY6xhkEUVcGVybLHUAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpkZmY5ZTY1Yy1mYWRkLTRmM2ItODA1YS0zZjg0ZmIxMjU3NTRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoL4aEd8rgYRaoo7y5NxH8TQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggure00IiB2jDLNIsMTORF/pVOwNHZ6b7qDFclqRdNoa6kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaFdiQOcQNkBPv7H6wLDOOY8AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIDdnAUYWLQiUT7EmJLoJcqeBjCg/J8e4xP40SjqbEMuSZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GR1tZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjRmNjk4MzZlLTFjOGUtNGNlYi1hMzExLTI5YTZkZTZlNjcyZC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjYxMTY1NTgyLTUzMzgtNDA1NC04NDc3LThlMDk4OWNiOWZjN3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCC6t7TQiIHaMMs0iwxM5EX+lU7A0dnpvuoMVyWpF02hrqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggniosxLq81OUJfm6oF82FzvfPvh9LHUrHSC2sL4enlKCiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg58S2D1g3J5VN/316c7ZDoIQVgAnjfrmBeWTONS3GI3B0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQIkBcgYGIzTdpeaYEfO20F5iHzOS2S0UO5GDB6ZCMVnXodhQSlGbPXV4aMOcYjWbhjrjZuRyaBMGN/XIhkj4K1Y=</c2pa:manifest></metadata></svg>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 940 420"
+   width="940"
+   height="420"
+   font-family="'Source Sans 3', 'Open Sans', Arial, sans-serif"
+   version="1.1"
+   id="svg46"
+   sodipodi:docname="atomaufbau.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:c2pa="http://c2pa.org/manifest">
+  <sodipodi:namedview
+     id="namedview46"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="1.186616"
+     inkscape:cx="322.34523"
+     inkscape:cy="272.62401"
+     inkscape:window-width="1854"
+     inkscape:window-height="1131"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg46" />
+  <defs
+     id="defs3">
+    <marker
+       id="ar"
+       viewBox="0 0 10 10"
+       refX="8.5"
+       refY="5"
+       markerWidth="7"
+       markerHeight="7"
+       orient="auto-start-reverse">
+      <path
+         d="M0,0 L10,5 L0,10 z"
+         fill="#B0306A"
+         id="path1" />
+    </marker>
+    <marker
+       id="arl"
+       viewBox="0 0 10 10"
+       refX="8.5"
+       refY="5"
+       markerWidth="7"
+       markerHeight="7"
+       orient="auto-start-reverse">
+      <path
+         d="M0,0 L10,5 L0,10 z"
+         fill="#E9729F"
+         id="path2" />
+    </marker>
+    <radialGradient
+       id="tp"
+       cx="35%"
+       cy="35%"
+       r="70%">
+      <stop
+         offset="0"
+         stop-color="#F7A9C7"
+         id="stop2" />
+      <stop
+         offset="1"
+         stop-color="#D6457F"
+         id="stop3" />
+    </radialGradient>
+  </defs>
+  <circle
+     cx="210.0"
+     cy="210.0"
+     r="170.0"
+     fill="#FCEAF2"
+     stroke="#E9729F"
+     stroke-width="1.5"
+     stroke-dasharray="5 5"
+     id="circle3" />
+  <circle
+     cx="210.0"
+     cy="210.0"
+     r="95.0"
+     fill="none"
+     stroke="#B0306A"
+     stroke-width="1.5"
+     id="circle4" />
+  <circle
+     cx="210.0"
+     cy="210.0"
+     r="150.0"
+     fill="none"
+     stroke="#B0306A"
+     stroke-width="1.5"
+     id="circle5" />
+  <circle
+     cx="228.2"
+     cy="222.4"
+     r="9.0"
+     fill="#D6457F"
+     stroke="#8E1B4F"
+     stroke-width="1.2"
+     id="circle6" />
+  <text
+     x="228.15738352801293"
+     y="226.9221344146908"
+     font-size="13"
+     font-weight="bold"
+     fill="#fff"
+     text-anchor="middle"
+     id="text6">+</text>
+  <circle
+     cx="219.5"
+     cy="229.8"
+     r="9.0"
+     fill="#F6C4D8"
+     stroke="#8E1B4F"
+     stroke-width="1.2"
+     id="circle7" />
+  <circle
+     cx="208.3"
+     cy="231.9"
+     r="9.0"
+     fill="#D6457F"
+     stroke="#8E1B4F"
+     stroke-width="1.2"
+     id="circle8" />
+  <text
+     x="208.32080779165932"
+     y="236.43582260886168"
+     font-size="13"
+     font-weight="bold"
+     fill="#fff"
+     text-anchor="middle"
+     id="text8">+</text>
+  <circle
+     cx="197.6"
+     cy="228.2"
+     r="9.0"
+     fill="#D6457F"
+     stroke="#8E1B4F"
+     stroke-width="1.2"
+     id="circle9" />
+  <text
+     x="197.5778655853092"
+     y="232.65738352801293"
+     font-size="13"
+     font-weight="bold"
+     fill="#fff"
+     text-anchor="middle"
+     id="text9">+</text>
+  <circle
+     cx="190.2"
+     cy="219.5"
+     r="9.0"
+     fill="#F6C4D8"
+     stroke="#8E1B4F"
+     stroke-width="1.2"
+     id="circle10" />
+  <circle
+     cx="207.6"
+     cy="199.3"
+     r="9.0"
+     fill="#F6C4D8"
+     stroke="#8E1B4F"
+     stroke-width="1.2"
+     id="circle11" />
+  <circle
+     cx="220.5"
+     cy="213.3"
+     r="9.0"
+     fill="#F6C4D8"
+     stroke="#8E1B4F"
+     stroke-width="1.2"
+     id="circle12" />
+  <circle
+     cx="212.4"
+     cy="220.7"
+     r="9.0"
+     fill="#D6457F"
+     stroke="#8E1B4F"
+     stroke-width="1.2"
+     id="circle13" />
+  <text
+     x="212.43914262088703"
+     y="225.22616349283248"
+     font-size="13"
+     font-weight="bold"
+     fill="#fff"
+     text-anchor="middle"
+     id="text13">+</text>
+  <circle
+     cx="201.9"
+     cy="217.5"
+     r="9.0"
+     fill="#D6457F"
+     stroke="#8E1B4F"
+     stroke-width="1.2"
+     id="circle14" />
+  <text
+     x="201.93044124050536"
+     y="221.97544121955775"
+     font-size="13"
+     font-weight="bold"
+     fill="#fff"
+     text-anchor="middle"
+     id="text14">+</text>
+  <circle
+     cx="199.5"
+     cy="206.7"
+     r="9.0"
+     fill="#D6457F"
+     stroke="#8E1B4F"
+     stroke-width="1.2"
+     id="circle15" />
+  <text
+     x="199.49129861961833"
+     y="211.24927772672527"
+     font-size="13"
+     font-weight="bold"
+     fill="#fff"
+     text-anchor="middle"
+     id="text15">+</text>
+  <circle
+     cx="218.1"
+     cy="202.5"
+     r="9.0"
+     fill="#F6C4D8"
+     stroke="#8E1B4F"
+     stroke-width="1.2"
+     id="circle16" />
+  <circle
+     cx="210.0"
+     cy="210.0"
+     r="9.0"
+     fill="#F6C4D8"
+     stroke="#8E1B4F"
+     stroke-width="1.2"
+     id="circle17" />
+  <circle
+     cx="288.4"
+     cy="263.6"
+     r="8.0"
+     fill="#8E1B4F"
+     stroke="#8E1B4F"
+     stroke-width="1"
+     id="circle18" />
+  <text
+     x="288.4068834164194"
+     y="267.64103497252836"
+     font-size="11"
+     font-weight="bold"
+     fill="#fff"
+     text-anchor="middle"
+     id="text18">−</text>
+  <circle
+     cx="131.6"
+     cy="156.4"
+     r="8.0"
+     fill="#8E1B4F"
+     stroke="#8E1B4F"
+     stroke-width="1"
+     id="circle19" />
+  <text
+     x="131.59311658358055"
+     y="160.35896502747164"
+     font-size="11"
+     font-weight="bold"
+     fill="#fff"
+     text-anchor="middle"
+     id="text19">−</text>
+  <circle
+     cx="357.0"
+     cy="239.8"
+     r="8.0"
+     fill="#8E1B4F"
+     stroke="#8E1B4F"
+     stroke-width="1"
+     id="circle20" />
+  <text
+     x="357.00998667618626"
+     y="243.80039961925917"
+     font-size="11"
+     font-weight="bold"
+     fill="#fff"
+     text-anchor="middle"
+     id="text20">−</text>
+  <circle
+     cx="180.2"
+     cy="357.0"
+     r="8.0"
+     fill="#8E1B4F"
+     stroke="#8E1B4F"
+     stroke-width="1"
+     id="circle21" />
+  <text
+     x="180.19960038074083"
+     y="361.00998667618626"
+     font-size="11"
+     font-weight="bold"
+     fill="#fff"
+     text-anchor="middle"
+     id="text21">−</text>
+  <circle
+     cx="63.0"
+     cy="180.2"
+     r="8.0"
+     fill="#8E1B4F"
+     stroke="#8E1B4F"
+     stroke-width="1"
+     id="circle22" />
+  <text
+     x="62.99001332381377"
+     y="184.1996003807408"
+     font-size="11"
+     font-weight="bold"
+     fill="#fff"
+     text-anchor="middle"
+     id="text22">−</text>
+  <circle
+     cx="239.8"
+     cy="63.0"
+     r="8.0"
+     fill="#8E1B4F"
+     stroke="#8E1B4F"
+     stroke-width="1"
+     id="circle23" />
+  <text
+     x="239.80039961925917"
+     y="66.99001332381377"
+     font-size="11"
+     font-weight="bold"
+     fill="#fff"
+     text-anchor="middle"
+     id="text23">−</text>
+  <line
+     x1="230.0"
+     y1="180.0"
+     x2="290.0"
+     y2="95.0"
+     stroke="#7A5A68"
+     stroke-width="1.5"
+     id="line23" />
+  <text
+     x="295"
+     y="90"
+     font-size="16"
+     font-weight="bold"
+     fill="#8E1B4F"
+     text-anchor="start"
+     id="text24">Atomkern</text>
+  <text
+     x="60"
+     y="60"
+     font-size="16"
+     font-weight="bold"
+     fill="#8E1B4F"
+     text-anchor="start"
+     id="text25">Elektronenhülle</text>
+  <text
+     x="210"
+     y="410"
+     font-size="14px"
+     font-weight="normal"
+     fill="#7A5A68"
+     text-anchor="middle"
+     id="text26"
+     style="fill:#000000;fill-opacity:1" />
+  <text
+     x="445"
+     y="110"
+     font-size="17"
+     font-weight="bold"
+     fill="#8E1B4F"
+     text-anchor="start"
+     id="text27" />
+  <text
+     x="620.0"
+     y="110"
+     font-size="17"
+     font-weight="bold"
+     fill="#8E1B4F"
+     text-anchor="middle"
+     id="text28">Ladung</text>
+  <text
+     x="725.0"
+     y="110"
+     font-size="17"
+     font-weight="bold"
+     fill="#8E1B4F"
+     text-anchor="middle"
+     id="text29">Masse</text>
+  <text
+     x="825.0"
+     y="110"
+     font-size="17"
+     font-weight="bold"
+     fill="#8E1B4F"
+     text-anchor="middle"
+     id="text30">Ort</text>
+  <rect
+     x="430"
+     y="138"
+     width="450"
+     height="50"
+     rx="8"
+     fill="#FCEAF2"
+     stroke="#B0306A"
+     stroke-width="1.2"
+     id="rect30" />
+  <circle
+     cx="457.0"
+     cy="163.0"
+     r="10.0"
+     fill="#D6457F"
+     stroke="#8E1B4F"
+     stroke-width="1.2"
+     id="circle30" />
+  <text
+     x="457"
+     y="167.5"
+     font-size="13"
+     font-weight="bold"
+     fill="#fff"
+     text-anchor="middle"
+     id="text31">+</text>
+  <text
+     x="475"
+     y="168"
+     font-size="17"
+     font-weight="bold"
+     fill="#8E1B4F"
+     text-anchor="start"
+     id="text32">Proton</text>
+  <text
+     x="620.0"
+     y="168"
+     font-size="17"
+     font-weight="normal"
+     fill="#4A1630"
+     text-anchor="middle"
+     id="text33"
+     style="fill:#000000;fill-opacity:1">+1 e</text>
+  <text
+     x="725.0"
+     y="168"
+     font-size="17"
+     font-weight="normal"
+     fill="#4A1630"
+     text-anchor="middle"
+     id="text34"
+     style="fill:#000000;fill-opacity:1">1,0073 u</text>
+  <text
+     x="825.0"
+     y="168"
+     font-size="17"
+     font-weight="normal"
+     fill="#4A1630"
+     text-anchor="middle"
+     id="text35"
+     style="fill:#000000;fill-opacity:1">Kern</text>
+  <rect
+     x="430"
+     y="196"
+     width="450"
+     height="50"
+     rx="8"
+     fill="#fff"
+     stroke="#B0306A"
+     stroke-width="1.2"
+     id="rect35" />
+  <circle
+     cx="457.0"
+     cy="221.0"
+     r="10.0"
+     fill="#F6C4D8"
+     stroke="#8E1B4F"
+     stroke-width="1.2"
+     id="circle35" />
+  <text
+     x="475"
+     y="226"
+     font-size="17"
+     font-weight="bold"
+     fill="#8E1B4F"
+     text-anchor="start"
+     id="text36">Neutron</text>
+  <text
+     x="620.0"
+     y="226"
+     font-size="17"
+     font-weight="normal"
+     fill="#4A1630"
+     text-anchor="middle"
+     id="text37"
+     style="fill:#000000;fill-opacity:1">0</text>
+  <text
+     x="725.0"
+     y="226"
+     font-size="17"
+     font-weight="normal"
+     fill="#4A1630"
+     text-anchor="middle"
+     id="text38"
+     style="fill:#000000;fill-opacity:1">1,0087 u</text>
+  <text
+     x="825.0"
+     y="226"
+     font-size="17"
+     font-weight="normal"
+     fill="#4A1630"
+     text-anchor="middle"
+     id="text39"
+     style="fill:#000000;fill-opacity:1">Kern</text>
+  <rect
+     x="430"
+     y="254"
+     width="450"
+     height="50"
+     rx="8"
+     fill="#FCEAF2"
+     stroke="#B0306A"
+     stroke-width="1.2"
+     id="rect39" />
+  <circle
+     cx="457.0"
+     cy="279.0"
+     r="10.0"
+     fill="#8E1B4F"
+     stroke="#8E1B4F"
+     stroke-width="1"
+     id="circle39" />
+  <text
+     x="457"
+     y="283"
+     font-size="11"
+     font-weight="bold"
+     fill="#fff"
+     text-anchor="middle"
+     id="text40">−</text>
+  <text
+     x="475"
+     y="284"
+     font-size="17"
+     font-weight="bold"
+     fill="#8E1B4F"
+     text-anchor="start"
+     id="text41">Elektron</text>
+  <text
+     x="620.0"
+     y="284"
+     font-size="17"
+     font-weight="normal"
+     fill="#4A1630"
+     text-anchor="middle"
+     id="text42"
+     style="fill:#000000;fill-opacity:1">−1 e</text>
+  <text
+     x="725.0"
+     y="284"
+     font-size="17"
+     font-weight="normal"
+     fill="#4A1630"
+     text-anchor="middle"
+     id="text43"
+     style="fill:#000000;fill-opacity:1">0,00055 u</text>
+  <text
+     x="825.0"
+     y="284"
+     font-size="17"
+     font-weight="normal"
+     fill="#4A1630"
+     text-anchor="middle"
+     id="text44"
+     style="fill:#000000;fill-opacity:1">Hülle</text>
+  <text
+     x="655"
+     y="370"
+     font-size="15px"
+     font-weight="normal"
+     fill="#7A5A68"
+     text-anchor="middle"
+     id="text45"
+     style="fill:#000000;fill-opacity:1" />
+  <text
+     x="655"
+     y="392"
+     font-size="15px"
+     font-weight="normal"
+     fill="#7A5A68"
+     text-anchor="middle"
+     id="text46"
+     style="fill:#000000;fill-opacity:1"
+     inkscape:export-filename="atomaufbau.png"
+     inkscape:export-xdpi="96"
+     inkscape:export-ydpi="96" />
+  <metadata
+     id="metadata46">
+    <c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo0ZjY5ODM2ZS0xYzhlLTRjZWItYTMxMS0yOWE2ZGU2ZTY3MmQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaHyBdtiY6xhkEUVcGVybLHUAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpkZmY5ZTY1Yy1mYWRkLTRmM2ItODA1YS0zZjg0ZmIxMjU3NTRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoL4aEd8rgYRaoo7y5NxH8TQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggure00IiB2jDLNIsMTORF/pVOwNHZ6b7qDFclqRdNoa6kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaFdiQOcQNkBPv7H6wLDOOY8AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIDdnAUYWLQiUT7EmJLoJcqeBjCg/J8e4xP40SjqbEMuSZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GR1tZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjRmNjk4MzZlLTFjOGUtNGNlYi1hMzExLTI5YTZkZTZlNjcyZC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjYxMTY1NTgyLTUzMzgtNDA1NC04NDc3LThlMDk4OWNiOWZjN3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCC6t7TQiIHaMMs0iwxM5EX+lU7A0dnpvuoMVyWpF02hrqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggniosxLq81OUJfm6oF82FzvfPvh9LHUrHSC2sL4enlKCiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg58S2D1g3J5VN/316c7ZDoIQVgAnjfrmBeWTONS3GI3B0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQIkBcgYGIzTdpeaYEfO20F5iHzOS2S0UO5GDB6ZCMVnXodhQSlGbPXV4aMOcYjWbhjrjZuRyaBMGN/XIhkj4K1Y=</c2pa:manifest>
+  </metadata>
+</svg>
