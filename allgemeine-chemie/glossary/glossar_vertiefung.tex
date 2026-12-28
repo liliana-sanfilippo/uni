@@ -1,0 +1,817 @@
+% =====================================================================
+% Kapitel 2 – Atome
+% =====================================================================
+
+% Quelle: Skript, Folie 25 und 44
+\newglossaryentry{f_postulate_dalton}{
+    name={Welche vier Postulate stellte Dalton auf},
+    description={(1) Elemente bestehen aus kleinsten Teilchen, den Atomen. \newline (2) Alle Atome eines Elements haben gleiche Masse und gleiche Eigenschaften, Atome verschiedener Elemente unterscheiden sich. \newline (3) Atome werden bei Reaktionen nicht umgewandelt, zerstört oder erschaffen. \newline (4) Verbindungen enthalten die Atome ihrer Elemente immer im gleichen Zahlenverhältnis. \newline Postulat 2 ist heute durch die Isotope widerlegt},
+    type=frage
+}
+
+% Quelle: Skript, Folie 25, 32, 57 und 62
+\newglossaryentry{f_atommodelle_ueberblick}{
+    name={Wie haben sich die Atommodelle entwickelt},
+    description={Dalton: kleinste, unveränderliche Teilchen. \newline Thomson: positive Masse mit eingebetteten Elektronen (Rosinenkuchen). \newline Rutherford: kleiner, schwerer, positiver Kern und eine Hülle aus Elektronen. \newline Bohr: Elektronen kreisen auf Schalen mit festen Energien. \newline Orbitalmodell: nur noch Aufenthaltswahrscheinlichkeiten der Elektronen},
+    type=frage
+}
+
+% Quelle: Skript, Folie 31; Versuchsablauf ergänzt
+\newglossaryentry{f_streuversuch_rutherford}{
+    name={Was zeigte der Streuversuch von Rutherford},
+    description={$\alpha$-Teilchen wurden auf eine dünne Metallfolie geschossen. Die meisten gingen ungehindert durch, wenige wurden stark abgelenkt. \newline Folgerung: Das Atom ist größtenteils leerer Raum mit einem kleinen, schweren, positiv geladenen Kern},
+    type=frage
+}
+
+% Quelle: Skript, Folie 53-56
+\newglossaryentry{f_grenze_rutherford}{
+    name={Was kann das Rutherford-Modell nicht erklären},
+    description={Linienspektren und Flammenfärbung: Es macht keine Aussage über Ort und Energie der Elektronen in der Hülle},
+    type=frage
+}
+
+% Quelle: Skript, Folie 57/58
+\newglossaryentry{bohrsches_atommodell}{
+    name={Bohrsches Atommodell},
+    description={Modell, in dem die Elektronen auf Schalen mit bestimmten Energieniveaus ($n = 1, 2, 3, \dots$) um den Kern kreisen, ohne Strahlung abzugeben. Damit lassen sich die Linienspektren erklären},
+    type=defi
+}
+
+% Quelle: Skript, Folie 54-58
+\newglossaryentry{f_entstehung_linienspektren}{
+    name={Wie entstehen Linienspektren und Flammenfärbung},
+    description={(1) Energie (Wärme, Licht) hebt ein Elektron auf ein höheres Energieniveau. \newline (2) Beim Zurückfallen gibt es die Differenz als Licht ab: $\Delta E = h \cdot f$. \newline (3) Nur bestimmte Differenzen sind möglich, deshalb entstehen einzelne Linien, die für jedes Element typisch sind},
+    type=frage
+}
+
+% Quelle: Skript, Folie 61/62 und 64
+\newglossaryentry{orbital}{
+    name={Orbital},
+    description={Bereich, in dem sich ein Elektron mit hoher Wahrscheinlichkeit aufhält. Orbitale ergeben sich aus der Schrödingergleichung; die Elektronendichte ist proportional zu $\psi^2$. Jedes Orbital fasst höchstens 2 Elektronen},
+    type=defi
+}
+
+% Quelle: Skript, Folie 34
+\newglossaryentry{f_elementarteilchen}{
+    name={Aus welchen Teilchen besteht ein Atom},
+    description={Proton: Ladung $+1\,e$, Masse $1{,}0073\ \mathrm{u}$, im Kern. \newline Neutron: keine Ladung, Masse $1{,}0087\ \mathrm{u}$, im Kern. \newline Elektron: Ladung $-1\,e$, Masse $0{,}00055\ \mathrm{u}$, in der Hülle. \newline Fast die gesamte Masse sitzt also im Kern},
+    type=frage
+}
+
+% Quelle: Skript, Folie 38; Ionen ergänzt
+\newglossaryentry{f_teilchenzahlen_bestimmen}{
+    name={Wie bestimmt man die Anzahl von Protonen, Neutronen und Elektronen},
+    description={Protonen $=$ Ordnungszahl. \newline Neutronen $=$ Massenzahl $-$ Ordnungszahl. \newline Elektronen $=$ Ordnungszahl $-$ Ionenladung (beim neutralen Atom gleich der Ordnungszahl)},
+    type=frage
+}
+
+% Quelle: eigenes Beispiel
+\newglossaryentry{bsp_teilchenzahlen}{
+    name={Teilchenzahlen von \ce{^{23}_{11}Na+} und \ce{^{35}_{17}Cl-}},
+    sort={Teilchenzahlen von 2311Na+ und 3517Cl-},
+    description={\ce{Na+}: 11 Protonen, $23 - 11 = 12$ Neutronen, $11 - 1 = 10$ Elektronen. \newline \ce{Cl-}: 17 Protonen, $35 - 17 = 18$ Neutronen, $17 - (-1) = 18$ Elektronen},
+    type=frage
+}
+
+% Quelle: Skript, Folie 40 und 43
+\newglossaryentry{f_kernstabilitaet}{
+    name={Warum sind manche Atomkerne instabil},
+    description={Neutronen halten die positiven Protonen auf Abstand und stabilisieren den Kern. Bei zu wenigen oder zu vielen Neutronen zerfällt er. \newline Leichte stabile Kerne haben etwa gleich viele Protonen und Neutronen, schwere brauchen mehr Neutronen (Verhältnis $> 1$)},
+    type=frage
+}
+
+% Quelle: Skript, Folie 41
+\newglossaryentry{bsp_zerfallsgleichungen}{
+    name={Zerfallsgleichungen aufstellen: $\alpha$-Zerfall von U-238 und $\beta$-Zerfall von Th-234},
+    sort={Zerfallsgleichungen aufstellen: -Zerfall von U-238 und -Zerfall von Th-234},
+    description={$\alpha$: Masse $-4$, Kernladung $-2$: \newline \ce{^{238}_{92}U -> ^{234}_{90}Th + ^{4}_{2}He} \newline $\beta$: Masse $\pm 0$, Kernladung $+1$: \newline \ce{^{234}_{90}Th -> ^{234}_{91}Pa + e-} (dazu ein Antineutrino) \newline Kontrolle: Massen- und Ladungssumme müssen links und rechts gleich sein},
+    type=frage
+}
+
+% Quelle: Skript, Folie 63/64; Formel ergänzt
+\newglossaryentry{anzahl_orbitale_elektronen}{
+    name={Elektronen pro Schale},
+    description={Eine Schale mit der Hauptquantenzahl $n$ enthält $n^2$ Orbitale (1, 4, 9, 16). Jedes fasst 2 Elektronen, höchstens also: \newline $N_\text{max} = 2\, n^2$},
+    formF={Eine Schale mit der Hauptquantenzahl $n$ enthält $n^2$ Orbitale (1, 4, 9, 16). Jedes fasst 2 Elektronen, höchstens also:},
+    formB={N_\text{max} = 2\, n^2},
+    type=defi
+}
+
+% Quelle: Skript, Folie 63
+\newglossaryentry{f_unterschalen}{
+    name={Welche Unterschalen gibt es und wie viele Elektronen passen hinein},
+    description={s ($l = 0$): 1 Orbital, 2 Elektronen. \newline p ($l = 1$): 3 Orbitale, 6 Elektronen. \newline d ($l = 2$): 5 Orbitale, 10 Elektronen. \newline f ($l = 3$): 7 Orbitale, 14 Elektronen. \newline Die Schale $n$ hat die Unterschalen $l = 0$ bis $n - 1$},
+    type=frage
+}
+
+% Quelle: Skript, Folie 68/69
+\newglossaryentry{valenzelektronen}{
+    name={Valenzelektronen},
+    description={Elektronen der äußersten Schale, die das chemische Verhalten bestimmen. Bei Nebengruppenelementen zählen auch die d-Elektronen der vorherigen Schale dazu},
+    type=defi
+}
+
+% Quelle: Skript, Folie 66-68; Reihenfolge ausgeschrieben, Schritt 6 ergänzt
+\newglossaryentry{f_elektronenkonfiguration_aufstellen}{
+    name={Wie stellt man eine Elektronenkonfiguration auf},
+    description={(1) Elektronenzahl bestimmen. \newline (2) Orbitale nach steigender Energie füllen: 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p, 5s, 4d, 5p, 6s, 4f, 5d, 6p. \newline (3) Höchstens 2 Elektronen pro Orbital mit entgegengesetztem Spin (Pauli). \newline (4) Gleichwertige Orbitale zuerst einzeln besetzen (Hund). \newline (5) Kurzform: vorheriges Edelgas in eckigen Klammern. \newline (6) Kationen der Nebengruppen geben zuerst die s-Elektronen ab},
+    type=frage
+}
+
+% Quelle: eigenes Beispiel
+\newglossaryentry{bsp_elektronenkonfiguration}{
+    name={Elektronenkonfiguration von Cl, Fe und \ce{Fe^2+}},
+    sort={Elektronenkonfiguration von Cl, Fe und Fe2+},
+    description={Cl (17 Elektronen): 1s$^2$\,2s$^2$\,2p$^6$\,3s$^2$\,3p$^5$, kurz [Ne]\,3s$^2$\,3p$^5$, also 7 Valenzelektronen. \newline Fe (26 Elektronen): [Ar]\,3d$^6$\,4s$^2$. \newline \ce{Fe^2+} (24 Elektronen): [Ar]\,3d$^6$, die 4s-Elektronen gehen zuerst},
+    type=frage
+}
+
+% Quelle: Skript, Folie 69
+\newglossaryentry{f_ausnahmen_elektronenkonfiguration}{
+    name={Warum weichen Chrom und Kupfer von der erwarteten Konfiguration ab},
+    description={Halb und vollständig gefüllte Unterschalen sind besonders stabil, deshalb wechselt ein 4s-Elektron nach 3d. \newline Cr: [Ar]\,3d$^5$\,4s$^1$ statt 3d$^4$\,4s$^2$ \newline Cu: [Ar]\,3d$^{10}$\,4s$^1$ statt 3d$^9$\,4s$^2$},
+    type=frage
+}
+
+\newglossaryentry{sym_elementarladung}{
+    name={\ensuremath{e}},
+    sort={e},
+    description={Elementarladung: $1{,}602 \cdot 10^{-19}\ \mathrm{C}$},
+    type=symbolslist
+}
+
+\newglossaryentry{sym_atomare_masseneinheit}{
+    name={\ensuremath{\mathrm{u}}},
+    sort={u},
+    description={Atomare Masseneinheit: $1\ \mathrm{u} = 1{,}6605 \cdot 10^{-27}\ \mathrm{kg}$},
+    type=symbolslist
+}
+
+% =====================================================================
+% Kapitel 8 – Chemisches Gleichgewicht
+% =====================================================================
+
+% Quelle: Skript, Folie 319/320; Aussage zu K und Q ergänzt
+\newglossaryentry{f_le_chatelier_konzentration}{
+    name={Wie verschiebt eine Konzentrationsänderung das Gleichgewicht},
+    description={Edukt zugeben oder Produkt entfernen: Verschiebung zu den Produkten. \newline Produkt zugeben oder Edukt entfernen: Verschiebung zu den Edukten. \newline $K$ bleibt gleich, nur $Q$ ändert sich},
+    type=frage
+}
+
+% Quelle: Skript, Folie 321; Sonderfall ergänzt
+\newglossaryentry{f_le_chatelier_druck}{
+    name={Wie verschiebt eine Druckänderung das Gleichgewicht},
+    description={Druckerhöhung begünstigt die Seite mit weniger Gasteilchen, Druckerniedrigung die Seite mit mehr Gasteilchen. \newline Bei gleich vielen Gasteilchen auf beiden Seiten passiert nichts. \newline Beispiel: \ce{N2O4 <=> 2 NO2}, höherer Druck fördert \ce{N2O4}. \newline $K$ bleibt gleich},
+    type=frage
+}
+
+% Quelle: Skript, Folie 322; Farben ergänzt
+\newglossaryentry{f_le_chatelier_temperatur}{
+    name={Wie verschiebt eine Temperaturänderung das Gleichgewicht},
+    description={Erwärmen begünstigt die endotherme, Abkühlen die exotherme Richtung. \newline Nur hier ändert sich $K$ selbst: Bei einer endothermen Reaktion wird $K$ mit steigender Temperatur größer, bei einer exothermen kleiner. \newline Beispiel: \ce{[Co(H2O)6]^2+ + 4 Cl- <=> [CoCl4]^2- + 6 H2O} ist endotherm. Beim Erwärmen wird die rosa Lösung blau},
+    type=frage
+}
+
+% Quelle: Zusammenfassung von Folie 318-325
+\newglossaryentry{f_le_chatelier_vorgehen}{
+    name={Wie sagt man die Verschiebung eines Gleichgewichts voraus},
+    description={(1) Reaktionsgleichung mit Aggregatzuständen und Vorzeichen von $\Delta H$ aufschreiben. \newline (2) Störung benennen: Konzentration, Druck oder Temperatur. \newline (3) Die Richtung suchen, die der Störung entgegenwirkt: Stoff verbrauchen, Gasteilchen verringern oder Wärme aufnehmen. \newline (4) Feststoffe zählen nicht mit, ein Katalysator verschiebt nichts},
+    type=frage
+}
+
+% Quelle: Konzentration aus Folie 319, Rest ergänzt
+\newglossaryentry{bsp_haber_bosch_le_chatelier}{
+    name={Was erhöht die Ausbeute der Ammoniaksynthese: \ce{N2 + 3 H2 <=> 2 NH3} (exotherm)?},
+    sort={Was erhoeht die Ausbeute der Ammoniaksynthese: N2 + 3 H2 <=> 2 NH3 (exotherm)?},
+    description={Druck erhöhen: 4 Gasteilchen links, 2 rechts, Verschiebung nach rechts. \newline Temperatur senken: exotherme Richtung, Verschiebung nach rechts. Die Reaktion wird dann aber zu langsam, deshalb arbeitet man bei etwa 450\,°C mit Katalysator. \newline \ce{H2} zugeben oder \ce{NH3} entfernen: Verschiebung nach rechts},
+    type=frage
+}
+
+% Quelle: Skript, Folie 320
+\newglossaryentry{bsp_agcl_ammoniak}{
+    name={Warum löst sich \ce{AgCl} in Ammoniak-Lösung?},
+    sort={Warum loest sich AgCl in Ammoniak-Loesung?},
+    description={\ce{AgCl <=> Ag+ + Cl-} \newline \ce{Ag+ + 2 NH3 <=> [Ag(NH3)2]+} \newline Die Komplexbildung entfernt \ce{Ag+} aus dem ersten Gleichgewicht. Deshalb löst sich \ce{AgCl} nach, bei genug \ce{NH3} vollständig},
+    type=frage
+}
+
+% =====================================================================
+% Kapitel 12 – Elektrochemie
+% =====================================================================
+
+% Quelle: Skript, Folie 488
+\newglossaryentry{batterie}{
+    name={Batterie},
+    description={Galvanische Zelle, deren Reaktion praktisch nicht umkehrbar ist. Sie ist nach dem Entladen verbraucht},
+    type=defi
+}
+
+% Quelle: Skript, Folie 489/490
+\newglossaryentry{akkumulator}{
+    name={Akkumulator},
+    description={Wiederaufladbare galvanische Zelle: Die Reaktion lässt sich durch eine äußere Spannung umkehren. Beim Entladen arbeitet er als galvanische Zelle, beim Laden als Elektrolysezelle},
+    type=defi
+}
+
+% Quelle: Skript, Folie 491
+\newglossaryentry{brennstoffzelle}{
+    name={Brennstoffzelle},
+    description={Galvanische Zelle, der Brennstoff (z.\,B. \ce{H2}) und \ce{O2} ständig zugeführt werden. Die Konzentrationen bleiben dadurch konstant},
+    type=defi
+}
+
+% Quelle: Skript, Folie 488
+\newglossaryentry{f_alkalibatterie}{
+    name={Welche Reaktionen laufen in der Alkalibatterie ab},
+    description={Anode: \ce{Zn + 2 OH- -> Zn(OH)2 + 2 e-} \newline Kathode: \ce{2 MnO2 + 2 H2O + 2 e- -> 2 MnO(OH) + 2 OH-} \newline Gesamt: \ce{Zn + 2 MnO2 + 2 H2O -> Zn(OH)2 + 2 MnO(OH)} \newline Spannung: etwa 1,55\,V. Sie bleibt konstant, weil nur Feststoffe verbraucht werden und \ce{OH-} gleich bleibt},
+    type=frage
+}
+
+% Quelle: Skript, Folie 489/490
+\newglossaryentry{f_bleiakku}{
+    name={Welche Reaktionen laufen beim Entladen des Bleiakkus ab},
+    description={Anode: \ce{Pb + HSO4- -> PbSO4 + H+ + 2 e-} \newline Kathode: \ce{PbO2 + HSO4- + 3 H+ + 2 e- -> PbSO4 + 2 H2O} \newline Gesamt: \ce{Pb + PbO2 + 2 H2SO4 -> 2 PbSO4 + 2 H2O} \newline Spannung: etwa 2,04\,V pro Zelle. Beim Entladen wird Schwefelsäure verbraucht, beim Laden läuft alles umgekehrt},
+    type=frage
+}
+
+% Quelle: Skript, Folie 491
+\newglossaryentry{f_reaktionen_brennstoffzelle}{
+    name={Welche Reaktionen laufen in der Wasserstoff-Brennstoffzelle ab},
+    description={Anode: \ce{2 H2 -> 4 H+ + 4 e-} \newline Kathode: \ce{O2 + 4 H+ + 4 e- -> 2 H2O} \newline Gesamt: \ce{2 H2 + O2 -> 2 H2O} \newline Spannung: 1,23\,V},
+    type=frage
+}
+
+% Quelle: Skript, Folie 495; Definition ausformuliert
+\newglossaryentry{elektrolyse}{
+    name={Elektrolyse},
+    description={Erzwungene Redoxreaktion: Eine äußere Spannung treibt eine Reaktion an, die freiwillig nicht abläuft},
+    type=defi
+}
+
+% Quelle: Skript, Folie 495
+\newglossaryentry{f_ablauf_elektrolyse}{
+    name={Wie läuft eine Elektrolyse ab},
+    description={Kationen wandern zur negativen Kathode und werden dort reduziert. \newline Anionen wandern zur positiven Anode und werden dort oxidiert. \newline Voraussetzung sind bewegliche Ionen, also eine Schmelze oder Lösung},
+    type=frage
+}
+
+% Quelle: Skript, Folie 495; Rechnung ergänzt
+\newglossaryentry{bsp_schmelzelektrolyse_nacl}{
+    name={Schmelzelektrolyse von \ce{NaCl}},
+    sort={Schmelzelektrolyse von NaCl},
+    description={Kathode: \ce{2 Na+ + 2 e- -> 2 Na}, $E^\circ = -2{,}71\ \mathrm{V}$ \newline Anode: \ce{2 Cl- -> Cl2 + 2 e-}, $E^\circ(\ce{Cl2}/\ce{Cl-}) = 1{,}36\ \mathrm{V}$ \newline Gesamt: \ce{2 NaCl -> 2 Na + Cl2} \newline $\Delta E^\circ = -2{,}71\ \mathrm{V} - 1{,}36\ \mathrm{V} = -4{,}07\ \mathrm{V}$: nicht freiwillig, es sind grob 4\,V von außen nötig (Werte für wässrige Lösung, daher nur Abschätzung)},
+    type=frage
+}
+
+% Quelle: Ergänzung, nicht im Skript
+\newglossaryentry{faradaysches_gesetz}{
+    name={Faradaysches Gesetz},
+    description={Berechnet die abgeschiedene Masse bei einer Elektrolyse. Mit $I$ = Stromstärke, $t$ = Zeit in s, $M$ = molare Masse, $z$ = Elektronen pro Teilchen, $F$ = Faraday-Konstante: \newline $m = \frac{I \cdot t \cdot M}{z \cdot F}$},
+    formF={Berechnet die abgeschiedene Masse bei einer Elektrolyse. Mit $I$ = Stromstärke, $t$ = Zeit in s, $M$ = molare Masse, $z$ = Elektronen pro Teilchen, $F$ = Faraday-Konstante:},
+    formB={m = \frac{I \cdot t \cdot M}{z \cdot F}},
+    type=defi
+}
+
+% Quelle: eigenes Beispiel
+\newglossaryentry{bsp_faraday_kupfer}{
+    name={Wie viel Kupfer scheiden 2\,A in einer Stunde ab?},
+    sort={Wie viel Kupfer scheiden 2 A in einer Stunde ab?},
+    description={\ce{Cu^2+ + 2 e- -> Cu}, also $z = 2$ \newline $m = \dfrac{2\ \mathrm{A} \cdot 3600\ \mathrm{s} \cdot 63{,}55\ \mathrm{g/mol}}{2 \cdot 96\,485\ \mathrm{C/mol}} \approx 2{,}37\ \mathrm{g}$},
+    type=frage
+}
+
+% Quelle: Skript, Folie 496; Kathode ergänzt
+\newglossaryentry{galvanisieren}{
+    name={Galvanisieren},
+    description={Abscheiden einer dünnen Metallschicht durch Elektrolyse, meist als Korrosionsschutz, z.\,B. Vernickeln. Das Werkstück ist die Kathode},
+    type=defi
+}
+
+% Quelle: Skript, Folie 497; Beispiele für den Anodenschlamm ergänzt
+\newglossaryentry{f_kupferraffination}{
+    name={Wie funktioniert die Kupferraffination},
+    description={Anode: Rohkupfer. Kupfer und unedlere Verunreinigungen (z.\,B. Zn) gehen in Lösung, edlere (z.\,B. Ag, Au) fallen als Anodenschlamm zu Boden. \newline Kathode: Nur Kupfer scheidet sich ab, weil es das edelste gelöste Metall ist. \newline Nötig sind nur 0,2 bis 0,3\,V},
+    type=frage
+}
+
+% Quelle: Skript, Folie 492; Gleichungen ausgeschrieben
+\newglossaryentry{f_rosten_eisen}{
+    name={Was passiert beim Rosten von Eisen},
+    description={Anode: \ce{Fe -> Fe^2+ + 2 e-} \newline Kathode: \ce{O2 + 2 H2O + 4 e- -> 4 OH-} \newline \ce{Fe^2+} wird weiter zu \ce{Fe^3+} oxidiert, es entsteht wasserhaltiges Eisen(III)-oxid (Rost). Die Schicht ist porös, deshalb rostet das Eisen immer weiter},
+    type=frage
+}
+
+% Quelle: Skript, Folie 493
+\newglossaryentry{opferanode}{
+    name={Opferanode},
+    description={Unedleres Metall, das leitend mit dem zu schützenden Metall verbunden ist und an seiner Stelle oxidiert wird. Das geschützte Metall wird zur Kathode},
+    type=defi
+}
+
+% Quelle: Skript, Folie 493/494; Doppelwirkung von Zink ergänzt
+\newglossaryentry{f_korrosionsschutz}{
+    name={Welche Strategien gibt es beim Korrosionsschutz},
+    description={Aktiv: Das Bauteil wird zur Kathode gemacht, entweder durch eine angelegte Spannung oder durch eine Opferanode. \newline Passiv: Eine dichte Schicht trennt das Metall von Wasser und Sauerstoff, z.\,B. Lack, \ce{FePO4}, \ce{Al2O3} oder Zink. Zink schützt zusätzlich als Opferanode, wenn die Schicht beschädigt ist},
+    type=frage
+}
+
+% Quelle: eigenes Beispiel, Potentiale aus Folie 467/468
+\newglossaryentry{bsp_opferanode_eisen}{
+    name={Welches Metall eignet sich als Opferanode für Eisen: Cu, Mg oder Ag?},
+    description={Das Standardpotential muss kleiner sein als $E^\circ(\ce{Fe^2+}/\ce{Fe}) \approx -0{,}41\ \mathrm{V}$. \newline Cu ($+0{,}35\ \mathrm{V}$) und Ag ($+0{,}80\ \mathrm{V}$) sind edler und würden das Rosten sogar beschleunigen. \newline Mg ($-2{,}36\ \mathrm{V}$) ist unedler und eignet sich},
+    type=frage
+}
+
+% =====================================================================
+% Kapitel 13 – Kinetik
+% =====================================================================
+
+% Quelle: Skript, Folie 505
+\newglossaryentry{reaktionsordnung}{
+    name={Reaktionsordnung},
+    description={Exponent einer Konzentration im Geschwindigkeitsgesetz. Die Summe aller Exponenten ist die Gesamtordnung. Sie wird experimentell bestimmt, entspricht nicht den stöchiometrischen Koeffizienten und kann auch 0 oder ein Bruch sein},
+    type=defi
+}
+
+% Quelle: Skript, Folie 506; 0. und 2. Ordnung ergänzt
+\newglossaryentry{f_bedeutung_reaktionsordnung}{
+    name={Was passiert mit der Geschwindigkeit, wenn man eine Konzentration verdoppelt},
+    description={0.\ Ordnung: Sie bleibt gleich. \newline 1.\ Ordnung: Sie verdoppelt sich, z.\,B. \ce{2 N2O5 -> 4 NO2 + O2} mit $v = k \cdot [\ce{N2O5}]$. \newline 2.\ Ordnung: Sie vervierfacht sich},
+    type=frage
+}
+
+% Quelle: Ergänzung zu Folie 505
+\newglossaryentry{f_reaktionsordnung_bestimmen}{
+    name={Wie bestimmt man die Reaktionsordnung aus Messwerten},
+    description={(1) Zwei Versuche vergleichen, in denen sich nur eine Konzentration ändert. \newline (2) Faktor der Konzentration und Faktor der Geschwindigkeit berechnen. \newline (3) Den Exponenten suchen, für den $(\text{Faktor Konzentration})^m = \text{Faktor Geschwindigkeit}$ gilt. \newline (4) Für jeden Reaktanden wiederholen. \newline (5) $k$ aus einem beliebigen Versuch berechnen},
+    type=frage
+}
+
+% Quelle: eigenes Beispiel
+\newglossaryentry{bsp_reaktionsordnung}{
+    name={Geschwindigkeitsgesetz aus drei Messungen bestimmen},
+    description={Versuch 1: $[\mathrm{A}] = 0{,}1$, $[\mathrm{B}] = 0{,}1$, $v = 2 \cdot 10^{-3}$ \newline Versuch 2: $[\mathrm{A}] = 0{,}2$, $[\mathrm{B}] = 0{,}1$, $v = 8 \cdot 10^{-3}$ \newline Versuch 3: $[\mathrm{A}] = 0{,}1$, $[\mathrm{B}] = 0{,}2$, $v = 4 \cdot 10^{-3}$ \newline (Konzentrationen in mol/L, $v$ in mol/(L$\cdot$s)) \newline A verdoppelt: $v$ mal 4, also 2.\ Ordnung. B verdoppelt: $v$ mal 2, also 1.\ Ordnung. \newline $v = k \cdot [\mathrm{A}]^2 \cdot [\mathrm{B}]$, Gesamtordnung 3 \newline $k = \dfrac{2 \cdot 10^{-3}}{0{,}1^2 \cdot 0{,}1} = 2\ \mathrm{L^2/(mol^2 \cdot s)}$},
+    type=frage
+}
+
+% Quelle: Ergänzung, nicht im Skript
+\newglossaryentry{halbwertszeit}{
+    name={Halbwertszeit (1. Ordnung)},
+    description={Zeit, nach der nur noch die Hälfte des Stoffes vorhanden ist. Bei Reaktionen 1.\ Ordnung, z.\,B. beim radioaktiven Zerfall, hängt sie nicht von der Anfangsmenge ab: \newline $t_{1/2} = \frac{\ln 2}{k}$},
+    formF={Zeit, nach der nur noch die Hälfte des Stoffes vorhanden ist. Bei Reaktionen 1.\ Ordnung, z.\,B. beim radioaktiven Zerfall, hängt sie nicht von der Anfangsmenge ab:},
+    formB={t_{1/2} = \frac{\ln 2}{k}},
+    type=defi
+}
+
+% Quelle: eigenes Beispiel, Halbwertszeit aus Folie 101
+\newglossaryentry{bsp_halbwertszeit_c14}{
+    name={Wie viel C-14 ist nach 17190 Jahren noch übrig?},
+    description={$t_{1/2} = 5730\ \mathrm{Jahre}$ \newline $17190 / 5730 = 3$ Halbwertszeiten \newline $\left( \frac{1}{2} \right)^3 = \frac{1}{8} = 12{,}5\,\%$},
+    type=frage
+}
+
+% Quelle: Skript, Folie 507 und 511
+\newglossaryentry{f_temperatur_reaktionsgeschwindigkeit}{
+    name={Warum laufen Reaktionen bei höherer Temperatur schneller ab},
+    description={Mit der Temperatur steigt der Anteil der Moleküle, deren Energie für die Aktivierungsenergie ausreicht. Dadurch wird $k$ größer},
+    type=frage
+}
+
+% Quelle: Skript, Folie 507; Name ergänzt
+\newglossaryentry{rgt_regel}{
+    name={RGT-Regel},
+    description={Faustregel (Reaktionsgeschwindigkeit-Temperatur-Regel): Eine Temperaturerhöhung um 10\,°C verdoppelt die Reaktionsgeschwindigkeit ungefähr},
+    type=regel
+}
+
+% Quelle: aus der Arrhenius-Gleichung (Folie 513) hergeleitet
+\newglossaryentry{arrhenius_zwei_temperaturen}{
+    name={Arrhenius-Gleichung für zwei Temperaturen},
+    description={Damit berechnet man die Aktivierungsenergie aus zwei Messungen. Mit $k_1$, $k_2$ = Geschwindigkeitskonstanten bei $T_1$, $T_2$ (in K): \newline $\ln \frac{k_2}{k_1} = \frac{E_\mathrm{a}}{R} \left( \frac{1}{T_1} - \frac{1}{T_2} \right)$},
+    formF={Damit berechnet man die Aktivierungsenergie aus zwei Messungen. Mit $k_1$, $k_2$ = Geschwindigkeitskonstanten bei $T_1$, $T_2$ (in K):},
+    formB={\ln \frac{k_2}{k_1} = \frac{E_\mathrm{a}}{R} \left( \frac{1}{T_1} - \frac{1}{T_2} \right)},
+    type=defi
+}
+
+% Quelle: eigenes Beispiel
+\newglossaryentry{bsp_aktivierungsenergie}{
+    name={Wie groß ist $E_\mathrm{a}$, wenn sich $k$ von 25\,°C auf 35\,°C verdoppelt?},
+    sort={Wie gross ist Ea, wenn sich k von 25 °C auf 35 °C verdoppelt?},
+    description={$T_1 = 298\ \mathrm{K}$, $T_2 = 308\ \mathrm{K}$, $k_2 / k_1 = 2$ \newline $E_\mathrm{a} = \dfrac{R \cdot \ln 2}{\frac{1}{T_1} - \frac{1}{T_2}} = \dfrac{8{,}314\ \mathrm{J/(mol \cdot K)} \cdot 0{,}693}{1{,}09 \cdot 10^{-4}\ \mathrm{K^{-1}}} \approx 53\ \mathrm{kJ/mol}$},
+    type=frage
+}
+
+% Quelle: Skript, Folie 514/515
+\newglossaryentry{zwischenprodukt}{
+    name={Zwischenprodukt},
+    description={Teilchen, das in einem Reaktionsschritt entsteht und in einem späteren wieder verbraucht wird. Es taucht in der Gesamtgleichung nicht auf},
+    type=defi
+}
+
+% Quelle: Skript, Folie 514-516; Geschwindigkeitsgesetz ausformuliert
+\newglossaryentry{bsp_mechanismus_no2_co}{
+    name={Mechanismus und Geschwindigkeitsgesetz von \ce{NO2 + CO -> NO + CO2}},
+    sort={Mechanismus und Geschwindigkeitsgesetz von NO2 + CO - NO + CO2},
+    description={Schritt 1 (langsam): \ce{NO2 + NO2 -> NO + NO3} \newline Schritt 2 (schnell): \ce{NO3 + CO -> NO2 + CO2} \newline \ce{NO3} ist das Zwischenprodukt. \newline Der langsame Schritt bestimmt das Tempo: $v = k_1 \cdot [\ce{NO2}]^2$. Die \ce{CO}-Konzentration spielt keine Rolle, obwohl \ce{CO} in der Gesamtgleichung steht},
+    type=frage
+}
+
+\newglossaryentry{sym_halbwertszeit}{
+    name={\ensuremath{t_{1/2}}},
+    sort={t1/2},
+    description={Halbwertszeit. Einheit: s, auch min, h oder Jahre},
+    type=symbolslist
+}
+
+% =====================================================================
+% Kapitel 16 – Alkene und Alkine
+% =====================================================================
+
+% Quelle: Beispiel aus Folie 684; Regel ergänzt
+\newglossaryentry{markownikow_regel}{
+    name={Markownikow-Regel},
+    description={Bei der Addition von HX an ein unsymmetrisches Alken geht das H an das C-Atom, das schon mehr H-Atome trägt: \newline \ce{CH3-CH=CH2 + HBr -> CH3-CHBr-CH3} \newline Grund: Das stabilere (höher substituierte) Carbenium-Ion entsteht bevorzugt},
+    type=regel
+}
+
+% Quelle: Skript, Folie 685/686
+\newglossaryentry{f_produkte_hydrierung_alkine}{
+    name={Welche Produkte entstehen bei der Hydrierung von Alkinen},
+    description={Vollständig (Katalysator Pt): Alkan. \newline Teilweise (Lindlar-Palladium): cis-Alken, weil beide H-Atome von derselben Seite der Katalysatoroberfläche kommen},
+    type=frage
+}
+
+% Quelle: Skript, Folie 677-681
+\newglossaryentry{f_einteilung_terpene}{
+    name={Wie teilt man Terpene ein},
+    description={Nach der Zahl der Isopren-Bausteine (je 5 C-Atome): \newline Monoterpene: 2 (\ce{C10}), z.\,B. Limonen, Menthol \newline Sesquiterpene: 3 (\ce{C15}) \newline Diterpene: 4 (\ce{C20}) \newline Sesterterpene: 5 (\ce{C25}) \newline Triterpene: 6 (\ce{C30}), z.\,B. Squalen \newline Tetraterpene: 8 (\ce{C40}), z.\,B. Carotine},
+    type=frage
+}
+
+% Quelle: Skript, Folie 679-681; Biosynthese aus Squalen ergänzt
+\newglossaryentry{f_vorkommen_terpene}{
+    name={Wo kommen Terpene vor},
+    description={Mono- und Sesquiterpene sind Riech- und Aromastoffe in Pflanzen, z.\,B. Limonen in Zitrusfrüchten und Menthol in Minze. \newline Aus dem Triterpen Squalen entstehen die Steroide, z.\,B. Cholesterin, Progesteron und Testosteron},
+    type=frage
+}
+
+% Quelle: Skript, Folie 691/692; Abbruch ergänzt
+\newglossaryentry{f_mechanismus_radikalische_polymerisation}{
+    name={Wie läuft die radikalische Polymerisation ab},
+    description={(1) Start: Ein Starter zerfällt in Radikale \ce{R^.}, die an ein Monomer addieren: \ce{R^. + CH2=CH2 -> R-CH2-CH2^.} \newline (2) Wachstum: Das neue Radikal addiert immer weitere Monomere. \newline (3) Abbruch: Zwei Radikale reagieren miteinander},
+    type=frage
+}
+
+% Quelle: Skript, Folie 690
+\newglossaryentry{f_wichtige_kunststoffe}{
+    name={Welche wichtigen Kunststoffe entstehen aus Alkenen},
+    description={Polyethylen (PE) aus \ce{CH2=CH2}: Verpackungen \newline Polyvinylchlorid (PVC) aus \ce{CH2=CHCl}: Rohre \newline Polytetrafluorethylen (PTFE) aus \ce{CF2=CF2}: Beschichtungen \newline Polystyrol (PS) aus \ce{CH2=CH-C6H5}: Verpackungen \newline Polymethylmethacrylat (PMMA) aus Methylmethacrylat: Plexiglas},
+    type=frage
+}
+
+% Quelle: Skript, Folie 693
+\newglossaryentry{f_polyisopren_cis_trans}{
+    name={Wie unterscheiden sich Naturkautschuk und Guttapercha},
+    description={Beide sind Polyisopren. Naturkautschuk ist cis-Polyisopren, Guttapercha ist trans-Polyisopren und kein Kautschuk},
+    type=frage
+}
+
+% =====================================================================
+% Kapitel 17 – Chiralität
+% =====================================================================
+
+% Quelle: Skript, Folie 701; „höchstens“ wegen der meso-Formen ergänzt
+\newglossaryentry{anzahl_stereoisomere}{
+    name={Anzahl der Stereoisomere},
+    description={Ein Molekül mit $n$ Chiralitätszentren hat höchstens: \newline $N = 2^n$},
+    formF={Ein Molekül mit $n$ Chiralitätszentren hat höchstens:},
+    formB={N = 2^n},
+    type=defi
+}
+
+% Quelle: Ergänzung, nicht im Skript
+\newglossaryentry{meso_form}{
+    name={Meso-Form},
+    description={Stereoisomer, das Chiralitätszentren besitzt, aber wegen einer inneren Spiegelebene trotzdem achiral ist. Dadurch gibt es weniger als $2^n$ Stereoisomere},
+    type=defi
+}
+
+% Quelle: Ergänzung, nicht im Skript
+\newglossaryentry{bsp_stereoisomere_weinsaeure}{
+    name={Wie viele Stereoisomere hat Weinsäure?},
+    description={\ce{HOOC-CH(OH)-CH(OH)-COOH} hat zwei Chiralitätszentren, also höchstens $2^2 = 4$. \newline (R,S) und (S,R) sind wegen der Spiegelebene identisch (meso-Form). \newline Es bleiben 3: (R,R), (S,S) und meso},
+    type=frage
+}
+
+% Quelle: Skript, Folie 706
+\newglossaryentry{f_eigenschaften_enantiomere}{
+    name={Worin unterscheiden sich zwei Enantiomere und worin nicht},
+    description={Gleich: Schmelzpunkt, Siedepunkt, Löslichkeit und Verhalten gegenüber achiralen Molekülen. \newline Verschieden: Vorzeichen der optischen Drehung (Betrag gleich) und Verhalten gegenüber chiralen Molekülen, z.\,B. Enzymen. \newline Ein Racemat kann andere Schmelz- und Siedepunkte haben als die reinen Enantiomere},
+    type=frage
+}
+
+% Quelle: Skript, Folie 713
+\newglossaryentry{racematspaltung}{
+    name={Racematspaltung},
+    description={Trennung eines Racemats in seine beiden Enantiomere},
+    type=defi
+}
+
+% Quelle: Skript, Folie 715; Kristallisation und Schritt 4 ergänzt
+\newglossaryentry{f_racematspaltung_diastereomere}{
+    name={Wie trennt man ein Racemat über Diastereomere},
+    description={(1) Das Racemat mit einem enantiomerenreinen Hilfsreagenz umsetzen. \newline (2) Es entstehen zwei Diastereomere mit unterschiedlichen physikalischen Eigenschaften. \newline (3) Diese trennen, z.\,B. durch Kristallisation. \newline (4) Hilfsreagenz wieder abspalten. \newline Mechanisches Sortieren der Kristalle (Pasteur, 1848) gelingt nur sehr selten},
+    type=frage
+}
+
+% Quelle: Skript, Folie 713 und 718
+\newglossaryentry{f_enantiomerenreine_verbindungen}{
+    name={Wie erhält man enantiomerenreine Verbindungen},
+    description={Normale Synthesen aus achiralen Stoffen liefern ein Racemat. \newline Weg 1: Racematspaltung (aufwendig). \newline Weg 2: stereoselektive Synthese (effizienter), z.\,B. mit Enzymen oder chiralen Katalysatoren},
+    type=frage
+}
+
+% Quelle: Skript, Folie 707-709
+\newglossaryentry{f_biologische_wirkung_enantiomere}{
+    name={Warum wirken Enantiomere im Körper unterschiedlich},
+    description={Enzyme und Rezeptoren bestehen aus enantiomerenreinen Aminosäuren und sind selbst chiral. Sie unterscheiden die Enantiomere deshalb. \newline Beispiel Thalidomid: Das R-Enantiomer wirkt beruhigend, das S-Enantiomer fruchtschädigend. Auch reines R hilft nicht, weil es im Körper racemisiert},
+    type=frage
+}
+
+% Quelle: Skript, Folie 716-719
+\newglossaryentry{f_weitere_arten_chiralitaet}{
+    name={Welche Arten von Chiralität gibt es neben der Zentrochiralität},
+    description={Axiale Chiralität: Eine Einfachbindung ist durch sperrige Gruppen nicht frei drehbar, z.\,B. BINOL. \newline Inhärente Chiralität: Das ganze Molekül ist gekrümmt und hat weder Spiegelebene noch Inversionszentrum. \newline Auch Komplexe können chiral sein, z.\,B. \ce{[Co(en)3]^3+} ($\Delta$- und $\Lambda$-Form)},
+    type=frage
+}
+
+% =====================================================================
+% Kapitel 18 – Aromaten
+% =====================================================================
+
+% Quelle: Skript, Folie 726
+\newglossaryentry{antiaromaten}{
+    name={Antiaromaten},
+    description={Planare, cyclische, vollständig konjugierte Moleküle mit $4n$ $\pi$-Elektronen. Sie sind nicht resonanzstabilisiert und sehr reaktiv, z.\,B. Cyclobutadien (4 $\pi$-Elektronen)},
+    type=defi
+}
+
+% Quelle: Skript, Folie 725/726; als Schritte formuliert
+\newglossaryentry{f_aromatizitaet_pruefen}{
+    name={Wie prüft man, ob ein Molekül aromatisch ist},
+    description={(1) Ist es cyclisch? \newline (2) Ist es planar? \newline (3) Ist es durchgehend konjugiert, hat also jedes Ringatom ein p-Orbital? \newline (4) $\pi$-Elektronen zählen: Doppelbindung 2, negative Ladung 2, positive Ladung 0. \newline $4n + 2$ (2, 6, 10, \dots): aromatisch. $4n$ (4, 8, \dots): antiaromatisch. \newline Ist (1), (2) oder (3) nicht erfüllt: nicht aromatisch},
+    type=frage
+}
+
+% Quelle: Skript, Folie 725/726
+\newglossaryentry{bsp_aromatizitaet}{
+    name={Aromatisch oder antiaromatisch?},
+    description={Benzol: 6 $\pi$-Elektronen ($n = 1$), aromatisch. \newline Naphthalin: 10 $\pi$-Elektronen ($n = 2$), aromatisch. \newline Cyclopropenylium-Kation: 2 $\pi$-Elektronen ($n = 0$), aromatisch. \newline Cyclopentadienyl-Anion: $2 \cdot 2 + 2 = 6$, aromatisch. \newline Cyclopentadienyl-Kation: $2 \cdot 2 + 0 = 4$, antiaromatisch. \newline Cyclobutadien: 4, antiaromatisch},
+    type=frage
+}
+
+% Quelle: Skript, Folie 722/723; Bindungslängen ergänzt
+\newglossaryentry{f_bindungen_benzol}{
+    name={Wie sind die Bindungen im Benzol beschaffen},
+    description={Alle C--C-Bindungen sind gleich lang, zwischen Einfach- und Doppelbindung. Die 6 $\pi$-Elektronen sind über den Ring delokalisiert. \newline Die beiden Kekulé-Strukturen sind nur Grenzstrukturen. Die Delokalisierung stabilisiert das Molekül und macht es reaktionsträge},
+    type=frage
+}
+
+% Quelle: Skript, Folie 737
+\newglossaryentry{f_substitution_statt_addition}{
+    name={Warum reagieren Aromaten mit Substitution statt Addition},
+    description={Bei einer Addition ginge die Aromatizität verloren, das Produkt wäre weniger stabil. Bei der Substitution bildet sich das aromatische System zurück},
+    type=frage
+}
+
+% Quelle: Schritte ergänzt zu Folie 737/738
+\newglossaryentry{f_mechanismus_aromatische_substitution}{
+    name={Wie läuft die elektrophile aromatische Substitution ab},
+    description={(1) Der Katalysator erzeugt ein starkes Elektrophil \ce{E+}. \newline (2) Die $\pi$-Elektronen des Rings greifen das Elektrophil an. Es entsteht ein mesomeriestabilisiertes Kation ($\sigma$-Komplex), die Aromatizität ist aufgehoben. \newline (3) \ce{H+} wird abgespalten, der Ring ist wieder aromatisch},
+    type=frage
+}
+
+% Quelle: Acylierung aus Folie 738; Bromierung nach Folie 740
+\newglossaryentry{bsp_aromatische_substitution}{
+    name={Bromierung und Friedel-Crafts-Acylierung von Benzol},
+    description={Bromierung (Katalysator \ce{FeBr3}): \newline \ce{C6H6 + Br2 -> C6H5Br + HBr} \newline Friedel-Crafts-Acylierung (Katalysator \ce{AlCl3}): \newline \ce{C6H6 + CH3COCl -> C6H5-CO-CH3 + HCl}},
+    type=frage
+}
+
+% Quelle: Skript, Folie 739
+\newglossaryentry{ortho_meta_para}{
+    name={ortho-, meta- und para-Stellung},
+    description={Lage zweier Substituenten X und Y am Benzolring: \newline ortho (o): 1,2-Stellung, direkt benachbart \newline meta (m): 1,3-Stellung, ein C-Atom dazwischen \newline para (p): 1,4-Stellung, gegenüber \newline \rule{0pt}{14ex}\chemfig{*6((-X)=(-Y)-=-=-)}\quad o\qquad\quad \chemfig{*6((-X)=-(-Y)=-=-)}\quad m\qquad\quad \chemfig{*6((-X)=-=(-Y)-=-)}\quad p},
+    type=defi
+}
+
+% Quelle: Beispiel aus Folie 740; allgemeine Regel ergänzt
+\newglossaryentry{f_dirigierende_wirkung}{
+    name={Was ist die dirigierende Wirkung von Substituenten},
+    description={Ein vorhandener Substituent bestimmt, wo der zweite angreift. \newline ortho/para: elektronenschiebende Gruppen (\ce{-CH3}, \ce{-OH}, \ce{-NH2}) und Halogene. \newline meta: elektronenziehende Gruppen (\ce{-NO2}, \ce{-COOH}, \ce{-CHO}). \newline Beispiel: Bei der Bromierung von Toluol entstehen 40\,\% ortho, 60\,\% para und unter 1\,\% meta},
+    type=frage
+}
+
+% Quelle: Skript, Folie 731-735
+\newglossaryentry{f_aromaten_krebserregend}{
+    name={Warum sind manche Aromaten krebserregend},
+    description={Die Leber oxidiert sie (Cytochrom P450), damit sie wasserlöslicher werden. Dabei entstehen reaktive Epoxide, die die DNA alkylieren. \newline Beispiel: Benzo[a]pyren, entsteht u.\,a. beim Grillen},
+    type=frage
+}
+
+% =====================================================================
+% Kapitel 21 – Carbonsäuren und Carbonsäurederivate
+% =====================================================================
+
+% Quelle: Skript, Folie 782/783
+\newglossaryentry{lacton}{
+    name={Lacton},
+    description={Ringförmiger Ester, entstanden aus einer Hydroxycarbonsäure durch intramolekulare Reaktion, z.\,B. Caprolacton},
+    type=defi
+}
+
+% Quelle: Skript, Folie 782/783 und 785
+\newglossaryentry{lactam}{
+    name={Lactam},
+    description={Ringförmiges Amid, entstanden aus einer Aminosäure durch intramolekulare Reaktion. Beispiele: Caprolactam, $\beta$-Lactam-Ring der Penicilline},
+    type=defi
+}
+
+% Quelle: Skript, Folie 786/787
+\newglossaryentry{additions_eliminierungs_reaktion}{
+    name={Additions-Eliminierungs-Reaktion},
+    description={Typische Reaktion der Carbonsäurederivate: Ein Nucleophil addiert an das C-Atom der Carbonylgruppe, danach wird die Abgangsgruppe abgespalten. Insgesamt wird die Abgangsgruppe durch das Nucleophil ersetzt},
+    type=defi
+}
+
+% Quelle: Skript, Folie 786
+\newglossaryentry{f_additions_eliminierung_sauer}{
+    name={Wie läuft die säurekatalysierte Additions-Eliminierung ab},
+    description={(1) \ce{H+} lagert sich an das O der C=O-Gruppe an, das C-Atom wird elektrophiler. \newline (2) Das Nucleophil NuH addiert an das C-Atom (tetraedrische Zwischenstufe). \newline (3) Ein Proton wandert vom Nucleophil zur Abgangsgruppe L. \newline (4) LH wird abgespalten, die C=O-Gruppe bildet sich zurück. \newline (5) \ce{H+} wird abgegeben, der Katalysator ist wieder frei},
+    type=frage
+}
+
+% Quelle: Skript, Folie 787
+\newglossaryentry{f_additions_eliminierung_basisch}{
+    name={Wie läuft die basenkatalysierte Additions-Eliminierung ab},
+    description={(1) Die Base deprotoniert NuH zum starken Nucleophil \ce{Nu-}. \newline (2) \ce{Nu-} addiert an das C-Atom der C=O-Gruppe (tetraedrische Zwischenstufe mit \ce{O-}). \newline (3) Die Abgangsgruppe \ce{L-} wird abgespalten. \newline (4) \ce{L-} nimmt das Proton der Base auf, der Katalysator ist wieder frei. \newline Bei freien Carbonsäuren schlecht möglich: Ihr saures Proton inaktiviert die Base},
+    type=frage
+}
+
+% Quelle: Skript, Folie 788; M-Effekt und Folgerung ergänzt
+\newglossaryentry{f_reaktivitaet_induktiver_effekt}{
+    name={Was bestimmt die Reaktivität der Carbonsäurederivate},
+    description={Je stärker die Abgangsgruppe Elektronen abzieht ($-$I-Effekt), desto elektrophiler ist das C-Atom der C=O-Gruppe und desto reaktiver das Derivat. \newline Ein $+$M-Effekt (stark beim Amid) wirkt dem entgegen. Aus einem reaktiven Derivat lässt sich ein weniger reaktives herstellen, umgekehrt geht es nicht ohne Weiteres},
+    type=frage
+}
+
+% Quelle: Skript, Folie 792/793; Umkehrbarkeit ergänzt
+\newglossaryentry{f_esterhydrolyse_vergleich}{
+    name={Wie unterscheiden sich saure und basische Esterhydrolyse},
+    description={Sauer: \ce{H+} ist Katalysator, Gleichgewichtsreaktion, Produkt ist die Carbonsäure. \newline \ce{R-COOR$'$ + H2O <=> R-COOH + R$'$OH} \newline Basisch (Verseifung): \ce{OH-} wird verbraucht, muss also mindestens stöchiometrisch zugesetzt werden. Nicht umkehrbar, Produkt ist das Carboxylat. \newline \ce{R-COOR$'$ + OH- -> R-COO- + R$'$OH}},
+    type=frage
+}
+
+% Quelle: Skript, Folie 790
+\newglossaryentry{triglyceride}{
+    name={Triglyceride},
+    description={Ester aus Glycerin (1,2,3-Propantriol) und drei Fettsäuren, der Hauptbestandteil von Fetten und Ölen},
+    type=defi
+}
+
+% Quelle: Skript, Folie 794
+\newglossaryentry{fettsaeuren}{
+    name={Fettsäuren},
+    description={Langkettige Carbonsäuren, meist mit gerader C-Zahl. Gesättigte haben keine, ungesättigte mindestens eine Doppelbindung. Kurzschreibweise C-Zahl:Doppelbindungen, z.\,B. 18:1},
+    type=defi
+}
+
+% Quelle: Auswahl aus Folie 794-796
+\newglossaryentry{f_wichtige_fettsaeuren}{
+    name={Welche Fettsäuren sollte man kennen},
+    description={Gesättigt: Buttersäure (4:0), Palmitinsäure (16:0), Stearinsäure (18:0) \newline Einfach ungesättigt: Ölsäure (18:1, cis), Elaidinsäure (18:1, trans) \newline Mehrfach ungesättigt: Linolsäure (18:2), $\alpha$-Linolensäure (18:3), Arachidonsäure (20:4)},
+    type=frage
+}
+
+% Quelle: eigenes Beispiel, Formel aus Folie 795
+\newglossaryentry{bsp_summenformel_fettsaeure}{
+    name={Summenformel von Linolsäure (18:2) bestimmen},
+    description={18 C-Atome, davon eines in \ce{COOH}, also 17 im Rest. \newline Gesättigter Rest: \ce{C17H35} ($2 \cdot 17 + 1 = 35$) \newline Je Doppelbindung 2 H weniger: $35 - 2 \cdot 2 = 31$ \newline Ergebnis: \ce{C17H31COOH}},
+    type=frage
+}
+
+% Quelle: Skript, Folie 797/798; Zählweise und Linolsäure ergänzt
+\newglossaryentry{omega_fettsaeuren}{
+    name={Omega-Fettsäuren},
+    description={Ungesättigte Fettsäuren, benannt nach der ersten Doppelbindung, gezählt vom Methylende. Omega-3: $\alpha$-Linolensäure. Omega-6: Linolsäure, Arachidonsäure. $\alpha$-Linolensäure und Linolsäure sind essentiell, müssen also mit der Nahrung aufgenommen werden},
+    type=defi
+}
+
+% Quelle: Skript, Folie 796; cis-Konfiguration ergänzt
+\newglossaryentry{f_trans_fettsaeuren}{
+    name={Wie entstehen trans-Fettsäuren},
+    description={Als Nebenprodukt der Fetthärtung, also der katalytischen Hydrierung der Doppelbindungen. Natürliche ungesättigte Fettsäuren sind meist cis-konfiguriert},
+    type=frage
+}
+
+% Quelle: Skript, Folie 802
+\newglossaryentry{f_tensidklassen}{
+    name={Welche Klassen von Tensiden gibt es},
+    description={Anionisch: Carboxylate (Seifen), Sulfonate, Sulfate. \newline Kationisch: quartäre Ammonium-Ionen. \newline Nichtionisch: mehrfache Alkohole, Ether. \newline Amphoter (zwitterionisch): meist Carboxylat und quartäres Ammonium in einem Molekül},
+    type=frage
+}
+
+% Quelle: Skript, Folie 800 und 802; Name Kalkseife ergänzt
+\newglossaryentry{f_nachteile_seife}{
+    name={Welche Nachteile haben Seifen},
+    description={Sie reagieren in Wasser basisch. In hartem Wasser bilden sie schwer lösliche Calciumsalze (Kalkseife), deshalb enthärtet man das Wasser},
+    type=frage
+}
+
+% Quelle: Skript, Folie 804; Definition ergänzt
+\newglossaryentry{lipide}{
+    name={Lipide},
+    description={Wasserunlösliche oder amphiphile Naturstoffe. Die Lipide der Zellmembran bestehen aus einem hydrophoben Rest (z.\,B. Fettsäuren) und einer hydrophilen Kopfgruppe},
+    type=defi
+}
+
+% Quelle: Skript, Folie 804-806
+\newglossaryentry{f_membranlipide}{
+    name={Welche Lipide kommen in Zellmembranen vor},
+    description={Phosphoglyceride: Glycerin, zwei Fettsäuren und ein Phosphat mit Kopfgruppe, z.\,B. Phosphatidylcholin (Lecithin). \newline Sphingolipide: Sphingosin und eine Fettsäure, z.\,B. Sphingomyelin. \newline Glycolipide: mit Zucker als Kopfgruppe. \newline Cholesterin: ein Alkohol, ebenfalls wichtiger Bestandteil},
+    type=frage
+}
+
+% Quelle: Skript, Folie 807; Aufbau ausformuliert
+\newglossaryentry{f_mizelle_doppelschicht}{
+    name={Wie unterscheiden sich Mizelle, Lipiddoppelschicht und Liposom},
+    description={Mizelle: Kugel aus einer Schicht, Schwänze innen, Köpfe außen; typisch für Tenside. \newline Lipiddoppelschicht: zwei Schichten mit den Schwänzen zueinander; Grundgerüst der Zellmembran. \newline Liposom: geschlossene Kugel aus einer Doppelschicht mit Wasser im Inneren; transportiert Stoffe in die Zelle},
+    type=frage
+}
+
+% Quelle: Skript, Folie 809; zweiter Satz ergänzt
+\newglossaryentry{polykondensation}{
+    name={Polykondensation},
+    description={Bildung eines Polymers unter Abspaltung kleiner Moleküle, meist Wasser. Die Monomere brauchen je zwei funktionelle Gruppen},
+    type=defi
+}
+
+% Quelle: Skript, Folie 808-811
+\newglossaryentry{f_herstellung_polyester_polyamide}{
+    name={Wie stellt man Polyester und Polyamide her},
+    description={Polyester: aus Dicarbonsäure und Diol oder aus einem Lacton. \newline Polyamid: aus Dicarbonsäure und Diamin oder aus einem Lactam. \newline Aus zwei verschiedenen Monomeren: Polykondensation. Aus Lacton oder Lactam: Ringöffnungspolymerisation},
+    type=frage
+}
+
+% Quelle: Skript, Folie 810/811
+\newglossaryentry{f_pet_nylon_perlon}{
+    name={Woraus bestehen PET, Nylon und Perlon},
+    description={PET (Polyester): Terephthalsäure und 1,2-Ethandiol; Fasern, Flaschen. \newline Nylon (PA6.6): Adipinsäure und Hexan-1,6-diamin. \newline Perlon (PA6): $\varepsilon$-Caprolactam. \newline Nylon und Perlon sind Polyamide mit fast gleichen Eigenschaften},
+    type=frage
+}
+
+% =====================================================================
+% Kapitel 22 – Amine
+% =====================================================================
+
+% Quelle: Skript, Folie 816
+\newglossaryentry{f_optisch_aktive_amine}{
+    name={Wann sind Amine doch optisch aktiv},
+    description={Wenn die Inversion am N-Atom nicht möglich ist: bei Ammoniumsalzen mit vier verschiedenen Substituenten und bei manchen cyclischen Aminen. \newline Sonst wird die Inversionsbarriere (etwa 30\,kJ/mol) schon bei Raumtemperatur leicht überwunden},
+    type=frage
+}
+
+% Quelle: Skript, Folie 814; Eigenschaften ergänzt
+\newglossaryentry{quartaere_ammoniumverbindung}{
+    name={Quartäre Ammoniumverbindung},
+    description={Verbindung mit einem positiv geladenen N-Atom und vier organischen Resten (\ce{R4N+}). Sie hat kein freies Elektronenpaar und reagiert deshalb nicht basisch},
+    type=defi
+}
+
+% Quelle: Skript, Folie 821
+\newglossaryentry{f_basizitaet_alkylamine}{
+    name={Wie ändert sich die Basizität von Alkylaminen in Wasser},
+    description={Sekundär $>$ primär $>$ tertiär $>$ Ammoniak. \newline Alkylreste schieben Elektronen zum N ($+$I-Effekt) und verstärken die Basizität. Bei tertiären Aminen schirmen drei Reste das N-Atom ab, das schwächt sie wieder. \newline p$K_\mathrm{B}$: Dimethylamin 3,29; Methylamin 3,4; Trimethylamin 4,3; Ammoniak 4,75},
+    type=frage
+}
+
+% Quelle: Skript, Folie 821/822; Begründung für Pyridin ergänzt
+\newglossaryentry{f_basizitaet_cyclische_amine}{
+    name={Wie unterscheidet sich die Basizität von Piperidin, Pyridin, Anilin und Pyrrol},
+    description={Piperidin (p$K_\mathrm{B}$ 2,78): sp$^3$-N mit $+$I-Effekt und ohne Abschirmung, am stärksten. \newline Pyridin (8,77): sp$^2$-N, das freie Elektronenpaar gehört nicht zum aromatischen System, schwach basisch. \newline Anilin (9,37): Das Elektronenpaar ist teilweise in den Ring delokalisiert, schwach basisch. \newline Pyrrol (13,6): Das Elektronenpaar ist Teil des aromatischen Systems, fast nicht basisch},
+    type=frage
+}
+
+% Quelle: Skript, Folie 822; Begründung ergänzt
+\newglossaryentry{f_hybridisierung_basizitaet}{
+    name={Wie hängt die Basizität von Aminen mit der Hybridisierung zusammen},
+    description={sp$^3$ $>$ sp$^2$ $>$ sp: Je höher der s-Anteil, desto näher liegt das freie Elektronenpaar am Kern und desto schlechter nimmt es ein \ce{H+} auf},
+    type=frage
+}
+
+% Quelle: eigenes Beispiel, Werte aus Folie 821/822
+\newglossaryentry{bsp_basizitaet_ordnen}{
+    name={Ordne nach steigender Basizität: Ammoniak, Anilin, Methylamin, Pyrrol},
+    description={Kleiner p$K_\mathrm{B}$ bedeutet starke Base. \newline Pyrrol (13,6) $<$ Anilin (9,37) $<$ Ammoniak (4,75) $<$ Methylamin (3,4)},
+    type=frage
+}
